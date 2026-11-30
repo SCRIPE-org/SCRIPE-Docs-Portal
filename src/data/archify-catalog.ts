@@ -49,9 +49,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 193-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
-    commit: "9dfe79d",
+    commit: "1a37ad548 / 9fb8ce89c / c4a75d7c + 5afadbc64",
     accentColor: "#B7FF00",
-    count: 29,
+    count: 32,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -59,9 +59,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "18 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    commit: "e32ae3f78bf13a607a6351e904a68893166c66b0",
+    commit: "1a37ad548",
     accentColor: "#38BDF8",
-    count: 22,
+    count: 23,
   },
   frontend: {
     label: "SCRIPE-Frontend Deep Dive (Next.js 16 + React 19 MVVM)",
@@ -69,9 +69,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "65+ Isolated Sub-Modules, 5-Layer SOLID MVVM Data Flow, Inversify DI, Sileo UI & Bilingual EN/AR Parity",
     repoName: "SCRIPE-org/SCRIPE-Frontend",
-    commit: "5c36a85e4330548815a4f8eed719c83817e6035a",
+    commit: "9fb8ce89c",
     accentColor: "#A78BFA",
-    count: 18,
+    count: 19,
   },
 };
 
@@ -94,8 +94,97 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 28 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 32 PAGES
   // ============================================================================
+  {
+    id: "scripe-cli-pr-scoped-quality-gate",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "CLI TOOLCHAIN · PR-SCOPED QUALITY GATE",
+    title: "PR-Scoped Quality Gate & Safe Batched Execution (scripe check --changed --base)",
+    subtitle:
+      "git-changed-files.ts (60 files / 6,000 chars) + quality-plan.ts + tryRunFile shell:false + Bounded Transcript Eval + 67/67 Vitest (664/664)",
+    description:
+      "Archify explainer board documenting the SCRIPE-Dev-Tools (5afadbc64) PR-scoped quality gate evolution: resolving global CSharpier drift across 399 untouched origin/development files outside PR #186 without overflowing Windows 8,191/32,767-char CLI buffers via assertSafeGitRef, resolveBaseRef, resolveChangedFiles, and chunkFileArgs (60 files / 6,000 chars), zero-file no-ops in quality-plan.ts, tryRunFile shell:false in check.ts, Windows shell quoting in interceptor.ts, and bounded discoverBrainTranscripts in live-agent-runner.ts — verified across 67/67 Vitest files (664/664 tests) and live 7/7 PR #186 backend check (447 files in 8 CSharpier batches).",
+    htmlUrl: "/archify-hub/scripe-cli-pr-scoped-quality-gate.html",
+    specUrl: "/archify-hub/specs/scripe-cli-pr-scoped-quality-gate.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Dev-Tools",
+    repoCommit: "5afadbc64",
+    featured: true,
+    highlights: [
+      "Eliminates upstream baseline false failures (399 untouched files out of 8,328) via scripe check/format --changed --base <ref>",
+      "git-changed-files.ts enforces assertSafeGitRef + ACMR/untracked resolution + chunkFileArgs (60 files / 6,000 chars) below Windows CLI limits",
+      "check.ts (tryRunFile shell:false) + interceptor.ts (Windows .cmd quoting) + live-agent-runner.ts bounded discoverBrainTranscripts (<=25 files / <=8 MiB)",
+      "Verified: SCRIPE-Dev-Tools 67/67 Vitest files (664/664 tests, exit 0) + live 7/7 PR #186 gate across 447 backend files in 8 CSharpier batches",
+    ],
+    keySources: [
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/git-changed-files.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/quality-plan.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/code-quality.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/check.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/runner.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/ui/engine/interceptor.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/evals/live-agent-runner.ts",
+    ],
+  },
+  {
+    id: "academy-dev-convergence-fullstack",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "ACADEMY × DEV CONVERGENCE · 5 REPOS",
+    title: "Academy × Development Convergence: Unified Full-Stack, Core Contracts & Multi-Repo Verification",
+    subtitle:
+      "SCRIPE-Frontend 9fb8ce89c + SCRIPE-Backend 1a37ad548 + SCRIPE-Coach-App c4a75d7c + SCRIPE-Dev-Tools 5afadbc64 + Docs Portal Archify SSoT",
+    description:
+      "Unified Super Full-Stack Archify explainer board documenting the Academy × Development convergence across all five repositories: Core ISportsCoreContract and single-owner abstractions eliminating cross-module duplication, fail-closed AES-GCM wire IDs (AllowLegacyPlaintextStringFallback = false), public card/{token} safeguarding (footerTokenPreview = null + public-discovery rate-limit), TanStackCrudTable unification across 14 Academy sub-modules, CoachApp 326/326 parity, and CLI FE-037 / BE-043 / BE-036 / FE-034 / PR-scoped --changed gates.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-fullstack.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-fullstack.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Unites SCRIPE-Backend (1a37ad548, PR #186), SCRIPE-Frontend (9fb8ce89c, PR #115), SCRIPE-Coach-App (c4a75d7c), SCRIPE-Dev-Tools (5afadbc64), and SCRIPE-Docs-Portal",
+      "Documents Core reverse-pollination symmetry across ISportsCoreContract, SequenceGenerator, IQrCodeGenerator, AgePolicy, NotificationService, and RegisteredModuleReceiptPurger",
+      "Traces end-to-end encrypted wire IDs, 3-TX idempotency, FLS safeguarding, and public card/[token] non-PII verification (footerTokenPreview = null)",
+      "Records full verified suite: 4,130 Frontend Vitest, 976 API, 856 Core, 326 CoachApp, 280 Academy 3-DB, 223 DataTransfer, 19 SportsCore, and 20/20 cross-tenant tests",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/Sports/ISportsCoreContract.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Idempotency/RegisteredModuleReceiptPurger.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Academy/AcademyWireMapping.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Services/IdEncryptionOptions.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Academy/AcademyAthletesController.cs",
+      "SCRIPE-Frontend/src/modules/academy/shared/shared-contracts.ts",
+      "SCRIPE-Frontend/src/core/crud/table/TanStackCrudTable.tsx",
+      "SCRIPE-Frontend/src/app/academy/card/[token]/page.tsx",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-scanner.ts",
+      "SCRIPE-Coach-App/lib/core/di/injection.dart",
+    ],
+  },
+  {
+    id: "scripe-engineering-organization",
+    pillar: "fullstack",
+    mode: "architecture",
+    badge: "10 DEPARTMENTS · CONVERGENCE HIVE",
+    title: "SCRIPE Convergence Engineering Organization (10 Departments)",
+    subtitle:
+      "Hierarchical 10-Department Swarm Topology for SCRIPE Academy × Development Convergence",
+    description:
+      "Native Archify Architecture diagram mapping the 10 specialized engineering departments and governance boundaries across Executive & Architecture, Platform Integration, Backend Engineering, Frontend Engineering, Independent Arch Review, Security & Privacy, Product Experience, Quality Engineering, DevEx & EGM Governance, and Docs/Release/Goldfish closure.",
+    htmlUrl: "/archify-hub/scripe-engineering-organization.html",
+    specUrl: "/archify-hub/specs/scripe-engineering-organization.architecture.json",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Maps 10 hierarchical departments across 4 governance boundaries (Command, Core Implementation, Review/Security/UX, and QA/Governance/Release)",
+      "Validated with check-render-output.mjs showcase composition gate (0 errors, 0 warnings, 0 properCrossings)",
+    ],
+    keySources: [
+      "SCRIPE-Docs-Portal/src/data/archify-catalog.ts",
+      ".agents/rules/archify-docs-portal-ssot.md",
+    ],
+  },
   {
     id: "scripe-internal-sovereign-tenant-architecture",
     pillar: "fullstack",
@@ -976,8 +1065,44 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 22 PAGES
+  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 23 PAGES
   // ============================================================================
+  {
+    id: "academy-dev-convergence-backend",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "ACADEMY CONVERGENCE · .NET 10 + ASTRAFLOW 2.4.7",
+    title: "SCRIPE-Backend Academy Convergence: Core Contracts, 33/31 CQRS, FLS & 3-DB Parity",
+    subtitle:
+      "ISportsCoreContract + SequenceGenerator + NotificationService + IQrCodeGenerator + Branch Scope + AgePolicy + RegisteredModuleReceiptPurger + 3-DB Migrations",
+    description:
+      "Backend Deep Dive Archify explainer board pinned to SCRIPE-Backend 1a37ad548 (PR #186) detailing zero-peer Core ownership (ISportsCoreContract, SequenceGenerator, NotificationService, IQrCodeGenerator with QRCoder 1.8.0, OperationalScopeAccessResolver.Branch, AgePolicy, RegisteredModuleReceiptPurger), 33 Academy commands and 31 queries across 15 controllers, fail-closed encrypted wire IDs (AllowLegacyPlaintextStringFallback = false), PermissionScopes guard, FLS & CsvFormulaGuard CWE-1236 exports, rate-limit partitioning (per-user, export-heavy, public-discovery), W3-CATCH-06 Invoiced normalization, and 3-DB PG/SQL/Oracle migrations & idempotent seeding.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-backend.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-backend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Zero peer <ProjectReference> links (BE-021 = 0): Academy & SportsCore communicate solely via Core.Application ISportsCoreContract",
+      "Core owns SequenceGenerator, bilingual NotificationService (IdentityDbContext), single-reference QrCodeGenerator (QRCoder 1.8.0), AgePolicy, and RegisteredModuleReceiptPurger",
+      "33 ICommand + 31 IQuery handlers across 15 controllers with AllowLegacyPlaintextStringFallback = false, [AuditRedacted]/[AstraRedact], FLS, CsvFormulaGuard, and 3 rate-limit tiers",
+      "Identical 3-provider migration counts (9 Academy, 2 SportsCore, 2 Core) + idempotent --seed-uat-academy and transparent documentation of 4 historical non-Academy Oracle peer DDL blockers",
+    ],
+    keySources: [
+      "src/Core/Core.Application/Abstractions/Sports/ISportsCoreContract.cs",
+      "src/Core/Core.Infrastructure/Services/SequenceGenerator.cs",
+      "src/Core/Core.Infrastructure/Services/NotificationService.cs",
+      "src/Core/Core.Infrastructure/Services/QrCodeGenerator.cs",
+      "src/Core/Core.Domain/Utilities/AgePolicy.cs",
+      "src/Modules/Identity/Identity.Infrastructure/Services/OperationalScopeAccessResolver.Branch.cs",
+      "src/Core/Core.Infrastructure/Idempotency/RegisteredModuleReceiptPurger.cs",
+      "src/Host/API/Controllers/Academy/AcademyWireMapping.cs",
+      "src/Modules/Academy/Academy.Application/Queries/ExportAcademyOperationalDataQueryHandler.cs",
+      "src/Modules/Academy/Academy.Infrastructure/Security/AcademyAssignmentScopeGuard.cs",
+      "src/Modules/Academy/Academy.Infrastructure/Persistence/AcademyDbContext.cs",
+      "src/Host/API/Seeding/AcademyUatEnvironmentProvisioner.cs",
+    ],
+  },
   {
     id: "backend-seeding-architecture-review",
     pillar: "backend",
@@ -1555,8 +1680,41 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 18 PAGES
+  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 19 PAGES
   // ============================================================================
+  {
+    id: "academy-dev-convergence-frontend",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "ACADEMY CONVERGENCE · NEXT.JS 16 MVVM",
+    title: "SCRIPE-Frontend Academy Convergence: 14 Sub-Modules, TanStackCrudTable & Nexus FE-037 = 0",
+    subtitle:
+      "5-Layer MVVM + useAcademyScope() + TanStackCrudTable (GenericTable Retired) + @core/ui/* Promotions + Minor Safeguarding + EN/AR RTL",
+    description:
+      "Frontend Deep Dive Archify explainer board pinned to SCRIPE-Frontend 9fb8ce89c (PR #115) detailing strict 5-layer MVVM across all 14 Academy sub-modules and public card/[token], permanent retirement of GenericTable (generic-table.tsx, AcademyEffects.tsx, FeesReceivablesTable.tsx, TrainingGroupsListView.tsx, WeeklyScheduleControl.tsx) onto TanStackCrudTable (migrating stage.tsx & customFieldsExtension.tsx), Core UI promotions (QrPassCard, WhatsAppShareButton, PrintActionButton, WeeklySchedulePicker, StatCard, DetailSheet, CrudStatusTabs, CrudCalendarSection), Academy-local TrialRubricScorer YAGNI boundary, FE-037 = 0 Nexus contrast, minor-only guardianPhone safeguarding, and 563/563 Vitest + 228/228 LIVE routes.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-frontend.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-frontend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Strict 5-layer MVVM across 14 Academy sub-modules + card/[token] (0 View-to-DI imports, useAcademyScope() cache keys, Idempotency-Key & CWE-1236 CSV sanitization)",
+      "Permanent GenericTable retirement: stage.tsx & customFieldsExtension.tsx migrated onto TanStackCrudTable with 6 parity/a11y upgrades and 0 remaining legacy references",
+      "Core UI promotions (QrPassCard, WhatsAppShareButton, PrintActionButton, WeeklySchedulePicker, StatCard, DetailSheet) while keeping TrialRubricScorer Academy-local",
+      "FE-037 = 0 Nexus contrast, ar-EG-u-nu-latn RTL parity, minor-only guardianPhone & footerTokenPreview = null safeguarding, 4,130/4,130 Vitest & 228/228 LIVE routes",
+    ],
+    keySources: [
+      "src/modules/academy/shared/shared-contracts.ts",
+      "src/core/crud/table/TanStackCrudTable.tsx",
+      "src/core/settings/presentation/views/settings/stage.tsx",
+      "src/core/ui/qr-pass-card.tsx",
+      "src/core/ui/forms/weekly-schedule-picker.tsx",
+      "src/core/ui/detail-sheet.tsx",
+      "src/modules/academy/athletes/src/presentation/components/AthleteCard.tsx",
+      "src/app/academy/card/[token]/page.tsx",
+      "src/modules/academy/trials/src/presentation/components/TrialRubricScorer.tsx",
+    ],
+  },
   {
     id: "frontend-adaptive-sso-and-cleanup-workflow",
     pillar: "frontend",
