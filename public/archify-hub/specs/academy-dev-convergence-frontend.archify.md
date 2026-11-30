@@ -1,13 +1,13 @@
 # How do Next.js 16 MVVM and TanStackCrudTable unify Academy? {#academy-dev-convergence-frontend}
 
-`SCRIPE-Frontend` (`63cf278bb`) enforces strict `5`-layer MVVM across `14` Academy sub-modules and `card/[token]`, retires `GenericTable` onto `TanStackCrudTable`, and passes `FE-037 = 0`.
+`SCRIPE-Frontend` (`9fb8ce89c`) enforces strict `5`-layer MVVM across `14` Academy sub-modules and `card/[token]`, retires `GenericTable` onto `TanStackCrudTable`, and passes `FE-037 = 0`.
 
 - All `14` operational Academy sub-modules plus public `card/[token]` isolate React views from DI (`0` View-to-DI imports) and scope query keys via `useAcademyScope()`.[](source:fe_shared)
 - `TanStackCrudTable` absorbs `6` parity features and accessibility fixes, migrates `stage.tsx` and `customFieldsExtension.tsx`, and permanently deletes `generic-table.tsx`.[](source:fe_table)
 - Reusable UI promotions (`QrPassCard`, `WhatsAppShareButton`, `PrintActionButton`, `WeeklySchedulePicker`, `StatCard`, `DetailSheet`, `CrudStatusTabs`, `CrudCalendarSection`) live in `@core/ui/*` and `@core/crud/*`.[](source:fe_qr)
 - Post-edit gates pass `563/563` Vitest files (`4,130/4,130` tests), `228/228` Next.js routes, `0` `oxlint` errors, `0` missing EN/AR keys, and `FE-037 = 0`.[](source:fe_athlete_card)
 
-@answer scope="SCRIPE-Frontend 63cf278bb (Next.js 16 + React 19)"
+@answer scope="SCRIPE-Frontend 9fb8ce89c (Next.js 16 + React 19)"
 @meta locale=en style=editorial quality_profile=showcase
 @source fe_shared title="Academy Shared Contracts & useAcademyScope" path=SCRIPE-Frontend/src/modules/academy/shared/shared-contracts.ts
 @source fe_table title="TanStackCrudTable Core CRUD Engine" path=SCRIPE-Frontend/src/core/crud/table/TanStackCrudTable.tsx
@@ -22,7 +22,7 @@
 ## How are the 14 Academy sub-modules and Core primitives structured? {#fe-module-tree}
 
 @tree id=fe-tree title="SCRIPE-Frontend Academy & Core Convergence Tree"
-| root | SCRIPE-Frontend (63cf278bb) | - |
+| root | SCRIPE-Frontend (9fb8ce89c) | - |
 | core_crud | src/core/crud | root |
 | tanstack_tbl | TanStackCrudTable.tsx (+a11y test) | core_crud |
 | crud_views | GenericCrudView & CrudCalendarSection | core_crud |
@@ -69,7 +69,7 @@ Only Academy trials score multi-criterion athletic rubrics today. Keeping `Trial
 
 ## How did TanStackCrudTable replace GenericTable? {#fe-table-convergence}
 
-| Legacy Pattern (Retired) | Unified Core Convergence (`63cf278bb`) | Verification Status |
+| Legacy Pattern (Retired) | Unified Core Convergence (`9fb8ce89c`) | Verification Status |
 | --- | --- | --- |
 | `generic-table.tsx` & `generic-table.a11y.test.tsx` | `TanStackCrudTable.tsx` + `TanStackCrudTable.a11y.test.tsx` {good:Deleted 0 refs} | `0` imports across `src/` & `e2e/` |
 | `stage.tsx` & `customFieldsExtension.tsx` legacy table | Migrated to `TanStackCrudTable` & `CrudColumn` {good:100% migrated} | Verified in `b2_01` / `b2_02` |
@@ -84,7 +84,7 @@ xychart-beta
   bar "Measured" [4130, 563, 228, 126, 0]
 ```
 
-Automated gates ran after the final edit on `63cf278bb`: `563/563` Vitest files (`4,130/4,130` tests), `228/228` Next.js routes, `126` EN/AR locale pairs (`21,321` keys, `0` missing), and `0` `oxlint` or `tsc` errors.[](source:fe_table)
+Automated gates ran after the final edit on `63cf278bb` (`9fb8ce89c` PR `#115` with EGM): `563/563` Vitest files (`4,130/4,130` tests), `228/228` Next.js routes, `126` EN/AR locale pairs (`21,321` keys, `0` missing), and `0` `oxlint` or `tsc` errors.[](source:fe_table)
 
 ## How do Nexus tokens, EN/AR RTL, and safeguarding gates protect users? {#fe-ux-safeguarding}
 

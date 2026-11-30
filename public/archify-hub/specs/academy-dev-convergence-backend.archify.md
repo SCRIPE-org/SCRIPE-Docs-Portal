@@ -1,13 +1,13 @@
 # How do .NET 10, AstraFlow, and Core harden Academy? {#academy-dev-convergence-backend}
 
-`SCRIPE-Backend` (`178a44db8`) pairs `AstraFlow 2.4.7` CQRS across `33` commands and `31` queries with single-owner Core primitives, fail-closed FLS, and `3`-provider EF Core parity.
+`SCRIPE-Backend` (`1a37ad548`) pairs `AstraFlow 2.4.7` CQRS across `33` commands and `31` queries with single-owner Core primitives, fail-closed FLS, and `3`-provider EF Core parity.
 
 - `Academy` (`3` layers) and `SportsCore` (`3` layers) carry zero peer `<ProjectReference>` edges and talk exclusively through `ISportsCoreContract`.[](source:sports_contract)
 - Core owns `SequenceGenerator`, `NotificationService`, `IQrCodeGenerator`, `AgePolicy`, `CsvFormulaGuard`, and `RegisteredModuleReceiptPurger`.[](source:purger_src)
 - `AcademyWireMapping` enforces `AllowLegacyPlaintextStringFallback = false`, `SessionAttendanceService` and `AcademyAssignmentScopeGuard` preserve `PermissionScopes`, and `ExportAcademyOperationalDataQueryHandler` applies FLS and CWE-1236 neutralization.[](source:export_handler)
 - `PostgreSql`, `SqlServer`, and `Oracle` ship identical migration counts for `Academy` (`9`), `SportsCore` (`2`), and `Core` (`2`), alongside idempotent `--seed-uat-academy` provisioning.[](source:uat_provisioner)
 
-@answer scope="SCRIPE-Backend 178a44db8 (.NET 10 + AstraFlow 2.4.7)"
+@answer scope="SCRIPE-Backend 1a37ad548 (.NET 10 + AstraFlow 2.4.7)"
 @meta locale=en style=editorial quality_profile=showcase
 @source sports_contract title="ISportsCoreContract Shared Kernel Abstraction" path=SCRIPE-Backend/src/Core/Core.Application/Abstractions/Sports/ISportsCoreContract.cs
 @source seq_gen title="Durable Core SequenceGenerator" path=SCRIPE-Backend/src/Core/Core.Infrastructure/Services/SequenceGenerator.cs
@@ -70,11 +70,11 @@
 | Wire ID Policy | `IdEncryptionOptions.AllowLegacyPlaintextStringFallback = false` (fail-closed) |
 | Rate Limit Partitions | `per-user` (controllers), `export-heavy` (Analytics & Finance CSV), `public-discovery` (`card/{cardToken}`) |
 | Audit & Secret Redaction | `[AuditRedacted]` on entities + `[AstraRedact]` on `CardToken` & `QrCodeDataUri` |
-| Billing Reconciliation | `W3-CATCH-06` (`178a44db8`) normalized `Issued` to `Invoiced` across receivables & enrollments |
+| Billing Reconciliation | `W3-CATCH-06` (`178a44db8` -> `1a37ad548`) normalized `Issued` to `Invoiced` across receivables & enrollments |
 
 ## Which CQRS, security, and rate-limit rules govern Academy? {#be-security-table}
 
-| Control Area | Implementation in `178a44db8` | Verification Evidence |
+| Control Area | Implementation in `1a37ad548` | Verification Evidence |
 | --- | --- | --- |
 | Encrypted Wire IDs | `EncryptedGuidModelBinder` + `AcademyWireMapping` reject plaintext GUIDs {good:Fail-closed} | `0` `Guid.TryParse` in controllers |
 | Branch & Coach Scope | `SessionAttendanceService` & `AcademyAssignmentScopeGuard` read `PermissionScopes` | `AcademyAssignmentScopeGuard.cs` |

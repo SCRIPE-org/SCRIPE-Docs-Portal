@@ -4,8 +4,8 @@ SCRIPE unites `21` backend modules, `14` Academy frontend sub-modules, `SCRIPE-C
 
 - Core `ISportsCoreContract` removes peer project references, while `AgePolicy`, `SequenceGenerator`, `IQrCodeGenerator`, `NotificationService`, and `RegisteredModuleReceiptPurger` eliminate cross-module duplicates.[](source:core_sports)
 - Fail-closed AES-GCM wire IDs (`AllowLegacyPlaintextStringFallback = false`), `footerTokenPreview = null`, and `public-discovery` rate limits guard tenant and branch boundaries.[](source:be_wire)
-- `SCRIPE-Frontend` (`63cf278bb`) standardizes CRUD on `TanStackCrudTable`, deletes `GenericTable`, scopes `14` Academy sub-modules with `useAcademyScope()`, and clears `FE-037 = 0`.[](source:fe_scope)
-- `SCRIPE-Dev-Tools` (`cc3426b`) enforces `BE-043` and `FE-037` gates while `SCRIPE-Coach-App` (`c4a75d7`) passes `326` tests with zero analyzer issues.[](source:cli_scanner)
+- `SCRIPE-Frontend` (`9fb8ce89c`) standardizes CRUD on `TanStackCrudTable`, deletes `GenericTable`, scopes `14` Academy sub-modules with `useAcademyScope()`, and clears `FE-037 = 0`.[](source:fe_scope)
+- `SCRIPE-Dev-Tools` (`5afadbc64`) enforces `BE-043`, `FE-037`, and PR-scoped `--changed` gates while `SCRIPE-Coach-App` (`c4a75d7c`) passes `326` tests with zero analyzer issues.[](source:cli_scanner)
 
 @answer scope="SCRIPE Full-Stack Convergence (BE+FE+Mobile+CLI)"
 @meta locale=en style=editorial quality_profile=showcase
@@ -39,13 +39,13 @@ SCRIPE unites `21` backend modules, `14` Academy frontend sub-modules, `SCRIPE-C
 | cli_gate > docs_hub | validate + build | dashed |
 
 @steps id=fs-arch-steps
-| s_fe | Frontend 14 Sub-Modules | Next.js `16` routes mount `14` Academy sub-modules plus `card/[token]`, scoped by `useAcademyScope()` and unified on `TanStackCrudTable`. | fs-arch | fe_academy |
-| s_coach | Coach Mobile App | `SCRIPE-Coach-App` (`c4a75d7`) passes `326` Flutter tests and stays decoupled from Academy admin endpoints. | fs-arch | coach_app |
+| s_fe | Frontend 14 Sub-Modules | Next.js `16` routes (`9fb8ce89c`) mount `14` Academy sub-modules plus `card/[token]`, scoped by `useAcademyScope()` and unified on `TanStackCrudTable`. | fs-arch | fe_academy |
+| s_coach | Coach Mobile App | `SCRIPE-Coach-App` (`c4a75d7c`) passes `326` Flutter tests and stays decoupled from Academy admin endpoints. | fs-arch | coach_app |
 | s_edge | API Edge & Wire IDs | `15` Academy controllers and `SportsController` enforce `[Authorize]`, `EncryptedGuidModelBinder`, and `AllowLegacyPlaintextStringFallback = false`. | fs-arch | api_edge |
 | s_core | Core Contracts & Policies | `Core` owns `ISportsCoreContract`, `AgePolicy`, `SequenceGenerator`, `IQrCodeGenerator`, `NotificationService`, and `RegisteredModuleReceiptPurger`. | fs-arch | core_contracts |
-| s_mod | Academy & SportsCore | `Academy` (`33` commands, `31` queries) and `SportsCore` have zero peer `<ProjectReference>` links and depend only on `Core`. | fs-arch | domain_modules |
+| s_mod | Academy & SportsCore | `Academy` (`33` commands, `31` queries) and `SportsCore` (`1a37ad548`) have zero peer `<ProjectReference>` links and depend only on `Core`. | fs-arch | domain_modules |
 | s_db | 3-DB PG, SQL, Oracle | `Academy`, `SportsCore`, `Core`, and `Identity` ship matching `PostgreSql`, `SqlServer`, and `Oracle` migrations with idempotent seeding. | fs-arch | db_stack |
-| s_cli | DevTools CLI Gates | `scripe arch-check`, `validate-locales`, and `db` gates enforce `FE-037`, `FE-034`, `BE-036`, and `BE-043` across the monorepo. | fs-arch | cli_gate |
+| s_cli | DevTools CLI Gates | `scripe arch-check`, `validate-locales`, `--changed --base`, and `db` gates (`5afadbc64`) enforce `FE-037`, `FE-034`, `BE-036`, and `BE-043`. | fs-arch | cli_gate |
 | s_docs | Docs Portal Archify | `SCRIPE-Docs-Portal` hosts validated HTML explainers and native diagrams under `/archify` as the engineering Single Source of Truth. | fs-arch | docs_hub |
 
 ## How do encrypted IDs, PBAC, and QR passes flow end-to-end? {#fs-security-trace}
@@ -73,7 +73,7 @@ The public `card/[token]` page already verifies the bearer `cardToken` from the 
 
 Single-owner Core abstractions replaced module-specific copies across both stacks while keeping domain-specific rules local where reuse stops.[](source:core_sports)
 
-| Domain Capability | Backend Core Owner (`178a44db8`) | Frontend Core Owner (`63cf278bb`) |
+| Domain Capability | Backend Core Owner (`1a37ad548`) | Frontend Core Owner (`9fb8ce89c`) |
 | --- | --- | --- |
 | Sports taxonomy & profiles | `ISportsCoreContract` in `Core.Application` {good:Zero peer refs} | Shared domain DTOs in `academy/shared` |
 | Durable sequence numbering | `SequenceGenerator` + `CoreSequenceCounters` | Read-only display (`ATH-00001` format) |
@@ -92,15 +92,15 @@ xychart-beta
   bar "Passed" [4130, 976, 856, 326, 280, 223, 19]
 ```
 
-Counts reflect post-edit verification runs recorded at convergence freeze (`SCRIPE-Backend` `178a44db8`, `SCRIPE-Frontend` `63cf278bb`, `SCRIPE-Coach-App` `c4a75d7`).[](source:be_card)
+Counts reflect post-edit verification runs recorded at convergence closure (`SCRIPE-Backend` `1a37ad548` PR `#186`, `SCRIPE-Frontend` `9fb8ce89c` PR `#115`, `SCRIPE-Coach-App` `c4a75d7c`).[](source:be_card)
 
 @facts id=fs-facts
-| Backend Convergence SHA | `178a44db8` (`Academy` branch, `0` dirty files) |
-| Frontend Convergence SHA | `63cf278bb` (`Academy` branch, `228/228` routes built) |
-| CoachApp & DevTools SHAs | `c4a75d7` (`326/326` tests) & `cc3426b` (`FE-037` / `BE-043`) |
+| Backend Convergence SHA | `1a37ad548` (`PR #186`, `Academy` branch, `0` dirty) |
+| Frontend Convergence SHA | `9fb8ce89c` (`PR #115`, `Academy` branch, `228/228` routes) |
+| CoachApp & DevTools SHAs | `c4a75d7c` (`326/326` tests) & `5afadbc64` (`67/67` Vitest) |
 | Cross-Tenant Live Harness | `cross-tenant-harness.ts` `20/20` + `academy-smoke` `3/3` |
 | Static & Locale Health | `FE-037: 0`, `FE-034: 0`, `BE-036: 0`, `21,321` EN/AR keys |
 
-- [ ] Confirm `SCRIPE-Backend` (`178a44db8`), `SCRIPE-Frontend` (`63cf278bb`), and `SCRIPE-Coach-App` (`c4a75d7`) stay aligned on `ISportsCoreContract`.
+- [ ] Confirm `SCRIPE-Backend` (`1a37ad548`), `SCRIPE-Frontend` (`9fb8ce89c`), and `SCRIPE-Coach-App` (`c4a75d7c`) stay aligned on `ISportsCoreContract`.
 - [ ] Run `scripe arch-check` and `scripe check --quick` before merging `Academy` branches.
 - [ ] Keep `SCRIPE-Docs-Portal/public/archify-hub/` updated whenever Core contracts or Academy schemas evolve.
