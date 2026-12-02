@@ -51,7 +51,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "1a37ad548 / 9fb8ce89c / c4a75d7c + 5afadbc64",
     accentColor: "#B7FF00",
-    count: 32,
+    count: 33,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -71,7 +71,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE-Frontend",
     commit: "9fb8ce89c",
     accentColor: "#A78BFA",
-    count: 19,
+    count: 21,
   },
 };
 
@@ -94,8 +94,45 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 32 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 33 PAGES
   // ============================================================================
+  {
+    id: "unified-data-experience-architecture",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "RESPONSIVE DATA WORKBENCH · 14 MODULES · 9.4/10 UX",
+    title: "SCRIPE Responsive Data Workbench: Persistent Preferences, Server-Side Sorting, DetailDrawer & Mobile Kanban",
+    subtitle:
+      "useDataGridPreferences + End-to-End Server-Side Sorting + Zero H-Scroll Budget (0/22) + CrudDetailDrawer + Mobile Single-Stage Kanban + Tenant PayerDisplayName",
+    description:
+      "End-to-end Super Full-Stack Single Source of Truth explainer board with native Archify architecture and sequence diagrams documenting the SCRIPE Responsive Data Workbench across SCRIPE-Backend and SCRIPE-Frontend: persistent per-tenant/user/table DataGrid state (useDataGridPreferences under scripe:datagrid:v1:${tenantId}:${userId}:${tableId} + DataGridColumnsPanel search, locked primary column, drag/keyboard reorder, and Restore default columns), end-to-end server-side sorting (useCrudViewModel & TanStackCrudTable manualSorting -> [FromQuery] sortBy/sortDirection with typed repository allowlists + .ThenBy(Id) tie-breakers across CRM, Finance, Identity, Tenancy, Audit, Venue, Academy, Entitlements, and WorkManagement), container-width column priority budgets (CELL_HORIZONTAL_OVERHEAD_PX, NARROW_PRIMARY_COL_MAX_MIN_WIDTH_PX, NexusLayout <=1280px auto-collapsed rail, and 390px 3-line DataGridMobileList), GenericCrudView compact shell (collapsible Summary toggle, Filters sheet, < xl icon-only View Switcher, single bulk-bar ownership, and safe CrudDetailDrawer guarded by isInteractiveEventTarget + sanitizeHttpUrl), 256px desktop + < md single-stage Mobile Kanban (KanbanMobileStageView, KanbanStagePickerSheet, KanbanMoveStageSheet), and single-query IPartyReader.GetDisplayNamesByIdsAsync eliminating raw AES-GCM ciphertext — verified across 22/22 unmocked Playwright captures (0/22 horizontal scroll, 0 errors) with UX Verdict ACCEPT (9.4/10).",
+    htmlUrl: "/archify-hub/unified-data-experience-architecture.html",
+    specUrl: "/archify-hub/specs/unified-data-experience-architecture.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548 / 9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Persists per-tenant/user/table column visibility, order, sizing, density, viewMode & summaryExpanded via useDataGridPreferences + DataGridColumnsPanel (locked primary, search, drag/keyboard reorder, reset)",
+      "Wires end-to-end server-side sorting (?sortBy=...&sortDirection=asc|desc) with typed repository allowlists + .ThenBy(Id) tie-breakers across 9 backend domains alongside single-query tenant IPartyReader PayerDisplayName",
+      "Enforces container-width column budgets + <=1280px auto-collapsed shell rail + < xl icon-only View Switcher + collapsible Summary strip + safe CrudDetailDrawer + 390px DataGridMobileList & Mobile Single-Stage Kanban",
+      "Verified live: 22/22 unmocked Chromium captures across 1920/1440/1280/1024/768/390 Light/Dark/RTL with 0/22 horizontalTableScroll, 0 runtime/API errors, 21,507 EN/AR keys, and UX Scorecard 5.1 -> 8.9 -> 9.4 / 10 (ACCEPT)",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/IPartyReader.cs",
+      "SCRIPE-Backend/src/Modules/PartyKernel/PartyKernel.Infrastructure/Services/PartyReader.cs",
+      "SCRIPE-Backend/src/Modules/Finance/Finance.Application/Queries/FinanceQueryHandlers.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Infrastructure/Persistence/Repositories/CrmOpportunityRepository.cs",
+      "SCRIPE-Frontend/src/core/crud/components/generic-crud-view.tsx",
+      "SCRIPE-Frontend/src/core/crud/components/crud-detail-drawer.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/TanStackCrudTable.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/useDataGridPreferences.ts",
+      "SCRIPE-Frontend/src/core/crud/table/DataGridColumnsPanel.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/dataGridUtils.ts",
+      "SCRIPE-Frontend/src/core/crud/table/DataGridMobileList.tsx",
+      "SCRIPE-Frontend/src/core/crud/kanban/KanbanMobileStageView.tsx",
+      "SCRIPE-Frontend/src/core/ui/layout/nexus/nexus-layout.tsx",
+    ],
+  },
   {
     id: "scripe-cli-pr-scoped-quality-gate",
     pillar: "fullstack",
@@ -1680,8 +1717,68 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 19 PAGES
+  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 21 PAGES
   // ============================================================================
+  {
+    id: "dark-mode-color-system-review",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "DARK MODE UX AUDIT · RELAY vNEXT",
+    title: "SCRIPE Dark Mode Color System Audit & Redesign Concept",
+    subtitle:
+      "WCAG 2.1 Contrast Audit · 7 Root-Cause Defects · Neutral Obsidian vs. Carbon vs. OLED · Light/Dark Symmetry",
+    description:
+      "Critique-first UX and color system audit of SCRIPE-Frontend Dark Mode (Relay vNext / Nexus tokens at 9fb8ce89c): confirms text (4.59-18.25:1) and status pills (5.21-10.03:1) pass WCAG AA/AAA with monotonic elevation, while pinpointing 7 defects (cool 215-deg blue-slate surfaces clashing with warm green ink & DESIGN.md, missing color-scheme: dark, secondary vs disabled collision on #1F242B, harsh #6E7681 4.24:1 outlines, bright #272D36 modals, Signal Lime halation + button.tsx dark top-edge inset smudge, 28 dead/banned dark presets + 4.41:1 indigo fail, and legacy 285-deg purple --scrim) alongside 3 Dark Mode architectures and Light+Dark pairings.",
+    htmlUrl: "/archify-hub/dark-mode-color-system-review.html",
+    specUrl: "/archify-hub/specs/dark-mode-color-system-review.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Measured Dark Mode WCAG audit: text (4.59-18.25:1) and badges (5.21-10.03:1) pass, while --nx-line-hi (#6E7681) creates 4.24:1 chalky outlines and --nx-line vanishes at 1.14:1 on #272D36 modals",
+      "Identifies 215-deg blue-slate vs warm green ink clash, missing color-scheme: dark, and legacy 285-deg purple --scrim",
+      "Pinpoints secondary-vs-disabled button collision on #1F242B and button.tsx dark top inset smudge on Signal Lime CTAs",
+      "Evaluates 3 Dark architectures (True Neutral Obsidian #09090B, Low-Chroma Carbon #0B0C0E, OLED #000000 + White CTA) and 3 symmetric Light+Dark pairings",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/app/globals.css",
+      "SCRIPE-Frontend/DESIGN.md",
+      "SCRIPE-Frontend/src/core/ui/button.tsx",
+      "SCRIPE-Frontend/src/core/ui/dialog.tsx",
+      "SCRIPE-Frontend/src/core/ui/input.tsx",
+      "SCRIPE-Frontend/src/core/ui/switch.tsx",
+    ],
+  },
+  {
+    id: "light-mode-color-system-review",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "LIGHT MODE UX AUDIT · RELAY vNEXT",
+    title: "SCRIPE Light Mode Color System Review & Redesign Concept",
+    subtitle:
+      "WCAG 2.1 Contrast Audit · 2,079-File Token Census · 6 Structural Defects · 3 Light-Theme Architectures",
+    description:
+      "Critique-first UX and color system audit of SCRIPE-Frontend Light Mode (Relay vNext / Nexus tokens at 9fb8ce89c): proves the canvas is already off-white (#F7F8F5) and pinpoints 6 structural defects (1.19:1 Signal Lime button edges vs #4C6200 olive split-brain, secondary vs disabled collision on #EEF0EB --nx-raised, heavy #CFD4CD/#767C75 outlines, 3-green clash, and 14 ignored data-light-bg-theme presets) alongside 3 candidate Light Mode architectures.",
+    htmlUrl: "/archify-hub/light-mode-color-system-review.html",
+    specUrl: "/archify-hub/specs/light-mode-color-system-review.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Measured WCAG 2.1 contrast audit across --scripe-*, --nx-*, and shadcn tokens showing 1.19:1 Signal Lime button boundaries and 1.07:1 canvas-to-card contrast",
+      "2,079-TSX file token census: border-nx-line (3,082), bg-nx-raised (1,308), bg-nx-surface (1,257), text-nx-accent (1,120), bg-nx-accent-fill (204), text/bg-primary (200)",
+      "Identifies secondary-vs-disabled button collision on bg-nx-raised (#EEF0EB) and inverted elevation on solid/elevated cards",
+      "Compares 3 candidate Light Mode architectures: Ink-Primary Architectural Neutral, Mineral Paper + Anchored Lime, and Crisp Neutral + Deep Pine",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/app/globals.css",
+      "SCRIPE-Frontend/DESIGN.md",
+      "SCRIPE-Frontend/src/core/ui/button.tsx",
+      "SCRIPE-Frontend/src/core/ui/card.tsx",
+      "SCRIPE-Frontend/src/core/ui/input.tsx",
+      "SCRIPE-Frontend/tailwind.config.js",
+    ],
+  },
   {
     id: "academy-dev-convergence-frontend",
     pillar: "frontend",
