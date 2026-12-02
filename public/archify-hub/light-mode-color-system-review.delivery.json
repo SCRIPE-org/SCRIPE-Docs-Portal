@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b6cc35ef-9ee7-425f-87ff-43fcffd88d41",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\light-mode-color-system-review.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+  "specification": {
+    "sha256": "13307a71e423a8b7613ca6becafd08d977c7b40f1d764335c188ea2ed926fde1",
+    "bytes": 7279
+  },
+  "artifact": {
+    "sha256": "64864410e484509b74b5807944774494a33c24ada3654e96c14c5e4881afa4c5",
+    "bytes": 1425235
+  },
+  "explainer": {
+    "preparedSha256": "22201863c1c2cc7413f7ea8ec15be424a5db5f8f0efb9e22528a698fa51d2aa5",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "globals-tokens",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "globals-nx",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "globals-presets",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "button-src",
+        "path": "src/core/ui/button.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "e8e7fbe18ff4eeaec754b595053a1f301d570c919b0ca5948fa392627eefce0d",
+        "bytes": 10812
+      },
+      {
+        "kind": "repository",
+        "id": "card-src",
+        "path": "src/core/ui/card.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "e5065202e9293f44466bdc1cbb662d7cbccf05d3f8825bb2254c1d438b31885f",
+        "bytes": 8135
+      },
+      {
+        "kind": "repository",
+        "id": "input-src",
+        "path": "src/core/ui/input.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "e99e6fb3e6da5da22ffd1552e44e7777775dcf4ab9012dc936f778a30cf7b96b",
+        "bytes": 6997
+      },
+      {
+        "kind": "repository",
+        "id": "design-doc",
+        "path": "DESIGN.md",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "00187567d39d4241f65c7270b40ab1a27e8cc07cd53d6a706a041ef5230b4cbf",
+        "bytes": 24707
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "light-token-collision",
+        "inline": true,
+        "sha256": "c8aead4339da1670c99f8f8df162b48b41f274c20dd7a82348b7061c0c14cb08",
+        "bytes": 1698
+      }
+    ]
+  }
+}
