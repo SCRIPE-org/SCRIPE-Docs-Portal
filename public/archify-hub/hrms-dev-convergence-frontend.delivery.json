@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "86b1dc02-1bd8-42ea-be6a-56674b42897a",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-frontend.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+  "specification": {
+    "sha256": "b16b84e7f96dae79982ad610adaeed5b183e92e2bc411d1f96353bf6b2810fa2",
+    "bytes": 5413
+  },
+  "artifact": {
+    "sha256": "ec8ea4ea2b225054927505410182f605465bdb0ec56c3a5542640604249352f2",
+    "bytes": 618961
+  },
+  "explainer": {
+    "preparedSha256": "633f97f2372fd9c7b6cb072f11ff9abb1fd409ecbf553fb5a950a596ddd0f6ac",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "hrms-fe-arch",
+        "inline": true,
+        "sha256": "33baf3743acdd6b0aafeeb2dd87a2a222293108b55c7f8d90e5ee1acc3fa3e69",
+        "bytes": 1216
+      }
+    ]
+  }
+}

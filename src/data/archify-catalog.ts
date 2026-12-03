@@ -49,9 +49,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 193-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
-    commit: "1a37ad548 / 9fb8ce89c / c4a75d7c + 5afadbc64",
+    commit: "eecd391ac / 94c563c98 / c4a75d7c + d2b1709ab",
     accentColor: "#B7FF00",
-    count: 33,
+    count: 34,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -59,9 +59,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "18 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    commit: "1a37ad548",
+    commit: "eecd391ac",
     accentColor: "#38BDF8",
-    count: 23,
+    count: 24,
   },
   frontend: {
     label: "SCRIPE-Frontend Deep Dive (Next.js 16 + React 19 MVVM)",
@@ -69,9 +69,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "65+ Isolated Sub-Modules, 5-Layer SOLID MVVM Data Flow, Inversify DI, Sileo UI & Bilingual EN/AR Parity",
     repoName: "SCRIPE-org/SCRIPE-Frontend",
-    commit: "9fb8ce89c",
+    commit: "94c563c98",
     accentColor: "#A78BFA",
-    count: 21,
+    count: 22,
   },
 };
 
@@ -94,8 +94,36 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 33 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
   // ============================================================================
+  {
+    id: "hrms-dev-convergence-fullstack",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "HRMS & ORGCORE CONVERGENCE · FULL-STACK SSOT",
+    title: "HRMS & OrganizationCore Full-Stack Convergence: Core Contracts, Unified Workbench & Security",
+    subtitle:
+      "Core Branch/Dept Readers + Egypt/Cycle Validators + TanStackCrudTable + LeaveSettlement Normalization + Fail-Closed PBAC",
+    description:
+      "Verified full-stack explainer uniting SCRIPE-Backend (eecd391ac), SCRIPE-Frontend (94c563c98), SCRIPE-Coach-App (c4a75d7c, 326/326 tests), and SCRIPE-Dev-Tools (d2b1709ab): details BranchSummary.TimeZone, batched IDepartmentReader.GetByIdsAsync, EgyptPhoneAndNationalIdValidator, CompositionCycleGuard, EMP-{000000} atomic sequence floors, 18-to-0 raw table elimination onto TanStackCrudTable, LeaveService DTO/date normalization, and mandatory settlement reason validation.",
+    htmlUrl: "/archify-hub/hrms-dev-convergence-fullstack.html",
+    specUrl: "/archify-hub/specs/hrms-dev-convergence-fullstack.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "eecd391ac / 94c563c98 / c4a75d7c + d2b1709ab",
+    featured: true,
+    highlights: [
+      "10 verified source citations spanning Core abstractions, Hrms & OrganizationCore handlers, LeaveService normalization, and TanStackCrudTable",
+      "Includes End-to-End Topology diagram + Leave Settlement & Upcoming Approved Leaves Contract Sequence",
+      "Documents zero raw HTML tables, zero FE-037/FE-034/BE-036/BE-043 violations, and 326/326 Coach App passing checks",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/Organization/IBranchReader.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/Organization/IDepartmentReader.cs",
+      "SCRIPE-Backend/src/Core/Core.Domain/Utilities/EgyptPhoneAndNationalIdValidator.cs",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/leaves/src/data/services/LeaveService.ts",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/staff-member/src/presentation/views/EmployeeDirectoryView.tsx",
+    ],
+  },
   {
     id: "unified-data-experience-architecture",
     pillar: "fullstack",
@@ -1102,8 +1130,34 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 23 PAGES
+  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 24 PAGES
   // ============================================================================
+  {
+    id: "hrms-dev-convergence-backend",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "HRMS & ORGCORE BACKEND · .NET 10 + ASTRAFLOW 2.4.7",
+    title: "SCRIPE-Backend HRMS & OrganizationCore Convergence: Batched Readers, EMP Sequences & 3-DB Parity",
+    subtitle:
+      "Core.Domain Egypt Validator + CompositionCycleGuard + DepartmentReader.GetByIdsAsync + EMP-{000000} Floors + Bilingual Leave Notifications",
+    description:
+      "Validated Archify Backend Deep Dive pinned to SCRIPE-Backend commit eecd391ac (arch-check 100/100, 0 build errors, 2,656 passing tests): details zero-peer-ref Core isolation, batched DepartmentReader lookups, Core.Domain Egyptian phone/national-ID validation, CompositionCycleGuard hierarchy checks, HrmsDevDataSeeder.EnsureEmployeeSequenceFloorsAsync atomic sequences, and transactional leave approval/rejection bilingual notifications.",
+    htmlUrl: "/archify-hub/hrms-dev-convergence-backend.html",
+    specUrl: "/archify-hub/specs/hrms-dev-convergence-backend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "eecd391ac",
+    featured: true,
+    highlights: [
+      "8 verified backend sources spanning IBranchReader, DepartmentReader, EgyptPhoneAndNationalIdValidator, CompositionCycleGuard, and HrmsDevDataSeeder",
+      "Maps encrypted wire controllers -> AstraFlow CQRS + IIdempotentCommand -> Core readers -> PG/SQL/Oracle persistence",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Modules/OrganizationCore/OrganizationCore.Application/Services/DepartmentReader.cs",
+      "SCRIPE-Backend/src/Modules/Hrms/Hrms.Infrastructure/Persistence/Seeding/HrmsDevDataSeeder.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Hrms/LeaveReportsController.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Validation/CompositionCycleGuard.cs",
+    ],
+  },
   {
     id: "academy-dev-convergence-backend",
     pillar: "backend",
@@ -1717,8 +1771,34 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 21 PAGES
+  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 22 PAGES
   // ============================================================================
+  {
+    id: "hrms-dev-convergence-frontend",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "HRMS & ORGCORE FRONTEND · UNIFIED WORKBENCH",
+    title: "SCRIPE-Frontend HRMS Convergence: 0 Raw Tables, Modular Profile, Tree/Kanban & Fail-Closed RBAC",
+    subtitle:
+      "TanStackCrudTable Cutover + TreeView Hierarchy + GenericWorkflowKanban + usePermission + Sileo Toasts + IApiService.getBlob",
+    description:
+      "Validated Archify Frontend Deep Dive pinned to SCRIPE-Frontend commit 94c563c98 (0 arch-check errors, 0 undefined locale keys, 155/155 tests passing, 241/241 Next.js build): details full cutover from 18 raw HTML tables to TanStackCrudTable, EmployeeDirectoryView server sorting + CrudDetailDrawer, DepartmentsView TreeView toggle, RecruitmentView Kanban, modular 8-file EmployeeProfileView, Payroll sensitive-data masking, and authenticated IApiService.getBlob downloads.",
+    htmlUrl: "/archify-hub/hrms-dev-convergence-frontend.html",
+    specUrl: "/archify-hub/specs/hrms-dev-convergence-frontend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "94c563c98",
+    featured: true,
+    highlights: [
+      "8 verified frontend sources spanning TanStackCrudTable, EmployeeDirectoryView, DepartmentsView, RecruitmentDirectoryView, PayrollManagementView, and LeaveManagementView",
+      "Captures 0 raw tables across HRMS/OrgCore, 0 FE-037 violations, 0 FE-V001/FE-V015 violations, and 100% EN/AR RTL parity",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/modules/hrms/hrms/staff-member/src/presentation/views/EmployeeDirectoryView.tsx",
+      "SCRIPE-Frontend/src/modules/organization-core/departments/src/presentation/views/DepartmentsView.tsx",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/leaves/src/presentation/views/LeaveManagementView.tsx",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/payroll/src/presentation/views/PayrollManagementView.tsx",
+    ],
+  },
   {
     id: "dark-mode-color-system-review",
     pillar: "frontend",
