@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-03T11:45:48.675Z",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-frontend.archify.md",
+    "sha256": "b16b84e7f96dae79982ad610adaeed5b183e92e2bc411d1f96353bf6b2810fa2",
+    "bytes": 5413
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+    "sha256": "ec8ea4ea2b225054927505410182f605465bdb0ec56c3a5542640604249352f2",
+    "bytes": 618961
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-frontend.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+        "--quality",
+        "showcase",
+        "--writing",
+        "off",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "b16b84e7f96dae79982ad610adaeed5b183e92e2bc411d1f96353bf6b2810fa2",
+          "bytes": 5413
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1226,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-frontend.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+        "--quality",
+        "showcase",
+        "--writing",
+        "off",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "86b1dc02-1bd8-42ea-be6a-56674b42897a",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-frontend.archify.md",
+        "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+        "explainer": {
+          "preparedSha256": "633f97f2372fd9c7b6cb072f11ff9abb1fd409ecbf553fb5a950a596ddd0f6ac",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "hrms-fe-arch",
+              "inline": true,
+              "sha256": "33baf3743acdd6b0aafeeb2dd87a2a222293108b55c7f8d90e5ee1acc3fa3e69",
+              "bytes": 1216
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "b16b84e7f96dae79982ad610adaeed5b183e92e2bc411d1f96353bf6b2810fa2",
+          "bytes": 5413
+        },
+        "artifact": {
+          "sha256": "ec8ea4ea2b225054927505410182f605465bdb0ec56c3a5542640604249352f2",
+          "bytes": 618961
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 674,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "ec8ea4ea2b225054927505410182f605465bdb0ec56c3a5542640604249352f2",
+          "bytes": 618961
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "45 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "hrms-fe-arch: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "hrms-fe-arch",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-wkktIU\\child.html",
+                "artifact": {
+                  "sha256": "2c965fab5a0f5d1836ca08c2e2672c374e46bec8888fe405f72886609e543de1",
+                  "bytes": 940833
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 67.8,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.5,
+                    "maxBends": 1,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 113,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 80,
+                    "emptyTopRatio": 0.203,
+                    "occupiedTop": 80,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 394,
+                    "typicalNodeHeight": 60,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 948,
+                    "actualBudgetPx": 948,
+                    "actualReaderWidth": 978,
+                    "desiredReaderWidth": 978,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "routes-to-views-1",
+                      "from": "routes",
+                      "to": "views"
+                    },
+                    "minimumSourceTextPx": 10,
+                    "minimumProjectedTextPx": 7.5,
+                    "semanticTextCount": 9
+                  },
+                  "issues": [
+                    {
+                      "severity": "info",
+                      "code": "composition/label-arrowhead-mask",
+                      "label": "TanStackCrudTable + TreeView",
+                      "labelRelationship": {
+                        "id": "views-to-core_ui-1",
+                        "from": "views",
+                        "to": "core_ui",
+                        "label": "TanStackCrudTable + TreeView",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "otherRelationship": {
+                        "id": "views-to-core_ui-1",
+                        "from": "views",
+                        "to": "core_ui",
+                        "label": "TanStackCrudTable + TreeView",
+                        "collectionIndex": 1,
+                        "artifactIndex": 2
+                      },
+                      "labelRect": {
+                        "x": 525.3,
+                        "y": 262,
+                        "width": 144.4,
+                        "height": 14
+                      },
+                      "detail": "Label \"TanStackCrudTable + TreeView\" covers an arrowhead of relationship id \"views-to-core_ui-1\" (\"views\" -> \"core_ui\")."
+                    },
+                    {
+                      "severity": "info",
+                      "code": "composition/label-arrowhead-mask",
+                      "label": "IApiService + getBlob",
+                      "labelRelationship": {
+                        "id": "vms-to-repos-1",
+                        "from": "vms",
+                        "to": "repos",
+                        "label": "IApiService + getBlob",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "otherRelationship": {
+                        "id": "vms-to-repos-1",
+                        "from": "vms",
+                        "to": "repos",
+                        "label": "IApiService + getBlob",
+                        "collectionIndex": 3,
+                        "artifactIndex": 4
+                      },
+                      "labelRect": {
+                        "x": 877.6,
+                        "y": 90,
+                        "width": 110.8,
+                        "height": 14
+                      },
+                      "detail": "Label \"IApiService + getBlob\" covers an arrowhead of relationship id \"vms-to-repos-1\" (\"vms\" -> \"repos\")."
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "86b1dc02-1bd8-42ea-be6a-56674b42897a"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-frontend.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-03T11:45:51.083Z",
+  "durationMs": 2407,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "check-failed"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\hrms-dev-convergence-backend.archify.md",
+    "sha256": "fac498fd0529cc6a65d91614f3fdecfab47b4941562b6c206dd6d39b72d4ccb9",
+    "bytes": 5095
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-backend.html",
+    "sha256": "594e67f680a49be31837e3c01251b63ba171f191ceec440c4495c70dff0129a8",
+    "bytes": 613087
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-backend.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\hrms-dev-convergence-backend.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2441,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}
