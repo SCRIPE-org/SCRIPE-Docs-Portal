@@ -54,6 +54,10 @@ registerPage({
   category: "modules",
   order: 2.9,
   sections,
-  relatedSlugs: ["modules/hrms-overview", "modules/organization-core-overview", "modules/custom-fields"],
+  relatedSlugs: [
+    "modules/hrms-overview",
+    "modules/organization-core-overview",
+    "modules/custom-fields",
+  ],
   lastUpdated: "2026-10-14",
 });

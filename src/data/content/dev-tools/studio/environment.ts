@@ -54,39 +54,44 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Profile Switcher Tabs",
-            "Click Dev / Stage / Prod",
-            "Development",
-            "Switches active environment view between development, staging, and production"
+        "Profile Switcher Tabs",
+        "Click Dev / Stage / Prod",
+        "Development",
+        "Switches active environment view between development, staging, and production",
       ],
       [
-            "Key-Value Grid",
-            "Edit In-Place",
-            "Editable Rows",
-            "Displays environment variables and appsettings.json hierarchically"
+        "Key-Value Grid",
+        "Edit In-Place",
+        "Editable Rows",
+        "Displays environment variables and appsettings.json hierarchically",
       ],
       [
-            "Secret Masking Toggle",
-            "Click Eye Icon",
-            "Masked (••••••••)",
-            "Reveals secret with security audit log entry and clipboard copy action"
+        "Secret Masking Toggle",
+        "Click Eye Icon",
+        "Masked (••••••••)",
+        "Reveals secret with security audit log entry and clipboard copy action",
       ],
       [
-            "256-Bit Secret Generator",
-            "Click 'Generate Secret'",
-            "Crypto Ready",
-            "Generates high-entropy cryptographic keys for JWT signatures and AES encryption"
+        "256-Bit Secret Generator",
+        "Click 'Generate Secret'",
+        "Crypto Ready",
+        "Generates high-entropy cryptographic keys for JWT signatures and AES encryption",
       ],
       [
-            "Schema Validator Badge",
-            "Automated",
-            "Valid (Green)",
-            "Validates required configuration keys against JSON schema definitions"
-      ]
-],
+        "Schema Validator Badge",
+        "Automated",
+        "Valid (Green)",
+        "Validates required configuration keys against JSON schema definitions",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -100,27 +105,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.environment.title",
-            "contentKey": "devTools.studio.environment.description",
-            "code": "scripe env init",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Scaffold Local Environment"
+        titleKey: "devTools.studio.environment.title",
+        contentKey: "devTools.studio.environment.description",
+        code: "scripe env init",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Scaffold Local Environment",
       },
       {
-            "titleKey": "devTools.studio.environment.title",
-            "contentKey": "devTools.studio.environment.description",
-            "code": "scripe secrets generate",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Generate Cryptographic Keys"
+        titleKey: "devTools.studio.environment.title",
+        contentKey: "devTools.studio.environment.description",
+        code: "scripe secrets generate",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Generate Cryptographic Keys",
       },
       {
-            "titleKey": "devTools.studio.environment.title",
-            "contentKey": "devTools.studio.environment.description",
-            "code": "scripe env validate",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Enforce Config Schema"
-      }
-],
+        titleKey: "devTools.studio.environment.title",
+        contentKey: "devTools.studio.environment.description",
+        code: "scripe env validate",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Enforce Config Schema",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -158,6 +163,10 @@ registerPage({
   category: "dev-tools",
   order: 11,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

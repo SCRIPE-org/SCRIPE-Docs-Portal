@@ -36,8 +36,10 @@ export const ar = {
       tfaIntro: "دعم لـ TOTP لحماية إضافية من الهجمات والاختراقات.",
       tfaEnableDesc: "توليد كود QR ورمز التأسيس للتفعيل.",
       tfaConfirmDesc: "تأكيد الرمز الأولي والاحتفاظ بالرموز الاحتياطية.",
-      tfaVerifyDesc: "إتمام الدخول عبر كلمة المرور + الرمز أو تذكرة twoFactorPendingToken أحادية الاستخدام.",
-      tfaDisableDesc: "تعطيل 2FA بكلمة المرور + twoFactorCode (يُحظر عند تفعيل Require2FA دون مفتاح مرور بديل).",
+      tfaVerifyDesc:
+        "إتمام الدخول عبر كلمة المرور + الرمز أو تذكرة twoFactorPendingToken أحادية الاستخدام.",
+      tfaDisableDesc:
+        "تعطيل 2FA بكلمة المرور + twoFactorCode (يُحظر عند تفعيل Require2FA دون مفتاح مرور بديل).",
       tfaBackupDesc: "توليد رموز احتياطية جديدة وإبطال القديمة.",
       profileTitle: "إدارة الملف الشخصي",
       meDesc: "الحصول على بيانات المستخدم الكاملة.",
@@ -49,8 +51,7 @@ export const ar = {
       securityLogDesc: "عرض الأحداث الأمنية الخاصة بالمستخدم.",
       sessionsDesc: "عرض الجلسات النشطة لمعرفة الأجهزة المتصلة.",
       revokeSessionDesc: "إبطال جلسة جهاز معين لإجباره على تسجيل الخروج.",
-      securityTip:
-        "يمكن للمستخدمين العامين رؤية الأحداث الأمنية لجميع الإداريين عبر /api/v1/audit.",
+      securityTip: "يمكن للمستخدمين العامين رؤية الأحداث الأمنية لجميع الإداريين عبر /api/v1/audit.",
       discoverWorkspacesDesc:
         "اكتشاف جميع مساحات العمل والمؤسسات المتاحة للمستخدم بناءً على بيانات اعتماده.",
       revokeAllSessionsDesc:
@@ -73,8 +74,7 @@ export const ar = {
       linkExternalLoginDesc:
         "بدء ربط موحّد محمي بـ Sudo عبر OIDC/SAML (المسار المباشر /link يُرجع 410 Gone).",
       unlinkExternalLoginDesc: "إلغاء ربط مزود مصادقة خارجي من الحساب.",
-      requestPasswordResetDesc:
-        "بدء إجراءات استعادة كلمة المرور الإدارية برمز تحقق ذي صلاحية محددة.",
+      requestPasswordResetDesc: "بدء إجراءات استعادة كلمة المرور الإدارية برمز تحقق ذي صلاحية محددة.",
       verifyResetOtpDesc: "التحقق من رمز المرور لمرة واحدة OTP الخاص بمسار استعادة كلمة المرور.",
       resetPasswordDesc:
         "إتمام إعادة تعيين كلمة المرور عبر ResetGrantToken وإرجاع 204 No Content دون تسجيل دخول تلقائي.",
@@ -110,14 +110,16 @@ export const ar = {
       tfaEnableDesc: "توليد كود QR للمستخدم.",
       tfaConfirmDesc: "تأكيد وتوليد رموز بديلة للمستخدم.",
       tfaVerifyDesc: "إتمام الدخول بكود TOTP عبر كلمة المرور أو تذكرة twoFactorPendingToken.",
-      tfaDisableDesc: "تعطيل 2FA بكلمة المرور + twoFactorCode (محظور مع Require2FA دون Passkey بديل).",
+      tfaDisableDesc:
+        "تعطيل 2FA بكلمة المرور + twoFactorCode (محظور مع Require2FA دون Passkey بديل).",
       tfaBackupDesc: "تجديد الرموز.",
       profileTitle: "ملف المستخدم",
       meDesc: "جلب معلومات المستخدم.",
       updateProfileDesc: "تحديث الهاتف والاسم.",
       changePasswordDesc: "تغيير كلمة مرور المستخدم وتدوير TokenResponse في نفس الجلسة.",
       passwordPolicyDesc: "جلب متطلبات تعقيد كلمة المرور الخاصة بالمستأجر دون مصادقة.",
-      forceChangePasswordDesc: "إتمام تغيير كلمة المرور الإلزامي (mcp=true) للمستخدم وإعادة إصدار الرموز.",
+      forceChangePasswordDesc:
+        "إتمام تغيير كلمة المرور الإلزامي (mcp=true) للمستخدم وإعادة إصدار الرموز.",
       summaryTitle: "ملخص الـ API",
       diffNote:
         "واجهة مصادقة المستخدمين (/api/v1/auth/user/*) معزولة تماماً عن واجهة المسؤولين (/api/v1/auth/admin/*) مع تدوير ملفات تعريف الارتباط HttpOnly وفق BrandingSettings.",

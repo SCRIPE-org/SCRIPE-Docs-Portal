@@ -71,13 +71,15 @@ export const de = {
         tenantContextTitle: "Mandantenspezifische Ausführung & Platform-Super-Admin-Workflow",
         tenantContextContent:
           "Alle Entitäten, Jobs, Presets und ExternalLegacyKeyMap-Einträge sind mandantengebunden; souveräne Plattformtabellen sperrt DataExchangeSecurityPolicy. Im globalen Plattformkontext wählen Platform Super Admins zuerst über den Tenant Switcher einen Zielmandanten (oder folgen dem Hinweis in DataExchangeTenantRequiredCard).",
-        recoveryTitle: "Sicherheitsmodell: Dry-Run, Teil-Commit-Chunks & Abbruch (Kein globaler Post-Rollback)",
+        recoveryTitle:
+          "Sicherheitsmodell: Dry-Run, Teil-Commit-Chunks & Abbruch (Kein globaler Post-Rollback)",
         recoveryContent:
           "DataTransfer verzichtet bewusst auf einen destruktiven Post-Completion-Rollback-Job, der parallele Änderungen überschreiben könnte. Stattdessen prüft DryRunAsync schreibfrei vorab, ExecuteImport bucht isolierte 250er-Chunks samt herunterladbarer Fehler-Arbeitsmappe (.xlsx), und POST /jobs/{id}/cancel gibt per ReconcileReservationLeaseAsync ungenutztes Kontingent frei sowie ruft DetachPendingOutboxMessages() auf.",
         outboxTitle: "Zero-Coupling Plugin-Architektur & Outbox-Integration",
         outboxIntro:
           "DataTransfer erkennt Domänenentitäten über Core.Application-Verträge und publiziert Job-Abschlüsse asynchron über das eigene Outbox-Schema — komplett ohne Querverweise im Backend oder Frontend.",
-        adminSurfacesTitle: "Warum der Entity-Katalog schreibgeschützt ist & wie die Ansichten arbeiten",
+        adminSurfacesTitle:
+          "Warum der Entity-Katalog schreibgeschützt ist & wie die Ansichten arbeiten",
         adminSurfacesIntro:
           "Der Entity-Katalog (/data-exchange) wird dynamisch aus DI-Providern und Edition-Rechten aufgebaut, benutzerdefinierte Spalten stammen aus /custom-fields, und Jobs (/jobs) sowie Mapping-Presets (/presets) entstehen direkt aus Studio- und Toolbar-Aktionen.",
         dagComparisonTitle: "Einzelentitäts-Import vs. Topologische Multi-Sheet-Migration (DAG)",
@@ -104,7 +106,7 @@ export const de = {
         "Der DataTransferController stellt 16 REST-Endpunkte unter /api/v1/data-transfer (API v1.0) über AstraFlow Mediator bereit und liefert konsistente Result<T>-Antworten mit RFC-7807-Fehlerdetails.",
       authNoteTitle: "Authentifizierung, Mandantenauflösung & Rate-Limits",
       authNote:
-        "Alle Endpunkte verlangen [Authorize], [PermissionRequired(\"datatransfer.*\")] und einen aktiven Mandantenkontext — [AdminOnly] wurde entfernt, sodass alle 7 autorisierten Rollen inkl. CRM_SALES_REP arbeiten (6 Rollen ohne CRM_SALES_REP für migrations.execute; fehlender Mandant liefert DataTransfer.TenantRequired, unbekannte Entität DataTransfer.UnknownEntity 404). Es gelten per-user (100 Req/Min), export-heavy (5 Req/Min) und X-Content-Type-Options: nosniff.",
+        'Alle Endpunkte verlangen [Authorize], [PermissionRequired("datatransfer.*")] und einen aktiven Mandantenkontext — [AdminOnly] wurde entfernt, sodass alle 7 autorisierten Rollen inkl. CRM_SALES_REP arbeiten (6 Rollen ohne CRM_SALES_REP für migrations.execute; fehlender Mandant liefert DataTransfer.TenantRequired, unbekannte Entität DataTransfer.UnknownEntity 404). Es gelten per-user (100 Req/Min), export-heavy (5 Req/Min) und X-Content-Type-Options: nosniff.',
       discoveryTitle: "Entitätenerkennung, Deskriptoren & Smart Templates",
       discoveryIntro:
         "Berechtigte Entitäten abfragen, effektive Deskriptoren inklusive Custom Fields (cf:*) und FLS-Maskierung laden und formatierte Vorlagen exportieren.",

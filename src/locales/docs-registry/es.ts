@@ -91,5 +91,5 @@ export const allDocsEs: Record<string, any> = mergeAll(
   pageCustomFields,
   pageCrm,
   pageDataTransfer,
-  devTools
+  devTools,
 );

@@ -916,10 +916,26 @@ services.Configure<NotificationPublishOptions>(opts =>
     type: "table",
     headers: ["Test Double", "Purpose", "Verification API"],
     rows: [
-      ["FakeSender", "In-memory replacement for ISender", ".RespondWith<TReq, TRes>(), .AssertSingleRequest<TReq>(), .Requests"],
-      ["FakePublisher", "In-memory replacement for IPublisher", ".ShouldHavePublished<T>(), .SinglePublished<T>(), .Notifications"],
-      ["FakeMediator", "Combined test double implementing ISender + IPublisher", "Full mediator simulation with zero mock setup overhead"],
-      ["HandlerTestHarness", "Isolated handler execution harness", "Executes handler through real pipeline behaviors in tests"],
+      [
+        "FakeSender",
+        "In-memory replacement for ISender",
+        ".RespondWith<TReq, TRes>(), .AssertSingleRequest<TReq>(), .Requests",
+      ],
+      [
+        "FakePublisher",
+        "In-memory replacement for IPublisher",
+        ".ShouldHavePublished<T>(), .SinglePublished<T>(), .Notifications",
+      ],
+      [
+        "FakeMediator",
+        "Combined test double implementing ISender + IPublisher",
+        "Full mediator simulation with zero mock setup overhead",
+      ],
+      [
+        "HandlerTestHarness",
+        "Isolated handler execution harness",
+        "Executes handler through real pipeline behaviors in tests",
+      ],
     ],
   },
   {

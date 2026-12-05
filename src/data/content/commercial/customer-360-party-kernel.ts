@@ -30,6 +30,10 @@ registerPage({
   category: "commercial-modules",
   order: 14,
   sections,
-  relatedSlugs: ["commercial/workforce-hrms", "commercial/multi-branch-organization", "commercial/custom-fields"],
+  relatedSlugs: [
+    "commercial/workforce-hrms",
+    "commercial/multi-branch-organization",
+    "commercial/custom-fields",
+  ],
   lastUpdated: "2026-10-14",
 });

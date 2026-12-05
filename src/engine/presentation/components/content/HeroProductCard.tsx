@@ -58,13 +58,7 @@ export interface FloatBadgeProps {
  * @param props Badge configuration attributes.
  * @returns Rendered floating badge element.
  */
-export function FloatBadge({
-  value,
-  label,
-  color,
-  delay = 0,
-  style,
-}: FloatBadgeProps) {
+export function FloatBadge({ value, label, color, delay = 0, style }: FloatBadgeProps) {
   return (
     <motion.div
       className="com-float-badge"
@@ -137,9 +131,7 @@ export function HeroProductCard({ cardY, stats }: HeroProductCardProps) {
             <div className="com-product-dot" />
             <div className="com-product-dot" />
           </div>
-          <span className="com-product-bar-title">
-            scripe · commercial-os · live
-          </span>
+          <span className="com-product-bar-title">scripe · commercial-os · live</span>
           <span className="com-product-bar-status">
             <span className="com-product-bar-pulse" />
             Running
@@ -174,10 +166,7 @@ export function HeroProductCard({ cardY, stats }: HeroProductCardProps) {
                 </span>
               </div>
               <span className="com-product-module-name">{mod.name}</span>
-              <span
-                className="com-product-module-val"
-                style={{ color: mod.color }}
-              >
+              <span className="com-product-module-val" style={{ color: mod.color }}>
                 {mod.id === "tenants"
                   ? stats
                     ? stats.activeTenants.toLocaleString()
@@ -203,12 +192,9 @@ export function HeroProductCard({ cardY, stats }: HeroProductCardProps) {
         <div className="com-product-footer">
           <span className="com-product-footer-modules">
             <span className="com-product-footer-dot" />
-            {stats ? stats.activeModules : PLATFORM_MODULES.length} modules
-            active
+            {stats ? stats.activeModules : PLATFORM_MODULES.length} modules active
           </span>
-          <span className="com-product-footer-growth">
-            {stats?.uptimeSla ?? "99.9%"} uptime
-          </span>
+          <span className="com-product-footer-growth">{stats?.uptimeSla ?? "99.9%"} uptime</span>
         </div>
       </div>
     </motion.div>

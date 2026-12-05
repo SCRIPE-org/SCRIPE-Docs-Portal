@@ -16,14 +16,7 @@
  */
 
 import type React from "react";
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback,
-  useMemo,
-} from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import {
   allDocsEn,
   allDocsAr,
@@ -96,9 +89,7 @@ interface DocsI18nContextType {
   loadSection: (slug: string) => void;
 }
 
-const DocsI18nContext = createContext<DocsI18nContextType | undefined>(
-  undefined,
-);
+const DocsI18nContext = createContext<DocsI18nContextType | undefined>(undefined);
 
 // ─── Provider ──────────────────────────────────────────────────
 /**
@@ -228,11 +219,7 @@ export function DocsI18nProvider({
   // The language preference is applied after mount — first render always uses "en"
   // which immediately switches to the stored preference without any visible flash.
 
-  return (
-    <DocsI18nContext.Provider value={contextValue}>
-      {children}
-    </DocsI18nContext.Provider>
-  );
+  return <DocsI18nContext.Provider value={contextValue}>{children}</DocsI18nContext.Provider>;
 }
 
 // ─── Hook ──────────────────────────────────────────────────────

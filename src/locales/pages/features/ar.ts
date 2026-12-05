@@ -291,8 +291,7 @@ export const ar = {
       softDeleteTitle: "كيف يعمل الحذف المؤقت",
       softDeleteIntro: "يتم الحذف برمجياً فقط (تغيير قيمة IsDeleted) وإخفاؤه من الفلاتر.",
       ignoreFiltersTitle: "نمط تجاوز الفلاتر (IgnoreQueryFilters)",
-      ignoreFiltersWarning:
-        "تجاوز فلاتر الاستعلام يتطلب دائماً التحقق من الوحدة لمنع تسريب البيانات.",
+      ignoreFiltersWarning: "تجاوز فلاتر الاستعلام يتطلب دائماً التحقق من الوحدة لمنع تسريب البيانات.",
       cascadeTitle: "الاستعادة المتتالية (Cascade Restore)",
       cascadeIntro:
         "عند استعادة وحدة، يجب استعادة كياناته الفرعية أيضاً. يُستخدم ExecuteUpdateAsync لعملية سريعة.",
@@ -319,8 +318,7 @@ export const ar = {
       protectedTitle: "قواعد المستخدمين المحميين",
       protectedIntro: "كل وحدة لديه مستخدم محمي واحد يمنع النظام حذفه أو إلغاء تنشيطه.",
       nukePaveTitle: "نمط Nuke & Pave (الحذف والاستبدال)",
-      nukePaveTip:
-        "يستخدم الاستبدال الشامل بدلاً من الإضافة/الإزالة الفردية لمنع مشاكل تزامن البيانات.",
+      nukePaveTip: "يستخدم الاستبدال الشامل بدلاً من الإضافة/الإزالة الفردية لمنع مشاكل تزامن البيانات.",
       registerValidationTitle: "التحقق المتقدم من صحة التسجيل",
       registerValidationIntro:
         "فحص قيود البريد الإلكتروني الفريد وقوة كلمة المرور وسياسات الوحدة قبل إنشاء الحساب.",

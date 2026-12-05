@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "7-Language Parity Matrix",
-            "Inspect Grid",
-            "100% Complete",
-            "Tracks translation parity across EN, AR, DE, ES, FR, RU, and ZH"
+        "7-Language Parity Matrix",
+        "Inspect Grid",
+        "100% Complete",
+        "Tracks translation parity across EN, AR, DE, ES, FR, RU, and ZH",
       ],
       [
-            "Untranslated / Missing Filter",
-            "Click Filter",
-            "0 Missing",
-            "Isolates keys present in English but missing in target language catalogs"
+        "Untranslated / Missing Filter",
+        "Click Filter",
+        "0 Missing",
+        "Isolates keys present in English but missing in target language catalogs",
       ],
       [
-            "Sync Locales One-Click Button",
-            "Click Button",
-            "Automated",
-            "Auto-scaffolds missing key templates across all 7 language files"
+        "Sync Locales One-Click Button",
+        "Click Button",
+        "Automated",
+        "Auto-scaffolds missing key templates across all 7 language files",
       ],
       [
-            "RTL / LTR Live Preview Switcher",
-            "Click Toggle",
-            "LTR (English)",
-            "Renders UI components in Right-to-Left Arabic mode to verify layout integrity"
-      ]
-],
+        "RTL / LTR Live Preview Switcher",
+        "Click Toggle",
+        "LTR (English)",
+        "Renders UI components in Right-to-Left Arabic mode to verify layout integrity",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.localization.title",
-            "contentKey": "devTools.studio.localization.description",
-            "code": "scripe validate-locales",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Audit Translation Parity"
+        titleKey: "devTools.studio.localization.title",
+        contentKey: "devTools.studio.localization.description",
+        code: "scripe validate-locales",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Audit Translation Parity",
       },
       {
-            "titleKey": "devTools.studio.localization.title",
-            "contentKey": "devTools.studio.localization.description",
-            "code": "scripe locale sync ar -m Billing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Sync Module Translations"
+        titleKey: "devTools.studio.localization.title",
+        contentKey: "devTools.studio.localization.description",
+        code: "scripe locale sync ar -m Billing",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Sync Module Translations",
       },
       {
-            "titleKey": "devTools.studio.localization.title",
-            "contentKey": "devTools.studio.localization.description",
-            "code": "scripe locale add es -m Billing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Scaffold New Language"
-      }
-],
+        titleKey: "devTools.studio.localization.title",
+        contentKey: "devTools.studio.localization.description",
+        code: "scripe locale add es -m Billing",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Scaffold New Language",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 15,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

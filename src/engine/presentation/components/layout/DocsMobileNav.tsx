@@ -3,10 +3,7 @@
 
 import Link from "next/link";
 import { useDocsI18n } from "../../providers/DocsI18nProvider";
-import type {
-  DocCategory,
-  DocNavItem,
-} from "../../../domain/entities/DocCategory";
+import type { DocCategory, DocNavItem } from "../../../domain/entities/DocCategory";
 import { useState, useCallback } from "react";
 import { X, ChevronRight } from "lucide-react";
 import { docsIcons } from "./DocsSidebar";
@@ -46,7 +43,7 @@ export function DocsMobileNav({
   function collectSubGroupStates(
     items: DocNavItem[],
     active: string,
-    out: Record<string, boolean>
+    out: Record<string, boolean>,
   ) {
     for (const item of items) {
       if (item.children && item.children.length > 0) {
@@ -58,15 +55,13 @@ export function DocsMobileNav({
   }
 
   // Track which sub-groups are expanded
-  const [subExpanded, setSubExpanded] = useState<Record<string, boolean>>(
-    () => {
-      const initial: Record<string, boolean> = {};
-      for (const cat of categories) {
-        collectSubGroupStates(cat.items, activeSlug, initial);
-      }
-      return initial;
-    },
-  );
+  const [subExpanded, setSubExpanded] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    for (const cat of categories) {
+      collectSubGroupStates(cat.items, activeSlug, initial);
+    }
+    return initial;
+  });
 
   // Auto-expand sub-groups on navigation
   const [prevActiveSlug, setPrevActiveSlug] = useState(activeSlug);
@@ -106,7 +101,9 @@ export function DocsMobileNav({
             onClick={() => toggleSubGroup(item.id)}
             data-expanded={isSubOpen}
           >
-            {item.icon ? (docsIcons[item.icon]?.({ size: Math.max(13, 16 - (depth - 1) * 2) }) ?? null) : null}
+            {item.icon
+              ? (docsIcons[item.icon]?.({ size: Math.max(13, 16 - (depth - 1) * 2) }) ?? null)
+              : null}
             <span style={{ flex: 1, fontWeight: depth === 1 ? 600 : 500 }}>{t(item.titleKey)}</span>
             <ChevronRight size={14} aria-hidden="true" />
           </button>
@@ -148,11 +145,7 @@ export function DocsMobileNav({
     <>
       <div className="docs-mobile-overlay" onClick={onClose} />
       <nav className="docs-mobile-nav">
-        <button
-          className="docs-mobile-close"
-          onClick={onClose}
-          aria-label={t("common.closeMenu")}
-        >
+        <button className="docs-mobile-close" onClick={onClose} aria-label={t("common.closeMenu")}>
           <X size={16} aria-hidden="true" />
         </button>
 
@@ -201,10 +194,7 @@ export function DocsMobileNav({
               <div className="docs-sidebar-category-btn cursor-default">
                 <span>{t(cat.titleKey)}</span>
               </div>
-              <div
-                className="docs-sidebar-items"
-                style={{ maxHeight: "9999px" }}
-              >
+              <div className="docs-sidebar-items" style={{ maxHeight: "9999px" }}>
                 {cat.items.map(renderItem)}
               </div>
             </div>

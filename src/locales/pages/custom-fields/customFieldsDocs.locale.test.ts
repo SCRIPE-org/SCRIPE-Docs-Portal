@@ -122,7 +122,7 @@ const ARABIC_CHAR = /[؀-ۿ]/;
 function leafPaths(node: unknown, prefix = ""): string[] {
   if (typeof node !== "object" || node === null) return [prefix];
   return Object.entries(node as Record<string, unknown>).flatMap(([key, value]) =>
-    leafPaths(value, prefix ? `${prefix}.${key}` : key)
+    leafPaths(value, prefix ? `${prefix}.${key}` : key),
   );
 }
 
@@ -281,7 +281,7 @@ describe("custom-fields docs page completeness", () => {
     // not be mistaken for a stale count. Only the value carrying BOTH numbers
     // together is the one this check is about.
     const contrast = flat.filter(
-      (value) => /\beighteen\b/i.test(value) && /twenty-two/i.test(value)
+      (value) => /\beighteen\b/i.test(value) && /twenty-two/i.test(value),
     );
     expect(contrast).toHaveLength(1);
   });

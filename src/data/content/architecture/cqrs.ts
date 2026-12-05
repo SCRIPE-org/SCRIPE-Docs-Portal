@@ -239,11 +239,29 @@ public class GetAdminByIdQueryHandler
   },
   {
     type: "table",
-    headers: ["Mapping Strategy", "Execution Time", "Heap Allocation", "Gen 0 Collections", "Native AOT Safe"],
+    headers: [
+      "Mapping Strategy",
+      "Execution Time",
+      "Heap Allocation",
+      "Gen 0 Collections",
+      "Native AOT Safe",
+    ],
     rows: [
       ["Manual Hand-Written", "10.84 ns", "32 B", "0.0051", "Yes"],
-      ["AstraFlow Generated ([AstraGenerateMapping])", "11.98 ns", "32 B", "0.0051", "Yes (Verified)"],
-      ["AstraFlow Convention (Runtime Reflection)", "133.82 ns", "264 B", "0.0417", "No (Reflection Warning)"],
+      [
+        "AstraFlow Generated ([AstraGenerateMapping])",
+        "11.98 ns",
+        "32 B",
+        "0.0051",
+        "Yes (Verified)",
+      ],
+      [
+        "AstraFlow Convention (Runtime Reflection)",
+        "133.82 ns",
+        "264 B",
+        "0.0417",
+        "No (Reflection Warning)",
+      ],
       ["AutoMapper 13.0", "187.40 ns", "312 B", "0.0496", "No"],
     ],
   },

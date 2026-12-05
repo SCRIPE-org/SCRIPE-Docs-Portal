@@ -119,9 +119,7 @@ export default function DocsLandingHub() {
               SCRIPE PLATFORM BLUEPRINT
             </span>
             <span className="text-muted-foreground">•</span>
-            <span className="text-primary font-semibold font-mono">
-              v2.4 ENTERPRISE LTS
-            </span>
+            <span className="text-primary font-semibold font-mono">v2.4 ENTERPRISE LTS</span>
           </motion.div>
 
           {/* Hero Headline */}
@@ -140,9 +138,9 @@ export default function DocsLandingHub() {
             variants={itemVariants}
             className="text-base sm:text-lg text-muted-foreground max-w-2xl mb-8 leading-relaxed text-pretty"
           >
-            Universal engineering reference, invariant catalogs, and commercial
-            operational runbooks powering Venue, Academy, and Football
-            Intelligence across 3 physical database engines and 7 languages.
+            Universal engineering reference, invariant catalogs, and commercial operational runbooks
+            powering Venue, Academy, and Football Intelligence across 3 physical database engines
+            and 7 languages.
           </motion.p>
 
           {/* Quick Search Launch Bar */}
@@ -195,10 +193,9 @@ export default function DocsLandingHub() {
                   Technical Documentation
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  Deep dive into Clean Architecture 3-project modular monoliths,
-                  AstraFlow CQRS pipelines, Result&lt;T&gt; return invariants,
-                  EF Core multi-DB persistence, and Next.js frontend
-                  sub-modules.
+                  Deep dive into Clean Architecture 3-project modular monoliths, AstraFlow CQRS
+                  pipelines, Result&lt;T&gt; return invariants, EF Core multi-DB persistence, and
+                  Next.js frontend sub-modules.
                 </p>
 
                 {/* Feature Chips */}
@@ -253,9 +250,9 @@ export default function DocsLandingHub() {
                   Commercial Operations
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  Operational blueprints for venue directors, academy coaches,
-                  and club leadership. Covers court slot booking lifecycles,
-                  player registrations, fee settlement, and workforce CRM.
+                  Operational blueprints for venue directors, academy coaches, and club leadership.
+                  Covers court slot booking lifecycles, player registrations, fee settlement, and
+                  workforce CRM.
                 </p>
 
                 {/* Feature Chips */}
@@ -310,9 +307,9 @@ export default function DocsLandingHub() {
                   Understand Super Hub
                 </h2>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  Interactive 25,504-node full-stack knowledge graphs, 18-module
-                  Backend symbol explorer, 36 business flows, Karpathy LLM Wiki,
-                  and auto-authenticated live dashboards.
+                  Interactive 25,504-node full-stack knowledge graphs, 18-module Backend symbol
+                  explorer, 36 business flows, Karpathy LLM Wiki, and auto-authenticated live
+                  dashboards.
                 </p>
 
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -365,10 +362,9 @@ export default function DocsLandingHub() {
                   </h2>
                 </Link>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                  23 showcase-verified interactive Explainer Boards and native
-                  diagrams across all 11 Archify modes (Architecture, Sequence,
-                  Workflow, ERD, Class, Lifecycle, Dataflow, Tree, Timeline,
-                  Waterfall) with Split Compare and live comet animations.
+                  23 showcase-verified interactive Explainer Boards and native diagrams across all
+                  11 Archify modes (Architecture, Sequence, Workflow, ERD, Class, Lifecycle,
+                  Dataflow, Tree, Timeline, Waterfall) with Split Compare and live comet animations.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
@@ -447,8 +443,8 @@ export default function DocsLandingHub() {
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
-              Inspect verified patterns for multi-database schemas, CQRS
-              handlers, Result returns, and CLI orchestration.
+              Inspect verified patterns for multi-database schemas, CQRS handlers, Result returns,
+              and CLI orchestration.
             </p>
           </motion.div>
           <motion.div variants={itemVariants}>
@@ -473,9 +469,8 @@ export default function DocsLandingHub() {
               Integrated System Topography
             </h2>
             <p className="text-muted-foreground text-sm max-w-xl mx-auto">
-              Real-time architectural orchestration connecting the core API
-              monolith with edge frontends, mobile devices, isolated docs, and
-              developer CLI tooling.
+              Real-time architectural orchestration connecting the core API monolith with edge
+              frontends, mobile devices, isolated docs, and developer CLI tooling.
             </p>
           </motion.div>
           <motion.div variants={itemVariants}>
@@ -544,9 +539,7 @@ export default function DocsLandingHub() {
                     <h3 className="font-bold text-foreground text-base mb-2 group-hover:text-primary transition-colors">
                       {inv.title}
                     </h3>
-                    <p className="text-muted-foreground text-xs leading-relaxed">
-                      {inv.desc}
-                    </p>
+                    <p className="text-muted-foreground text-xs leading-relaxed">{inv.desc}</p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-border text-[11px] font-mono text-muted-foreground flex items-center justify-between">
                     <span>Rule: {inv.rule}</span>
@@ -634,9 +627,7 @@ export default function DocsLandingHub() {
                           {topic.title}
                         </h3>
                       </div>
-                      <p className="text-muted-foreground text-xs leading-relaxed">
-                        {topic.desc}
-                      </p>
+                      <p className="text-muted-foreground text-xs leading-relaxed">{topic.desc}</p>
                     </div>
                     <div className="mt-4 flex items-center gap-1.5 text-xs text-primary font-medium">
                       <span>Read guide</span>
@@ -699,30 +690,17 @@ export default function DocsLandingHub() {
       <footer className="border-t border-border bg-card/60 py-10 px-4 sm:px-6 lg:px-8 text-center text-xs text-muted-foreground">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Image
-              src="/brand/app-logo-1024.png"
-              alt="SCRIPE Logo"
-              width={20}
-              height={20}
-            />
-            <span className="font-semibold text-foreground">
-              SCRIPE Docs Portal
-            </span>
+            <Image src="/brand/app-logo-1024.png" alt="SCRIPE Logo" width={20} height={20} />
+            <span className="font-semibold text-foreground">SCRIPE Docs Portal</span>
             <span>—</span>
             <span>Sports Operations OS</span>
           </div>
 
           <div className="flex items-center gap-6">
-            <Link
-              href="/technical"
-              className="hover:text-foreground transition-colors"
-            >
+            <Link href="/technical" className="hover:text-foreground transition-colors">
               Technical Docs
             </Link>
-            <Link
-              href="/commercial"
-              className="hover:text-foreground transition-colors"
-            >
+            <Link href="/commercial" className="hover:text-foreground transition-colors">
               Commercial Ops
             </Link>
             <a
@@ -736,8 +714,7 @@ export default function DocsLandingHub() {
           </div>
 
           <div>
-            © {new Date().getFullYear()} SCRIPE Platform. Engineered under
-            AGENTS.md Constitution.
+            © {new Date().getFullYear()} SCRIPE Platform. Engineered under AGENTS.md Constitution.
           </div>
         </div>
       </footer>

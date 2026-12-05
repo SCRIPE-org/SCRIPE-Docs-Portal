@@ -87,9 +87,7 @@ export function LifecycleTracer({ steps, titleKey }: LifecycleTracerProps) {
                   : t("widgets.lifecycleTracer.directionOutbound")}
               </span>
             </div>
-            <h4 className="mb-2 text-base font-semibold text-nx-ink">
-              {t(activeStep.labelKey)}
-            </h4>
+            <h4 className="mb-2 text-base font-semibold text-nx-ink">{t(activeStep.labelKey)}</h4>
             <p className="text-pretty text-sm leading-relaxed text-nx-ink-2">
               {t(activeStep.descriptionKey)}
             </p>

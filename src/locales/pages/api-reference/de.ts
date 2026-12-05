@@ -35,7 +35,8 @@ export const de = {
       tfaIntro: "TOTP-basiertes 2FA für zusätzliche Sicherheit.",
       tfaEnableDesc: "Generiert einen QR-Code für Authenticator-Apps.",
       tfaConfirmDesc: "Bestätigt das Setup und liefert Backup-Codes.",
-      tfaVerifyDesc: "Anmeldung über Passwort + Code oder einmaliges twoFactorPendingToken abschließen.",
+      tfaVerifyDesc:
+        "Anmeldung über Passwort + Code oder einmaliges twoFactorPendingToken abschließen.",
       tfaDisableDesc:
         "2FA per Passwort + twoFactorCode deaktivieren (bei Require2FA ohne Passkey-Fallback blockiert).",
       tfaBackupDesc: "Generiert neue Backup-Codes (alte werden ungültig).",
@@ -115,8 +116,10 @@ export const de = {
       profileTitle: "User-Profil",
       meDesc: "Ruft das User-Profil ab.",
       updateProfileDesc: "Aktualisiert Profildaten.",
-      changePasswordDesc: "Benutzerpasswort ändern und rotierte TokenResponse (200 OK) zurückgeben.",
-      passwordPolicyDesc: "Anonyme mandantenspezifische Passwortregeln für Registrierung/Reset abrufen.",
+      changePasswordDesc:
+        "Benutzerpasswort ändern und rotierte TokenResponse (200 OK) zurückgeben.",
+      passwordPolicyDesc:
+        "Anonyme mandantenspezifische Passwortregeln für Registrierung/Reset abrufen.",
       forceChangePasswordDesc:
         "Erzwungenen Passwortwechsel (mcp=true) abschließen und TokenResponse neu ausstellen.",
       summaryTitle: "Zusammenfassung der Endpunkte",

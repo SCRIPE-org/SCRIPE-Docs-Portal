@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "env",
-            "labelKey": "devTools.cli.envConfig.nodeEnv",
-            "type": "primary"
+        id: "env",
+        labelKey: "devTools.cli.envConfig.nodeEnv",
+        type: "primary",
       },
       {
-            "id": "appsettings",
-            "labelKey": "devTools.cli.envConfig.nodeAppSettings",
-            "type": "info"
+        id: "appsettings",
+        labelKey: "devTools.cli.envConfig.nodeAppSettings",
+        type: "info",
       },
       {
-            "id": "validator",
-            "labelKey": "devTools.cli.envConfig.nodeValidator",
-            "type": "warning"
+        id: "validator",
+        labelKey: "devTools.cli.envConfig.nodeValidator",
+        type: "warning",
       },
       {
-            "id": "runtime",
-            "labelKey": "devTools.cli.envConfig.nodeRuntime",
-            "type": "success"
-      }
-],
+        id: "runtime",
+        labelKey: "devTools.cli.envConfig.nodeRuntime",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "env",
-            "to": "appsettings",
-            "labelKey": "devTools.cli.envConfig.edgeMerge"
+        from: "env",
+        to: "appsettings",
+        labelKey: "devTools.cli.envConfig.edgeMerge",
       },
       {
-            "from": "appsettings",
-            "to": "validator",
-            "labelKey": "devTools.cli.envConfig.edgeSchema"
+        from: "appsettings",
+        to: "validator",
+        labelKey: "devTools.cli.envConfig.edgeSchema",
       },
       {
-            "from": "validator",
-            "to": "runtime",
-            "labelKey": "devTools.cli.envConfig.edgeInject"
-      }
-],
+        from: "validator",
+        to: "runtime",
+        labelKey: "devTools.cli.envConfig.edgeInject",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.envConfig.termTitle",
     tabs: [
       {
-            "tabId": "validate",
-            "label": "Validate Configuration",
-            "command": "scripe env validate --strict",
-            "outputKey": "devTools.cli.envConfig.termOutputValidate"
+        tabId: "validate",
+        label: "Validate Configuration",
+        command: "scripe env validate --strict",
+        outputKey: "devTools.cli.envConfig.termOutputValidate",
       },
       {
-            "tabId": "init",
-            "label": "Scaffold .env",
-            "command": "scripe env init --template docker-compose",
-            "outputKey": "devTools.cli.envConfig.termOutputInit"
+        tabId: "init",
+        label: "Scaffold .env",
+        command: "scripe env init --template docker-compose",
+        outputKey: "devTools.cli.envConfig.termOutputInit",
       },
       {
-            "tabId": "show",
-            "label": "Inspect Active Config",
-            "command": "scripe config show --mask-secrets",
-            "outputKey": "devTools.cli.envConfig.termOutputShow"
+        tabId: "show",
+        label: "Inspect Active Config",
+        command: "scripe config show --mask-secrets",
+        outputKey: "devTools.cli.envConfig.termOutputShow",
       },
       {
-            "tabId": "set",
-            "label": "Set Config Key",
-            "command": "scripe config set Database:Mode Multi",
-            "outputKey": "devTools.cli.envConfig.termOutputSet"
-      }
-],
+        tabId: "set",
+        label: "Set Config Key",
+        command: "scripe config set Database:Mode Multi",
+        outputKey: "devTools.cli.envConfig.termOutputSet",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,18 +106,13 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--template <name>",
-            "string",
-            "development",
-            "Template preset: development, docker-compose, staging, production"
+        "--template <name>",
+        "string",
+        "development",
+        "Template preset: development, docker-compose, staging, production",
       ],
-      [
-            "--overwrite",
-            "boolean",
-            "false",
-            "Overwrite existing .env and .env.local files"
-      ]
-],
+      ["--overwrite", "boolean", "false", "Overwrite existing .env and .env.local files"],
+    ],
   },
   {
     type: "heading",
@@ -140,18 +135,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--strict",
-            "boolean",
-            "false",
-            "Verify that all required environment variables are set and non-empty"
+        "--strict",
+        "boolean",
+        "false",
+        "Verify that all required environment variables are set and non-empty",
       ],
       [
-            "--file <path>",
-            "string (filepath)",
-            ".env",
-            "Specific environment file to validate against configuration schema"
-      ]
-],
+        "--file <path>",
+        "string (filepath)",
+        ".env",
+        "Specific environment file to validate against configuration schema",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -174,18 +169,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--provider <provider>",
-            "SqlServer | PostgreSql | Oracle",
-            "PostgreSql",
-            "Target database provider connection string template"
+        "--provider <provider>",
+        "SqlServer | PostgreSql | Oracle",
+        "PostgreSql",
+        "Target database provider connection string template",
       ],
       [
-            "--out <path>",
-            "string (filepath)",
-            ".env.generated",
-            "Target output path for generated environment file"
-      ]
-],
+        "--out <path>",
+        "string (filepath)",
+        ".env.generated",
+        "Target output path for generated environment file",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -208,18 +203,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--mask-secrets",
-            "boolean",
-            "true",
-            "Redact sensitive password, token, and JWT private keys in stdout display"
+        "--mask-secrets",
+        "boolean",
+        "true",
+        "Redact sensitive password, token, and JWT private keys in stdout display",
       ],
       [
-            "--json",
-            "boolean",
-            "false",
-            "Display effective merged appsettings configuration as structured JSON"
-      ]
-],
+        "--json",
+        "boolean",
+        "false",
+        "Display effective merged appsettings configuration as structured JSON",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -242,12 +237,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<keyPath>",
-            "string (required)",
-            "-",
-            "Hierarchical configuration path (e.g., Database:Mode, Jwt:Issuer)"
-      ]
-],
+        "<keyPath>",
+        "string (required)",
+        "-",
+        "Hierarchical configuration path (e.g., Database:Mode, Jwt:Issuer)",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -270,18 +265,13 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<keyPath>",
-            "string (required)",
-            "-",
-            "Hierarchical key identifier to modify in appsettings.json"
+        "<keyPath>",
+        "string (required)",
+        "-",
+        "Hierarchical key identifier to modify in appsettings.json",
       ],
-      [
-            "<value>",
-            "string (required)",
-            "-",
-            "New configuration value to write"
-      ]
-],
+      ["<value>", "string (required)", "-", "New configuration value to write"],
+    ],
   },
   {
     type: "heading",
@@ -304,12 +294,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--confirm",
-            "boolean",
-            "false",
-            "Reset appsettings.json to pristine repo boilerplate default template"
-      ]
-],
+        "--confirm",
+        "boolean",
+        "false",
+        "Reset appsettings.json to pristine repo boilerplate default template",
+      ],
+    ],
   },
   {
     type: "info",
@@ -326,6 +316,10 @@ registerPage({
   category: "dev-tools",
   order: 18,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

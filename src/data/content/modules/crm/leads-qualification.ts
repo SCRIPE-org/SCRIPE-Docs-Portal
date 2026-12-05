@@ -20,10 +20,26 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Validation Rule", "Inspection Logic", "Enforcement & Outcome"],
     rows: [
-      ["Workspace Collision", "Normalizes company name to slug and queries existing tenants", "Rejects with 'workspace_exists' conflict if duplicate found"],
-      ["Email & Company Deduplication", "Checks active leads (non-Closed) with exact email and company match", "Rejects duplicate submission with 'duplicate_lead'"],
-      ["ABM Colleague Linking", "Company match found but submitting email is distinct", "Preserves lead and links ParentLeadId for Enterprise ABM tracking"],
-      ["Daily Ingestion Cap", "Counts total leads created by tenant or public IP today", "Rejects submission when exceeding 1,000 leads/day ('daily_cap_exceeded')"],
+      [
+        "Workspace Collision",
+        "Normalizes company name to slug and queries existing tenants",
+        "Rejects with 'workspace_exists' conflict if duplicate found",
+      ],
+      [
+        "Email & Company Deduplication",
+        "Checks active leads (non-Closed) with exact email and company match",
+        "Rejects duplicate submission with 'duplicate_lead'",
+      ],
+      [
+        "ABM Colleague Linking",
+        "Company match found but submitting email is distinct",
+        "Preserves lead and links ParentLeadId for Enterprise ABM tracking",
+      ],
+      [
+        "Daily Ingestion Cap",
+        "Counts total leads created by tenant or public IP today",
+        "Rejects submission when exceeding 1,000 leads/day ('daily_cap_exceeded')",
+      ],
     ],
   },
   {
@@ -40,11 +56,31 @@ const sections: DocSection[] = [
     type: "flowchart",
     direction: "vertical",
     nodes: [
-      { id: "new", label: "New", description: "Inbound submission captured from web form or manual entry" },
-      { id: "working", label: "Working", description: "Assigned sales rep initiates contact and discovery outreach" },
-      { id: "qualified", label: "Qualified", description: "BANT criteria confirmed; ready for commercial conversion" },
-      { id: "converted", label: "Converted", description: "Transformed into active Opportunity or provisioned Tenant" },
-      { id: "disqualified", label: "Disqualified", description: "Closed due to budget, fit mismatch, or lack of response" },
+      {
+        id: "new",
+        label: "New",
+        description: "Inbound submission captured from web form or manual entry",
+      },
+      {
+        id: "working",
+        label: "Working",
+        description: "Assigned sales rep initiates contact and discovery outreach",
+      },
+      {
+        id: "qualified",
+        label: "Qualified",
+        description: "BANT criteria confirmed; ready for commercial conversion",
+      },
+      {
+        id: "converted",
+        label: "Converted",
+        description: "Transformed into active Opportunity or provisioned Tenant",
+      },
+      {
+        id: "disqualified",
+        label: "Disqualified",
+        description: "Closed due to budget, fit mismatch, or lack of response",
+      },
     ],
     connections: [
       { from: "new", to: "working", label: "assign & contact" },
@@ -88,7 +124,8 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "src/Modules/CRM/CRM.Application/Leads/Commands/ConvertLeadToOpportunityCommandHandler.cs",
+    filename:
+      "src/Modules/CRM/CRM.Application/Leads/Commands/ConvertLeadToOpportunityCommandHandler.cs",
     code: `// Lead to Opportunity Conversion with PartyKernel Linkage
 public async Task<Result<Guid>> Handle(ConvertLeadToOpportunityCommand request, CancellationToken ct)
 {
@@ -134,12 +171,42 @@ public async Task<Result<Guid>> Handle(ConvertLeadToOpportunityCommand request, 
     type: "table",
     headers: ["Method", "Endpoint Route", "Required Permission", "Description"],
     rows: [
-      ["GET", "/api/v1/crm/leads", "crm.leads.read", "List leads with status filter, ABM hierarchy, and contact metadata"],
-      ["POST", "/api/v1/crm/leads", "crm.leads.create", "Create inbound lead via sales rep entry or CRM API"],
-      ["POST", "/api/v1/crm/leads/{id}/qualify", "crm.leads.qualify", "Advance lead to Qualified stage with qualification notes"],
-      ["POST", "/api/v1/crm/leads/{id}/convert/opportunity", "crm.leads.convert", "Convert qualified lead into commercial opportunity"],
-      ["POST", "/api/v1/crm/leads/{id}/convert/tenant", "crm.leads.convert", "Convert qualified lead into fully provisioned SCRIPE tenant"],
-      ["POST", "/api/v1/crm/leads/{id}/disqualify", "crm.leads.qualify", "Disqualify lead with structured reason code"],
+      [
+        "GET",
+        "/api/v1/crm/leads",
+        "crm.leads.read",
+        "List leads with status filter, ABM hierarchy, and contact metadata",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/leads",
+        "crm.leads.create",
+        "Create inbound lead via sales rep entry or CRM API",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/leads/{id}/qualify",
+        "crm.leads.qualify",
+        "Advance lead to Qualified stage with qualification notes",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/leads/{id}/convert/opportunity",
+        "crm.leads.convert",
+        "Convert qualified lead into commercial opportunity",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/leads/{id}/convert/tenant",
+        "crm.leads.convert",
+        "Convert qualified lead into fully provisioned SCRIPE tenant",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/leads/{id}/disqualify",
+        "crm.leads.qualify",
+        "Disqualify lead with structured reason code",
+      ],
     ],
   },
 ];

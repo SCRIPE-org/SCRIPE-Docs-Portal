@@ -58,7 +58,8 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
     shortLabel: "1. Backend Graph",
     title: "SCRIPE-Backend Super Graph & 18-Module Domain Architecture",
     port: 5173,
-    staticUrl: "/understand-hub/viewer/index.html?graph=/understand-hub/backend-knowledge-graph.json&domain=/understand-hub/backend-domain-graph.json",
+    staticUrl:
+      "/understand-hub/viewer/index.html?graph=/understand-hub/backend-knowledge-graph.json&domain=/understand-hub/backend-domain-graph.json",
     liveUrl: "http://127.0.0.1:5173/?token=scripe",
     badge: "PRIMARY BACKEND FOCUS",
     stats: "16,242 Nodes · 53,541 Edges · 22 Layers · 22-Step Tour · 18 Domains",
@@ -95,7 +96,8 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
     shortLabel: "3. Full-Stack Graph",
     title: "Unified Full-Stack Monorepo Graph (Backend .NET 10 + Frontend Next.js 16)",
     port: 5175,
-    staticUrl: "/understand-hub/viewer/index.html?graph=/understand-hub/fullstack-knowledge-graph.json&domain=/understand-hub/fullstack-domain-graph.json",
+    staticUrl:
+      "/understand-hub/viewer/index.html?graph=/understand-hub/fullstack-knowledge-graph.json&domain=/understand-hub/fullstack-domain-graph.json",
     liveUrl: "http://127.0.0.1:5175/?token=scripe",
     badge: "FULL-STACK MONOREPO",
     stats: "25,504 Nodes · 71,683 Edges · 38 Layers · 38-Step Master Tour",
@@ -113,7 +115,8 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
     shortLabel: "4. Frontend Graph",
     title: "SCRIPE-Frontend Next.js 16 + React 19 MVVM & Nexus Design Graph",
     port: 5176,
-    staticUrl: "/understand-hub/viewer/index.html?graph=/understand-hub/frontend-knowledge-graph.json&domain=/understand-hub/frontend-domain-graph.json",
+    staticUrl:
+      "/understand-hub/viewer/index.html?graph=/understand-hub/frontend-knowledge-graph.json&domain=/understand-hub/frontend-domain-graph.json",
     liveUrl: "http://127.0.0.1:5176/?token=scripe",
     badge: "NEXT.JS 16 MVVM",
     stats: "9,269 Nodes · 18,142 Edges · 16 MVVM Layers · 16-Step Tour · 14 Domains",
@@ -187,8 +190,10 @@ export default function DocsUnderstandHubPage() {
     return Object.keys(moduleStats).sort((a, b) => {
       const sa = moduleStats[a] || {};
       const sb = moduleStats[b] || {};
-      const countA = (sa.commands?.length || 0) + (sa.endpoints?.length || 0) + (sa.entities?.length || 0);
-      const countB = (sb.commands?.length || 0) + (sb.endpoints?.length || 0) + (sb.entities?.length || 0);
+      const countA =
+        (sa.commands?.length || 0) + (sa.endpoints?.length || 0) + (sa.entities?.length || 0);
+      const countB =
+        (sb.commands?.length || 0) + (sb.endpoints?.length || 0) + (sb.entities?.length || 0);
       return countB - countA;
     });
   }, [moduleStats]);
@@ -197,8 +202,7 @@ export default function DocsUnderstandHubPage() {
   const currentModData = moduleStats[selectedModule] || {};
   const currentWikiArticle =
     wikiArticles.find((a) => a.slug === selectedWikiSlug) || wikiArticles[0];
-  const currentMasterDoc =
-    masterDocs.find((d) => d.id === selectedDocId) || masterDocs[0];
+  const currentMasterDoc = masterDocs.find((d) => d.id === selectedDocId) || masterDocs[0];
 
   const domainNodes = useMemo(
     () => (domainGraph.nodes || []).filter((n) => n.type === "domain"),
@@ -219,9 +223,7 @@ export default function DocsUnderstandHubPage() {
     const list = items || [];
     const q = symbolFilter.trim().toLowerCase();
     if (!q) return list;
-    return list.filter((it) =>
-      JSON.stringify(it).toLowerCase().includes(q),
-    );
+    return list.filter((it) => JSON.stringify(it).toLowerCase().includes(q));
   };
 
   return (
@@ -241,8 +243,7 @@ export default function DocsUnderstandHubPage() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary" />
           </span>
           <span className="font-bold text-sm tracking-tight text-foreground">
-            UNDERSTAND-ANYTHING{" "}
-            <span className="text-primary font-mono">SUPER COMMAND HUB</span>
+            UNDERSTAND-ANYTHING <span className="text-primary font-mono">SUPER COMMAND HUB</span>
           </span>
           <span className="hidden xl:inline-flex text-[11px] font-mono px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
             Static CDN + Live Graph Ready
@@ -299,16 +300,15 @@ export default function DocsUnderstandHubPage() {
                     Understand-Anything Super Architecture Command Center
                   </h1>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    Every capability of{" "}
-                    <code className="text-primary font-mono">/understand</code>,{" "}
+                    Every capability of <code className="text-primary font-mono">/understand</code>,{" "}
                     <code className="text-primary font-mono">/understand-domain</code>,{" "}
                     <code className="text-primary font-mono">/understand-knowledge</code>,{" "}
                     <code className="text-primary font-mono">/understand-onboard</code>,{" "}
                     <code className="text-primary font-mono">/understand-explain</code>,{" "}
                     <code className="text-primary font-mono">/understand-diff</code>, and{" "}
-                    <code className="text-primary font-mono">/understand-dashboard</code>{" "}
-                    embedded natively inside the SCRIPE Documentation Portal with static CDN bundle
-                    delivery for Vercel production and optional local dev server toggle.
+                    <code className="text-primary font-mono">/understand-dashboard</code> embedded
+                    natively inside the SCRIPE Documentation Portal with static CDN bundle delivery
+                    for Vercel production and optional local dev server toggle.
                   </p>
                 </div>
 
@@ -350,9 +350,7 @@ export default function DocsUnderstandHubPage() {
                     <div className="text-xl font-extrabold font-mono text-primary mt-0.5">
                       {m.value}
                     </div>
-                    <div className="text-[11px] text-muted-foreground mt-0.5">
-                      {m.sub}
-                    </div>
+                    <div className="text-[11px] text-muted-foreground mt-0.5">{m.sub}</div>
                   </div>
                 ))}
               </div>
@@ -366,7 +364,8 @@ export default function DocsUnderstandHubPage() {
                     1. Interactive Knowledge Graph Portals (Static CDN + Live Mode)
                   </h2>
                   <p className="text-xs text-muted-foreground">
-                    Click &ldquo;Launch Embedded inside Docs Portal&rdquo; to inspect the interactive graph right here via the self-contained Vercel CDN bundle.
+                    Click &ldquo;Launch Embedded inside Docs Portal&rdquo; to inspect the
+                    interactive graph right here via the self-contained Vercel CDN bundle.
                   </p>
                 </div>
               </div>
@@ -387,12 +386,8 @@ export default function DocsUnderstandHubPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold text-foreground mb-1.5">
-                        {portal.title}
-                      </h3>
-                      <div className="text-xs font-mono text-primary mb-3">
-                        {portal.stats}
-                      </div>
+                      <h3 className="text-lg font-bold text-foreground mb-1.5">{portal.title}</h3>
+                      <div className="text-xs font-mono text-primary mb-3">{portal.stats}</div>
                       <p className="text-xs text-muted-foreground leading-relaxed mb-4">
                         {portal.description}
                       </p>
@@ -403,10 +398,7 @@ export default function DocsUnderstandHubPage() {
                             key={cap}
                             className="flex items-start gap-2 text-xs text-foreground/90"
                           >
-                            <CheckCircle2
-                              size={14}
-                              className="text-primary shrink-0 mt-0.5"
-                            />
+                            <CheckCircle2 size={14} className="text-primary shrink-0 mt-0.5" />
                             <span>{cap}</span>
                           </li>
                         ))}
@@ -486,9 +478,7 @@ export default function DocsUnderstandHubPage() {
                         <h3 className="font-bold text-sm text-foreground mb-1.5 group-hover:text-primary transition-colors">
                           {card.title}
                         </h3>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {card.desc}
-                        </p>
+                        <p className="text-xs text-muted-foreground leading-relaxed">{card.desc}</p>
                       </div>
                       <div className="mt-4 pt-3 border-t border-border flex items-center gap-1.5 text-xs font-semibold text-primary">
                         <span>{card.cta}</span>
@@ -515,9 +505,7 @@ export default function DocsUnderstandHubPage() {
                 <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-primary/15 text-primary border border-primary/30">
                   {useLivePort ? `PORT :${activePortal.port}` : "STATIC CDN"}
                 </span>
-                <span className="text-xs font-bold text-foreground">
-                  {activePortal.title}
-                </span>
+                <span className="text-xs font-bold text-foreground">{activePortal.title}</span>
                 <span className="hidden lg:inline text-xs font-mono text-muted-foreground">
                   — {activePortal.stats}
                 </span>
@@ -538,7 +526,11 @@ export default function DocsUnderstandHubPage() {
                       : "Switch to Local Dev Port (:5173..:5176)"
                   }
                 >
-                  <span>{!useLivePort ? "⚡ Static CDN (Vercel Ready)" : `🖥️ Live Port :${activePortal.port}`}</span>
+                  <span>
+                    {!useLivePort
+                      ? "⚡ Static CDN (Vercel Ready)"
+                      : `🖥️ Live Port :${activePortal.port}`}
+                  </span>
                 </button>
                 <button
                   onClick={() => setIframeKey((k) => k + 1)}
@@ -654,9 +646,7 @@ export default function DocsUnderstandHubPage() {
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
                       {label}
                     </div>
-                    <div className="text-sm font-bold text-foreground font-mono mt-0.5">
-                      {val}
-                    </div>
+                    <div className="text-sm font-bold text-foreground font-mono mt-0.5">{val}</div>
                   </div>
                 ))}
               </div>
@@ -714,14 +704,9 @@ export default function DocsUnderstandHubPage() {
                     badge: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
                   },
                 ].map((group) => (
-                  <div
-                    key={group.title}
-                    className="rounded-xl border border-border bg-card p-4"
-                  >
+                  <div key={group.title} className="rounded-xl border border-border bg-card p-4">
                     <div className="flex items-center justify-between mb-3">
-                      <h3 className="text-sm font-bold text-foreground">
-                        {group.title}
-                      </h3>
+                      <h3 className="text-sm font-bold text-foreground">{group.title}</h3>
                       <span
                         className={`text-xs px-2 py-0.5 rounded border font-mono ${group.badge}`}
                       >
@@ -740,10 +725,7 @@ export default function DocsUnderstandHubPage() {
                                 : item.name || JSON.stringify(item);
                         const sub =
                           typeof item === "object"
-                            ? item.filePath ||
-                              item.file ||
-                              item.controller ||
-                              ""
+                            ? item.filePath || item.file || item.controller || ""
                             : "";
                         return (
                           <div
@@ -790,7 +772,8 @@ export default function DocsUnderstandHubPage() {
                   All 18 Backend Business Domains, 36 Operational Flows & 144 Code-Anchored Steps
                 </h2>
                 <p className="text-xs text-muted-foreground">
-                  Generated by <code className="text-primary font-mono">/understand-domain</code> — want to explore this visually as a force-directed flow graph? Click{" "}
+                  Generated by <code className="text-primary font-mono">/understand-domain</code> —
+                  want to explore this visually as a force-directed flow graph? Click{" "}
                   <button
                     onClick={() => setActiveTab("graph-backend")}
                     className="text-primary underline font-semibold cursor-pointer"
@@ -805,9 +788,7 @@ export default function DocsUnderstandHubPage() {
             {domainNodes.map((dom) => {
               const dm = dom.domainMeta || {};
               const domFlows = flowNodes.filter((f) =>
-                (domainGraph.edges || []).some(
-                  (e) => e.source === dom.id && e.target === f.id,
-                ),
+                (domainGraph.edges || []).some((e) => e.source === dom.id && e.target === f.id),
               );
               return (
                 <div
@@ -816,12 +797,8 @@ export default function DocsUnderstandHubPage() {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2 border-b border-border pb-3">
                     <div>
-                      <h3 className="text-base font-bold text-primary">
-                        {dom.name}
-                      </h3>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {dom.summary}
-                      </p>
+                      <h3 className="text-base font-bold text-primary">{dom.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-1">{dom.summary}</p>
                     </div>
                     <span className="text-xs px-2.5 py-1 rounded bg-muted font-mono text-muted-foreground">
                       {dom.id}
@@ -857,30 +834,22 @@ export default function DocsUnderstandHubPage() {
                           className="p-4 rounded-xl bg-background border border-border space-y-2.5"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <div className="font-bold text-xs text-foreground">
-                              {fl.name}
-                            </div>
+                            <div className="font-bold text-xs text-foreground">{fl.name}</div>
                             {fm.entryPoint && (
                               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/15 text-primary">
                                 {fm.entryPoint}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-muted-foreground">
-                            {fl.summary}
-                          </p>
+                          <p className="text-[11px] text-muted-foreground">{fl.summary}</p>
                           <div className="space-y-1.5 pt-1">
                             {flSteps.map((st) => (
                               <div
                                 key={st.id}
                                 className="p-2.5 rounded-lg bg-card border border-border/80 text-[11px]"
                               >
-                                <div className="font-semibold text-primary">
-                                  {st.name}
-                                </div>
-                                <div className="text-muted-foreground mt-0.5">
-                                  {st.summary}
-                                </div>
+                                <div className="font-semibold text-primary">{st.name}</div>
+                                <div className="text-muted-foreground mt-0.5">{st.summary}</div>
                                 {st.filePath && (
                                   <div className="text-[10px] font-mono text-muted-foreground/80 mt-1">
                                     📄 {st.filePath}

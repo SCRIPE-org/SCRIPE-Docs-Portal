@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Search Modules Filter",
-            "Typing in search bar",
-            "Empty",
-            "Filters module grid instantly by name, schema, or tags"
+        "Search Modules Filter",
+        "Typing in search bar",
+        "Empty",
+        "Filters module grid instantly by name, schema, or tags",
       ],
       [
-            "Scope Dropdown Filter",
-            "Select Option",
-            "All Scopes",
-            "Filters modules by TenantOnly, PlatformOnly, or Both"
+        "Scope Dropdown Filter",
+        "Select Option",
+        "All Scopes",
+        "Filters modules by TenantOnly, PlatformOnly, or Both",
       ],
       [
-            "New Module CTA Button",
-            "Click Button",
-            "Opens Wizard",
-            "Launches 4-step wizard to scaffold backend and frontend architecture"
+        "New Module CTA Button",
+        "Click Button",
+        "Opens Wizard",
+        "Launches 4-step wizard to scaffold backend and frontend architecture",
       ],
       [
-            "Layer Badges (5-Pill Stack)",
-            "Hover Tooltip",
-            "Verified",
-            "Inspects existence of Domain, Application, Infra, WebAPI, and Frontend"
+        "Layer Badges (5-Pill Stack)",
+        "Hover Tooltip",
+        "Verified",
+        "Inspects existence of Domain, Application, Infra, WebAPI, and Frontend",
       ],
       [
-            "Open in Schema Canvas",
-            "Click Button",
-            "Canvas View",
-            "Loads all module entities directly onto the React Flow diagram stage"
+        "Open in Schema Canvas",
+        "Click Button",
+        "Canvas View",
+        "Loads all module entities directly onto the React Flow diagram stage",
       ],
       [
-            "Unwire Module Action",
-            "Click 'Delete Module'",
-            "Confirmation Modal",
-            "Safely unbinds module from .slnx, API, and DI with full rollback guard"
-      ]
-],
+        "Unwire Module Action",
+        "Click 'Delete Module'",
+        "Confirmation Modal",
+        "Safely unbinds module from .slnx, API, and DI with full rollback guard",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.modules.title",
-            "contentKey": "devTools.studio.modules.description",
-            "code": "scripe new-module Invoicing --workspace billing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Scaffold Invoicing Domain"
+        titleKey: "devTools.studio.modules.title",
+        contentKey: "devTools.studio.modules.description",
+        code: "scripe new-module Invoicing --workspace billing",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Scaffold Invoicing Domain",
       },
       {
-            "titleKey": "devTools.studio.modules.title",
-            "contentKey": "devTools.studio.modules.description",
-            "code": "scripe new-feature Invoicing Invoice -p \"Title:string:required,Amount:decimal\"",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Add Root Entity CRUD"
+        titleKey: "devTools.studio.modules.title",
+        contentKey: "devTools.studio.modules.description",
+        code: 'scripe new-feature Invoicing Invoice -p "Title:string:required,Amount:decimal"',
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Add Root Entity CRUD",
       },
       {
-            "titleKey": "devTools.studio.modules.title",
-            "contentKey": "devTools.studio.modules.description",
-            "code": "scripe db add-migration InitialInvoicing -m Invoicing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Generate Multi-DB Migrations"
-      }
-],
+        titleKey: "devTools.studio.modules.title",
+        contentKey: "devTools.studio.modules.description",
+        code: "scripe db add-migration InitialInvoicing -m Invoicing",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Generate Multi-DB Migrations",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 3,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

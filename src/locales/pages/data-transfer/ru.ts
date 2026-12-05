@@ -71,7 +71,8 @@ export const ru = {
         tenantContextTitle: "Граница арендатора и сценарий суперадминистратора платформы",
         tenantContextContent:
           "Все сущности, задания, пресеты и ExternalLegacyKeyMap изолированы по арендатору, а системные таблицы платформы заблокированы в DataExchangeSecurityPolicy. Суперадмин платформы выбирает арендатора через верхний переключатель или по подсказке DataExchangeTenantRequiredCard.",
-        recoveryTitle: "Модель надежности: Dry-Run, частичные пакеты и отмена (без глобального отката)",
+        recoveryTitle:
+          "Модель надежности: Dry-Run, частичные пакеты и отмена (без глобального отката)",
         recoveryContent:
           "В DataTransfer намеренно отсутствует разрушительный глобальный откат после завершения, способный затереть параллельные правки. Вместо этого DryRunAsync проверяет данные без записи, ExecuteImport фиксирует чанки по 250 строк с выгрузкой ошибок .xlsx, а POST /jobs/{id}/cancel освобождает квоту в ReconcileReservationLeaseAsync и вызывает DetachPendingOutboxMessages().",
         outboxTitle: "Плагинная архитектура без связности и интеграция Outbox",
@@ -104,7 +105,7 @@ export const ru = {
         "Контроллер DataTransferController предоставляет 16 REST-эндпоинтов по пути /api/v1/data-transfer (API v1.0) через AstraFlow Mediator с возвратом стандартных конвертов Result<T> и описаний RFC-7807.",
       authNoteTitle: "Аутентификация, арендатор и ограничение частоты",
       authNote:
-        "Все запросы требуют [Authorize], [PermissionRequired(\"datatransfer.*\")] и активного арендатора — атрибут [AdminOnly] убран, чтобы все 7 ролей включая CRM_SALES_REP работали напрямую (6 ролей без него для migrations.execute; без арендатора — DataTransfer.TenantRequired, неизвестная сущность — DataTransfer.UnknownEntity 404). Лимиты per-user (100/мин), export-heavy (5/мин) и X-Content-Type-Options: nosniff.",
+        'Все запросы требуют [Authorize], [PermissionRequired("datatransfer.*")] и активного арендатора — атрибут [AdminOnly] убран, чтобы все 7 ролей включая CRM_SALES_REP работали напрямую (6 ролей без него для migrations.execute; без арендатора — DataTransfer.TenantRequired, неизвестная сущность — DataTransfer.UnknownEntity 404). Лимиты per-user (100/мин), export-heavy (5/мин) и X-Content-Type-Options: nosniff.',
       discoveryTitle: "Каталог сущностей, дескрипторы и умные шаблоны",
       discoveryIntro:
         "Просмотр доступных сущностей, получение дескрипторов с пользовательскими полями (cf:*) и ограничениями FLS, а также выгрузка шаблонов.",
@@ -139,8 +140,7 @@ export const ru = {
         "Создает или обновляет пресет сопоставления арендатора через скомпилированные проекции DataTransferMaps.",
       epSetDefaultPresetDesc:
         "Атомарно назначает пресет арендатора основным для данного entityKey, снимая флаг с остальных и записывая событие DATA_EXCHANGE_PRESET_DEFAULT_SET.",
-      epDeletePresetDesc:
-        "Логически удаляет пресет арендатора и возвращает HTTP 204 No Content.",
+      epDeletePresetDesc: "Логически удаляет пресет арендатора и возвращает HTTP 204 No Content.",
       jobsTitle: "История заданий, отмена и загрузка артефактов",
       jobsIntro:
         "Отслеживайте прогресс по ProcessedRows и ProgressPercent, отменяйте задания с возвратом неиспользованной квоты и скачивайте файлы.",

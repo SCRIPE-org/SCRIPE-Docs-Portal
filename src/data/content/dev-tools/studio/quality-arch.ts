@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Clean Architecture Rule Visualizer",
-            "Inspect Grid",
-            "5 Invariants",
-            "Enforces 4-layer dependency model: Domain -> App -> Infra -> WebAPI"
+        "Clean Architecture Rule Visualizer",
+        "Inspect Grid",
+        "5 Invariants",
+        "Enforces 4-layer dependency model: Domain -> App -> Infra -> WebAPI",
       ],
       [
-            "Roslyn / Oxlint Diagnostics List",
-            "Click Violation",
-            "0 Errors",
-            "Displays prohibited imports, direct DbContext queries, and unhandled throws"
+        "Roslyn / Oxlint Diagnostics List",
+        "Click Violation",
+        "0 Errors",
+        "Displays prohibited imports, direct DbContext queries, and unhandled throws",
       ],
       [
-            "Architectural Health Gauge",
-            "Circular Meter",
-            "100% Score",
-            "Real-time health metric calculated from code complexity and rule compliance"
+        "Architectural Health Gauge",
+        "Circular Meter",
+        "100% Score",
+        "Real-time health metric calculated from code complexity and rule compliance",
       ],
       [
-            "Auto-Fix All Violations CTA",
-            "Click Button",
-            "Automated",
-            "Applies automatic code refactoring to resolve formatting and namespace rules"
-      ]
-],
+        "Auto-Fix All Violations CTA",
+        "Click Button",
+        "Automated",
+        "Applies automatic code refactoring to resolve formatting and namespace rules",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.qualityArch.title",
-            "contentKey": "devTools.studio.qualityArch.description",
-            "code": "scripe arch-check",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Validate Clean Architecture"
+        titleKey: "devTools.studio.qualityArch.title",
+        contentKey: "devTools.studio.qualityArch.description",
+        code: "scripe arch-check",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Validate Clean Architecture",
       },
       {
-            "titleKey": "devTools.studio.qualityArch.title",
-            "contentKey": "devTools.studio.qualityArch.description",
-            "code": "scripe lint --fix",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Run Monorepo Linter"
+        titleKey: "devTools.studio.qualityArch.title",
+        contentKey: "devTools.studio.qualityArch.description",
+        code: "scripe lint --fix",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Run Monorepo Linter",
       },
       {
-            "titleKey": "devTools.studio.qualityArch.title",
-            "contentKey": "devTools.studio.qualityArch.description",
-            "code": "scripe format --check",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Verify Code Formatting"
-      }
-],
+        titleKey: "devTools.studio.qualityArch.title",
+        contentKey: "devTools.studio.qualityArch.description",
+        code: "scripe format --check",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Verify Code Formatting",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 13,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

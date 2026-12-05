@@ -61,8 +61,16 @@ builder.Services.AddScoped<IPublisher, AstraFlowTelemetryPublisher>();`,
     type: "table",
     headers: ["ActivitySource / Meter", "Name", "Instrumentation Purpose"],
     rows: [
-      ["ActivitySource", "AstraFlow", "Distributed tracing across commands, queries, and notification handlers"],
-      ["Meter", "AstraFlow", "Real-time metrics: request rates, execution duration, and active handler counts"],
+      [
+        "ActivitySource",
+        "AstraFlow",
+        "Distributed tracing across commands, queries, and notification handlers",
+      ],
+      [
+        "Meter",
+        "AstraFlow",
+        "Real-time metrics: request rates, execution duration, and active handler counts",
+      ],
     ],
   },
   {
@@ -82,8 +90,16 @@ builder.Services.AddScoped<IPublisher, AstraFlowTelemetryPublisher>();`,
     rows: [
       ["astraflow.requests.duration", "Histogram", "Request execution duration in milliseconds"],
       ["astraflow.requests.total", "Counter", "Total requests handled, tagged by kind and status"],
-      ["astraflow.requests.active", "UpDownCounter", "Currently active in-flight mediator requests"],
-      ["astraflow.notifications.published", "Counter", "Total in-process domain notifications published"],
+      [
+        "astraflow.requests.active",
+        "UpDownCounter",
+        "Currently active in-flight mediator requests",
+      ],
+      [
+        "astraflow.notifications.published",
+        "Counter",
+        "Total in-process domain notifications published",
+      ],
     ],
   },
   {
@@ -100,10 +116,26 @@ builder.Services.AddScoped<IPublisher, AstraFlowTelemetryPublisher>();`,
     type: "table",
     headers: ["Pattern", "Sensitivity Category", "Redaction Behavior"],
     rows: [
-      ["Password / Secret / Hash", "Credentials & Secrets", "Automatically replaced with [redacted] in spans and metrics"],
-      ["ApiKey / Token / PrivateKey", "Access Keys & Tokens", "Masked at tracer boundary before export to Jaeger/OTLP"],
-      ["ConnectionString / Dsn", "Infrastructure Secrets", "Sanitized to prevent connection leak in distributed traces"],
-      ["Email / Phone / Ssn", "Personally Identifiable Information", "Obfuscated in audit and telemetry tags to satisfy GDPR/SOC 2"],
+      [
+        "Password / Secret / Hash",
+        "Credentials & Secrets",
+        "Automatically replaced with [redacted] in spans and metrics",
+      ],
+      [
+        "ApiKey / Token / PrivateKey",
+        "Access Keys & Tokens",
+        "Masked at tracer boundary before export to Jaeger/OTLP",
+      ],
+      [
+        "ConnectionString / Dsn",
+        "Infrastructure Secrets",
+        "Sanitized to prevent connection leak in distributed traces",
+      ],
+      [
+        "Email / Phone / Ssn",
+        "Personally Identifiable Information",
+        "Obfuscated in audit and telemetry tags to satisfy GDPR/SOC 2",
+      ],
     ],
   },
   {

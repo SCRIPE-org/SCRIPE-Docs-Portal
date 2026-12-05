@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "source",
-            "labelKey": "devTools.cli.secAudit.nodeSource",
-            "type": "primary"
+        id: "source",
+        labelKey: "devTools.cli.secAudit.nodeSource",
+        type: "primary",
       },
       {
-            "id": "ast",
-            "labelKey": "devTools.cli.secAudit.nodeAst",
-            "type": "warning"
+        id: "ast",
+        labelKey: "devTools.cli.secAudit.nodeAst",
+        type: "warning",
       },
       {
-            "id": "trivy",
-            "labelKey": "devTools.cli.secAudit.nodeTrivy",
-            "type": "info"
+        id: "trivy",
+        labelKey: "devTools.cli.secAudit.nodeTrivy",
+        type: "info",
       },
       {
-            "id": "gate",
-            "labelKey": "devTools.cli.secAudit.nodeGate",
-            "type": "success"
-      }
-],
+        id: "gate",
+        labelKey: "devTools.cli.secAudit.nodeGate",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "source",
-            "to": "ast",
-            "labelKey": "devTools.cli.secAudit.edgeScan"
+        from: "source",
+        to: "ast",
+        labelKey: "devTools.cli.secAudit.edgeScan",
       },
       {
-            "from": "ast",
-            "to": "trivy",
-            "labelKey": "devTools.cli.secAudit.edgeDepScan"
+        from: "ast",
+        to: "trivy",
+        labelKey: "devTools.cli.secAudit.edgeDepScan",
       },
       {
-            "from": "trivy",
-            "to": "gate",
-            "labelKey": "devTools.cli.secAudit.edgeValidate"
-      }
-],
+        from: "trivy",
+        to: "gate",
+        labelKey: "devTools.cli.secAudit.edgeValidate",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.secAudit.termTitle",
     tabs: [
       {
-            "tabId": "audit",
-            "label": "Security Scan",
-            "command": "scripe audit --strict",
-            "outputKey": "devTools.cli.secAudit.termOutputAudit"
+        tabId: "audit",
+        label: "Security Scan",
+        command: "scripe audit --strict",
+        outputKey: "devTools.cli.secAudit.termOutputAudit",
       },
       {
-            "tabId": "secrets",
-            "label": "Generate Keys",
-            "command": "scripe secrets generate --length 64",
-            "outputKey": "devTools.cli.secAudit.termOutputSecrets"
+        tabId: "secrets",
+        label: "Generate Keys",
+        command: "scripe secrets generate --length 64",
+        outputKey: "devTools.cli.secAudit.termOutputSecrets",
       },
       {
-            "tabId": "scan",
-            "label": "Secret Scan",
-            "command": "scripe secret-scan --deep",
-            "outputKey": "devTools.cli.secAudit.termOutputScan"
+        tabId: "scan",
+        label: "Secret Scan",
+        command: "scripe secret-scan --deep",
+        outputKey: "devTools.cli.secAudit.termOutputScan",
       },
       {
-            "tabId": "perm",
-            "label": "Permissions Map",
-            "command": "scripe permissions audit --unused",
-            "outputKey": "devTools.cli.secAudit.termOutputPerm"
-      }
-],
+        tabId: "perm",
+        label: "Permissions Map",
+        command: "scripe permissions audit --unused",
+        outputKey: "devTools.cli.secAudit.termOutputPerm",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,24 +106,24 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--length <n>",
-            "integer",
-            "32",
-            "Entropy bit-length for cryptographically secure random bytes"
+        "--length <n>",
+        "integer",
+        "32",
+        "Entropy bit-length for cryptographically secure random bytes",
       ],
       [
-            "--format <fmt>",
-            "hex | base64",
-            "hex",
-            "Output encoding format for generated secret tokens"
+        "--format <fmt>",
+        "hex | base64",
+        "hex",
+        "Output encoding format for generated secret tokens",
       ],
       [
-            "--env-file <path>",
-            "string (filepath)",
-            "-",
-            "Automatically inject generated keys into specified .env file"
-      ]
-],
+        "--env-file <path>",
+        "string (filepath)",
+        "-",
+        "Automatically inject generated keys into specified .env file",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -146,30 +146,25 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "[target]",
-            "frontend | backend | all",
-            "all",
-            "Subsystem targeted for CVE vulnerability audit"
+        "[target]",
+        "frontend | backend | all",
+        "all",
+        "Subsystem targeted for CVE vulnerability audit",
       ],
       [
-            "--fix",
-            "boolean",
-            "false",
-            "Automatically update dependencies to non-vulnerable semantic versions"
+        "--fix",
+        "boolean",
+        "false",
+        "Automatically update dependencies to non-vulnerable semantic versions",
       ],
+      ["--json", "boolean", "false", "Output vulnerabilities and CVSS scores as structured JSON"],
       [
-            "--json",
-            "boolean",
-            "false",
-            "Output vulnerabilities and CVSS scores as structured JSON"
+        "--strict",
+        "boolean",
+        "false",
+        "Fail immediately with exit code 1 on any Moderate or higher vulnerability",
       ],
-      [
-            "--strict",
-            "boolean",
-            "false",
-            "Fail immediately with exit code 1 on any Moderate or higher vulnerability"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -192,24 +187,24 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--staged",
-            "boolean",
-            "false",
-            "Scan only git staged files before allowing commit execution"
+        "--staged",
+        "boolean",
+        "false",
+        "Scan only git staged files before allowing commit execution",
       ],
       [
-            "--deep",
-            "boolean",
-            "false",
-            "Scan entire git commit history for inadvertently committed tokens"
+        "--deep",
+        "boolean",
+        "false",
+        "Scan entire git commit history for inadvertently committed tokens",
       ],
       [
-            "--rules <path>",
-            "string (filepath)",
-            "-",
-            "Custom regex and entropy detection rule manifest"
-      ]
-],
+        "--rules <path>",
+        "string (filepath)",
+        "-",
+        "Custom regex and entropy detection rule manifest",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -232,18 +227,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--allow <licenses>",
-            "comma-separated",
-            "MIT,Apache-2.0,BSD-3-Clause",
-            "Permitted open source license whitelist"
+        "--allow <licenses>",
+        "comma-separated",
+        "MIT,Apache-2.0,BSD-3-Clause",
+        "Permitted open source license whitelist",
       ],
       [
-            "--json",
-            "boolean",
-            "false",
-            "Export complete software bill of materials (SBOM) license table"
-      ]
-],
+        "--json",
+        "boolean",
+        "false",
+        "Export complete software bill of materials (SBOM) license table",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -266,12 +261,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--env <env>",
-            "string",
-            "production",
-            "Target environment configuration to verify against wildcard origin rules"
-      ]
-],
+        "--env <env>",
+        "string",
+        "production",
+        "Target environment configuration to verify against wildcard origin rules",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -294,18 +289,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--unused",
-            "boolean",
-            "false",
-            "Detect PBAC permissions registered in code but unreferenced in controllers"
+        "--unused",
+        "boolean",
+        "false",
+        "Detect PBAC permissions registered in code but unreferenced in controllers",
       ],
       [
-            "--orphans",
-            "boolean",
-            "false",
-            "Identify permissions in database missing from frontend route guards"
-      ]
-],
+        "--orphans",
+        "boolean",
+        "false",
+        "Identify permissions in database missing from frontend route guards",
+      ],
+    ],
   },
   {
     type: "info",
@@ -322,6 +317,10 @@ registerPage({
   category: "dev-tools",
   order: 14,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

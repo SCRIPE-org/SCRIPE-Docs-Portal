@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "root",
-            "labelKey": "devTools.cli.packagesEnv.nodeRoot",
-            "type": "primary"
+        id: "root",
+        labelKey: "devTools.cli.packagesEnv.nodeRoot",
+        type: "primary",
       },
       {
-            "id": "nuget",
-            "labelKey": "devTools.cli.packagesEnv.nodeNuget",
-            "type": "info"
+        id: "nuget",
+        labelKey: "devTools.cli.packagesEnv.nodeNuget",
+        type: "info",
       },
       {
-            "id": "pnpm",
-            "labelKey": "devTools.cli.packagesEnv.nodePnpm",
-            "type": "warning"
+        id: "pnpm",
+        labelKey: "devTools.cli.packagesEnv.nodePnpm",
+        type: "warning",
       },
       {
-            "id": "cache",
-            "labelKey": "devTools.cli.packagesEnv.nodeCache",
-            "type": "success"
-      }
-],
+        id: "cache",
+        labelKey: "devTools.cli.packagesEnv.nodeCache",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "root",
-            "to": "nuget",
-            "labelKey": "devTools.cli.packagesEnv.edgeRestoreBe"
+        from: "root",
+        to: "nuget",
+        labelKey: "devTools.cli.packagesEnv.edgeRestoreBe",
       },
       {
-            "from": "root",
-            "to": "pnpm",
-            "labelKey": "devTools.cli.packagesEnv.edgeRestoreFe"
+        from: "root",
+        to: "pnpm",
+        labelKey: "devTools.cli.packagesEnv.edgeRestoreFe",
       },
       {
-            "from": "pnpm",
-            "to": "cache",
-            "labelKey": "devTools.cli.packagesEnv.edgeCache"
-      }
-],
+        from: "pnpm",
+        to: "cache",
+        labelKey: "devTools.cli.packagesEnv.edgeCache",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.packagesEnv.termTitle",
     tabs: [
       {
-            "tabId": "restore",
-            "label": "Restore Monorepo",
-            "command": "scripe restore --frozen",
-            "outputKey": "devTools.cli.packagesEnv.termOutputRestore"
+        tabId: "restore",
+        label: "Restore Monorepo",
+        command: "scripe restore --frozen",
+        outputKey: "devTools.cli.packagesEnv.termOutputRestore",
       },
       {
-            "tabId": "clean",
-            "label": "Deep Cleanup",
-            "command": "scripe clean --deep",
-            "outputKey": "devTools.cli.packagesEnv.termOutputClean"
+        tabId: "clean",
+        label: "Deep Cleanup",
+        command: "scripe clean --deep",
+        outputKey: "devTools.cli.packagesEnv.termOutputClean",
       },
       {
-            "tabId": "add-pkg",
-            "label": "Layered Package Add",
-            "command": "scripe add backend FluentValidation -m Billing -l Application",
-            "outputKey": "devTools.cli.packagesEnv.termOutputAdd"
+        tabId: "add-pkg",
+        label: "Layered Package Add",
+        command: "scripe add backend FluentValidation -m Billing -l Application",
+        outputKey: "devTools.cli.packagesEnv.termOutputAdd",
       },
       {
-            "tabId": "outdated",
-            "label": "Outdated Audit",
-            "command": "scripe outdated --json",
-            "outputKey": "devTools.cli.packagesEnv.termOutputOutdated"
-      }
-],
+        tabId: "outdated",
+        label: "Outdated Audit",
+        command: "scripe outdated --json",
+        outputKey: "devTools.cli.packagesEnv.termOutputOutdated",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,19 +105,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[target]",
-            "frontend | backend | docs",
-            "all",
-            "Subsystem to restore"
-      ],
-      [
-            "--frozen",
-            "boolean",
-            "false",
-            "Enforce frozen lockfile check in CI pipeline"
-      ]
-],
+      ["[target]", "frontend | backend | docs", "all", "Subsystem to restore"],
+      ["--frozen", "boolean", "false", "Enforce frozen lockfile check in CI pipeline"],
+    ],
   },
   {
     type: "heading",
@@ -139,25 +129,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["[target]", "backend | frontend | docs | docker", "all", "Target cleanup area"],
+      ["--deep", "boolean", "false", "Also purge node_modules and global NuGet caches"],
       [
-            "[target]",
-            "backend | frontend | docs | docker",
-            "all",
-            "Target cleanup area"
+        "--dry-run",
+        "boolean",
+        "false",
+        "Preview directories and total megabytes that would be deleted",
       ],
-      [
-            "--deep",
-            "boolean",
-            "false",
-            "Also purge node_modules and global NuGet caches"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview directories and total megabytes that would be deleted"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -179,43 +159,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<target>", "frontend | backend | cli", "-", "Target platform subsystem"],
+      ["<packages...>", "string (space-separated)", "-", "Package names to add or remove"],
+      ["-D, --dev", "boolean", "false", "Install as devDependency (frontend only)"],
+      ["-m, --module <name>", "string", "-", "Target backend module (required for backend)"],
       [
-            "<target>",
-            "frontend | backend | cli",
-            "-",
-            "Target platform subsystem"
+        "-l, --layer <layer>",
+        "Domain | Application | Infrastructure",
+        "Application",
+        "Specific Clean Architecture layer csproj to mutate",
       ],
-      [
-            "<packages...>",
-            "string (space-separated)",
-            "-",
-            "Package names to add or remove"
-      ],
-      [
-            "-D, --dev",
-            "boolean",
-            "false",
-            "Install as devDependency (frontend only)"
-      ],
-      [
-            "-m, --module <name>",
-            "string",
-            "-",
-            "Target backend module (required for backend)"
-      ],
-      [
-            "-l, --layer <layer>",
-            "Domain | Application | Infrastructure",
-            "Application",
-            "Specific Clean Architecture layer csproj to mutate"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview dependency mutations"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview dependency mutations"],
+    ],
   },
   {
     type: "heading",
@@ -237,25 +192,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[target]",
-            "frontend | backend | cli | docs",
-            "all",
-            "Target scope"
-      ],
-      [
-            "--json",
-            "boolean",
-            "false",
-            "Machine-readable JSON output for CI pipeline"
-      ],
-      [
-            "--tree",
-            "boolean",
-            "false",
-            "Render hierarchical visual dependency tree in terminal"
-      ]
-],
+      ["[target]", "frontend | backend | cli | docs", "all", "Target scope"],
+      ["--json", "boolean", "false", "Machine-readable JSON output for CI pipeline"],
+      ["--tree", "boolean", "false", "Render hierarchical visual dependency tree in terminal"],
+    ],
   },
   {
     type: "info",
@@ -272,6 +212,10 @@ registerPage({
   category: "dev-tools",
   order: 9,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

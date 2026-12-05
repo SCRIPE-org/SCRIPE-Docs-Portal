@@ -36,7 +36,7 @@ export interface IDocsRepository {
   search(
     query: string,
     mode?: "technical" | "commercial",
-    t?: (key: string) => string
+    t?: (key: string) => string,
   ): SearchResult[];
 
   /** Get all page slugs (for static generation) */

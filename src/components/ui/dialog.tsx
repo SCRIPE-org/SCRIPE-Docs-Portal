@@ -9,9 +9,7 @@ interface DialogContextType {
   onOpenChange: (open: boolean) => void;
 }
 
-const DialogContext = React.createContext<DialogContextType | undefined>(
-  undefined,
-);
+const DialogContext = React.createContext<DialogContextType | undefined>(undefined);
 
 export function Dialog({
   children,
@@ -23,9 +21,7 @@ export function Dialog({
   onOpenChange?: (open: boolean) => void;
 }) {
   return (
-    <DialogContext.Provider
-      value={{ open, onOpenChange: onOpenChange || (() => {}) }}
-    >
+    <DialogContext.Provider value={{ open, onOpenChange: onOpenChange || (() => {}) }}>
       {open && children}
     </DialogContext.Provider>
   );
@@ -80,31 +76,19 @@ export function DialogContent({
   );
 }
 
-export function DialogHeader({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        "flex flex-col space-y-1.5 text-center sm:text-left",
-        className,
-      )}
+      className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)}
       {...props}
     />
   );
 }
 
-export function DialogTitle({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) {
+export function DialogTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn(
-        "text-lg font-semibold leading-none tracking-tight text-foreground",
-        className,
-      )}
+      className={cn("text-lg font-semibold leading-none tracking-tight text-foreground", className)}
       {...props}
     />
   );

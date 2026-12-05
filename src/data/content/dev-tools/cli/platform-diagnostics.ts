@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "probe",
-            "labelKey": "devTools.cli.platDiag.nodeProbe",
-            "type": "primary"
+        id: "probe",
+        labelKey: "devTools.cli.platDiag.nodeProbe",
+        type: "primary",
       },
       {
-            "id": "toolchain",
-            "labelKey": "devTools.cli.platDiag.nodeToolchain",
-            "type": "info"
+        id: "toolchain",
+        labelKey: "devTools.cli.platDiag.nodeToolchain",
+        type: "info",
       },
       {
-            "id": "db",
-            "labelKey": "devTools.cli.platDiag.nodeDb",
-            "type": "warning"
+        id: "db",
+        labelKey: "devTools.cli.platDiag.nodeDb",
+        type: "warning",
       },
       {
-            "id": "ready",
-            "labelKey": "devTools.cli.platDiag.nodeReady",
-            "type": "success"
-      }
-],
+        id: "ready",
+        labelKey: "devTools.cli.platDiag.nodeReady",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "probe",
-            "to": "toolchain",
-            "labelKey": "devTools.cli.platDiag.edgeCheckTools"
+        from: "probe",
+        to: "toolchain",
+        labelKey: "devTools.cli.platDiag.edgeCheckTools",
       },
       {
-            "from": "toolchain",
-            "to": "db",
-            "labelKey": "devTools.cli.platDiag.edgeCheckDb"
+        from: "toolchain",
+        to: "db",
+        labelKey: "devTools.cli.platDiag.edgeCheckDb",
       },
       {
-            "from": "db",
-            "to": "ready",
-            "labelKey": "devTools.cli.platDiag.edgeVerify"
-      }
-],
+        from: "db",
+        to: "ready",
+        labelKey: "devTools.cli.platDiag.edgeVerify",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.platDiag.termTitle",
     tabs: [
       {
-            "tabId": "doctor",
-            "label": "Platform Doctor",
-            "command": "scripe doctor --full",
-            "outputKey": "devTools.cli.platDiag.termOutputDoctor"
+        tabId: "doctor",
+        label: "Platform Doctor",
+        command: "scripe doctor --full",
+        outputKey: "devTools.cli.platDiag.termOutputDoctor",
       },
       {
-            "tabId": "info",
-            "label": "System Info",
-            "command": "scripe info",
-            "outputKey": "devTools.cli.platDiag.termOutputInfo"
+        tabId: "info",
+        label: "System Info",
+        command: "scripe info",
+        outputKey: "devTools.cli.platDiag.termOutputInfo",
       },
       {
-            "tabId": "undo",
-            "label": "Safe Scaffolding Undo",
-            "command": "scripe undo --last",
-            "outputKey": "devTools.cli.platDiag.termOutputUndo"
+        tabId: "undo",
+        label: "Safe Scaffolding Undo",
+        command: "scripe undo --last",
+        outputKey: "devTools.cli.platDiag.termOutputUndo",
       },
       {
-            "tabId": "health",
-            "label": "Health Probe",
-            "command": "scripe health --ready",
-            "outputKey": "devTools.cli.platDiag.termOutputHealth"
-      }
-],
+        tabId: "health",
+        label: "Health Probe",
+        command: "scripe health --ready",
+        outputKey: "devTools.cli.platDiag.termOutputHealth",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,12 +106,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--json",
-            "boolean",
-            "false",
-            "Output system environment, Node, .NET, pnpm, and Git versions as JSON"
-      ]
-],
+        "--json",
+        "boolean",
+        "false",
+        "Output system environment, Node, .NET, pnpm, and Git versions as JSON",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -134,18 +134,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--full",
-            "boolean",
-            "false",
-            "Inspect .NET SDK, Node, pnpm, Docker, database connections, and ports"
+        "--full",
+        "boolean",
+        "false",
+        "Inspect .NET SDK, Node, pnpm, Docker, database connections, and ports",
       ],
       [
-            "--fix",
-            "boolean",
-            "false",
-            "Automatically resolve toolchain configuration issues and install missing global tools"
-      ]
-],
+        "--fix",
+        "boolean",
+        "false",
+        "Automatically resolve toolchain configuration issues and install missing global tools",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -168,24 +168,24 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--last",
-            "boolean",
-            "true",
-            "Roll back the most recent scaffolding operation using transaction ledger"
+        "--last",
+        "boolean",
+        "true",
+        "Roll back the most recent scaffolding operation using transaction ledger",
       ],
       [
-            "--id <id>",
-            "string",
-            "-",
-            "Specific scaffolding journal transaction ID to selectively reverse"
+        "--id <id>",
+        "string",
+        "-",
+        "Specific scaffolding journal transaction ID to selectively reverse",
       ],
       [
-            "--confirm",
-            "boolean",
-            "false",
-            "Bypass interactive terminal confirmation before file deletions"
-      ]
-],
+        "--confirm",
+        "boolean",
+        "false",
+        "Bypass interactive terminal confirmation before file deletions",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -208,18 +208,13 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<type>",
-            "modules | features | routes | permissions",
-            "modules",
-            "Category of platform components to introspect"
+        "<type>",
+        "modules | features | routes | permissions",
+        "modules",
+        "Category of platform components to introspect",
       ],
-      [
-            "--json",
-            "boolean",
-            "false",
-            "Format introspection listing as structured JSON"
-      ]
-],
+      ["--json", "boolean", "false", "Format introspection listing as structured JSON"],
+    ],
   },
   {
     type: "heading",
@@ -242,12 +237,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "[name]",
-            "string",
-            "default",
-            "CLI terminal aesthetic palette to activate for terminal outputs"
-      ]
-],
+        "[name]",
+        "string",
+        "default",
+        "CLI terminal aesthetic palette to activate for terminal outputs",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -270,18 +265,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--ready",
-            "boolean",
-            "false",
-            "Probe readiness endpoint checking DB, Redis, and message broker health"
+        "--ready",
+        "boolean",
+        "false",
+        "Probe readiness endpoint checking DB, Redis, and message broker health",
       ],
       [
-            "--url <url>",
-            "string (URI)",
-            "http://localhost:5000",
-            "Custom target backend host to probe"
-      ]
-],
+        "--url <url>",
+        "string (URI)",
+        "http://localhost:5000",
+        "Custom target backend host to probe",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -303,25 +298,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<target>", "backend | frontend", "backend", "Subsystem to tail logs from"],
+      ["--follow, -f", "boolean", "false", "Stream real-time log entries continuously to stdout"],
       [
-            "<target>",
-            "backend | frontend",
-            "backend",
-            "Subsystem to tail logs from"
+        "--level <level>",
+        "Verbose|Debug|Information|Warning|Error|Fatal",
+        "Information",
+        "Minimum log level filter",
       ],
-      [
-            "--follow, -f",
-            "boolean",
-            "false",
-            "Stream real-time log entries continuously to stdout"
-      ],
-      [
-            "--level <level>",
-            "Verbose|Debug|Information|Warning|Error|Fatal",
-            "Information",
-            "Minimum log level filter"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -344,12 +329,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<traceId>",
-            "string (required)",
-            "-",
-            "Distributed OpenTelemetry activity trace ID to inspect across microservices"
-      ]
-],
+        "<traceId>",
+        "string (required)",
+        "-",
+        "Distributed OpenTelemetry activity trace ID to inspect across microservices",
+      ],
+    ],
   },
   {
     type: "info",
@@ -366,6 +351,10 @@ registerPage({
   category: "dev-tools",
   order: 19,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

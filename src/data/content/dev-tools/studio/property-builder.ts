@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Primitive Type Dropdown",
-            "Select string/int/decimal/etc.",
-            "string",
-            "Maps selected primitive to C# CLR type, TypeScript interface, and SQL data type"
+        "Primitive Type Dropdown",
+        "Select string/int/decimal/etc.",
+        "string",
+        "Maps selected primitive to C# CLR type, TypeScript interface, and SQL data type",
       ],
       [
-            "Required Modifier Checkbox",
-            "Click Checkbox",
-            "Unchecked",
-            "Emits FluentValidation .NotEmpty(), EF .IsRequired(), and non-null TS property"
+        "Required Modifier Checkbox",
+        "Click Checkbox",
+        "Unchecked",
+        "Emits FluentValidation .NotEmpty(), EF .IsRequired(), and non-null TS property",
       ],
       [
-            "Max / Min Bound Inputs",
-            "Enter numeric values",
-            "Empty",
-            "Sets SQL nvarchar(max) length, decimal precision(18,2), or integer range bounds"
+        "Max / Min Bound Inputs",
+        "Enter numeric values",
+        "Empty",
+        "Sets SQL nvarchar(max) length, decimal precision(18,2), or integer range bounds",
       ],
       [
-            "Enum Mode: Single vs Flags",
-            "Toggle Segment",
-            "Single",
-            "Switches between sequential values (0, 1, 2) and [Flags] bitwise powers of two (1, 2, 4, 8)"
+        "Enum Mode: Single vs Flags",
+        "Toggle Segment",
+        "Single",
+        "Switches between sequential values (0, 1, 2) and [Flags] bitwise powers of two (1, 2, 4, 8)",
       ],
       [
-            "Auto-Sequence Token Input",
-            "Enter token pattern",
-            "Empty",
-            "Supports tokens {YYYY}, {MM}, {DD}, and {SEQ:6} for automatic reference number generation"
+        "Auto-Sequence Token Input",
+        "Enter token pattern",
+        "Empty",
+        "Supports tokens {YYYY}, {MM}, {DD}, and {SEQ:6} for automatic reference number generation",
       ],
       [
-            "Composite SQL Index Builder",
-            "Multi-Select Columns",
-            "None",
-            "Creates composite index with optional SQL filter preset like [IsDeleted] = 0"
-      ]
-],
+        "Composite SQL Index Builder",
+        "Multi-Select Columns",
+        "None",
+        "Creates composite index with optional SQL filter preset like [IsDeleted] = 0",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.propBuilder.title",
-            "contentKey": "devTools.studio.propBuilder.description",
-            "code": "Title:string:required:max(120)",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Add Constrained String"
+        titleKey: "devTools.studio.propBuilder.title",
+        contentKey: "devTools.studio.propBuilder.description",
+        code: "Title:string:required:max(120)",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Add Constrained String",
       },
       {
-            "titleKey": "devTools.studio.propBuilder.title",
-            "contentKey": "devTools.studio.propBuilder.description",
-            "code": "Amount:decimal:required",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Add Financial Decimal"
+        titleKey: "devTools.studio.propBuilder.title",
+        contentKey: "devTools.studio.propBuilder.description",
+        code: "Amount:decimal:required",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Add Financial Decimal",
       },
       {
-            "titleKey": "devTools.studio.propBuilder.title",
-            "contentKey": "devTools.studio.propBuilder.description",
-            "code": "Status:enum(Draft=0,Sent=1,Paid=2)",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Add Strongly-Typed Enum"
-      }
-],
+        titleKey: "devTools.studio.propBuilder.title",
+        contentKey: "devTools.studio.propBuilder.description",
+        code: "Status:enum(Draft=0,Sent=1,Paid=2)",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Add Strongly-Typed Enum",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 5,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

@@ -128,11 +128,36 @@ public static OpportunityDto ProjectWithFls(CrmOpportunity opp, bool canViewFina
     type: "table",
     headers: ["Method", "Endpoint Route", "Required Permission", "Description"],
     rows: [
-      ["GET", "/api/v1/crm/opportunities", "crm.opportunities.read", "List opportunities with pagination, search, status filter, and FLS masking"],
-      ["POST", "/api/v1/crm/opportunities", "crm.opportunities.create", "Create commercial opportunity with currency code and initial stage"],
-      ["PUT", "/api/v1/crm/opportunities/{id}/stage", "crm.opportunities.advance", "Advance or regress stage according to active pipeline transitions and exit validators"],
-      ["POST", "/api/v1/crm/opportunities/{id}/close", "crm.opportunities.close", "Terminate deal as ClosedWon, ClosedLost, or ClosedDisqualified"],
-      ["POST", "/api/v1/crm/opportunities/{id}/reopen", "crm.opportunities.manage", "Restore closed deal to its exact pre-closure stage stored in LastActiveStageKey"],
+      [
+        "GET",
+        "/api/v1/crm/opportunities",
+        "crm.opportunities.read",
+        "List opportunities with pagination, search, status filter, and FLS masking",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/opportunities",
+        "crm.opportunities.create",
+        "Create commercial opportunity with currency code and initial stage",
+      ],
+      [
+        "PUT",
+        "/api/v1/crm/opportunities/{id}/stage",
+        "crm.opportunities.advance",
+        "Advance or regress stage according to active pipeline transitions and exit validators",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/opportunities/{id}/close",
+        "crm.opportunities.close",
+        "Terminate deal as ClosedWon, ClosedLost, or ClosedDisqualified",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/opportunities/{id}/reopen",
+        "crm.opportunities.manage",
+        "Restore closed deal to its exact pre-closure stage stored in LastActiveStageKey",
+      ],
     ],
   },
 ];

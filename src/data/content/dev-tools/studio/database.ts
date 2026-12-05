@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Provider Selector",
-            "Toggle PG / MSSQL / Oracle",
-            "PostgreSQL",
-            "Switches target EF Core database engine and schema dialect"
+        "Provider Selector",
+        "Toggle PG / MSSQL / Oracle",
+        "PostgreSQL",
+        "Switches target EF Core database engine and schema dialect",
       ],
       [
-            "Migration Stepper Timeline",
-            "Scroll / Inspect",
-            "Chronological",
-            "Displays historical migrations with status (Applied green / Pending yellow)"
+        "Migration Stepper Timeline",
+        "Scroll / Inspect",
+        "Chronological",
+        "Displays historical migrations with status (Applied green / Pending yellow)",
       ],
       [
-            "Add Migration CTA",
-            "Click Button",
-            "Modal Open",
-            "Prompts for PascalCase migration name and runs dotnet ef migrations add"
+        "Add Migration CTA",
+        "Click Button",
+        "Modal Open",
+        "Prompts for PascalCase migration name and runs dotnet ef migrations add",
       ],
       [
-            "Update Database Button",
-            "Click 'Update Database'",
-            "Safety Armed",
-            "Executes scripe db update applying pending migrations with zero-downtime"
+        "Update Database Button",
+        "Click 'Update Database'",
+        "Safety Armed",
+        "Executes scripe db update applying pending migrations with zero-downtime",
       ],
       [
-            "Run Seeders Drawer",
-            "Click 'Seed Data'",
-            "Drawer Open",
-            "Triggers production system seeders, dev sample data seeders, or reset seeders"
+        "Run Seeders Drawer",
+        "Click 'Seed Data'",
+        "Drawer Open",
+        "Triggers production system seeders, dev sample data seeders, or reset seeders",
       ],
       [
-            "Backup / Restore Modal",
-            "Click 'Backup Manager'",
-            "Modal Open",
-            "Creates compressed SQL dump archive or restores snapshot with one click"
-      ]
-],
+        "Backup / Restore Modal",
+        "Click 'Backup Manager'",
+        "Modal Open",
+        "Creates compressed SQL dump archive or restores snapshot with one click",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.database.title",
-            "contentKey": "devTools.studio.database.description",
-            "code": "scripe db add-migration AddInvoiceLineItems -m Billing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Scaffold Migration"
+        titleKey: "devTools.studio.database.title",
+        contentKey: "devTools.studio.database.description",
+        code: "scripe db add-migration AddInvoiceLineItems -m Billing",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Scaffold Migration",
       },
       {
-            "titleKey": "devTools.studio.database.title",
-            "contentKey": "devTools.studio.database.description",
-            "code": "scripe db update -m Billing --no-build",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Apply Pending Migration"
+        titleKey: "devTools.studio.database.title",
+        contentKey: "devTools.studio.database.description",
+        code: "scripe db update -m Billing --no-build",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Apply Pending Migration",
       },
       {
-            "titleKey": "devTools.studio.database.title",
-            "contentKey": "devTools.studio.database.description",
-            "code": "scripe db seed --dev -m Billing",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Seed Development Fixtures"
-      }
-],
+        titleKey: "devTools.studio.database.title",
+        contentKey: "devTools.studio.database.description",
+        code: "scripe db seed --dev -m Billing",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Seed Development Fixtures",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 8,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

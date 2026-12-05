@@ -32,14 +32,16 @@ export const zh = {
       refreshDesc:
         "交换合法的长效刷新令牌，获取新一套令牌。采用一次性置换 (Single-use rotation) 设计。",
       logoutTitle: "安全注销",
-      logoutDesc: "[AllowAnonymous] 注销当前 Refresh Token 并清除 BrandingSettings 会话 Cookie；支持 logoutScope（默认 'app' 保留 scr.oidc.session，'central' 全量清除）（204 No Content）。",
+      logoutDesc:
+        "[AllowAnonymous] 注销当前 Refresh Token 并清除 BrandingSettings 会话 Cookie；支持 logoutScope（默认 'app' 保留 scr.oidc.session，'central' 全量清除）（204 No Content）。",
       tfaTitle: "2FA 双因素强制认证",
       tfaIntro:
         "利用 TOTP (兼容 Google/Microsoft 验证器) 进行安全加固。在激活的情况下，系统将先签发临时的 2FA Session 而非最终访问权限。",
       tfaEnableDesc: "分配新的 TOTP 根秘钥并生成绑定的二维码 URI 供扫描。",
       tfaConfirmDesc: "要求提交第一次动态验证码，作为二次确认。同时发还一组救急备用码。",
       tfaVerifyDesc: "通过密码 + 验证码或一次性 twoFactorPendingToken 完成二步验证登录。",
-      tfaDisableDesc: "凭密码 + twoFactorCode 停用 2FA（启用 Require2FA 且无替代 Passkey 时禁止）。",
+      tfaDisableDesc:
+        "凭密码 + twoFactorCode 停用 2FA（启用 Require2FA 且无替代 Passkey 时禁止）。",
       tfaBackupDesc: "废弃历史备用码，并生成全新的备用码列表。",
       profileTitle: "操作员自身信息管理",
       meDesc: "取得目前持有 JWT 管理员的全量资料（名称、归属、当前被授予的详细权限）。",
@@ -54,20 +56,29 @@ export const zh = {
       securityTip:
         "安全日志保留策略默认为 90 天。此类端点仅限操作自身数据；总审计日志在另一个模块内供审查。",
       discoverWorkspacesDesc: "根据当前用户认证凭据智能发现并检索其被授权访问的全部工作空间与组织",
-      revokeAllSessionsDesc: "按同级会话 JTI 批量拉黑其余全部活跃会话与刷新凭据，同时保留调用者当前活跃会话",
+      revokeAllSessionsDesc:
+        "按同级会话 JTI 批量拉黑其余全部活跃会话与刷新凭据，同时保留调用者当前活跃会话",
       federationEndpointsTitle: "中央身份联邦与自定义域名会话中继端点",
-      centralOidcCallbackDesc: "[AllowAnonymous] api.scripe.org 中央 OIDC 回调端点，核销 ExternalAuthStateTicket 并签发 120 秒 SHA-256 ExternalAuthHandoffTicket",
-      centralSamlAcsDesc: "[AllowAnonymous] 中央 SAML 2.0 ACS 端点，签发 120 秒 ExternalAuthHandoffTicket 并重定向至 auth.scripe.org 或已验证租户域名",
-      ssoHandoffDesc: "[AllowAnonymous] 原子核销单次 ExternalAuthHandoffTicket（auth:ext-handoff-used:{sha256}）并返回会话令牌或 2FA/工作区选择状态",
-      relayEstablishDesc: "Next.js BFF 自定义域名一方微中继，通过 HMAC-SHA256（X-Scripe-Session-Relay-*）兑换握手并写入 __Host-scripe_refresh_token",
-      relayRefreshDesc: "Next.js BFF 一方微中继，经 HMAC 签名调用轮换自定义域名的 __Host-scripe_refresh_token",
-      relayLogoutDesc: "Next.js BFF 一方微中继，转发 logoutScope（'app' 或 'central'）并清除本域 __Host-scripe_refresh_token",
+      centralOidcCallbackDesc:
+        "[AllowAnonymous] api.scripe.org 中央 OIDC 回调端点，核销 ExternalAuthStateTicket 并签发 120 秒 SHA-256 ExternalAuthHandoffTicket",
+      centralSamlAcsDesc:
+        "[AllowAnonymous] 中央 SAML 2.0 ACS 端点，签发 120 秒 ExternalAuthHandoffTicket 并重定向至 auth.scripe.org 或已验证租户域名",
+      ssoHandoffDesc:
+        "[AllowAnonymous] 原子核销单次 ExternalAuthHandoffTicket（auth:ext-handoff-used:{sha256}）并返回会话令牌或 2FA/工作区选择状态",
+      relayEstablishDesc:
+        "Next.js BFF 自定义域名一方微中继，通过 HMAC-SHA256（X-Scripe-Session-Relay-*）兑换握手并写入 __Host-scripe_refresh_token",
+      relayRefreshDesc:
+        "Next.js BFF 一方微中继，经 HMAC 签名调用轮换自定义域名的 __Host-scripe_refresh_token",
+      relayLogoutDesc:
+        "Next.js BFF 一方微中继，转发 logoutScope（'app' 或 'central'）并清除本域 __Host-scripe_refresh_token",
       getExternalLoginsDesc: "调阅与当前管理员账户已关联绑定的外部企业级 SSO 与第三方社交身份源",
-      linkExternalLoginDesc: "发起受 Sudo 保护的联邦 OIDC/SAML 绑定（直接调用 /external-logins/link 返回 410 Gone）",
+      linkExternalLoginDesc:
+        "发起受 Sudo 保护的联邦 OIDC/SAML 绑定（直接调用 /external-logins/link 返回 410 Gone）",
       unlinkExternalLoginDesc: "从管理员主账户中安全解除并解绑指定的第三方外部身份认证源",
       requestPasswordResetDesc: "发起管理员密码重置找回流程并签发受短时效保护的安全挑战凭证",
       verifyResetOtpDesc: "校验密码重置验证流程中向管理员手机或邮箱下发的一次性动态口令 OTP",
-      resetPasswordDesc: "凭单次 ResetGrantToken 完成管理员密码重置，返回 204 No Content 且不自动登录",
+      resetPasswordDesc:
+        "凭单次 ResetGrantToken 完成管理员密码重置，返回 204 No Content 且不自动登录",
       passwordPolicyDesc: "匿名获取当前租户的密码复杂度策略（用于初始化与找回校验）。",
       forceChangePasswordDesc: "完成强制改密流程 (mcp=true) 并重新签发轮换后的 TokenResponse。",
     },
@@ -94,7 +105,8 @@ export const zh = {
       resetPasswordDesc: "以 OTP 口令为引，重置成新密码以恢复权限。",
       tokenTitle: "令牌控制",
       refreshDesc: "用刷新令牌延长会话活性。",
-      logoutDesc: "[AllowAnonymous] 注销当前刷新令牌并清除会话 Cookie；支持 logoutScope（'app' 保留 scr.oidc.session，'central' 清除）（204 No Content）。",
+      logoutDesc:
+        "[AllowAnonymous] 注销当前刷新令牌并清除会话 Cookie；支持 logoutScope（'app' 保留 scr.oidc.session，'central' 清除）（204 No Content）。",
       tfaTitle: "消费者 2FA 功能",
       tfaEnableDesc: "生成客户端专用的动态口令密钥和 QR 二维码图。",
       tfaConfirmDesc: "第一组验证及打印备用应急码。",
@@ -114,7 +126,8 @@ export const zh = {
       sendEmailVerificationDesc: "向用户已登记的主注册电子邮箱下发账户激活与身份所有权验证凭证",
       sendPhoneVerificationDesc: "向用户已绑定的手机号码下发短信一次性动态安全验证码（OTP）",
       getExternalLoginsDesc: "调阅与该普通用户账号绑定的所有第三方社交或企业级单点登录关联",
-      linkExternalLoginDesc: "直接绑定接口 /external-logins/link 已下线（410 Gone），请通过外部身份源登录回调完成绑定",
+      linkExternalLoginDesc:
+        "直接绑定接口 /external-logins/link 已下线（410 Gone），请通过外部身份源登录回调完成绑定",
       unlinkExternalLoginDesc: "从该用户账户中解绑并移除指定的外部单点登录第三方身份关联",
     },
     adminApi: {

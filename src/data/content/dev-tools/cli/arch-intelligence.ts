@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "ast",
-            "labelKey": "devTools.cli.archIntel.nodeAst",
-            "type": "primary"
+        id: "ast",
+        labelKey: "devTools.cli.archIntel.nodeAst",
+        type: "primary",
       },
       {
-            "id": "rules",
-            "labelKey": "devTools.cli.archIntel.nodeRules",
-            "type": "warning"
+        id: "rules",
+        labelKey: "devTools.cli.archIntel.nodeRules",
+        type: "warning",
       },
       {
-            "id": "matrix",
-            "labelKey": "devTools.cli.archIntel.nodeMatrix",
-            "type": "info"
+        id: "matrix",
+        labelKey: "devTools.cli.archIntel.nodeMatrix",
+        type: "info",
       },
       {
-            "id": "gate",
-            "labelKey": "devTools.cli.archIntel.nodeGate",
-            "type": "success"
-      }
-],
+        id: "gate",
+        labelKey: "devTools.cli.archIntel.nodeGate",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "ast",
-            "to": "rules",
-            "labelKey": "devTools.cli.archIntel.edgeParse"
+        from: "ast",
+        to: "rules",
+        labelKey: "devTools.cli.archIntel.edgeParse",
       },
       {
-            "from": "rules",
-            "to": "matrix",
-            "labelKey": "devTools.cli.archIntel.edgeEvaluate"
+        from: "rules",
+        to: "matrix",
+        labelKey: "devTools.cli.archIntel.edgeEvaluate",
       },
       {
-            "from": "matrix",
-            "to": "gate",
-            "labelKey": "devTools.cli.archIntel.edgeEnforce"
-      }
-],
+        from: "matrix",
+        to: "gate",
+        labelKey: "devTools.cli.archIntel.edgeEnforce",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.archIntel.termTitle",
     tabs: [
       {
-            "tabId": "arch",
-            "label": "Clean Arch Verification",
-            "command": "scripe arch-check --strict",
-            "outputKey": "devTools.cli.archIntel.termOutputArch"
+        tabId: "arch",
+        label: "Clean Arch Verification",
+        command: "scripe arch-check --strict",
+        outputKey: "devTools.cli.archIntel.termOutputArch",
       },
       {
-            "tabId": "graph",
-            "label": "Module Dependency Graph",
-            "command": "scripe graph --svg ./dist/graph.svg",
-            "outputKey": "devTools.cli.archIntel.termOutputGraph"
+        tabId: "graph",
+        label: "Module Dependency Graph",
+        command: "scripe graph --svg ./dist/graph.svg",
+        outputKey: "devTools.cli.archIntel.termOutputGraph",
       },
       {
-            "tabId": "unused",
-            "label": "Dead Code Detection",
-            "command": "scripe unused --all",
-            "outputKey": "devTools.cli.archIntel.termOutputUnused"
+        tabId: "unused",
+        label: "Dead Code Detection",
+        command: "scripe unused --all",
+        outputKey: "devTools.cli.archIntel.termOutputUnused",
       },
       {
-            "tabId": "bench",
-            "label": "CQRS Benchmarks",
-            "command": "scripe benchmark --iterations 5000",
-            "outputKey": "devTools.cli.archIntel.termOutputBench"
-      }
-],
+        tabId: "bench",
+        label: "CQRS Benchmarks",
+        command: "scripe benchmark --iterations 5000",
+        outputKey: "devTools.cli.archIntel.termOutputBench",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,24 +106,19 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--target <target>",
-            "frontend | backend | all",
-            "all",
-            "Scope architecture enforcement to specific layer"
+        "--target <target>",
+        "frontend | backend | all",
+        "all",
+        "Scope architecture enforcement to specific layer",
       ],
+      ["--json", "boolean", "false", "Output dependency graph violations as structured JSON"],
       [
-            "--json",
-            "boolean",
-            "false",
-            "Output dependency graph violations as structured JSON"
+        "--strict",
+        "boolean",
+        "false",
+        "Fail immediately if Domain imports Application, or View imports IApiService",
       ],
-      [
-            "--strict",
-            "boolean",
-            "false",
-            "Fail immediately if Domain imports Application, or View imports IApiService"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -145,19 +140,14 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<query>", "string (required)", "-", "Symbol or term to locate across monorepo AST index"],
       [
-            "<query>",
-            "string (required)",
-            "-",
-            "Symbol or term to locate across monorepo AST index"
+        "--type <type>",
+        "entity | handler | hook | route | all",
+        "all",
+        "Filter results by semantic architectural symbol type",
       ],
-      [
-            "--type <type>",
-            "entity | handler | hook | route | all",
-            "all",
-            "Filter results by semantic architectural symbol type"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -180,18 +170,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--format <fmt>",
-            "dot | json | svg",
-            "dot",
-            "Output diagram format for visual graph visualization"
+        "--format <fmt>",
+        "dot | json | svg",
+        "dot",
+        "Output diagram format for visual graph visualization",
       ],
       [
-            "--out <path>",
-            "string (filepath)",
-            "-",
-            "Destination file path for generated module dependency diagram"
-      ]
-],
+        "--out <path>",
+        "string (filepath)",
+        "-",
+        "Destination file path for generated module dependency diagram",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -213,19 +203,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "--all",
-            "boolean",
-            "true",
-            "Detect unused DTOs, mappers, domain events, and React hooks"
-      ],
-      [
-            "--fix",
-            "boolean",
-            "false",
-            "Safely unregister or delete unreferenced boilerplate files"
-      ]
-],
+      ["--all", "boolean", "true", "Detect unused DTOs, mappers, domain events, and React hooks"],
+      ["--fix", "boolean", "false", "Safely unregister or delete unreferenced boilerplate files"],
+    ],
   },
   {
     type: "heading",
@@ -248,18 +228,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--iterations <n>",
-            "integer",
-            "1000",
-            "Number of operations to benchmark in tight loop execution"
+        "--iterations <n>",
+        "integer",
+        "1000",
+        "Number of operations to benchmark in tight loop execution",
       ],
       [
-            "--profile <type>",
-            "memory | throughput | all",
-            "all",
-            "Performance profiling focus: allocations or RPS"
-      ]
-],
+        "--profile <type>",
+        "memory | throughput | all",
+        "all",
+        "Performance profiling focus: allocations or RPS",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -282,18 +262,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--validate",
-            "boolean",
-            "false",
-            "Assert all TypeScript symbols and API routes match documentation specs"
+        "--validate",
+        "boolean",
+        "false",
+        "Assert all TypeScript symbols and API routes match documentation specs",
       ],
       [
-            "--coverage",
-            "boolean",
-            "false",
-            "Calculate documentation coverage percentage across all platform modules"
-      ]
-],
+        "--coverage",
+        "boolean",
+        "false",
+        "Calculate documentation coverage percentage across all platform modules",
+      ],
+    ],
   },
   {
     type: "info",
@@ -310,6 +290,10 @@ registerPage({
   category: "dev-tools",
   order: 20,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

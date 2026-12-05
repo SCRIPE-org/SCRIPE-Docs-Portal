@@ -56,10 +56,7 @@ export function TechnicalDocsView({ slug }: TechnicalDocsViewProps) {
   if (vm.isNotFound) {
     return (
       <div className="docs-root" dir={direction}>
-        <DocsHeader
-          onSearchOpen={search.openSearch}
-          onMobileMenuOpen={sidebar.openMobileMenu}
-        />
+        <DocsHeader onSearchOpen={search.openSearch} onMobileMenuOpen={sidebar.openMobileMenu} />
         <div className="docs-wrapper">
           <DocsSidebar categories={vm.categories} activeSlug={slug} />
           <div className="docs-content-wrapper">
@@ -89,14 +86,9 @@ export function TechnicalDocsView({ slug }: TechnicalDocsViewProps) {
   return (
     <div className="docs-root" dir={direction}>
       <ReadingProgress />
-      <DocsHeader
-        onSearchOpen={search.openSearch}
-        onMobileMenuOpen={sidebar.openMobileMenu}
-      />
+      <DocsHeader onSearchOpen={search.openSearch} onMobileMenuOpen={sidebar.openMobileMenu} />
 
-      <div
-        className={`docs-wrapper ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}
-      >
+      <div className={`docs-wrapper ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
         <DocsSidebar categories={vm.categories} activeSlug={slug} />
 
         <div className="docs-content-wrapper">
@@ -126,15 +118,9 @@ export function TechnicalDocsView({ slug }: TechnicalDocsViewProps) {
                       ? "bg-primary/15 text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
-                  title={
-                    sidebarCollapsed
-                      ? t("common.expandSidebar")
-                      : t("common.collapseSidebar")
-                  }
+                  title={sidebarCollapsed ? t("common.expandSidebar") : t("common.collapseSidebar")}
                   aria-label={
-                    sidebarCollapsed
-                      ? t("common.expandSidebar")
-                      : t("common.collapseSidebar")
+                    sidebarCollapsed ? t("common.expandSidebar") : t("common.collapseSidebar")
                   }
                 >
                   <svg
@@ -211,19 +197,13 @@ export function TechnicalDocsView({ slug }: TechnicalDocsViewProps) {
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                   title={
-                    wideLayout
-                      ? t("common.switchToCompactLayout")
-                      : t("common.switchToWideLayout")
+                    wideLayout ? t("common.switchToCompactLayout") : t("common.switchToWideLayout")
                   }
                   aria-label={
-                    wideLayout
-                      ? t("common.switchToCompactLayout")
-                      : t("common.switchToWideLayout")
+                    wideLayout ? t("common.switchToCompactLayout") : t("common.switchToWideLayout")
                   }
                 >
-                  {wideLayout
-                    ? t("common.layoutCompact")
-                    : t("common.layoutWide")}
+                  {wideLayout ? t("common.layoutCompact") : t("common.layoutWide")}
                 </Button>
               </div>
             </div>

@@ -63,10 +63,7 @@ export function CommandList({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        "max-h-[300px] overflow-y-auto overflow-x-hidden p-2",
-        className,
-      )}
+      className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden p-2", className)}
       {...props}
     >
       {children}
@@ -80,13 +77,7 @@ export function CommandEmpty({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn(
-        "py-6 text-center text-sm text-muted-foreground",
-        className,
-      )}
-      {...props}
-    >
+    <div className={cn("py-6 text-center text-sm text-muted-foreground", className)} {...props}>
       {children}
     </div>
   );
@@ -101,10 +92,7 @@ export function CommandGroup({
   heading?: string;
 } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn("overflow-hidden p-1 text-muted-foreground", className)}
-      {...props}
-    >
+    <div className={cn("overflow-hidden p-1 text-muted-foreground", className)} {...props}>
       {heading && (
         <div className="px-2 py-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground/80">
           {heading}

@@ -71,7 +71,8 @@ export const en = {
         tenantContextTitle: "Tenant-Scoped Execution & Platform Super Admin Flow",
         tenantContextContent:
           "Every entity, job, preset, and ExternalLegacyKeyMap is tenant-scoped; sovereign platform tables are blocked by DataExchangeSecurityPolicy. When logged in at global Platform level, Platform Super Admins simply pick a target tenant via the header Tenant Switcher (or follow the DataExchangeTenantRequiredCard banner) so the Administration → Data Exchange routes activate safely.",
-        recoveryTitle: "Safety Model: Pre-Flight Dry-Run, Partial Chunk Commits & Cooperative Cancel (No Global Rollback)",
+        recoveryTitle:
+          "Safety Model: Pre-Flight Dry-Run, Partial Chunk Commits & Cooperative Cancel (No Global Rollback)",
         recoveryContent:
           "DataTransfer intentionally omits a destructive post-completion global rollback job that could revert concurrent edits. Instead, DryRunAsync catches validation/quota issues before any write; ExecuteImport commits isolated 250-row chunks and emits a downloadable Rejected .xlsx (_RowNumber, _ErrorCode, _ErrorColumn, _ErrorMessage, _CascadeParentRef); and POST /jobs/{id}/cancel reconciles unused quota via ReconcileReservationLeaseAsync while calling DetachPendingOutboxMessages().",
         outboxTitle: "Zero-Coupling Plugin Architecture & Outbox Integration",
@@ -104,7 +105,7 @@ export const en = {
         "The DataTransferController exposes 16 REST endpoints under /api/v1/data-transfer (API v1.0) dispatched exclusively through AstraFlow Mediator. All endpoints return standard Result<T> envelopes with RFC-7807 problem details on validation, permission, feature, or quota failures.",
       authNoteTitle: "Authentication, Tenant Resolution & Rate Limits",
       authNote:
-        "Every endpoint requires [Authorize] and endpoint-level [PermissionRequired(\"datatransfer.*\")] alongside an active tenant context — class-level [AdminOnly] was intentionally removed so all 7 authorized roles including CRM_SALES_REP operate seamlessly (6 roles excluding CRM_SALES_REP for migrations.execute; missing tenant yields DataTransfer.TenantRequired; unknown entity keys return DataTransfer.UnknownEntity 404). Enforces per-user (100 req/min) and export-heavy (5 req/min) limits with X-Content-Type-Options: nosniff.",
+        'Every endpoint requires [Authorize] and endpoint-level [PermissionRequired("datatransfer.*")] alongside an active tenant context — class-level [AdminOnly] was intentionally removed so all 7 authorized roles including CRM_SALES_REP operate seamlessly (6 roles excluding CRM_SALES_REP for migrations.execute; missing tenant yields DataTransfer.TenantRequired; unknown entity keys return DataTransfer.UnknownEntity 404). Enforces per-user (100 req/min) and export-heavy (5 req/min) limits with X-Content-Type-Options: nosniff.',
       discoveryTitle: "Entity Discovery, Descriptors & Smart Templates",
       discoveryIntro:
         "Inspect caller-authorized entities, retrieve dynamic column descriptors merged with Custom Fields (cf:*) and Field-Level Security redactions, and download formatted templates.",

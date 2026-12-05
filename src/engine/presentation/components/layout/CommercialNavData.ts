@@ -110,7 +110,5 @@ export function sectionItemKey(
  */
 export function getPanelFocusables(panel: HTMLElement | null): HTMLElement[] {
   if (!panel) return [];
-  return Array.from(
-    panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
-  );
+  return Array.from(panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"));
 }

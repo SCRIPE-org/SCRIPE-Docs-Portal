@@ -90,8 +90,7 @@ export const zh = {
         normalizationPipelineIntro:
           "已启用的 DataExchangeTransformRule 选项在严格类型解析前按固定顺序线性执行，确保中东文字、货币、电话与日期在前端预览、Dry-Run 和后台分块提交中呈现完全一致的结果。",
         editionsTitle: "版本权益矩阵 (EditionSeeder)",
-        editionsIntro:
-          "各功能开关依据租户订阅版本通过权益引擎动态解析。",
+        editionsIntro: "各功能开关依据租户订阅版本通过权益引擎动态解析。",
       },
     },
   },
@@ -104,7 +103,7 @@ export const zh = {
         "DataTransferController 在 /api/v1/data-transfer (API v1.0) 下提供 16 个 REST 端点，全部由 AstraFlow Mediator 调度并返回标准 Result<T> 响应与 RFC-7807 问题详情。",
       authNoteTitle: "身份认证、租户解析与速率限制",
       authNote:
-        "所有端点均要求 [Authorize]、[PermissionRequired(\"datatransfer.*\")] 与活动租户上下文 — 已移除类级 [AdminOnly]，确保含 CRM_SALES_REP 在内的 7 个角色正常操作（migrations.execute 仅限 6 个角色并排除 CRM_SALES_REP；无租户返回 DataTransfer.TenantRequired，未知实体返回 DataTransfer.UnknownEntity 404）。执行 per-user (100 次/分)、export-heavy (5 次/分) 限流及 X-Content-Type-Options: nosniff。",
+        '所有端点均要求 [Authorize]、[PermissionRequired("datatransfer.*")] 与活动租户上下文 — 已移除类级 [AdminOnly]，确保含 CRM_SALES_REP 在内的 7 个角色正常操作（migrations.execute 仅限 6 个角色并排除 CRM_SALES_REP；无租户返回 DataTransfer.TenantRequired，未知实体返回 DataTransfer.UnknownEntity 404）。执行 per-user (100 次/分)、export-heavy (5 次/分) 限流及 X-Content-Type-Options: nosniff。',
       discoveryTitle: "实体发现、描述符与智能模板",
       discoveryIntro:
         "查询调用方授权可见实体，获取合并了自定义字段 (cf:*) 与 FLS 限制的有效描述符，并下载格式化模板。",
@@ -131,30 +130,25 @@ export const zh = {
       epExportAsyncDesc:
         "将大型导出作业排入后台工作进程生成（24 小时存储保留期），并立即返回 HTTP 202 Accepted 与 DataTransferJobDto。",
       presetsTitle: "已保存的列映射预设",
-      presetsIntro:
-        "管理租户级可复用的列映射配置与单列清洗规则方案。",
-      epListPresetsDesc:
-        "列出当前租户的映射预设，支持按 entityKey 或 search 关键词过滤。",
+      presetsIntro: "管理租户级可复用的列映射配置与单列清洗规则方案。",
+      epListPresetsDesc: "列出当前租户的映射预设，支持按 entityKey 或 search 关键词过滤。",
       epSavePresetDesc:
         "创建新映射预设或更新租户已有预设（经 DataTransferMaps 编译期投影高效处理）。",
       epSetDefaultPresetDesc:
         "原子性将租户映射预设设为其 entityKey 的默认预设，取消同实体原有默认标记并记录 DATA_EXCHANGE_PRESET_DEFAULT_SET 审计日志。",
-      epDeletePresetDesc:
-        "软删除租户持有的映射预设并返回 HTTP 204 No Content。",
+      epDeletePresetDesc: "软删除租户持有的映射预设并返回 HTTP 204 No Content。",
       jobsTitle: "作业历史、取消与产物下载",
       jobsIntro:
         "通过 ProcessedRows 与 ProgressPercent 监控后台进度，支持协同取消与配额释放，以及下载拒收或导出工作簿。",
       epListJobsDesc:
         "分页返回租户下的 DataTransferJobDto 记录（page >= 1，pageSize 限制 1..100），支持按实体、关键字及状态过滤。",
-      epGetJobDesc:
-        "获取单个数据交换作业的完整行计数器、进度、产物标志与 UTC 时间戳。",
+      epGetJobDesc: "获取单个数据交换作业的完整行计数器、进度、产物标志与 UTC 时间戳。",
       epCancelJobDesc:
         "向排队中或运行中的作业发送协同取消信号，自动归还未使用配额并写入不可变安全审计事件。",
       epDownloadArtifactDesc:
         "在 24 小时保留窗口内流式下载带错行批注的拒收工作簿 (rejected) 或后台导出结果文件 (export)。",
       rateLimitsTitle: "载荷体积与速率限制保护",
-      rateLimitsIntro:
-        "总结所有强制请求上限、滑动/固定窗口限流策略、同步阈值与产物保留期限。",
+      rateLimitsIntro: "总结所有强制请求上限、滑动/固定窗口限流策略、同步阈值与产物保留期限。",
       errorCodesTitle: "标准错误码与 HTTP 状态映射",
       errorCodesIntro:
         "AstraFlow.AspNetCore 将处理器返回的 Result<T> 失败统一映射为标准化 HTTP 响应，不抛出业务异常。",
@@ -194,8 +188,7 @@ export const zh = {
       tiersIntro:
         "Sports Starter 起即提供防公式安全导出与智能模板；Standard 与 Sports Pro 解锁完整批量导入；Sports Ultra 与 Enterprise 全面开放多工作表拓扑迁移。",
       ctaTitle: "全面提速客户与俱乐部数据上线",
-      ctaSubtitle:
-        "浏览各版本权益方案，或深入了解 DataTransfer 整洁架构与 REST API 规范。",
+      ctaSubtitle: "浏览各版本权益方案，或深入了解 DataTransfer 整洁架构与 REST API 规范。",
       ctaPrimary: "查看定价与版本",
       ctaSecondary: "探索技术架构",
     },

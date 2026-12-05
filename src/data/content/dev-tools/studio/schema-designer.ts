@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Canvas Pan & Drag",
-            "Middle Click / Space + Drag",
-            "Infinite Canvas",
-            "Pans viewport across large entity diagrams smoothly"
+        "Canvas Pan & Drag",
+        "Middle Click / Space + Drag",
+        "Infinite Canvas",
+        "Pans viewport across large entity diagrams smoothly",
       ],
       [
-            "Zoom Controls (+, -, 100%, Fit)",
-            "Toolbar Buttons / Mouse Wheel",
-            "100%",
-            "Zooms between 25% and 200% with crisp vector text rendering"
+        "Zoom Controls (+, -, 100%, Fit)",
+        "Toolbar Buttons / Mouse Wheel",
+        "100%",
+        "Zooms between 25% and 200% with crisp vector text rendering",
       ],
       [
-            "Minimap Radar",
-            "Bottom-Right Widget",
-            "Visible",
-            "Displays global thumbnail of all module entities with draggable camera frame"
+        "Minimap Radar",
+        "Bottom-Right Widget",
+        "Visible",
+        "Displays global thumbnail of all module entities with draggable camera frame",
       ],
       [
-            "Entity Node 4-Sided Ports",
-            "Hover on Node Edge",
-            "Top/Bottom/Left/Right",
-            "Interactive connection points for drawing non-overlapping relational lines"
+        "Entity Node 4-Sided Ports",
+        "Hover on Node Edge",
+        "Top/Bottom/Left/Right",
+        "Interactive connection points for drawing non-overlapping relational lines",
       ],
       [
-            "Add Entity CTA Button",
-            "Sidebar Button",
-            "Static",
-            "Spawns new entity card on canvas with AuditableEntity base inheritance"
+        "Add Entity CTA Button",
+        "Sidebar Button",
+        "Static",
+        "Spawns new entity card on canvas with AuditableEntity base inheritance",
       ],
       [
-            "Auto-Layout Diagram",
-            "Shift + L / Toolbar Button",
-            "Manual",
-            "Reorganizes all entity cards using hierarchical directed acyclic graph layout"
-      ]
-],
+        "Auto-Layout Diagram",
+        "Shift + L / Toolbar Button",
+        "Manual",
+        "Reorganizes all entity cards using hierarchical directed acyclic graph layout",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.schemaDesigner.title",
-            "contentKey": "devTools.studio.schemaDesigner.description",
-            "code": "Add Entity: Tournament",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Create Root Entity"
+        titleKey: "devTools.studio.schemaDesigner.title",
+        contentKey: "devTools.studio.schemaDesigner.description",
+        code: "Add Entity: Tournament",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Create Root Entity",
       },
       {
-            "titleKey": "devTools.studio.schemaDesigner.title",
-            "contentKey": "devTools.studio.schemaDesigner.description",
-            "code": "Add Entity: Match",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Create Child Entity"
+        titleKey: "devTools.studio.schemaDesigner.title",
+        contentKey: "devTools.studio.schemaDesigner.description",
+        code: "Add Entity: Match",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Create Child Entity",
       },
       {
-            "titleKey": "devTools.studio.schemaDesigner.title",
-            "contentKey": "devTools.studio.schemaDesigner.description",
-            "code": "Connect Ports: Top to Bottom",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Establish 1:N Relationship"
-      }
-],
+        titleKey: "devTools.studio.schemaDesigner.title",
+        contentKey: "devTools.studio.schemaDesigner.description",
+        code: "Connect Ports: Top to Bottom",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Establish 1:N Relationship",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 4,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

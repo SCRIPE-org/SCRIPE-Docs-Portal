@@ -40,27 +40,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "tutorials.crossModContracts.title",
-            "contentKey": "tutorials.crossModContracts.description",
-            "code": "public class Match : AuditableEntity\n{\n    // Logical cross-module reference to Venue module\n    public Guid LogicalVenueId { get; set; }\n}",
-            "codeLanguage": "csharp",
-            "codeFilename": "Step 1: Logical Reference"
+        titleKey: "tutorials.crossModContracts.title",
+        contentKey: "tutorials.crossModContracts.description",
+        code: "public class Match : AuditableEntity\n{\n    // Logical cross-module reference to Venue module\n    public Guid LogicalVenueId { get; set; }\n}",
+        codeLanguage: "csharp",
+        codeFilename: "Step 1: Logical Reference",
       },
       {
-            "titleKey": "tutorials.crossModContracts.title",
-            "contentKey": "tutorials.crossModContracts.description",
-            "code": "match.AddDomainEvent(new MatchScheduledEvent(match.Id, match.LogicalVenueId, match.ScheduledAt));\nawait _repository.UpdateAsync(match, ct);",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Raise Domain Event"
+        titleKey: "tutorials.crossModContracts.title",
+        contentKey: "tutorials.crossModContracts.description",
+        code: "match.AddDomainEvent(new MatchScheduledEvent(match.Id, match.LogicalVenueId, match.ScheduledAt));\nawait _repository.UpdateAsync(match, ct);",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Raise Domain Event",
       },
       {
-            "titleKey": "tutorials.crossModContracts.title",
-            "contentKey": "tutorials.crossModContracts.description",
-            "code": "public class MatchScheduledConsumer : INotificationHandler<MatchScheduledEvent>\n{\n    public async Task Handle(MatchScheduledEvent notification, CancellationToken ct)\n    {\n        // Idempotent venue reservation logic\n    }\n}",
-            "codeLanguage": "csharp",
-            "codeFilename": "Step 3: Idempotent Consumer"
-      }
-],
+        titleKey: "tutorials.crossModContracts.title",
+        contentKey: "tutorials.crossModContracts.description",
+        code: "public class MatchScheduledConsumer : INotificationHandler<MatchScheduledEvent>\n{\n    public async Task Handle(MatchScheduledEvent notification, CancellationToken ct)\n    {\n        // Idempotent venue reservation logic\n    }\n}",
+        codeLanguage: "csharp",
+        codeFilename: "Step 3: Idempotent Consumer",
+      },
+    ],
   },
 
   // ─── Best Practice Callout Alert ────────────────────────────
@@ -79,6 +79,10 @@ registerPage({
   category: "tutorials",
   order: 4,
   sections,
-  relatedSlugs: ["tutorials/master-module-generation", "tutorials/database-crypto-migrations", "tutorials/studio-schema-canvas"],
+  relatedSlugs: [
+    "tutorials/master-module-generation",
+    "tutorials/database-crypto-migrations",
+    "tutorials/studio-schema-canvas",
+  ],
   lastUpdated: "2026-10-23",
 });

@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "en",
-            "labelKey": "devTools.cli.locEngine.nodeEn",
-            "type": "primary"
+        id: "en",
+        labelKey: "devTools.cli.locEngine.nodeEn",
+        type: "primary",
       },
       {
-            "id": "ast",
-            "labelKey": "devTools.cli.locEngine.nodeAst",
-            "type": "info"
+        id: "ast",
+        labelKey: "devTools.cli.locEngine.nodeAst",
+        type: "info",
       },
       {
-            "id": "matrix",
-            "labelKey": "devTools.cli.locEngine.nodeMatrix",
-            "type": "warning"
+        id: "matrix",
+        labelKey: "devTools.cli.locEngine.nodeMatrix",
+        type: "warning",
       },
       {
-            "id": "sync",
-            "labelKey": "devTools.cli.locEngine.nodeSync",
-            "type": "success"
-      }
-],
+        id: "sync",
+        labelKey: "devTools.cli.locEngine.nodeSync",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "en",
-            "to": "ast",
-            "labelKey": "devTools.cli.locEngine.edgeExtract"
+        from: "en",
+        to: "ast",
+        labelKey: "devTools.cli.locEngine.edgeExtract",
       },
       {
-            "from": "ast",
-            "to": "matrix",
-            "labelKey": "devTools.cli.locEngine.edgeCompare"
+        from: "ast",
+        to: "matrix",
+        labelKey: "devTools.cli.locEngine.edgeCompare",
       },
       {
-            "from": "matrix",
-            "to": "sync",
-            "labelKey": "devTools.cli.locEngine.edgeBackfill"
-      }
-],
+        from: "matrix",
+        to: "sync",
+        labelKey: "devTools.cli.locEngine.edgeBackfill",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.locEngine.termTitle",
     tabs: [
       {
-            "tabId": "validate",
-            "label": "Key Parity Gate",
-            "command": "scripe validate-locales --strict",
-            "outputKey": "devTools.cli.locEngine.termOutputValidate"
+        tabId: "validate",
+        label: "Key Parity Gate",
+        command: "scripe validate-locales --strict",
+        outputKey: "devTools.cli.locEngine.termOutputValidate",
       },
       {
-            "tabId": "sync",
-            "label": "Sync Missing Keys",
-            "command": "scripe locale sync ar -m Invoicing",
-            "outputKey": "devTools.cli.locEngine.termOutputSync"
+        tabId: "sync",
+        label: "Sync Missing Keys",
+        command: "scripe locale sync ar -m Invoicing",
+        outputKey: "devTools.cli.locEngine.termOutputSync",
       },
       {
-            "tabId": "stats",
-            "label": "Language Coverage",
-            "command": "scripe locale stats --json",
-            "outputKey": "devTools.cli.locEngine.termOutputStats"
+        tabId: "stats",
+        label: "Language Coverage",
+        command: "scripe locale stats --json",
+        outputKey: "devTools.cli.locEngine.termOutputStats",
       },
       {
-            "tabId": "fix",
-            "label": "Fix Undefined Values",
-            "command": "scripe locale fix-undefined --dry-run",
-            "outputKey": "devTools.cli.locEngine.termOutputFix"
-      }
-],
+        tabId: "fix",
+        label: "Fix Undefined Values",
+        command: "scripe locale fix-undefined --dry-run",
+        outputKey: "devTools.cli.locEngine.termOutputFix",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,24 +106,24 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--strict",
-            "boolean",
-            "false",
-            "Fail verification gate if any language has missing keys or empty strings"
+        "--strict",
+        "boolean",
+        "false",
+        "Fail verification gate if any language has missing keys or empty strings",
       ],
       [
-            "--docs",
-            "boolean",
-            "false",
-            "Audit documentation portal translations across all 7 supported locales"
+        "--docs",
+        "boolean",
+        "false",
+        "Audit documentation portal translations across all 7 supported locales",
       ],
       [
-            "--fix",
-            "boolean",
-            "false",
-            "Automatically backfill missing keys from English baseline with TODO placeholder"
-      ]
-],
+        "--fix",
+        "boolean",
+        "false",
+        "Automatically backfill missing keys from English baseline with TODO placeholder",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -146,18 +146,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<langCode>",
-            "string (ISO-639-1)",
-            "-",
-            "Two-letter language code to scaffold (e.g. ja, it, pt)"
+        "<langCode>",
+        "string (ISO-639-1)",
+        "-",
+        "Two-letter language code to scaffold (e.g. ja, it, pt)",
       ],
       [
-            "-m, --module <name>",
-            "string",
-            "all",
-            "Target module to receive new locale dictionary structure"
-      ]
-],
+        "-m, --module <name>",
+        "string",
+        "all",
+        "Target module to receive new locale dictionary structure",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -180,24 +180,19 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<langCode>",
-            "string (required)",
-            "-",
-            "Target language to synchronize with English baseline"
+        "<langCode>",
+        "string (required)",
+        "-",
+        "Target language to synchronize with English baseline",
       ],
+      ["-m, --module <name>", "string", "all", "Target module to synchronize"],
       [
-            "-m, --module <name>",
-            "string",
-            "all",
-            "Target module to synchronize"
+        "--dry-run",
+        "boolean",
+        "false",
+        "Preview keys to add without modifying filesystem dictionary files",
       ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview keys to add without modifying filesystem dictionary files"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -220,12 +215,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--json",
-            "boolean",
-            "false",
-            "Output completion percentages across all 7 official platform locales"
-      ]
-],
+        "--json",
+        "boolean",
+        "false",
+        "Output completion percentages across all 7 official platform locales",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -248,12 +243,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Report undefined/null dictionary entries without modifying files"
-      ]
-],
+        "--dry-run",
+        "boolean",
+        "false",
+        "Report undefined/null dictionary entries without modifying files",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -276,18 +271,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--format <fmt>",
-            "csv | xliff",
-            "xliff",
-            "Export translation files for professional localization agencies"
+        "--format <fmt>",
+        "csv | xliff",
+        "xliff",
+        "Export translation files for professional localization agencies",
       ],
       [
-            "--out <dir>",
-            "string (filepath)",
-            "./i18n-exports",
-            "Destination folder path for translation bundles"
-      ]
-],
+        "--out <dir>",
+        "string (filepath)",
+        "./i18n-exports",
+        "Destination folder path for translation bundles",
+      ],
+    ],
   },
   {
     type: "info",
@@ -304,6 +299,10 @@ registerPage({
   category: "dev-tools",
   order: 17,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

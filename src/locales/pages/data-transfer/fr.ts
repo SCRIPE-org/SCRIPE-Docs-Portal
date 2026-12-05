@@ -71,7 +71,8 @@ export const fr = {
         tenantContextTitle: "Périmètre Locataire & Parcours Super Admin Plateforme",
         tenantContextContent:
           "Chaque entité, tâche, préréglage et ExternalLegacyKeyMap est cloisonné par locataire ; les tables souveraines restent bloquées par DataExchangeSecurityPolicy. En contexte plateforme global, le Super Admin sélectionne d'abord un locataire dans l'en-tête ou suit DataExchangeTenantRequiredCard.",
-        recoveryTitle: "Modèle de Sûreté : Dry-Run, Lots Partiels & Annulation (Sans Rollback Global Post-Exécution)",
+        recoveryTitle:
+          "Modèle de Sûreté : Dry-Run, Lots Partiels & Annulation (Sans Rollback Global Post-Exécution)",
         recoveryContent:
           "DataTransfer exclut délibérément un rollback destructif après achèvement qui écraserait des modifications concurrentes. DryRunAsync vérifie avant toute écriture, ExecuteImport valide par lots isolés de 250 lignes avec fichier .xlsx des rejets, et POST /jobs/{id}/cancel réconcilie le quota via ReconcileReservationLeaseAsync tout en appelant DetachPendingOutboxMessages().",
         outboxTitle: "Architecture Plugin Zéro-Couplage & Intégration Outbox",
@@ -104,7 +105,7 @@ export const fr = {
         "DataTransferController expose 16 points de terminaison REST sous /api/v1/data-transfer (API v1.0) acheminés via AstraFlow Mediator avec réponses Result<T> et erreurs RFC-7807.",
       authNoteTitle: "Authentification, Résolution Locataire & Limitation de Débit",
       authNote:
-        "Chaque route impose [Authorize], [PermissionRequired(\"datatransfer.*\")] et un locataire actif — [AdminOnly] a été retiré afin que les 7 rôles autorisés dont CRM_SALES_REP opèrent librement (6 rôles hors CRM_SALES_REP pour migrations.execute ; absence de locataire : DataTransfer.TenantRequired ; entité inconnue : DataTransfer.UnknownEntity 404). Limites per-user (100/min), export-heavy (5/min) et X-Content-Type-Options: nosniff.",
+        'Chaque route impose [Authorize], [PermissionRequired("datatransfer.*")] et un locataire actif — [AdminOnly] a été retiré afin que les 7 rôles autorisés dont CRM_SALES_REP opèrent librement (6 rôles hors CRM_SALES_REP pour migrations.execute ; absence de locataire : DataTransfer.TenantRequired ; entité inconnue : DataTransfer.UnknownEntity 404). Limites per-user (100/min), export-heavy (5/min) et X-Content-Type-Options: nosniff.',
       discoveryTitle: "Découverte d'Entités, Descripteurs & Modèles Intelligents",
       discoveryIntro:
         "Listez les entités autorisées, récupérez les descripteurs fusionnés avec Custom Fields (cf:*) et FLS, et téléchargez des modèles formatés.",
@@ -133,8 +134,7 @@ export const fr = {
       presetsTitle: "Préréglages de Correspondance Sauvegardés",
       presetsIntro:
         "Gérez les profils réutilisables de mappage et de transformation au niveau du locataire.",
-      epListPresetsDesc:
-        "Liste les préréglages du locataire, filtrables par entityKey ou search.",
+      epListPresetsDesc: "Liste les préréglages du locataire, filtrables par entityKey ou search.",
       epSavePresetDesc:
         "Crée ou met à jour un préréglage locataire projeté à la compilation par DataTransferMaps.",
       epSetDefaultPresetDesc:

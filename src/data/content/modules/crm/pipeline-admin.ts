@@ -21,10 +21,30 @@ const sections: DocSection[] = [
     headers: ["Canonical Stage Key", "Default Label (EN / AR)", "Default Win %", "Stage Category"],
     rows: [
       ["discovery", "Discovery / الاستكشاف", "10%", "Initial lead qualification & needs analysis"],
-      ["qualification", "Qualification / التأهيل", "30%", "BANT confirmation & stakeholder engagement"],
-      ["solution_fit", "Solution Fit / ملاءمة الحل", "50%", "Technical evaluation & requirements alignment"],
-      ["proposal", "Proposal / تقديم العرض", "70%", "Commercial terms transmittal (Requires verified PartyId)"],
-      ["negotiation", "Negotiation / التفاوض", "85%", "Contract legal review & procurement negotiations"],
+      [
+        "qualification",
+        "Qualification / التأهيل",
+        "30%",
+        "BANT confirmation & stakeholder engagement",
+      ],
+      [
+        "solution_fit",
+        "Solution Fit / ملاءمة الحل",
+        "50%",
+        "Technical evaluation & requirements alignment",
+      ],
+      [
+        "proposal",
+        "Proposal / تقديم العرض",
+        "70%",
+        "Commercial terms transmittal (Requires verified PartyId)",
+      ],
+      [
+        "negotiation",
+        "Negotiation / التفاوض",
+        "85%",
+        "Contract legal review & procurement negotiations",
+      ],
       ["closing", "Closing / الإغلاق", "95%", "Final signatory execution & fulfillment handoff"],
     ],
   },
@@ -41,7 +61,8 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "src/Modules/CRM/CRM.Application/Pipelines/Commands/UpdateDefaultPipelineCommandHandler.cs",
+    filename:
+      "src/Modules/CRM/CRM.Application/Pipelines/Commands/UpdateDefaultPipelineCommandHandler.cs",
     code: `// Validation 1: Contiguous Permutation Sort Order (1..N)
 var sortOrders = request.Stages.Select(s => s.SortOrder).OrderBy(x => x).ToList();
 var expectedContiguous = Enumerable.Range(1, request.Stages.Count).ToList();
@@ -80,9 +101,24 @@ if (proposalStage != null)
     type: "table",
     headers: ["Method", "Endpoint Route", "Required Permission", "Description"],
     rows: [
-      ["GET", "/api/v1/crm/pipelines/default", "crm.pipelines.read", "Retrieve tenant's default commercial pipeline definition with all active stages, transitions, and column mappings"],
-      ["PUT", "/api/v1/crm/pipelines/default", "crm.pipelines.manage", "Update default commercial pipeline labels, stage ordering, win probabilities, and exit validators"],
-      ["POST", "/api/v1/crm/pipelines/validate", "crm.pipelines.manage", "Validate pipeline graph consistency, directed edge connectivity, and gate rules prior to commit"],
+      [
+        "GET",
+        "/api/v1/crm/pipelines/default",
+        "crm.pipelines.read",
+        "Retrieve tenant's default commercial pipeline definition with all active stages, transitions, and column mappings",
+      ],
+      [
+        "PUT",
+        "/api/v1/crm/pipelines/default",
+        "crm.pipelines.manage",
+        "Update default commercial pipeline labels, stage ordering, win probabilities, and exit validators",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/pipelines/validate",
+        "crm.pipelines.manage",
+        "Validate pipeline graph consistency, directed edge connectivity, and gate rules prior to commit",
+      ],
     ],
   },
 ];

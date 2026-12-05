@@ -115,8 +115,20 @@ policy.WithOrigins(allowedOrigins)
     rows: [
       ["Global", "1000 req/min", "1 minute", "429 Too Many", "Server-wide DDoS ceiling"],
       ["PerIp", "200 req/min", "1 minute", "429 Too Many", "Per client IP"],
-      ["Login", "10 req/5 min (Prod) + 5/15m lockout", "5 minutes", "429 / 423 Locked", "/api/v1/auth/{admin,user}/login & /2fa/verify"],
-      ["password-reset", "5 req / 15 min", "15 minutes", "202 Accepted (cooldown) / 429 IP", "/api/v1/auth/{admin,user}/request-password-reset, verify-reset-otp, reset-password"],
+      [
+        "Login",
+        "10 req/5 min (Prod) + 5/15m lockout",
+        "5 minutes",
+        "429 / 423 Locked",
+        "/api/v1/auth/{admin,user}/login & /2fa/verify",
+      ],
+      [
+        "password-reset",
+        "5 req / 15 min",
+        "15 minutes",
+        "202 Accepted (cooldown) / 429 IP",
+        "/api/v1/auth/{admin,user}/request-password-reset, verify-reset-otp, reset-password",
+      ],
       ["mutation-api", "30 req/min", "1 minute", "429 Too Many", "POST/PUT/DELETE endpoints"],
     ],
   },
@@ -130,14 +142,38 @@ policy.WithOrigins(allowedOrigins)
     type: "table",
     headers: ["Requirement", "Minimum / Default", "Details"],
     rows: [
-      ["Length", "8–128 characters", "Configurable via TenantSettings.PasswordMinLength (bounded by Identity.PasswordPolicy.MinLength)"],
+      [
+        "Length",
+        "8–128 characters",
+        "Configurable via TenantSettings.PasswordMinLength (bounded by Identity.PasswordPolicy.MinLength)",
+      ],
       ["Uppercase", "1 character (default: true)", "A-Z configurable via PasswordRequireUppercase"],
-      ["Lowercase", "Configurable (default: false)", "a-z configurable via PasswordRequireLowercase"],
+      [
+        "Lowercase",
+        "Configurable (default: false)",
+        "a-z configurable via PasswordRequireLowercase",
+      ],
       ["Digit", "1 digit (default: true)", "0-9 configurable via PasswordRequireNumber"],
-      ["Special Character", "Configurable (default: false)", "Special symbols configurable via PasswordRequireSpecial"],
-      ["Password History", "5 previous (0–24)", "PasswordHistory table blocks password reuse per account"],
-      ["Breached Denylist", "8,616 entries (default: true)", "CheckBreachedPasswords checks NFKC normalized denylist + context tokens"],
-      ["Hashing", "$s2$ SHA-256 + BCrypt (wf 12)", "Versioned SHA-256 Base64 pre-hash prevents >72-byte / NUL truncation with legacy $2a$/$2b$/$2y$ compatibility"],
+      [
+        "Special Character",
+        "Configurable (default: false)",
+        "Special symbols configurable via PasswordRequireSpecial",
+      ],
+      [
+        "Password History",
+        "5 previous (0–24)",
+        "PasswordHistory table blocks password reuse per account",
+      ],
+      [
+        "Breached Denylist",
+        "8,616 entries (default: true)",
+        "CheckBreachedPasswords checks NFKC normalized denylist + context tokens",
+      ],
+      [
+        "Hashing",
+        "$s2$ SHA-256 + BCrypt (wf 12)",
+        "Versioned SHA-256 Base64 pre-hash prevents >72-byte / NUL truncation with legacy $2a$/$2b$/$2y$ compatibility",
+      ],
     ],
   },
   {

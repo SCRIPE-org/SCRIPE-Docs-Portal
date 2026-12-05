@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Total Modules Metric Card",
-            "Hover / Click",
-            "14 Modules",
-            "Shows total registered modules; clicking jumps directly to Module Catalog"
+        "Total Modules Metric Card",
+        "Hover / Click",
+        "14 Modules",
+        "Shows total registered modules; clicking jumps directly to Module Catalog",
       ],
       [
-            "Pending Migrations Card",
-            "Hover / Click",
-            "0 Pending (Green)",
-            "Highlights unapplied EF Core migrations; clicking opens Database Manager"
+        "Pending Migrations Card",
+        "Hover / Click",
+        "0 Pending (Green)",
+        "Highlights unapplied EF Core migrations; clicking opens Database Manager",
       ],
       [
-            "Service Status Pill: API",
-            "Hover / Toggle",
-            "Port 5001 (Healthy)",
-            "Shows liveness status; provides quick restart and log streaming actions"
+        "Service Status Pill: API",
+        "Hover / Toggle",
+        "Port 5001 (Healthy)",
+        "Shows liveness status; provides quick restart and log streaming actions",
       ],
       [
-            "Service Status Pill: Web",
-            "Hover / Toggle",
-            "Port 3000 (Healthy)",
-            "Shows Next.js dev server status; provides port collision detection"
+        "Service Status Pill: Web",
+        "Hover / Toggle",
+        "Port 3000 (Healthy)",
+        "Shows Next.js dev server status; provides port collision detection",
       ],
       [
-            "Recent Activity Stream",
-            "Scroll / Filter",
-            "Chronological",
-            "Audit log of all scaffolding events, migrations, and CLI executions"
+        "Recent Activity Stream",
+        "Scroll / Filter",
+        "Chronological",
+        "Audit log of all scaffolding events, migrations, and CLI executions",
       ],
       [
-            "Quick Action Bar",
-            "Click Shortcut",
-            "Always Visible",
-            "One-click shortcuts to scaffold modules, run check, or launch migrations"
-      ]
-],
+        "Quick Action Bar",
+        "Click Shortcut",
+        "Always Visible",
+        "One-click shortcuts to scaffold modules, run check, or launch migrations",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.dashboard.title",
-            "contentKey": "devTools.studio.dashboard.description",
-            "code": "scripe doctor --full",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Run Environment Diagnostics"
+        titleKey: "devTools.studio.dashboard.title",
+        contentKey: "devTools.studio.dashboard.description",
+        code: "scripe doctor --full",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Run Environment Diagnostics",
       },
       {
-            "titleKey": "devTools.studio.dashboard.title",
-            "contentKey": "devTools.studio.dashboard.description",
-            "code": "scripe dev all",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Launch Full Development Stack"
+        titleKey: "devTools.studio.dashboard.title",
+        contentKey: "devTools.studio.dashboard.description",
+        code: "scripe dev all",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Launch Full Development Stack",
       },
       {
-            "titleKey": "devTools.studio.dashboard.title",
-            "contentKey": "devTools.studio.dashboard.description",
-            "code": "scripe health --ready",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Probe Readiness Endpoints"
-      }
-],
+        titleKey: "devTools.studio.dashboard.title",
+        contentKey: "devTools.studio.dashboard.description",
+        code: "scripe health --ready",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Probe Readiness Endpoints",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 2,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

@@ -1,16 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Server,
-  Globe,
-  Smartphone,
-  BookOpen,
-  Terminal,
-  Shield,
-  Database,
-  Cpu,
-} from "lucide-react";
+import { Server, Globe, Smartphone, BookOpen, Terminal, Shield, Database, Cpu } from "lucide-react";
 
 interface NodeData {
   id: string;
@@ -159,16 +150,8 @@ export function ArchitectureRadar() {
             {/* Gradient definition */}
             <defs>
               <radialGradient id="radarGradient" cx="50%" cy="50%" r="50%">
-                <stop
-                  offset="0%"
-                  stopColor="hsl(var(--primary))"
-                  stopOpacity="0.4"
-                />
-                <stop
-                  offset="100%"
-                  stopColor="hsl(var(--primary))"
-                  stopOpacity="0"
-                />
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -252,9 +235,7 @@ export function ArchitectureRadar() {
           <h3 className="text-2xl font-bold text-foreground tracking-tight mb-2">
             {activeNode.name}
           </h3>
-          <p className="text-muted-foreground text-sm mb-6">
-            {activeNode.role}
-          </p>
+          <p className="text-muted-foreground text-sm mb-6">{activeNode.role}</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-xl border border-border bg-muted/30 p-4">
@@ -262,9 +243,7 @@ export function ArchitectureRadar() {
                 <Database size={12} className="text-primary" />
                 <span>Technology Stack</span>
               </div>
-              <div className="text-sm font-medium text-foreground">
-                {activeNode.tech}
-              </div>
+              <div className="text-sm font-medium text-foreground">{activeNode.tech}</div>
             </div>
 
             <div className="rounded-xl border border-border bg-muted/30 p-4">
@@ -272,17 +251,13 @@ export function ArchitectureRadar() {
                 <Shield size={12} className="text-primary" />
                 <span>Architecture Protocol</span>
               </div>
-              <div className="text-sm font-medium text-foreground">
-                {activeNode.protocol}
-              </div>
+              <div className="text-sm font-medium text-foreground">{activeNode.protocol}</div>
             </div>
           </div>
 
           <div className="mt-6 flex items-center gap-3 text-xs text-muted-foreground">
             <span className="inline-block h-2 w-2 rounded-full bg-primary animate-pulse" />
-            <span>
-              Click any node in the radar to inspect its architecture boundary
-            </span>
+            <span>Click any node in the radar to inspect its architecture boundary</span>
           </div>
         </div>
       </div>
