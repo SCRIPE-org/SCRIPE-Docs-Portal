@@ -84,8 +84,7 @@ export const ar = {
       backendStep1Title: "استعادة التبعيات",
       backendStep1Content: "استعد جميع حزم NuGet للحل البرمجي.",
       backendStep2Title: "تطبيق الترحيلات (Migrations)",
-      backendStep2Content:
-        "قم بتشغيل ترحيلات Entity Framework لإنشاء أو تحديث مخطط قاعدة البيانات.",
+      backendStep2Content: "قم بتشغيل ترحيلات Entity Framework لإنشاء أو تحديث مخطط قاعدة البيانات.",
       backendStep3Title: "تشغيل خادم API",
       backendStep3Content: "قم بتشغيل خادم الواجهة الخلفية على https://localhost:5035.",
       backendRunningTip:

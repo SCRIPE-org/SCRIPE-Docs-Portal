@@ -40,27 +40,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "tutorials.studioSchemaCanvas.title",
-            "contentKey": "tutorials.studioSchemaCanvas.description",
-            "code": "scripe new-feature Tournament Tournament -p \"Title:string:required:max(100),StartDate:datetime\"",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Canvas Entity Creation"
+        titleKey: "tutorials.studioSchemaCanvas.title",
+        contentKey: "tutorials.studioSchemaCanvas.description",
+        code: 'scripe new-feature Tournament Tournament -p "Title:string:required:max(100),StartDate:datetime"',
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Canvas Entity Creation",
       },
       {
-            "titleKey": "tutorials.studioSchemaCanvas.title",
-            "contentKey": "tutorials.studioSchemaCanvas.description",
-            "code": "scripe new-feature Tournament Match -p \"TournamentId:guid:required,Score:string,ScheduledAt:datetime\"",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Relational Port Connection"
+        titleKey: "tutorials.studioSchemaCanvas.title",
+        contentKey: "tutorials.studioSchemaCanvas.description",
+        code: 'scripe new-feature Tournament Match -p "TournamentId:guid:required,Score:string,ScheduledAt:datetime"',
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Relational Port Connection",
       },
       {
-            "titleKey": "tutorials.studioSchemaCanvas.title",
-            "contentKey": "tutorials.studioSchemaCanvas.description",
-            "code": "builder.HasIndex(x => new { x.TournamentId, x.ScheduledAt })\n       .HasFilter(\"[IsDeleted] = 0\");",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Composite Index Generation"
-      }
-],
+        titleKey: "tutorials.studioSchemaCanvas.title",
+        contentKey: "tutorials.studioSchemaCanvas.description",
+        code: 'builder.HasIndex(x => new { x.TournamentId, x.ScheduledAt })\n       .HasFilter("[IsDeleted] = 0");',
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Composite Index Generation",
+      },
+    ],
   },
 
   // ─── Best Practice Callout Alert ────────────────────────────
@@ -79,6 +79,10 @@ registerPage({
   category: "tutorials",
   order: 3,
   sections,
-  relatedSlugs: ["tutorials/master-module-generation", "tutorials/database-crypto-migrations", "tutorials/studio-schema-canvas"],
+  relatedSlugs: [
+    "tutorials/master-module-generation",
+    "tutorials/database-crypto-migrations",
+    "tutorials/studio-schema-canvas",
+  ],
   lastUpdated: "2026-10-23",
 });

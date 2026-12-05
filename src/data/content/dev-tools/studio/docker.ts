@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Docker Compose Grid",
-            "Inspect Cards",
-            "6 Containers",
-            "Displays api, frontend, postgres, redis, seq, and mailhog services"
+        "Docker Compose Grid",
+        "Inspect Cards",
+        "6 Containers",
+        "Displays api, frontend, postgres, redis, seq, and mailhog services",
       ],
       [
-            "Container State Pill",
-            "Hover Tooltip",
-            "Green (Up)",
-            "Shows container status, CPU percentage, memory consumption, and restart count"
+        "Container State Pill",
+        "Hover Tooltip",
+        "Green (Up)",
+        "Shows container status, CPU percentage, memory consumption, and restart count",
       ],
       [
-            "Port Bindings Matrix",
-            "Inspect Cell",
-            "5432:5432, 6379:6379",
-            "Displays exposed container ports mapped to localhost interfaces"
+        "Port Bindings Matrix",
+        "Inspect Cell",
+        "5432:5432, 6379:6379",
+        "Displays exposed container ports mapped to localhost interfaces",
       ],
       [
-            "Global Docker Up / Down",
-            "Click Toolbar CTA",
-            "Ready",
-            "Executes docker compose up -d or docker compose down with volume guards"
+        "Global Docker Up / Down",
+        "Click Toolbar CTA",
+        "Ready",
+        "Executes docker compose up -d or docker compose down with volume guards",
       ],
       [
-            "Service Restart Action",
-            "Click Card Menu",
-            "Per Container",
-            "Restarts individual container without disrupting adjacent infrastructure"
+        "Service Restart Action",
+        "Click Card Menu",
+        "Per Container",
+        "Restarts individual container without disrupting adjacent infrastructure",
       ],
       [
-            "Live Log Stream Console",
-            "Click 'View Logs'",
-            "Streaming",
-            "Streams docker container logs with search filter, pause, and auto-scroll"
-      ]
-],
+        "Live Log Stream Console",
+        "Click 'View Logs'",
+        "Streaming",
+        "Streams docker container logs with search filter, pause, and auto-scroll",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.docker.title",
-            "contentKey": "devTools.studio.docker.description",
-            "code": "scripe docker up",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Launch Infrastructure Containers"
+        titleKey: "devTools.studio.docker.title",
+        contentKey: "devTools.studio.docker.description",
+        code: "scripe docker up",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Launch Infrastructure Containers",
       },
       {
-            "titleKey": "devTools.studio.docker.title",
-            "contentKey": "devTools.studio.docker.description",
-            "code": "scripe docker logs backend",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Inspect Live API Logs"
+        titleKey: "devTools.studio.docker.title",
+        contentKey: "devTools.studio.docker.description",
+        code: "scripe docker logs backend",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Inspect Live API Logs",
       },
       {
-            "titleKey": "devTools.studio.docker.title",
-            "contentKey": "devTools.studio.docker.description",
-            "code": "scripe docker down",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Cleanly Stop Environment"
-      }
-],
+        titleKey: "devTools.studio.docker.title",
+        contentKey: "devTools.studio.docker.description",
+        code: "scripe docker down",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Cleanly Stop Environment",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 10,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

@@ -32,14 +32,8 @@ export function EmptyState({
           <Icon className="h-7 w-7" />
         </div>
       )}
-      <h3 className="text-lg font-semibold text-foreground tracking-tight">
-        {title}
-      </h3>
-      {description && (
-        <p className="mt-1 text-sm text-muted-foreground max-w-sm">
-          {description}
-        </p>
-      )}
+      <h3 className="text-lg font-semibold text-foreground tracking-tight">{title}</h3>
+      {description && <p className="mt-1 text-sm text-muted-foreground max-w-sm">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

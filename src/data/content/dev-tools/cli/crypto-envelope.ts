@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "kek",
-            "labelKey": "devTools.cli.cryptoEnvelope.nodeKek",
-            "type": "danger"
+        id: "kek",
+        labelKey: "devTools.cli.cryptoEnvelope.nodeKek",
+        type: "danger",
       },
       {
-            "id": "dek",
-            "labelKey": "devTools.cli.cryptoEnvelope.nodeDek",
-            "type": "warning"
+        id: "dek",
+        labelKey: "devTools.cli.cryptoEnvelope.nodeDek",
+        type: "warning",
       },
       {
-            "id": "data",
-            "labelKey": "devTools.cli.cryptoEnvelope.nodeData",
-            "type": "info"
+        id: "data",
+        labelKey: "devTools.cli.cryptoEnvelope.nodeData",
+        type: "info",
       },
       {
-            "id": "cipher",
-            "labelKey": "devTools.cli.cryptoEnvelope.nodeCipher",
-            "type": "success"
-      }
-],
+        id: "cipher",
+        labelKey: "devTools.cli.cryptoEnvelope.nodeCipher",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "kek",
-            "to": "dek",
-            "labelKey": "devTools.cli.cryptoEnvelope.edgeWrap"
+        from: "kek",
+        to: "dek",
+        labelKey: "devTools.cli.cryptoEnvelope.edgeWrap",
       },
       {
-            "from": "dek",
-            "to": "data",
-            "labelKey": "devTools.cli.cryptoEnvelope.edgeEncrypt"
+        from: "dek",
+        to: "data",
+        labelKey: "devTools.cli.cryptoEnvelope.edgeEncrypt",
       },
       {
-            "from": "data",
-            "to": "cipher",
-            "labelKey": "devTools.cli.cryptoEnvelope.edgePersist"
-      }
-],
+        from: "data",
+        to: "cipher",
+        labelKey: "devTools.cli.cryptoEnvelope.edgePersist",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.cryptoEnvelope.termTitle",
     tabs: [
       {
-            "tabId": "status",
-            "label": "Key Hierarchy",
-            "command": "scripe crypto status",
-            "outputKey": "devTools.cli.cryptoEnvelope.termOutputStatus"
+        tabId: "status",
+        label: "Key Hierarchy",
+        command: "scripe crypto status",
+        outputKey: "devTools.cli.cryptoEnvelope.termOutputStatus",
       },
       {
-            "tabId": "rotate",
-            "label": "Rotate KEK",
-            "command": "scripe crypto rotate --kek --dry-run",
-            "outputKey": "devTools.cli.cryptoEnvelope.termOutputRotate"
+        tabId: "rotate",
+        label: "Rotate KEK",
+        command: "scripe crypto rotate --kek --dry-run",
+        outputKey: "devTools.cli.cryptoEnvelope.termOutputRotate",
       },
       {
-            "tabId": "rewrap",
-            "label": "Rewrap DEKs",
-            "command": "scripe crypto rewrap --all-tenants --batch 500",
-            "outputKey": "devTools.cli.cryptoEnvelope.termOutputRewrap"
+        tabId: "rewrap",
+        label: "Rewrap DEKs",
+        command: "scripe crypto rewrap --all-tenants --batch 500",
+        outputKey: "devTools.cli.cryptoEnvelope.termOutputRewrap",
       },
       {
-            "tabId": "verify",
-            "label": "Integrity Audit",
-            "command": "scripe crypto verify --tamper-check",
-            "outputKey": "devTools.cli.cryptoEnvelope.termOutputVerify"
-      }
-],
+        tabId: "verify",
+        label: "Integrity Audit",
+        command: "scripe crypto verify --tamper-check",
+        outputKey: "devTools.cli.cryptoEnvelope.termOutputVerify",
+      },
+    ],
   },
   {
     type: "heading",
@@ -106,18 +106,18 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--tenant <id>",
-            "guid",
-            "-",
-            "Inspect encryption keys associated with a specific tenant boundary"
+        "--tenant <id>",
+        "guid",
+        "-",
+        "Inspect encryption keys associated with a specific tenant boundary",
       ],
       [
-            "--json",
-            "boolean",
-            "false",
-            "Print key versions, creation timestamps, and rotation horizons as JSON"
-      ]
-],
+        "--json",
+        "boolean",
+        "false",
+        "Print key versions, creation timestamps, and rotation horizons as JSON",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -140,30 +140,20 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--kek",
-            "boolean",
-            "false",
-            "Rotate Master Key Encryption Key (KEK) and archive preceding version"
+        "--kek",
+        "boolean",
+        "false",
+        "Rotate Master Key Encryption Key (KEK) and archive preceding version",
       ],
       [
-            "--dek",
-            "boolean",
-            "false",
-            "Generate fresh Data Encryption Keys (DEK) for active tenant scopes"
+        "--dek",
+        "boolean",
+        "false",
+        "Generate fresh Data Encryption Keys (DEK) for active tenant scopes",
       ],
-      [
-            "--tenant <id>",
-            "guid",
-            "-",
-            "Scope rotation to a specific tenant workspace"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Simulate key rotation without altering keystore records"
-      ]
-],
+      ["--tenant <id>", "guid", "-", "Scope rotation to a specific tenant workspace"],
+      ["--dry-run", "boolean", "false", "Simulate key rotation without altering keystore records"],
+    ],
   },
   {
     type: "heading",
@@ -185,25 +175,20 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["--all-tenants", "boolean", "true", "Rewrap DEKs across all active tenant databases"],
       [
-            "--all-tenants",
-            "boolean",
-            "true",
-            "Rewrap DEKs across all active tenant databases"
+        "--batch <size>",
+        "integer",
+        "250",
+        "Transaction chunk size for rewrapping ciphertext entries",
       ],
       [
-            "--batch <size>",
-            "integer",
-            "250",
-            "Transaction chunk size for rewrapping ciphertext entries"
+        "--concurrency <n>",
+        "integer",
+        "4",
+        "Parallel worker thread count for high-volume keystores",
       ],
-      [
-            "--concurrency <n>",
-            "integer",
-            "4",
-            "Parallel worker thread count for high-volume keystores"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -226,18 +211,13 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--tamper-check",
-            "boolean",
-            "true",
-            "Validate HMAC signatures and cryptographic integrity of stored envelopes"
+        "--tamper-check",
+        "boolean",
+        "true",
+        "Validate HMAC signatures and cryptographic integrity of stored envelopes",
       ],
-      [
-            "--tenant <id>",
-            "guid",
-            "-",
-            "Scope cryptographic audit to single tenant record store"
-      ]
-],
+      ["--tenant <id>", "guid", "-", "Scope cryptographic audit to single tenant record store"],
+    ],
   },
   {
     type: "heading",
@@ -260,24 +240,19 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<keyId>",
-            "string (required)",
-            "-",
-            "Cryptographic key identifier targeted for permanent de-activation"
+        "<keyId>",
+        "string (required)",
+        "-",
+        "Cryptographic key identifier targeted for permanent de-activation",
       ],
       [
-            "--reason <reason>",
-            "string (required)",
-            "-",
-            "Audit justification record logged into platform audit ledger"
+        "--reason <reason>",
+        "string (required)",
+        "-",
+        "Audit justification record logged into platform audit ledger",
       ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Bypass interactive terminal confirmation safeguards"
-      ]
-],
+      ["--confirm", "boolean", "false", "Bypass interactive terminal confirmation safeguards"],
+    ],
   },
   {
     type: "heading",
@@ -300,12 +275,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--report-file <path>",
-            "string (filepath)",
-            "-",
-            "Export full cryptographic posture assessment to file"
-      ]
-],
+        "--report-file <path>",
+        "string (filepath)",
+        "-",
+        "Export full cryptographic posture assessment to file",
+      ],
+    ],
   },
   {
     type: "info",
@@ -322,6 +297,10 @@ registerPage({
   category: "dev-tools",
   order: 13,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

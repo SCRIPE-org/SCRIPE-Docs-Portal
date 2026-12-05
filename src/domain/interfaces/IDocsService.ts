@@ -16,7 +16,7 @@ export interface IDocsService {
   search(
     query: string,
     mode?: "technical" | "commercial",
-    t?: (key: string) => string
+    t?: (key: string) => string,
   ): SearchResult[];
   getAllSlugs(): string[];
   getNextSlug(currentSlug: string): string | undefined;

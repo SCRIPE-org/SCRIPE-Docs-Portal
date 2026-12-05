@@ -63,7 +63,12 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "commercial.dataExchangeStudio.tiersIntro" },
   {
     type: "table",
-    headers: ["Edition Tier", "Smart Templates & Export", "Bulk Import & Presets", "Multi-Sheet DAG Migration"],
+    headers: [
+      "Edition Tier",
+      "Smart Templates & Export",
+      "Bulk Import & Presets",
+      "Multi-Sheet DAG Migration",
+    ],
     rows: [
       ["Platform Free", "Disabled", "Disabled", "Disabled"],
       ["Sports Starter", "Enabled", "Disabled", "Disabled"],

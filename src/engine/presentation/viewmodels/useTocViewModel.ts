@@ -20,9 +20,7 @@ export function useTocViewModel(headingIds: string[]) {
           visibleHeadings.set(entry.target.id, entry.isIntersecting);
         }
 
-        const firstVisibleId = headingIds.find(
-          (id) => visibleHeadings.get(id) === true,
-        );
+        const firstVisibleId = headingIds.find((id) => visibleHeadings.get(id) === true);
 
         if (firstVisibleId) {
           setActiveId(firstVisibleId);

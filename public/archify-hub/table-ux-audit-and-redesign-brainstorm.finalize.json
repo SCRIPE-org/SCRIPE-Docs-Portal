@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-30T10:36:17.440Z",
+  "specification": {
+    "path": "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+    "sha256": "8ea7795cd0b94c0e91c5933cd2ce0cb986758216f25fef1834dcea9f5170f845",
+    "bytes": 8881
+  },
+  "artifact": {
+    "path": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+    "sha256": "595ffcc3acfd1084aaf68f45d262f68a7d5788deb44784948f5264129a921fdf",
+    "bytes": 686441
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "d:\\01_PROJECTS\\SCRIPE",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "8ea7795cd0b94c0e91c5933cd2ce0cb986758216f25fef1834dcea9f5170f845",
+          "bytes": 8881
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1164,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "d:\\01_PROJECTS\\SCRIPE",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "d0f58ef4-fdee-4cab-b4f7-e0d12f5e64b7",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+        "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+        "explainer": {
+          "preparedSha256": "905cd0a9472c9dafbb08f18704a043cf14a769f67df17eaac3f23399f8f1db2c",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "table-strata-flow",
+              "inline": true,
+              "sha256": "7bf771c4a510886239dc0d13321c55a39b979ff2ddbf9004d75d9e93d96681ff",
+              "bytes": 2449
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "8ea7795cd0b94c0e91c5933cd2ce0cb986758216f25fef1834dcea9f5170f845",
+          "bytes": 8881
+        },
+        "artifact": {
+          "sha256": "595ffcc3acfd1084aaf68f45d262f68a7d5788deb44784948f5264129a921fdf",
+          "bytes": 686441
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "explainer/writing-sentence-length",
+            "severity": "warning",
+            "message": "Sentence has 35 reading units, above the configured en limit of 28.",
+            "subject": {
+              "line": 3,
+              "component": "answer",
+              "input": "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md"
+            },
+            "evidence": {
+              "rule": "sentence-length",
+              "reason": "Sentence has 35 reading units, above the configured en limit of 28.",
+              "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+              "units": 35,
+              "limit": 28
+            },
+            "supportedFixes": [
+              "Split at a logical action or condition boundary while preserving qualifications and causal links."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: Sentence has 35 reading units, above the configured en limit of 28."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 696,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "595ffcc3acfd1084aaf68f45d262f68a7d5788deb44784948f5264129a921fdf",
+          "bytes": 686441
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "70 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "table-strata-flow: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "table-strata-flow",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-2zk65B\\child.html",
+                "artifact": {
+                  "sha256": "0a2c09d0b23a76d167afba643759ff40d0b7e68d6097ea902276c0c7ad07fd6e",
+                  "bytes": 946555
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 2,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 9.1,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.62708719851577,
+                    "maxBends": 3,
+                    "routesOverSuggestedBends": 2,
+                    "maxStretch": 1.081,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 24,
+                    "minInteriorSegmentPx": 47,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [
+                      {
+                        "left": {
+                          "id": "crud_view-to-tanstack-1",
+                          "from": "crud_view",
+                          "to": "tanstack",
+                          "label": "7 stacked header bands",
+                          "collectionIndex": 0,
+                          "artifactIndex": 1
+                        },
+                        "right": {
+                          "id": "bespoke_ui-to-defects-1",
+                          "from": "bespoke_ui",
+                          "to": "defects",
+                          "label": "static thead + 10px badges",
+                          "collectionIndex": 2,
+                          "artifactIndex": 3
+                        },
+                        "point": [
+                          307.53337045290425,
+                          303
+                        ]
+                      },
+                      {
+                        "left": {
+                          "id": "bespoke_ui-to-target-1",
+                          "from": "bespoke_ui",
+                          "to": "target",
+                          "label": "adopt DataLedger / sticky",
+                          "collectionIndex": 6,
+                          "artifactIndex": 7
+                        },
+                        "right": {
+                          "id": "raw_html-to-target-1",
+                          "from": "raw_html",
+                          "to": "target",
+                          "label": "ban raw &lt;table&gt; bypasses",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "point": [
+                          827,
+                          242
+                        ],
+                        "sharedNode": "target"
+                      }
+                    ],
+                    "crowdedSides": [
+                      {
+                        "node": "defects",
+                        "label": "Clipping / `493px` Pushdown / Align",
+                        "side": "left",
+                        "relationships": 4,
+                        "sidePx": 60,
+                        "neededPx": 74
+                      }
+                    ],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "tanstack-to-defects-1",
+                          "from": "tanstack",
+                          "to": "defects",
+                          "label": "orphan Columns + gradient fades",
+                          "collectionIndex": 1,
+                          "artifactIndex": 2
+                        },
+                        "bends": 3,
+                        "stretch": 1
+                      },
+                      {
+                        "relationship": {
+                          "id": "bespoke_ui-to-target-1",
+                          "from": "bespoke_ui",
+                          "to": "target",
+                          "label": "adopt DataLedger / sticky",
+                          "collectionIndex": 6,
+                          "artifactIndex": 7
+                        },
+                        "bends": 3,
+                        "stretch": 1.081,
+                        "directCorridorBlockers": [
+                          {
+                            "id": "tanstack",
+                            "label": "`TanStackCrudTable` (1,500L)",
+                            "box": [
+                              387,
+                              266,
+                              201,
+                              60
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 80,
+                    "emptyTopRatio": 0.104,
+                    "occupiedTop": 80,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 766,
+                    "typicalNodeHeight": 60,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "crud_view-to-tanstack-1",
+                      "from": "crud_view",
+                      "to": "tanstack"
+                    },
+                    "minimumSourceTextPx": 10,
+                    "minimumProjectedTextPx": 8.62708719851577,
+                    "semanticTextCount": 15
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "d0f58ef4-fdee-4cab-b4f7-e0d12f5e64b7"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 35 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+        "line": 3,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 35 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 35,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-30T10:36:19.742Z",
+  "durationMs": 2302,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-29T15:42:43.767Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.2. A previous check at 2026-11-29T15:42:43.767Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  }
+}

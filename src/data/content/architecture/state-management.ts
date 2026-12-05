@@ -112,7 +112,12 @@ export function useCreateEmployee() {
         "Partialized UI/user hints only (never secrets)",
         "@core/store/useAppStore",
       ],
-      ["useAppStore (UI) / useSudoStore", "Sidebar, density, theme, in-memory Sudo elevation", "None / Memory", "@core/store/useSudoStore"],
+      [
+        "useAppStore (UI) / useSudoStore",
+        "Sidebar, density, theme, in-memory Sudo elevation",
+        "None / Memory",
+        "@core/store/useSudoStore",
+      ],
       ["useToastStore", "Toast notification queue", "None", "@core/store/useToastStore"],
     ],
   },

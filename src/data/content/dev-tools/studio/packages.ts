@@ -54,39 +54,44 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Package Manager Tabs",
-            "Click NuGet / pnpm",
-            "NuGet (.NET 9)",
-            "Toggles between backend C# package tree and frontend Node.js dependencies"
+        "Package Manager Tabs",
+        "Click NuGet / pnpm",
+        "NuGet (.NET 9)",
+        "Toggles between backend C# package tree and frontend Node.js dependencies",
       ],
       [
-            "Outdated Semver Badges",
-            "Inspect Tag",
-            "Up to Date (Green)",
-            "Highlights available patch (yellow), minor (blue), or major (red) upgrades"
+        "Outdated Semver Badges",
+        "Inspect Tag",
+        "Up to Date (Green)",
+        "Highlights available patch (yellow), minor (blue), or major (red) upgrades",
       ],
       [
-            "CVE Vulnerability Scanner",
-            "Click 'Scan Security'",
-            "0 Advisories",
-            "Audits installed packages against GitHub Advisory and NIST databases"
+        "CVE Vulnerability Scanner",
+        "Click 'Scan Security'",
+        "0 Advisories",
+        "Audits installed packages against GitHub Advisory and NIST databases",
       ],
       [
-            "Add Dependency Modal",
-            "Click 'Add Package'",
-            "Search Ready",
-            "Provides live autocomplete from nuget.org and npmjs.com with version picker"
+        "Add Dependency Modal",
+        "Click 'Add Package'",
+        "Search Ready",
+        "Provides live autocomplete from nuget.org and npmjs.com with version picker",
       ],
       [
-            "Prune Unused Packages",
-            "Click Action",
-            "Safe Prune",
-            "Identifies unreferenced packages and removes them from project files cleanly"
-      ]
-],
+        "Prune Unused Packages",
+        "Click Action",
+        "Safe Prune",
+        "Identifies unreferenced packages and removes them from project files cleanly",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -100,27 +105,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.packages.title",
-            "contentKey": "devTools.studio.packages.description",
-            "code": "scripe outdated",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Inspect Outdated Dependencies"
+        titleKey: "devTools.studio.packages.title",
+        contentKey: "devTools.studio.packages.description",
+        code: "scripe outdated",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Inspect Outdated Dependencies",
       },
       {
-            "titleKey": "devTools.studio.packages.title",
-            "contentKey": "devTools.studio.packages.description",
-            "code": "scripe add-pkg backend AstraFlow.Mediator",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Install NuGet Package"
+        titleKey: "devTools.studio.packages.title",
+        contentKey: "devTools.studio.packages.description",
+        code: "scripe add-pkg backend AstraFlow.Mediator",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Install NuGet Package",
       },
       {
-            "titleKey": "devTools.studio.packages.title",
-            "contentKey": "devTools.studio.packages.description",
-            "code": "scripe audit --fix",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Resolve Security Vulnerabilities"
-      }
-],
+        titleKey: "devTools.studio.packages.title",
+        contentKey: "devTools.studio.packages.description",
+        code: "scripe audit --fix",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Resolve Security Vulnerabilities",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -158,6 +163,10 @@ registerPage({
   category: "dev-tools",
   order: 12,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

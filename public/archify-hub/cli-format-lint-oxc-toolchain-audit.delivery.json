@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6a90802f-ef7e-4a90-a89f-78fb76f4adc9",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\cli-format-lint-oxc-toolchain-audit.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\cli-format-lint-oxc-toolchain-audit.html",
+  "specification": {
+    "sha256": "ce704b29729b1f34bd6acac6cacb084981ed07973ee33ce120d69fd3f11f1306",
+    "bytes": 5083
+  },
+  "artifact": {
+    "sha256": "47f3c729a92cd8865f498d5de6256e2c35a9b0af2b648c932596604969a72872",
+    "bytes": 636919
+  },
+  "explainer": {
+    "preparedSha256": "692ce292952393bd8d0e70670c47d1b5f1e16c4630dade7db3ca437e057db250",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "quality-routing",
+        "inline": true,
+        "sha256": "4330a1c25c15b276a9c048f6ccc297e431ce12deb91ee323138e936646f78375",
+        "bytes": 2271
+      }
+    ]
+  }
+}

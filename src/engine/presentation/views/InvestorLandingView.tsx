@@ -103,9 +103,7 @@ export function InvestorLandingView() {
 
       {/* Intro Header */}
       <div className="inv-intro">
-        <h1 className="inv-main-title">
-          {t("commercial.investorOverview.title")}
-        </h1>
+        <h1 className="inv-main-title">{t("commercial.investorOverview.title")}</h1>
         <p className="inv-main-sub">{t("commercial.investorOverview.intro")}</p>
       </div>
 

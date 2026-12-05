@@ -137,7 +137,11 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "security.sso.splitLogoutContent" },
   {
     type: "table",
-    headers: ["Provider / Edge Layer", "Protocol & Canonical Callback", "Mandatory Production Setup & Invariants"],
+    headers: [
+      "Provider / Edge Layer",
+      "Protocol & Canonical Callback",
+      "Mandatory Production Setup & Invariants",
+    ],
     rows: [
       [
         "Cloudflare & Railway Edge (api.scripe.org / auth.scripe.org)",
@@ -198,19 +202,22 @@ const sections: DocSection[] = [
       {
         method: "GET",
         path: "/api/v1/auth/oidc/callback",
-        descriptionKey: "Central OIDC callback on api.scripe.org consuming ExternalAuthStateTicket and minting 120s ExternalAuthHandoffTicket",
+        descriptionKey:
+          "Central OIDC callback on api.scripe.org consuming ExternalAuthStateTicket and minting 120s ExternalAuthHandoffTicket",
         auth: "Public ([AllowAnonymous])",
       },
       {
         method: "POST",
         path: "/api/v1/auth/saml/acs/{providerId}",
-        descriptionKey: "Central SAML 2.0 ACS handler validating XML signatures and minting 120s ExternalAuthHandoffTicket",
+        descriptionKey:
+          "Central SAML 2.0 ACS handler validating XML signatures and minting 120s ExternalAuthHandoffTicket",
         auth: "Public ([AllowAnonymous])",
       },
       {
         method: "POST",
         path: "/api/v1/auth/sso/handoff",
-        descriptionKey: "Atomically redeem 120s SHA-256 ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256})",
+        descriptionKey:
+          "Atomically redeem 120s SHA-256 ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256})",
         auth: "Public ([AllowAnonymous])",
       },
       {
@@ -222,19 +229,22 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/auth/session/establish",
-        descriptionKey: "Next.js BFF custom-domain HMAC micro-relay setting first-party __Host-scripe_refresh_token",
+        descriptionKey:
+          "Next.js BFF custom-domain HMAC micro-relay setting first-party __Host-scripe_refresh_token",
         auth: "Same-Origin + HMAC-SHA256 Relay",
       },
       {
         method: "POST",
         path: "/api/auth/session/refresh",
-        descriptionKey: "Next.js BFF custom-domain HMAC micro-relay rotating __Host-scripe_refresh_token",
+        descriptionKey:
+          "Next.js BFF custom-domain HMAC micro-relay rotating __Host-scripe_refresh_token",
         auth: "__Host-scripe_refresh_token + HMAC Relay",
       },
       {
         method: "POST",
         path: "/api/auth/session/logout",
-        descriptionKey: "Next.js BFF custom-domain HMAC micro-relay forwarding logoutScope ('app' | 'central') and clearing local cookie",
+        descriptionKey:
+          "Next.js BFF custom-domain HMAC micro-relay forwarding logoutScope ('app' | 'central') and clearing local cookie",
         auth: "__Host-scripe_refresh_token + HMAC Relay",
       },
       {

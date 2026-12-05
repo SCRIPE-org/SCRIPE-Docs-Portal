@@ -11,73 +11,74 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "entity",
-            "labelKey": "devTools.cli.codeDomain.nodeEntity",
-            "type": "primary"
+        id: "entity",
+        labelKey: "devTools.cli.codeDomain.nodeEntity",
+        type: "primary",
       },
       {
-            "id": "sm",
-            "labelKey": "devTools.cli.codeDomain.nodeSm",
-            "type": "warning"
+        id: "sm",
+        labelKey: "devTools.cli.codeDomain.nodeSm",
+        type: "warning",
       },
       {
-            "id": "event",
-            "labelKey": "devTools.cli.codeDomain.nodeEvent",
-            "type": "info"
+        id: "event",
+        labelKey: "devTools.cli.codeDomain.nodeEvent",
+        type: "info",
       },
       {
-            "id": "outbox",
-            "labelKey": "devTools.cli.codeDomain.nodeOutbox",
-            "type": "success"
-      }
-],
+        id: "outbox",
+        labelKey: "devTools.cli.codeDomain.nodeOutbox",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "entity",
-            "to": "sm",
-            "labelKey": "devTools.cli.codeDomain.edgeTransition"
+        from: "entity",
+        to: "sm",
+        labelKey: "devTools.cli.codeDomain.edgeTransition",
       },
       {
-            "from": "sm",
-            "to": "event",
-            "labelKey": "devTools.cli.codeDomain.edgeRaise"
+        from: "sm",
+        to: "event",
+        labelKey: "devTools.cli.codeDomain.edgeRaise",
       },
       {
-            "from": "event",
-            "to": "outbox",
-            "labelKey": "devTools.cli.codeDomain.edgeCapture"
-      }
-],
+        from: "event",
+        to: "outbox",
+        labelKey: "devTools.cli.codeDomain.edgeCapture",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.codeDomain.termTitle",
     tabs: [
       {
-            "tabId": "event",
-            "label": "Domain Event",
-            "command": "scripe new-event Billing InvoicePaid -p \"InvoiceId:Guid,Amount:decimal\"",
-            "outputKey": "devTools.cli.codeDomain.termOutputEvent"
+        tabId: "event",
+        label: "Domain Event",
+        command: 'scripe new-event Billing InvoicePaid -p "InvoiceId:Guid,Amount:decimal"',
+        outputKey: "devTools.cli.codeDomain.termOutputEvent",
       },
       {
-            "tabId": "spec",
-            "label": "Ardalis Specification",
-            "command": "scripe new-spec Billing Invoice --filter \"status,dateRange,customer\"",
-            "outputKey": "devTools.cli.codeDomain.termOutputSpec"
+        tabId: "spec",
+        label: "Ardalis Specification",
+        command: 'scripe new-spec Billing Invoice --filter "status,dateRange,customer"',
+        outputKey: "devTools.cli.codeDomain.termOutputSpec",
       },
       {
-            "tabId": "sm",
-            "label": "State Machine DSL",
-            "command": "scripe new-state-machine Billing Invoice --spec \"Status:Send=Draft~Sent/Pay=Sent|Overdue~Paid\"",
-            "outputKey": "devTools.cli.codeDomain.termOutputSm"
+        tabId: "sm",
+        label: "State Machine DSL",
+        command:
+          'scripe new-state-machine Billing Invoice --spec "Status:Send=Draft~Sent/Pay=Sent|Overdue~Paid"',
+        outputKey: "devTools.cli.codeDomain.termOutputSm",
       },
       {
-            "tabId": "contract",
-            "label": "Cross-Module Contract",
-            "command": "scripe new-contract Billing CustomerContract",
-            "outputKey": "devTools.cli.codeDomain.termOutputContract"
-      }
-],
+        tabId: "contract",
+        label: "Cross-Module Contract",
+        command: "scripe new-contract Billing CustomerContract",
+        outputKey: "devTools.cli.codeDomain.termOutputContract",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,31 +106,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Owning domain module"
-      ],
-      [
-            "<event>",
-            "string (required)",
-            "-",
-            "Event record name (e.g., InvoiceIssued)"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Comma-separated Name:Type properties"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview event contract without writing"
-      ]
-],
+      ["<module>", "string (required)", "-", "Owning domain module"],
+      ["<event>", "string (required)", "-", "Event record name (e.g., InvoiceIssued)"],
+      ["-p, --properties <props>", "string (DSL)", "-", "Comma-separated Name:Type properties"],
+      ["--dry-run", "boolean", "false", "Preview event contract without writing"],
+    ],
   },
   {
     type: "heading",
@@ -151,31 +132,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity name for specification queries"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "--filter <filters>",
+        "string (comma-separated)",
+        "-",
+        "Filter predicates to scaffold into query specification",
       ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name for specification queries"
-      ],
-      [
-            "--filter <filters>",
-            "string (comma-separated)",
-            "-",
-            "Filter predicates to scaffold into query specification"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview specification class"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview specification class"],
+    ],
   },
   {
     type: "heading",
@@ -197,31 +163,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<command>",
-            "string (required)",
-            "-",
-            "Command to validate (e.g., CreateInvoice)"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Property validation rules DSL"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview FluentValidation class"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<command>", "string (required)", "-", "Command to validate (e.g., CreateInvoice)"],
+      ["-p, --properties <props>", "string (DSL)", "-", "Property validation rules DSL"],
+      ["--dry-run", "boolean", "false", "Preview FluentValidation class"],
+    ],
   },
   {
     type: "heading",
@@ -243,31 +189,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Enum type name"
-      ],
-      [
-            "<values>",
-            "string (comma-separated)",
-            "-",
-            "Enum member identifiers"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview enum declaration"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "Enum type name"],
+      ["<values>", "string (comma-separated)", "-", "Enum member identifiers"],
+      ["--dry-run", "boolean", "false", "Preview enum declaration"],
+    ],
   },
   {
     type: "heading",
@@ -289,37 +215,22 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity possessing the enum state field"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "--spec <spec>",
+        "string (DSL)",
+        "-",
+        'State transition DSL: "Field:Action=From~To/Action2=From1|From2~To"',
       ],
       [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity possessing the enum state field"
+        "-p, --properties <props>",
+        "string (DSL)",
+        "-",
+        "Validate state states against entity property DSL",
       ],
-      [
-            "--spec <spec>",
-            "string (DSL)",
-            "-",
-            "State transition DSL: \"Field:Action=From~To/Action2=From1|From2~To\""
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Validate state states against entity property DSL"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview state machine and generated xUnit tests"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview state machine and generated xUnit tests"],
+    ],
   },
   {
     type: "heading",
@@ -341,25 +252,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Owning module exposing the contract"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Contract interface and summary record name"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview contract files"
-      ]
-],
+      ["<module>", "string (required)", "-", "Owning module exposing the contract"],
+      ["<name>", "string (required)", "-", "Contract interface and summary record name"],
+      ["--dry-run", "boolean", "false", "Preview contract files"],
+    ],
   },
   {
     type: "heading",
@@ -381,31 +277,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Target entity to evolve"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "-p, --properties <props>",
+        "string (DSL)",
+        "-",
+        "New property definitions to append to Entity & EF configuration",
       ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Target entity to evolve"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "New property definitions to append to Entity & EF configuration"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview AST property modifications"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview AST property modifications"],
+    ],
   },
   {
     type: "info",
@@ -422,6 +303,10 @@ registerPage({
   category: "dev-tools",
   order: 3,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-application"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-application",
+  ],
   lastUpdated: "2026-03-03",
 });

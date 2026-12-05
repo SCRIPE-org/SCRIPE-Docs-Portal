@@ -15,78 +15,79 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "cli",
-            "labelKey": "devTools.cli.scaffModule.nodeCli",
-            "type": "primary"
+        id: "cli",
+        labelKey: "devTools.cli.scaffModule.nodeCli",
+        type: "primary",
       },
       {
-            "id": "backend",
-            "labelKey": "devTools.cli.scaffModule.nodeBackend",
-            "type": "info"
+        id: "backend",
+        labelKey: "devTools.cli.scaffModule.nodeBackend",
+        type: "info",
       },
       {
-            "id": "frontend",
-            "labelKey": "devTools.cli.scaffModule.nodeFrontend",
-            "type": "info"
+        id: "frontend",
+        labelKey: "devTools.cli.scaffModule.nodeFrontend",
+        type: "info",
       },
       {
-            "id": "di",
-            "labelKey": "devTools.cli.scaffModule.nodeDi",
-            "type": "success"
-      }
-],
+        id: "di",
+        labelKey: "devTools.cli.scaffModule.nodeDi",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "cli",
-            "to": "backend",
-            "labelKey": "devTools.cli.scaffModule.edgeDdd"
+        from: "cli",
+        to: "backend",
+        labelKey: "devTools.cli.scaffModule.edgeDdd",
       },
       {
-            "from": "cli",
-            "to": "frontend",
-            "labelKey": "devTools.cli.scaffModule.edgeMvvm"
+        from: "cli",
+        to: "frontend",
+        labelKey: "devTools.cli.scaffModule.edgeMvvm",
       },
       {
-            "from": "backend",
-            "to": "di",
-            "labelKey": "devTools.cli.scaffModule.edgeWire"
+        from: "backend",
+        to: "di",
+        labelKey: "devTools.cli.scaffModule.edgeWire",
       },
       {
-            "from": "frontend",
-            "to": "di",
-            "labelKey": "devTools.cli.scaffModule.edgeWire"
-      }
-],
+        from: "frontend",
+        to: "di",
+        labelKey: "devTools.cli.scaffModule.edgeWire",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.scaffModule.termTitle",
     tabs: [
       {
-            "tabId": "mod-full",
-            "label": "Full-Stack Module",
-            "command": "scripe new-module Billing --workspace billing",
-            "outputKey": "devTools.cli.scaffModule.termOutputFull"
+        tabId: "mod-full",
+        label: "Full-Stack Module",
+        command: "scripe new-module Billing --workspace billing",
+        outputKey: "devTools.cli.scaffModule.termOutputFull",
       },
       {
-            "tabId": "feat-crud",
-            "label": "Vertical Feature Slice",
-            "command": "scripe new-feature Billing Invoice -p \"Title:string:required,Amount:decimal,DueDate:datetime\"",
-            "outputKey": "devTools.cli.scaffModule.termOutputFeat"
+        tabId: "feat-crud",
+        label: "Vertical Feature Slice",
+        command:
+          'scripe new-feature Billing Invoice -p "Title:string:required,Amount:decimal,DueDate:datetime"',
+        outputKey: "devTools.cli.scaffModule.termOutputFeat",
       },
       {
-            "tabId": "dry-run",
-            "label": "Dry-Run Preview",
-            "command": "scripe new-module Inventory --dry-run",
-            "outputKey": "devTools.cli.scaffModule.termOutputDry"
+        tabId: "dry-run",
+        label: "Dry-Run Preview",
+        command: "scripe new-module Inventory --dry-run",
+        outputKey: "devTools.cli.scaffModule.termOutputDry",
       },
       {
-            "tabId": "unwire",
-            "label": "Safe Module Unwire",
-            "command": "scripe remove-module Billing --confirm",
-            "outputKey": "devTools.cli.scaffModule.termOutputRemove"
-      }
-],
+        tabId: "unwire",
+        label: "Safe Module Unwire",
+        command: "scripe remove-module Billing --confirm",
+        outputKey: "devTools.cli.scaffModule.termOutputRemove",
+      },
+    ],
   },
   {
     type: "heading",
@@ -115,132 +116,127 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "<Name>",
-            "string (required)",
-            "-",
-            "PascalCase name of the module (e.g., Invoicing, Inventory)"
+        "<Name>",
+        "string (required)",
+        "-",
+        "PascalCase name of the module (e.g., Invoicing, Inventory)",
       ],
       [
-            "--from-blueprint <file>",
-            "string (filepath)",
-            "-",
-            "Generate complete module and all entities from a .scripe-blueprint.json file"
+        "--from-blueprint <file>",
+        "string (filepath)",
+        "-",
+        "Generate complete module and all entities from a .scripe-blueprint.json file",
       ],
       [
-            "--backend-only",
-            "boolean",
-            "false",
-            "Generate only backend Clean Architecture class libraries (Domain, Application, Infrastructure)"
+        "--backend-only",
+        "boolean",
+        "false",
+        "Generate only backend Clean Architecture class libraries (Domain, Application, Infrastructure)",
       ],
       [
-            "--frontend-only",
-            "boolean",
-            "false",
-            "Generate only Next.js frontend sub-module directory structure and DI registration"
+        "--frontend-only",
+        "boolean",
+        "false",
+        "Generate only Next.js frontend sub-module directory structure and DI registration",
       ],
       [
-            "--entity <name>",
-            "string",
-            "<Name>",
-            "Custom name for the initial root entity (default: singularized module name)"
+        "--entity <name>",
+        "string",
+        "<Name>",
+        "Custom name for the initial root entity (default: singularized module name)",
       ],
       [
-            "--with-no-entity",
-            "boolean",
-            "false",
-            "Create empty module skeleton without domain entities or initial CRUD slices"
+        "--with-no-entity",
+        "boolean",
+        "false",
+        "Create empty module skeleton without domain entities or initial CRUD slices",
       ],
       [
-            "--no-cache",
-            "boolean",
-            "false",
-            "Skip Redis cache decorator and invalidation setup on generated queries"
+        "--no-cache",
+        "boolean",
+        "false",
+        "Skip Redis cache decorator and invalidation setup on generated queries",
       ],
       [
-            "--no-cleaner-bg-service",
-            "boolean",
-            "false",
-            "Skip soft-delete cleanup background job registration in BackgroundServices"
+        "--no-cleaner-bg-service",
+        "boolean",
+        "false",
+        "Skip soft-delete cleanup background job registration in BackgroundServices",
       ],
       [
-            "--no-custom-fields",
-            "boolean",
-            "false",
-            "Skip generating an entity-type-catalog registration for this entity"
+        "--no-custom-fields",
+        "boolean",
+        "false",
+        "Skip generating an entity-type-catalog registration for this entity",
+      ],
+      ["--with-webhooks", "boolean", "false", "Include IWebhookEmitter on generated CRUD commands"],
+      [
+        "--idempotent",
+        "boolean",
+        "false",
+        "Require durable idempotency receipt validation for all mutation commands",
       ],
       [
-            "--with-webhooks",
-            "boolean",
-            "false",
-            "Include IWebhookEmitter on generated CRUD commands"
+        "--lookup-provider",
+        "boolean",
+        "false",
+        "Generate a tenant-scoped IEntityLookupProvider for reference pickers",
       ],
       [
-            "--idempotent",
-            "boolean",
-            "false",
-            "Require durable idempotency receipt validation for all mutation commands"
+        "--workspace-type <type>",
+        "Admin | Module",
+        "Module",
+        "Workspace type determining layout wrapper and top-level navigation",
       ],
       [
-            "--lookup-provider",
-            "boolean",
-            "false",
-            "Generate a tenant-scoped IEntityLookupProvider for reference pickers"
+        "--context-scope <scope>",
+        "Both | PlatformOnly | TenantOnly",
+        "TenantOnly",
+        "Visibility scope: PlatformOnly, TenantOnly, or Both",
       ],
       [
-            "--workspace-type <type>",
-            "Admin | Module",
-            "Module",
-            "Workspace type determining layout wrapper and top-level navigation"
+        "--feature-flag <flag>",
+        "string",
+        "{ModuleName}.Access",
+        "License gating feature flag name registered in database",
       ],
       [
-            "--context-scope <scope>",
-            "Both | PlatformOnly | TenantOnly",
-            "TenantOnly",
-            "Visibility scope: PlatformOnly, TenantOnly, or Both"
+        "--home-route <route>",
+        "string (URI)",
+        "/{entityPluralKebab}",
+        "Landing route under tenant context",
       ],
       [
-            "--feature-flag <flag>",
-            "string",
-            "{ModuleName}.Access",
-            "License gating feature flag name registered in database"
+        "--platform-home-route <route>",
+        "string (URI)",
+        "null",
+        "Landing route under platform context",
       ],
       [
-            "--home-route <route>",
-            "string (URI)",
-            "/{entityPluralKebab}",
-            "Landing route under tenant context"
+        "--required-permission <permission>",
+        "string",
+        "null",
+        "Explicit permission required to access the workspace",
       ],
       [
-            "--platform-home-route <route>",
-            "string (URI)",
-            "null",
-            "Landing route under platform context"
+        "--color-hue <hue>",
+        "integer (0-360)",
+        "random",
+        "OKLCH color hue angle for module brand accenting",
       ],
       [
-            "--required-permission <permission>",
-            "string",
-            "null",
-            "Explicit permission required to access the workspace"
+        "--workspace <workspace>",
+        "string",
+        "shared",
+        "Frontend workspace directory (e.g. admin, billing, hrms, shared)",
       ],
       [
-            "--color-hue <hue>",
-            "integer (0-360)",
-            "random",
-            "OKLCH color hue angle for module brand accenting"
+        "--dry-run",
+        "boolean",
+        "false",
+        "Simulate file creation and print colored diff tree without disk mutation",
       ],
-      [
-            "--workspace <workspace>",
-            "string",
-            "shared",
-            "Frontend workspace directory (e.g. admin, billing, hrms, shared)"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Simulate file creation and print colored diff tree without disk mutation"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -262,133 +258,88 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<Module>", "string (required)", "-", "Target existing module name (e.g., Invoicing)"],
+      ["<Entity>", "string (required)", "-", "PascalCase entity name (e.g., LineItem, Invoice)"],
       [
-            "<Module>",
-            "string (required)",
-            "-",
-            "Target existing module name (e.g., Invoicing)"
+        "-p, --properties <props>",
+        "string (DSL)",
+        "-",
+        "Property definitions: Name:Type[:modifier1:modifier2]",
       ],
       [
-            "<Entity>",
-            "string (required)",
-            "-",
-            "PascalCase entity name (e.g., LineItem, Invoice)"
+        "--from-blueprint <file>",
+        "string (filepath)",
+        "-",
+        "Generate entity vertical slice from blueprint definition file",
+      ],
+      ["--backend-only", "boolean", "false", "Generate only 18 backend Clean Architecture files"],
+      ["--frontend-only", "boolean", "false", "Generate only 10 frontend MVVM sub-module files"],
+      ["--no-controller", "boolean", "false", "Skip ASP.NET Core API controller generation"],
+      [
+        "--no-cache",
+        "boolean",
+        "false",
+        "Skip cache decorator and invalidation setup on queries/commands",
       ],
       [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Property definitions: Name:Type[:modifier1:modifier2]"
+        "--no-cleaner-bg-service",
+        "boolean",
+        "false",
+        "Skip soft-delete cleanup background job check",
       ],
       [
-            "--from-blueprint <file>",
-            "string (filepath)",
-            "-",
-            "Generate entity vertical slice from blueprint definition file"
+        "--no-custom-fields",
+        "boolean",
+        "false",
+        "Skip generating entity-type-catalog registration",
+      ],
+      ["--with-webhooks", "boolean", "false", "Include IWebhookEmitter on mutation commands"],
+      [
+        "--idempotent",
+        "boolean",
+        "false",
+        "Require durable idempotency check on Create/Update mutations",
+      ],
+      ["--lookup-provider", "boolean", "false", "Generate a tenant-scoped IEntityLookupProvider"],
+      [
+        "--lookup-display-field <field>",
+        "string",
+        "Name",
+        "Explicit non-PII string lookup label field",
       ],
       [
-            "--backend-only",
-            "boolean",
-            "false",
-            "Generate only 18 backend Clean Architecture files"
+        "--lookup-search-fields <fields>",
+        "string (comma-separated)",
+        "Name",
+        "Comma-separated non-PII lookup search fields",
       ],
       [
-            "--frontend-only",
-            "boolean",
-            "false",
-            "Generate only 10 frontend MVVM sub-module files"
+        "--requires-tenant-context",
+        "boolean",
+        "true",
+        "Restrict navigation and queries to tenant context",
       ],
       [
-            "--no-controller",
-            "boolean",
-            "false",
-            "Skip ASP.NET Core API controller generation"
+        "--requires-platform-context",
+        "boolean",
+        "false",
+        "Restrict navigation and queries to platform context",
+      ],
+      ["--feature-flag <flag>", "string", "-", "Feature flag required for menu item visibility"],
+      [
+        "--paradigm <paradigm>",
+        "ddd | standard",
+        "ddd",
+        "Domain paradigm: rich DDD entity vs standard POCO",
       ],
       [
-            "--no-cache",
-            "boolean",
-            "false",
-            "Skip cache decorator and invalidation setup on queries/commands"
+        "--state-machine <spec>",
+        "string (DSL)",
+        "-",
+        "Domain state transitions: Field:Action=From~To/Action2=From1|From2~To",
       ],
-      [
-            "--no-cleaner-bg-service",
-            "boolean",
-            "false",
-            "Skip soft-delete cleanup background job check"
-      ],
-      [
-            "--no-custom-fields",
-            "boolean",
-            "false",
-            "Skip generating entity-type-catalog registration"
-      ],
-      [
-            "--with-webhooks",
-            "boolean",
-            "false",
-            "Include IWebhookEmitter on mutation commands"
-      ],
-      [
-            "--idempotent",
-            "boolean",
-            "false",
-            "Require durable idempotency check on Create/Update mutations"
-      ],
-      [
-            "--lookup-provider",
-            "boolean",
-            "false",
-            "Generate a tenant-scoped IEntityLookupProvider"
-      ],
-      [
-            "--lookup-display-field <field>",
-            "string",
-            "Name",
-            "Explicit non-PII string lookup label field"
-      ],
-      [
-            "--lookup-search-fields <fields>",
-            "string (comma-separated)",
-            "Name",
-            "Comma-separated non-PII lookup search fields"
-      ],
-      [
-            "--requires-tenant-context",
-            "boolean",
-            "true",
-            "Restrict navigation and queries to tenant context"
-      ],
-      [
-            "--requires-platform-context",
-            "boolean",
-            "false",
-            "Restrict navigation and queries to platform context"
-      ],
-      [
-            "--feature-flag <flag>",
-            "string",
-            "-",
-            "Feature flag required for menu item visibility"
-      ],
-      [
-            "--paradigm <paradigm>",
-            "ddd | standard",
-            "ddd",
-            "Domain paradigm: rich DDD entity vs standard POCO"
-      ],
-      [
-            "--state-machine <spec>",
-            "string (DSL)",
-            "-",
-            "Domain state transitions: Field:Action=From~To/Action2=From1|From2~To"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview generated files without writing to filesystem"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview generated files without writing to filesystem"],
+    ],
   },
   {
     type: "heading",
@@ -410,43 +361,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["[name]", "string (optional)", "-", "Name of module to delete and unwire"],
+      ["--last", "boolean", "false", "Auto-detect and remove the last created module"],
+      ["--backend-only", "boolean", "false", "Only delete backend projects and solution links"],
+      ["--frontend-only", "boolean", "false", "Only delete frontend sub-module directory"],
       [
-            "[name]",
-            "string (optional)",
-            "-",
-            "Name of module to delete and unwire"
+        "--dry-run",
+        "boolean",
+        "false",
+        "Preview all files and registrations that would be removed",
       ],
-      [
-            "--last",
-            "boolean",
-            "false",
-            "Auto-detect and remove the last created module"
-      ],
-      [
-            "--backend-only",
-            "boolean",
-            "false",
-            "Only delete backend projects and solution links"
-      ],
-      [
-            "--frontend-only",
-            "boolean",
-            "false",
-            "Only delete frontend sub-module directory"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview all files and registrations that would be removed"
-      ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Bypass interactive confirmation prompt (for CI/CD)"
-      ]
-],
+      ["--confirm", "boolean", "false", "Bypass interactive confirmation prompt (for CI/CD)"],
+    ],
   },
   {
     type: "heading",
@@ -468,43 +394,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<Module>", "string (required)", "-", "Target module name"],
+      ["<Entity>", "string (required)", "-", "Target entity name"],
+      ["--backend-only", "boolean", "false", "Only remove backend files and EF DbSet registration"],
       [
-            "<Module>",
-            "string (required)",
-            "-",
-            "Target module name"
+        "--frontend-only",
+        "boolean",
+        "false",
+        "Only remove frontend ViewModel, View, and hook files",
       ],
-      [
-            "<Entity>",
-            "string (required)",
-            "-",
-            "Target entity name"
-      ],
-      [
-            "--backend-only",
-            "boolean",
-            "false",
-            "Only remove backend files and EF DbSet registration"
-      ],
-      [
-            "--frontend-only",
-            "boolean",
-            "false",
-            "Only remove frontend ViewModel, View, and hook files"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview file deletion list without modifying disk"
-      ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Bypass confirmation prompt"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview file deletion list without modifying disk"],
+      ["--confirm", "boolean", "false", "Bypass confirmation prompt"],
+    ],
   },
   {
     type: "heading",
@@ -526,37 +427,17 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Module name"],
+      ["<entity>", "string (required)", "-", "Entity name"],
+      ["-p, --properties <props>", "string (DSL)", "-", "Comma-separated Name:Type pairs"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Module name"
+        "--idempotent",
+        "boolean",
+        "false",
+        "Require durable idempotency check on mutation commands",
       ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Comma-separated Name:Type pairs"
-      ],
-      [
-            "--idempotent",
-            "boolean",
-            "false",
-            "Require durable idempotency check on mutation commands"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview files without writing"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview files without writing"],
+    ],
   },
   {
     type: "heading",
@@ -582,14 +463,14 @@ const sections: DocSection[] = [
         "<Module>",
         "string (required)",
         "-",
-        "Target existing module name in PascalCase (e.g. Products, Billing)"
+        "Target existing module name in PascalCase (e.g. Products, Billing)",
       ],
       [
         "--dry-run",
         "boolean",
         "false",
-        "Preview background job class and DI registration without filesystem changes"
-      ]
+        "Preview background job class and DI registration without filesystem changes",
+      ],
     ],
   },
   {
@@ -612,24 +493,14 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "<Module>",
-        "string (required)",
-        "-",
-        "Target module name in PascalCase"
-      ],
+      ["<Module>", "string (required)", "-", "Target module name in PascalCase"],
       [
         "--confirm",
         "boolean",
         "false",
-        "Bypass interactive confirmation prompt for non-interactive CI/CD runs"
+        "Bypass interactive confirmation prompt for non-interactive CI/CD runs",
       ],
-      [
-        "--dry-run",
-        "boolean",
-        "false",
-        "Preview file deletions and DI unwiring without writing"
-      ]
+      ["--dry-run", "boolean", "false", "Preview file deletions and DI unwiring without writing"],
     ],
   },
   {
@@ -647,6 +518,10 @@ registerPage({
   category: "dev-tools",
   order: 1,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain", "dev-tools/cli/codegen-application"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+    "dev-tools/cli/codegen-application",
+  ],
   lastUpdated: "2026-03-03",
 });

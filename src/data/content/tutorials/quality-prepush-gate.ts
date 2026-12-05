@@ -40,41 +40,41 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "tutorials.qualityGate.title",
-            "contentKey": "tutorials.qualityGate.description",
-            "code": "scripe lint",
-            "codeLanguage": "bash",
-            "codeFilename": "Stage 1: Linting"
+        titleKey: "tutorials.qualityGate.title",
+        contentKey: "tutorials.qualityGate.description",
+        code: "scripe lint",
+        codeLanguage: "bash",
+        codeFilename: "Stage 1: Linting",
       },
       {
-            "titleKey": "tutorials.qualityGate.title",
-            "contentKey": "tutorials.qualityGate.description",
-            "code": "scripe format --check",
-            "codeLanguage": "bash",
-            "codeFilename": "Stage 2: Formatting"
+        titleKey: "tutorials.qualityGate.title",
+        contentKey: "tutorials.qualityGate.description",
+        code: "scripe format --check",
+        codeLanguage: "bash",
+        codeFilename: "Stage 2: Formatting",
       },
       {
-            "titleKey": "tutorials.qualityGate.title",
-            "contentKey": "tutorials.qualityGate.description",
-            "code": "scripe build backend",
-            "codeLanguage": "bash",
-            "codeFilename": "Stage 3: Backend Build"
+        titleKey: "tutorials.qualityGate.title",
+        contentKey: "tutorials.qualityGate.description",
+        code: "scripe build backend",
+        codeLanguage: "bash",
+        codeFilename: "Stage 3: Backend Build",
       },
       {
-            "titleKey": "tutorials.qualityGate.title",
-            "contentKey": "tutorials.qualityGate.description",
-            "code": "scripe build frontend",
-            "codeLanguage": "bash",
-            "codeFilename": "Stage 4: Frontend Build"
+        titleKey: "tutorials.qualityGate.title",
+        contentKey: "tutorials.qualityGate.description",
+        code: "scripe build frontend",
+        codeLanguage: "bash",
+        codeFilename: "Stage 4: Frontend Build",
       },
       {
-            "titleKey": "tutorials.qualityGate.title",
-            "contentKey": "tutorials.qualityGate.description",
-            "code": "scripe check",
-            "codeLanguage": "bash",
-            "codeFilename": "Stage 5: Universal Gate"
-      }
-],
+        titleKey: "tutorials.qualityGate.title",
+        contentKey: "tutorials.qualityGate.description",
+        code: "scripe check",
+        codeLanguage: "bash",
+        codeFilename: "Stage 5: Universal Gate",
+      },
+    ],
   },
 
   // ─── Best Practice Callout Alert ────────────────────────────
@@ -93,6 +93,10 @@ registerPage({
   category: "tutorials",
   order: 5,
   sections,
-  relatedSlugs: ["tutorials/master-module-generation", "tutorials/database-crypto-migrations", "tutorials/studio-schema-canvas"],
+  relatedSlugs: [
+    "tutorials/master-module-generation",
+    "tutorials/database-crypto-migrations",
+    "tutorials/studio-schema-canvas",
+  ],
   lastUpdated: "2026-10-23",
 });

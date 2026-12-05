@@ -26,10 +26,7 @@ interface DocsHeaderProps {
   onMobileMenuOpen: () => void;
 }
 
-export function DocsHeader({
-  onSearchOpen,
-  onMobileMenuOpen,
-}: DocsHeaderProps) {
+export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) {
   const { t } = useDocsI18n();
   const pathname = usePathname();
   const isTechnical = pathname?.startsWith("/technical");
@@ -51,11 +48,7 @@ export function DocsHeader({
           </button>
 
           {/* Logo */}
-          <Link
-            href="/"
-            prefetch={false}
-            className="flex items-center gap-2.5 group shrink-0"
-          >
+          <Link href="/" prefetch={false} className="flex items-center gap-2.5 group shrink-0">
             <div className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 border border-border transition-transform group-hover:scale-105">
               <Image
                 src="/brand/app-logo-1024.png"
@@ -221,15 +214,13 @@ export function DocsHeader({
 }
 
 export function DocsLangSwitcher() {
-  const { language, setLanguage, languages, currentLanguageInfo, t } =
-    useDocsI18n();
+  const { language, setLanguage, languages, currentLanguageInfo, t } = useDocsI18n();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node))
-        setOpen(false);
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
@@ -282,9 +273,7 @@ export function DocsThemeToggle() {
   }, []);
 
   if (!mounted) {
-    return (
-      <div className="h-8 w-8 rounded-lg border border-border bg-muted/20" />
-    );
+    return <div className="h-8 w-8 rounded-lg border border-border bg-muted/20" />;
   }
 
   const isDark = resolvedTheme === "dark";

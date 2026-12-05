@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -23,37 +19,16 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
-      "@engine/*": [
-        "./src/engine/*"
-      ],
-      "@content/*": [
-        "./src/content/*",
-        "./src/data/content/*"
-      ],
-      "@locales/*": [
-        "./src/locales/*"
-      ],
-      "@core/ui/*": [
-        "./src/components/ui/*"
-      ],
-      "@/core/ui/*": [
-        "./src/components/ui/*"
-      ],
-      "@core/common/utils": [
-        "./src/lib/utils"
-      ],
-      "@core/config/branding": [
-        "./src/lib/branding"
-      ],
-      "@core/providers/theme-provider": [
-        "./src/engine/providers/ThemeProvider"
-      ],
-      "@modules/docs/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"],
+      "@engine/*": ["./src/engine/*"],
+      "@content/*": ["./src/content/*", "./src/data/content/*"],
+      "@locales/*": ["./src/locales/*"],
+      "@core/ui/*": ["./src/components/ui/*"],
+      "@/core/ui/*": ["./src/components/ui/*"],
+      "@core/common/utils": ["./src/lib/utils"],
+      "@core/config/branding": ["./src/lib/branding"],
+      "@core/providers/theme-provider": ["./src/engine/providers/ThemeProvider"],
+      "@modules/docs/*": ["./src/*"]
     }
   },
   "include": [
@@ -63,8 +38,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "public"
-  ]
+  "exclude": ["node_modules", "public"]
 }

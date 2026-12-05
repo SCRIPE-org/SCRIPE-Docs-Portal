@@ -12,30 +12,30 @@ const sections: DocSection[] = [
     titleKey: "devTools.cli.qualityCheck.termTitle",
     tabs: [
       {
-            "tabId": "check",
-            "label": "5-Stage Pre-Push Gate",
-            "command": "scripe check",
-            "outputKey": "devTools.cli.qualityCheck.termOutputCheck"
+        tabId: "check",
+        label: "5-Stage Pre-Push Gate",
+        command: "scripe check",
+        outputKey: "devTools.cli.qualityCheck.termOutputCheck",
       },
       {
-            "tabId": "lint",
-            "label": "Linting (oxlint)",
-            "command": "scripe lint --fix",
-            "outputKey": "devTools.cli.qualityCheck.termOutputLint"
+        tabId: "lint",
+        label: "Linting (oxlint)",
+        command: "scripe lint --fix",
+        outputKey: "devTools.cli.qualityCheck.termOutputLint",
       },
       {
-            "tabId": "format",
-            "label": "Formatting (CSharpier)",
-            "command": "scripe format --check",
-            "outputKey": "devTools.cli.qualityCheck.termOutputFormat"
+        tabId: "format",
+        label: "Formatting (CSharpier)",
+        command: "scripe format --check",
+        outputKey: "devTools.cli.qualityCheck.termOutputFormat",
       },
       {
-            "tabId": "analyze",
-            "label": "Bundle Analyzer",
-            "command": "scripe analyze frontend --size",
-            "outputKey": "devTools.cli.qualityCheck.termOutputAnalyze"
-      }
-],
+        tabId: "analyze",
+        label: "Bundle Analyzer",
+        command: "scripe analyze frontend --size",
+        outputKey: "devTools.cli.qualityCheck.termOutputAnalyze",
+      },
+    ],
   },
   {
     type: "heading",
@@ -64,24 +64,19 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--quick",
-            "boolean",
-            "false",
-            "Fast mode: run linting + compilation only, skipping test execution"
+        "--quick",
+        "boolean",
+        "false",
+        "Fast mode: run linting + compilation only, skipping test execution",
       ],
       [
-            "--fix",
-            "boolean",
-            "false",
-            "Automatically auto-fix lint and code formatting violations before verifying"
+        "--fix",
+        "boolean",
+        "false",
+        "Automatically auto-fix lint and code formatting violations before verifying",
       ],
-      [
-            "--json",
-            "boolean",
-            "false",
-            "Structured JSON audit output for pull request gatekeepers"
-      ]
-],
+      ["--json", "boolean", "false", "Structured JSON audit output for pull request gatekeepers"],
+    ],
   },
   {
     type: "heading",
@@ -103,25 +98,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[target]",
-            "frontend | backend | docs",
-            "all",
-            "Target codebase subsystem"
-      ],
-      [
-            "--fix",
-            "boolean",
-            "false",
-            "Auto-fix detected stylistic issues in place"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview what --fix would change without modifying files"
-      ]
-],
+      ["[target]", "frontend | backend | docs", "all", "Target codebase subsystem"],
+      ["--fix", "boolean", "false", "Auto-fix detected stylistic issues in place"],
+      ["--dry-run", "boolean", "false", "Preview what --fix would change without modifying files"],
+    ],
   },
   {
     type: "heading",
@@ -143,25 +123,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["[target]", "frontend | backend | docs", "all", "Target subsystem"],
       [
-            "[target]",
-            "frontend | backend | docs",
-            "all",
-            "Target subsystem"
+        "--check",
+        "boolean",
+        "false",
+        "Verify-only mode (fails with non-zero exit code if unformatted)",
       ],
-      [
-            "--check",
-            "boolean",
-            "false",
-            "Verify-only mode (fails with non-zero exit code if unformatted)"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Show unified diff of unformatted files"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Show unified diff of unformatted files"],
+    ],
   },
   {
     type: "heading",
@@ -183,25 +153,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[target]",
-            "frontend | backend",
-            "frontend",
-            "Target subsystem"
-      ],
-      [
-            "--size",
-            "boolean",
-            "true",
-            "Show bundle size table and Next.js route chunks"
-      ],
-      [
-            "--deps",
-            "boolean",
-            "false",
-            "Show dependency count breakdown per module"
-      ]
-],
+      ["[target]", "frontend | backend", "frontend", "Target subsystem"],
+      ["--size", "boolean", "true", "Show bundle size table and Next.js route chunks"],
+      ["--deps", "boolean", "false", "Show dependency count breakdown per module"],
+    ],
   },
   {
     type: "info",
@@ -218,6 +173,10 @@ registerPage({
   category: "dev-tools",
   order: 10,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

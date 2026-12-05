@@ -56,4 +56,3 @@ registerPage({
   relatedSlugs: ["infrastructure/outbox-pattern", "modules/hrms/staff-directory"],
   lastUpdated: "2026-10-18",
 });
-

@@ -17,10 +17,7 @@ interface CliCommandInputProps {
  * reachable and operable without a mouse (it was a plain `<li onClick>`,
  * unreachable by Tab and silent to a screen reader).
  */
-export function CliCommandInput({
-  commands,
-  onSelectCommand,
-}: CliCommandInputProps) {
+export function CliCommandInput({ commands, onSelectCommand }: CliCommandInputProps) {
   const { t } = useDocsI18n();
   const [val, setVal] = useState("");
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -32,9 +29,7 @@ export function CliCommandInput({
       setSuggestions([]);
       return;
     }
-    setSuggestions(
-      commands.filter((c) => c.toLowerCase().includes(text.toLowerCase())),
-    );
+    setSuggestions(commands.filter((c) => c.toLowerCase().includes(text.toLowerCase())));
   };
 
   const handleSelect = (cmd: string) => {

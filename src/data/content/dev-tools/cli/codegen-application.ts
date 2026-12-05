@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "ctrl",
-            "labelKey": "devTools.cli.codeApp.nodeCtrl",
-            "type": "primary"
+        id: "ctrl",
+        labelKey: "devTools.cli.codeApp.nodeCtrl",
+        type: "primary",
       },
       {
-            "id": "handler",
-            "labelKey": "devTools.cli.codeApp.nodeHandler",
-            "type": "info"
+        id: "handler",
+        labelKey: "devTools.cli.codeApp.nodeHandler",
+        type: "info",
       },
       {
-            "id": "repo",
-            "labelKey": "devTools.cli.codeApp.nodeRepo",
-            "type": "warning"
+        id: "repo",
+        labelKey: "devTools.cli.codeApp.nodeRepo",
+        type: "warning",
       },
       {
-            "id": "db",
-            "labelKey": "devTools.cli.codeApp.nodeDb",
-            "type": "success"
-      }
-],
+        id: "db",
+        labelKey: "devTools.cli.codeApp.nodeDb",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "ctrl",
-            "to": "handler",
-            "labelKey": "devTools.cli.codeApp.edgeSend"
+        from: "ctrl",
+        to: "handler",
+        labelKey: "devTools.cli.codeApp.edgeSend",
       },
       {
-            "from": "handler",
-            "to": "repo",
-            "labelKey": "devTools.cli.codeApp.edgeQuery"
+        from: "handler",
+        to: "repo",
+        labelKey: "devTools.cli.codeApp.edgeQuery",
       },
       {
-            "from": "repo",
-            "to": "db",
-            "labelKey": "devTools.cli.codeApp.edgePersist"
-      }
-],
+        from: "repo",
+        to: "db",
+        labelKey: "devTools.cli.codeApp.edgePersist",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.codeApp.termTitle",
     tabs: [
       {
-            "tabId": "dto",
-            "label": "Request/Response DTO",
-            "command": "scripe new-dto Billing Invoice -p \"Title:string,Total:decimal,Status:string\"",
-            "outputKey": "devTools.cli.codeApp.termOutputDto"
+        tabId: "dto",
+        label: "Request/Response DTO",
+        command: 'scripe new-dto Billing Invoice -p "Title:string,Total:decimal,Status:string"',
+        outputKey: "devTools.cli.codeApp.termOutputDto",
       },
       {
-            "tabId": "repo",
-            "label": "Repository Slice",
-            "command": "scripe new-repository Billing Invoice",
-            "outputKey": "devTools.cli.codeApp.termOutputRepo"
+        tabId: "repo",
+        label: "Repository Slice",
+        command: "scripe new-repository Billing Invoice",
+        outputKey: "devTools.cli.codeApp.termOutputRepo",
       },
       {
-            "tabId": "ctrl",
-            "label": "API Controller",
-            "command": "scripe new-controller Billing Invoice",
-            "outputKey": "devTools.cli.codeApp.termOutputCtrl"
+        tabId: "ctrl",
+        label: "API Controller",
+        command: "scripe new-controller Billing Invoice",
+        outputKey: "devTools.cli.codeApp.termOutputCtrl",
       },
       {
-            "tabId": "job",
-            "label": "Background Worker",
-            "command": "scripe new-job Billing InvoiceCleanup -s \"0 2 * * *\"",
-            "outputKey": "devTools.cli.codeApp.termOutputJob"
-      }
-],
+        tabId: "job",
+        label: "Background Worker",
+        command: 'scripe new-job Billing InvoiceCleanup -s "0 2 * * *"',
+        outputKey: "devTools.cli.codeApp.termOutputJob",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,31 +105,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Comma-separated Name:Type pairs"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview DTO files"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity name"],
+      ["-p, --properties <props>", "string (DSL)", "-", "Comma-separated Name:Type pairs"],
+      ["--dry-run", "boolean", "false", "Preview DTO files"],
+    ],
   },
   {
     type: "heading",
@@ -151,25 +131,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity to map between DTO and Domain Entity"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview mapping rules"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity to map between DTO and Domain Entity"],
+      ["--dry-run", "boolean", "false", "Preview mapping rules"],
+    ],
   },
   {
     type: "heading",
@@ -191,25 +156,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "<entity>",
+        "string (required)",
+        "-",
+        "Entity name for repository interface and EF implementation",
       ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name for repository interface and EF implementation"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview repository files"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview repository files"],
+    ],
   },
   {
     type: "heading",
@@ -231,25 +186,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Application service class name"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview service implementation"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "Application service class name"],
+      ["--dry-run", "boolean", "false", "Preview service implementation"],
+    ],
   },
   {
     type: "heading",
@@ -271,25 +211,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name for RESTful CRUD controller"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview controller code"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity name for RESTful CRUD controller"],
+      ["--dry-run", "boolean", "false", "Preview controller code"],
+    ],
   },
   {
     type: "heading",
@@ -311,31 +236,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "Job name implementing IAutoRegisteredJob"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "-s, --schedule <cron>",
+        "string (cron)",
+        "0 3 * * *",
+        "Standard 5-part cron expression for execution timing",
       ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Job name implementing IAutoRegisteredJob"
-      ],
-      [
-            "-s, --schedule <cron>",
-            "string (cron)",
-            "0 3 * * *",
-            "Standard 5-part cron expression for execution timing"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview job class and DI registration"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview job class and DI registration"],
+    ],
   },
   {
     type: "heading",
@@ -357,25 +267,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Database seeder class name implementing ICustomSeeder"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview seeder class"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "Database seeder class name implementing ICustomSeeder"],
+      ["--dry-run", "boolean", "false", "Preview seeder class"],
+    ],
   },
   {
     type: "heading",
@@ -397,31 +292,21 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<name>", "string (required)", "-", "Middleware class name (e.g., RateLimitEnforcer)"],
       [
-            "<name>",
-            "string (required)",
-            "-",
-            "Middleware class name (e.g., RateLimitEnforcer)"
+        "--wire",
+        "boolean",
+        "false",
+        "Automatically inject middleware into ASP.NET Core MiddlewarePipeline.cs",
       ],
       [
-            "--wire",
-            "boolean",
-            "false",
-            "Automatically inject middleware into ASP.NET Core MiddlewarePipeline.cs"
+        "--stage <stage>",
+        "early | security | tenant | ratelimiting | routing",
+        "routing",
+        "Pipeline execution order stage",
       ],
-      [
-            "--stage <stage>",
-            "early | security | tenant | ratelimiting | routing",
-            "routing",
-            "Pipeline execution order stage"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview middleware and pipeline modifications"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview middleware and pipeline modifications"],
+    ],
   },
   {
     type: "info",
@@ -438,6 +323,10 @@ registerPage({
   category: "dev-tools",
   order: 4,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

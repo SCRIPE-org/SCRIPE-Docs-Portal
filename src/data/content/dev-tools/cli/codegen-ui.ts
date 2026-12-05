@@ -11,73 +11,74 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "swagger",
-            "labelKey": "devTools.cli.codeUi.nodeSwagger",
-            "type": "primary"
+        id: "swagger",
+        labelKey: "devTools.cli.codeUi.nodeSwagger",
+        type: "primary",
       },
       {
-            "id": "zod",
-            "labelKey": "devTools.cli.codeUi.nodeZod",
-            "type": "warning"
+        id: "zod",
+        labelKey: "devTools.cli.codeUi.nodeZod",
+        type: "warning",
       },
       {
-            "id": "hook",
-            "labelKey": "devTools.cli.codeUi.nodeHook",
-            "type": "info"
+        id: "hook",
+        labelKey: "devTools.cli.codeUi.nodeHook",
+        type: "info",
       },
       {
-            "id": "view",
-            "labelKey": "devTools.cli.codeUi.nodeView",
-            "type": "success"
-      }
-],
+        id: "view",
+        labelKey: "devTools.cli.codeUi.nodeView",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "swagger",
-            "to": "zod",
-            "labelKey": "devTools.cli.codeUi.edgeGenerate"
+        from: "swagger",
+        to: "zod",
+        labelKey: "devTools.cli.codeUi.edgeGenerate",
       },
       {
-            "from": "zod",
-            "to": "hook",
-            "labelKey": "devTools.cli.codeUi.edgeValidate"
+        from: "zod",
+        to: "hook",
+        labelKey: "devTools.cli.codeUi.edgeValidate",
       },
       {
-            "from": "hook",
-            "to": "view",
-            "labelKey": "devTools.cli.codeUi.edgeRender"
-      }
-],
+        from: "hook",
+        to: "view",
+        labelKey: "devTools.cli.codeUi.edgeRender",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.codeUi.termTitle",
     tabs: [
       {
-            "tabId": "hook",
-            "label": "TanStack Query Hook",
-            "command": "scripe new-hook Billing useInvoiceStats",
-            "outputKey": "devTools.cli.codeUi.termOutputHook"
+        tabId: "hook",
+        label: "TanStack Query Hook",
+        command: "scripe new-hook Billing useInvoiceStats",
+        outputKey: "devTools.cli.codeUi.termOutputHook",
       },
       {
-            "tabId": "comp",
-            "label": "shadcn/ui Component",
-            "command": "scripe new-component Billing InvoiceStatusBadge --type view",
-            "outputKey": "devTools.cli.codeUi.termOutputComp"
+        tabId: "comp",
+        label: "shadcn/ui Component",
+        command: "scripe new-component Billing InvoiceStatusBadge --type view",
+        outputKey: "devTools.cli.codeUi.termOutputComp",
       },
       {
-            "tabId": "page",
-            "label": "Next.js Route Page",
-            "command": "scripe new-page invoices/manage --permission \"Billing.Invoices.Manage\"",
-            "outputKey": "devTools.cli.codeUi.termOutputPage"
+        tabId: "page",
+        label: "Next.js Route Page",
+        command: 'scripe new-page invoices/manage --permission "Billing.Invoices.Manage"',
+        outputKey: "devTools.cli.codeUi.termOutputPage",
       },
       {
-            "tabId": "sync",
-            "label": "Swagger API Sync",
-            "command": "scripe sync-api https://localhost:5035/swagger/v1/swagger.json -m Billing --check",
-            "outputKey": "devTools.cli.codeUi.termOutputSync"
-      }
-],
+        tabId: "sync",
+        label: "Swagger API Sync",
+        command:
+          "scripe sync-api https://localhost:5035/swagger/v1/swagger.json -m Billing --check",
+        outputKey: "devTools.cli.codeUi.termOutputSync",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,25 +106,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target sub-module directory"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Hook function name (e.g., useInvoices)"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview hook file"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target sub-module directory"],
+      ["<name>", "string (required)", "-", "Hook function name (e.g., useInvoices)"],
+      ["--dry-run", "boolean", "false", "Preview hook file"],
+    ],
   },
   {
     type: "heading",
@@ -145,31 +131,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "React component name"],
       [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
+        "-t, --type <type>",
+        "ui | view | form | card | list | dialog",
+        "ui",
+        "Component archetype and style preset",
       ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "React component name"
-      ],
-      [
-            "-t, --type <type>",
-            "ui | view | form | card | list | dialog",
-            "ui",
-            "Component archetype and style preset"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview component file"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview component file"],
+    ],
   },
   {
     type: "heading",
@@ -191,25 +162,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<route>", "string (required)", "-", "Next.js App Router path (e.g. billing/invoices/[id])"],
       [
-            "<route>",
-            "string (required)",
-            "-",
-            "Next.js App Router path (e.g. billing/invoices/[id])"
+        "--permission <perm>",
+        "string",
+        "-",
+        "PBAC permission constant to bind in PAGE_PERMISSIONS",
       ],
-      [
-            "--permission <perm>",
-            "string",
-            "-",
-            "PBAC permission constant to bind in PAGE_PERMISSIONS"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview page.tsx file"
-      ]
-],
+      ["--dry-run", "boolean", "false", "Preview page.tsx file"],
+    ],
   },
   {
     type: "heading",
@@ -231,31 +192,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name for Zod schema"
-      ],
-      [
-            "-p, --properties <props>",
-            "string (DSL)",
-            "-",
-            "Property definitions DSL"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview Zod schema"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity name for Zod schema"],
+      ["-p, --properties <props>", "string (DSL)", "-", "Property definitions DSL"],
+      ["--dry-run", "boolean", "false", "Preview Zod schema"],
+    ],
   },
   {
     type: "heading",
@@ -277,25 +218,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<name>",
-            "string (required)",
-            "-",
-            "Store name (e.g., InvoiceSelection)"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview store file"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<name>", "string (required)", "-", "Store name (e.g., InvoiceSelection)"],
+      ["--dry-run", "boolean", "false", "Preview store file"],
+    ],
   },
   {
     type: "heading",
@@ -317,25 +243,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<component>",
-            "string (required)",
-            "-",
-            "Target component name"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview CSF3 story file"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<component>", "string (required)", "-", "Target component name"],
+      ["--dry-run", "boolean", "false", "Preview CSF3 story file"],
+    ],
   },
   {
     type: "heading",
@@ -357,31 +268,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<module>",
-            "string (required)",
-            "-",
-            "Target module"
-      ],
-      [
-            "<entity>",
-            "string (required)",
-            "-",
-            "Entity name"
-      ],
-      [
-            "--route <route>",
-            "string",
-            "{module}/{entity-kebab}",
-            "Frontend page route to target"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview Playwright test spec"
-      ]
-],
+      ["<module>", "string (required)", "-", "Target module"],
+      ["<entity>", "string (required)", "-", "Entity name"],
+      ["--route <route>", "string", "{module}/{entity-kebab}", "Frontend page route to target"],
+      ["--dry-run", "boolean", "false", "Preview Playwright test spec"],
+    ],
   },
   {
     type: "heading",
@@ -403,49 +294,29 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<url>", "string (URL, required)", "-", "Swagger/OpenAPI JSON endpoint URL"],
+      ["-m, --module <module>", "string (required)", "-", "Target frontend module name"],
       [
-            "<url>",
-            "string (URL, required)",
-            "-",
-            "Swagger/OpenAPI JSON endpoint URL"
+        "--check",
+        "boolean",
+        "false",
+        "Drift gate: exit 1 if generated files differ from spec (CI)",
       ],
       [
-            "-m, --module <module>",
-            "string (required)",
-            "-",
-            "Target frontend module name"
+        "--tag <tags>",
+        "string (comma-separated)",
+        "-",
+        "Only generate clients for specified OpenAPI tags",
       ],
       [
-            "--check",
-            "boolean",
-            "false",
-            "Drift gate: exit 1 if generated files differ from spec (CI)"
+        "--prune",
+        "boolean",
+        "false",
+        "Delete generated clients whose tag no longer exists in spec",
       ],
-      [
-            "--tag <tags>",
-            "string (comma-separated)",
-            "-",
-            "Only generate clients for specified OpenAPI tags"
-      ],
-      [
-            "--prune",
-            "boolean",
-            "false",
-            "Delete generated clients whose tag no longer exists in spec"
-      ],
-      [
-            "--json",
-            "boolean",
-            "false",
-            "Machine-readable change report"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview generated clients without disk mutation"
-      ]
-],
+      ["--json", "boolean", "false", "Machine-readable change report"],
+      ["--dry-run", "boolean", "false", "Preview generated clients without disk mutation"],
+    ],
   },
   {
     type: "info",
@@ -462,6 +333,10 @@ registerPage({
   category: "dev-tools",
   order: 5,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

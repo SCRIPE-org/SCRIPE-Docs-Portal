@@ -5,7 +5,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16.2.5-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.0-blue?logo=react)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4.17-38bdf8?logo=tailwind-css)](https://tailwindcss.com/)
-[![7 Languages](https://img.shields.io/badge/i18n-7%20Languages%20(RTL)-c6ff00)](#4-internationalization--7-language-parity)
+[![7 Languages](<https://img.shields.io/badge/i18n-7%20Languages%20(RTL)-c6ff00>)](#4-internationalization--7-language-parity)
 
 > High-fidelity, dedicated documentation portal for the **SCRIPE Sports Operations OS** (Venue, Academy, Football Intelligence). Hosted standalone at [`docs.scripe.org`](https://docs.scripe.org) (Local development default port: `3002`).
 
@@ -22,17 +22,18 @@ graph TD
     C --> D[Technical Docs /technical]
     C --> E[Commercial Ops /commercial]
     C --> F[Landing Hub /]
-    
+
     B --> G[Clean Architecture Engine /engine]
     G --> H[DocsRepository]
     H --> I[InMemory DocsService]
     I --> J[260+ Modular TS Content Specs]
-    
+
     B --> K[Localization Engine /locales]
     K --> L[7 Language Trees: EN / AR / FR / RU / ZH / ES / DE]
 ```
 
 ### Architectural Highlights
+
 - **Framework:** Next.js 16 (App Router) with Turbopack compilation.
 - **Port:** Port `3002` (configurable via `PORT` environment variable).
 - **Internationalization:** 7 languages (`en`, `ar` with native RTL layout switching, `fr`, `ru`, `zh`, `es`, `de`).
@@ -80,6 +81,7 @@ SCRIPE-Docs-Portal/
 ## 3. Quickstart & Development Commands
 
 ### Running Locally with pnpm
+
 ```powershell
 # 1. Install dependencies
 pnpm install --frozen-lockfile
@@ -99,7 +101,9 @@ pnpm run build
 ```
 
 ### Running via SCRIPE Monorepo CLI
+
 From the root of the SCRIPE repository:
+
 ```powershell
 # Start Docs Portal dev server
 node SCRIPE-Dev-Tools/scripe.js dev docs
@@ -121,6 +125,7 @@ node SCRIPE-Dev-Tools/scripe.js check
 `SCRIPE-Docs-Portal` is completely decoupled and can be deployed to any modern cloud infrastructure.
 
 ### A. Vercel (Recommended)
+
 1. Import repository `SCRIPE-Docs-Portal` in the Vercel dashboard.
 2. Framework Preset: **Next.js**.
 3. Build Command: `pnpm run build`.
@@ -130,13 +135,16 @@ node SCRIPE-Dev-Tools/scripe.js check
    - `NEXT_PUBLIC_APP_URL=https://docs.scripe.org`
 
 ### B. Cloudflare Pages
+
 Deploy using the `@cloudflare/next-on-pages` adapter or OpenNext:
+
 ```bash
 # Build with static export or Cloudflare worker runtime
 pnpm exec @cloudflare/next-on-pages
 ```
 
 ### C. Docker Deployment
+
 Create a production container image using the multi-stage Dockerfile pattern:
 
 ```dockerfile
@@ -173,12 +181,12 @@ CMD ["node", "server.js"]
 
 ## 5. Environment Variables
 
-| Variable | Default | Purpose |
-|:---|:---:|:---|
-| `PORT` | `3002` | Local dev and production server HTTP listener port |
-| `NODE_ENV` | `development` | Target runtime environment (`development` \| `production`) |
-| `NEXT_PUBLIC_APP_URL` | `http://localhost:3002` | Public canonical base URL for metadata and OpenGraph |
-| `NEXT_TELEMETRY_DISABLED` | `1` | Suppresses Next.js anonymous build telemetry |
+| Variable                  |         Default         | Purpose                                                    |
+| :------------------------ | :---------------------: | :--------------------------------------------------------- |
+| `PORT`                    |         `3002`          | Local dev and production server HTTP listener port         |
+| `NODE_ENV`                |      `development`      | Target runtime environment (`development` \| `production`) |
+| `NEXT_PUBLIC_APP_URL`     | `http://localhost:3002` | Public canonical base URL for metadata and OpenGraph       |
+| `NEXT_TELEMETRY_DISABLED` |           `1`           | Suppresses Next.js anonymous build telemetry               |
 
 ---
 

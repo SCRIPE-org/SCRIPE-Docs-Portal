@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Health Probe Status",
-            "Live Indicator",
-            "/health (200 OK)",
-            "Displays liveness and readiness probe status for API, DB, and cache"
+        "Health Probe Status",
+        "Live Indicator",
+        "/health (200 OK)",
+        "Displays liveness and readiness probe status for API, DB, and cache",
       ],
       [
-            "OpenTelemetry Waterfall Viewer",
-            "Click Trace",
-            "Distributed Trace",
-            "Visualizes request spans across API gateway, AstraFlow handlers, and SQL queries"
+        "OpenTelemetry Waterfall Viewer",
+        "Click Trace",
+        "Distributed Trace",
+        "Visualizes request spans across API gateway, AstraFlow handlers, and SQL queries",
       ],
       [
-            "Response Latency Histograms",
-            "Hover Graph",
-            "p95: 22ms",
-            "Plots p50, p95, and p99 response time percentiles over 1-minute windows"
+        "Response Latency Histograms",
+        "Hover Graph",
+        "p95: 22ms",
+        "Plots p50, p95, and p99 response time percentiles over 1-minute windows",
       ],
       [
-            "Transactional Outbox Queue",
-            "Inspect Table",
-            "0 Pending",
-            "Monitors AstraFlow domain events queued in outbox for asynchronous dispatch"
-      ]
-],
+        "Transactional Outbox Queue",
+        "Inspect Table",
+        "0 Pending",
+        "Monitors AstraFlow domain events queued in outbox for asynchronous dispatch",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.monitoring.title",
-            "contentKey": "devTools.studio.monitoring.description",
-            "code": "scripe health --ready",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Probe Readiness Status"
+        titleKey: "devTools.studio.monitoring.title",
+        contentKey: "devTools.studio.monitoring.description",
+        code: "scripe health --ready",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Probe Readiness Status",
       },
       {
-            "titleKey": "devTools.studio.monitoring.title",
-            "contentKey": "devTools.studio.monitoring.description",
-            "code": "scripe logs backend --follow",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Stream Structured Logs"
+        titleKey: "devTools.studio.monitoring.title",
+        contentKey: "devTools.studio.monitoring.description",
+        code: "scripe logs backend --follow",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Stream Structured Logs",
       },
       {
-            "titleKey": "devTools.studio.monitoring.title",
-            "contentKey": "devTools.studio.monitoring.description",
-            "code": "scripe outbox status",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Inspect Outbox Queue"
-      }
-],
+        titleKey: "devTools.studio.monitoring.title",
+        contentKey: "devTools.studio.monitoring.description",
+        code: "scripe outbox status",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Inspect Outbox Queue",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 19,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

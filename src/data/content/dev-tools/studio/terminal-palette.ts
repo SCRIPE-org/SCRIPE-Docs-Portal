@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Command Palette Input",
-            "Ctrl + K / Cmd + K",
-            "Fuzzy Search",
-            "Instant fuzzy search across all studio views, generators, and CLI tools"
+        "Command Palette Input",
+        "Ctrl + K / Cmd + K",
+        "Fuzzy Search",
+        "Instant fuzzy search across all studio views, generators, and CLI tools",
       ],
       [
-            "Terminal Session Tabs",
-            "Click Tab (+ / -)",
-            "Shell 1",
-            "Multiple concurrent shell sessions running directly within the studio interface"
+        "Terminal Session Tabs",
+        "Click Tab (+ / -)",
+        "Shell 1",
+        "Multiple concurrent shell sessions running directly within the studio interface",
       ],
       [
-            "Command History Buffer",
-            "Up / Down Arrow",
-            "History Stack",
-            "Quickly recalls previously executed commands with parameter arguments"
+        "Command History Buffer",
+        "Up / Down Arrow",
+        "History Stack",
+        "Quickly recalls previously executed commands with parameter arguments",
       ],
       [
-            "Quick Action Macros",
-            "Click Button",
-            "Pre-Configured",
-            "One-click macros for 'Rebuild Monorepo', 'Sync Locales', or 'Clear Cache'"
-      ]
-],
+        "Quick Action Macros",
+        "Click Button",
+        "Pre-Configured",
+        "One-click macros for 'Rebuild Monorepo', 'Sync Locales', or 'Clear Cache'",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.termPalette.title",
-            "contentKey": "devTools.studio.termPalette.description",
-            "code": "Press Ctrl+K",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Open Command Palette"
+        titleKey: "devTools.studio.termPalette.title",
+        contentKey: "devTools.studio.termPalette.description",
+        code: "Press Ctrl+K",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Open Command Palette",
       },
       {
-            "titleKey": "devTools.studio.termPalette.title",
-            "contentKey": "devTools.studio.termPalette.description",
-            "code": "Type 'Generate Feature'",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Filter Actions"
+        titleKey: "devTools.studio.termPalette.title",
+        contentKey: "devTools.studio.termPalette.description",
+        code: "Type 'Generate Feature'",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Filter Actions",
       },
       {
-            "titleKey": "devTools.studio.termPalette.title",
-            "contentKey": "devTools.studio.termPalette.description",
-            "code": "Press Enter",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Execute Selected Command"
-      }
-],
+        titleKey: "devTools.studio.termPalette.title",
+        contentKey: "devTools.studio.termPalette.description",
+        code: "Press Enter",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Execute Selected Command",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 18,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

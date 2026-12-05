@@ -40,27 +40,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "tutorials.dbCryptoMig.title",
-            "contentKey": "tutorials.dbCryptoMig.description",
-            "code": "public class PaymentCard : AuditableEntity\n{\n    [EncryptedField]\n    public string CardNumber { get; set; } = string.Empty;\n    [EncryptedField]\n    public string CVV { get; set; } = string.Empty;\n}",
-            "codeLanguage": "csharp",
-            "codeFilename": "Step 1: Domain Entity Encryption"
+        titleKey: "tutorials.dbCryptoMig.title",
+        contentKey: "tutorials.dbCryptoMig.description",
+        code: "public class PaymentCard : AuditableEntity\n{\n    [EncryptedField]\n    public string CardNumber { get; set; } = string.Empty;\n    [EncryptedField]\n    public string CVV { get; set; } = string.Empty;\n}",
+        codeLanguage: "csharp",
+        codeFilename: "Step 1: Domain Entity Encryption",
       },
       {
-            "titleKey": "tutorials.dbCryptoMig.title",
-            "contentKey": "tutorials.dbCryptoMig.description",
-            "code": "scripe db add-migration AddEncryptedPaymentCard -m Billing -p PostgreSql\nscripe db add-migration AddEncryptedPaymentCard -m Billing -p SqlServer",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Provider Migrations"
+        titleKey: "tutorials.dbCryptoMig.title",
+        contentKey: "tutorials.dbCryptoMig.description",
+        code: "scripe db add-migration AddEncryptedPaymentCard -m Billing -p PostgreSql\nscripe db add-migration AddEncryptedPaymentCard -m Billing -p SqlServer",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Provider Migrations",
       },
       {
-            "titleKey": "tutorials.dbCryptoMig.title",
-            "contentKey": "tutorials.dbCryptoMig.description",
-            "code": "scripe crypto rotate-key\nscripe crypto re-encrypt --all",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Keyring Rotation"
-      }
-],
+        titleKey: "tutorials.dbCryptoMig.title",
+        contentKey: "tutorials.dbCryptoMig.description",
+        code: "scripe crypto rotate-key\nscripe crypto re-encrypt --all",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Keyring Rotation",
+      },
+    ],
   },
 
   // ─── Best Practice Callout Alert ────────────────────────────
@@ -79,6 +79,10 @@ registerPage({
   category: "tutorials",
   order: 2,
   sections,
-  relatedSlugs: ["tutorials/master-module-generation", "tutorials/database-crypto-migrations", "tutorials/studio-schema-canvas"],
+  relatedSlugs: [
+    "tutorials/master-module-generation",
+    "tutorials/database-crypto-migrations",
+    "tutorials/studio-schema-canvas",
+  ],
   lastUpdated: "2026-10-23",
 });

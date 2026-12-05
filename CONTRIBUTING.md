@@ -9,11 +9,14 @@ Please review this guide before submitting issues or pull requests.
 ## 1. Repository Architecture & Submodule Workflow
 
 `SCRIPE-Docs-Portal` operates as both:
+
 1. **A Standalone Repository:** Self-contained Next.js application deployable anywhere (Vercel, Cloudflare, Docker).
 2. **A Monorepo Submodule:** Tracked at `SCRIPE-Docs-Portal/` inside the primary `SCRIPE` monorepo.
 
 ### Submodule Commit Workflow
+
 When modifying the documentation portal from within the parent monorepo:
+
 1. Always commit and push your changes inside the `SCRIPE-Docs-Portal/` directory first:
    ```bash
    cd SCRIPE-Docs-Portal
@@ -33,11 +36,13 @@ When modifying the documentation portal from within the parent monorepo:
 ## 2. Local Development Setup
 
 ### Prerequisites
+
 - **Node.js:** `v20.x` or `v22.x` (LTS recommended)
 - **pnpm:** `9.15.4` or higher (`corepack enable && corepack prepare pnpm@9.15.4 --activate`)
 - **Git:** 2.40+
 
 ### Setup Steps
+
 ```bash
 # Clone the repository (if standalone)
 git clone https://github.com/SCRIPE-org/SCRIPE-Docs-Portal.git
@@ -51,6 +56,7 @@ pnpm run dev
 ```
 
 Alternatively, from the parent monorepo root, run:
+
 ```bash
 node SCRIPE-Dev-Tools/scripe.js dev docs
 ```
@@ -62,6 +68,7 @@ node SCRIPE-Dev-Tools/scripe.js dev docs
 We follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 ### Commit Types
+
 - `feat(docs):` A new documentation page, interactive section, or major visual enhancement.
 - `fix(docs):` Correction of architectural information, broken link, typos, or rendering bugs.
 - `style(docs):` CSS/Tailwind formatting, spacing adjustments, or theme token alignment.
@@ -70,6 +77,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 - `chore(docs):` Tooling updates, dependency bumps, or CI workflow changes.
 
 ### Branch Naming
+
 - `feature/docs-<topic>`
 - `fix/docs-<issue>`
 - `docs/locale-<language>`
@@ -79,6 +87,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/):
 ## 4. Internationalization & 7-Language Parity
 
 All technical and commercial pages support 7 languages:
+
 - `en` — English (Source of Truth)
 - `ar` — Arabic (Native RTL support)
 - `fr` — French
@@ -88,7 +97,9 @@ All technical and commercial pages support 7 languages:
 - `de` — German
 
 ### Locale Parity Rules
+
 When adding or updating page content in `src/data/content/`:
+
 1. Every new key introduced in `src/locales/pages/<section>/en.ts` MUST be mirrored across all 6 target locales.
 2. Verify parity before opening a PR:
    ```bash

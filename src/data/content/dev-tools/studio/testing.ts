@@ -54,39 +54,44 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Test Suite Tabs",
-            "Click Suite Tab",
-            "All Tests (14)",
-            "Filters test runner by Unit Tests, Integration Tests, Vitest, or Playwright E2E"
+        "Test Suite Tabs",
+        "Click Suite Tab",
+        "All Tests (14)",
+        "Filters test runner by Unit Tests, Integration Tests, Vitest, or Playwright E2E",
       ],
       [
-            "Run All Tests CTA",
-            "Click Button / Hotkey",
-            "Armed",
-            "Executes entire monorepo test suite with live terminal progress stream"
+        "Run All Tests CTA",
+        "Click Button / Hotkey",
+        "Armed",
+        "Executes entire monorepo test suite with live terminal progress stream",
       ],
       [
-            "Watch Mode Toggle",
-            "Click Switch",
-            "Disabled",
-            "Re-runs relevant test files automatically when saving code changes"
+        "Watch Mode Toggle",
+        "Click Switch",
+        "Disabled",
+        "Re-runs relevant test files automatically when saving code changes",
       ],
       [
-            "Coverage Percentage Bars",
-            "Inspect Bar",
-            "88.4% Line",
-            "Displays Line, Branch, and Method code coverage metrics per module"
+        "Coverage Percentage Bars",
+        "Inspect Bar",
+        "88.4% Line",
+        "Displays Line, Branch, and Method code coverage metrics per module",
       ],
       [
-            "Failed Test Diagnostics Drawer",
-            "Click Error",
-            "Stack Trace",
-            "Opens detailed failure assertion with clickable file links directly to source"
-      ]
-],
+        "Failed Test Diagnostics Drawer",
+        "Click Error",
+        "Stack Trace",
+        "Opens detailed failure assertion with clickable file links directly to source",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -100,27 +105,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.testing.title",
-            "contentKey": "devTools.studio.testing.description",
-            "code": "scripe test backend",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Run xUnit Backend Tests"
+        titleKey: "devTools.studio.testing.title",
+        contentKey: "devTools.studio.testing.description",
+        code: "scripe test backend",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Run xUnit Backend Tests",
       },
       {
-            "titleKey": "devTools.studio.testing.title",
-            "contentKey": "devTools.studio.testing.description",
-            "code": "scripe test frontend",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Run Vitest Frontend Tests"
+        titleKey: "devTools.studio.testing.title",
+        contentKey: "devTools.studio.testing.description",
+        code: "scripe test frontend",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Run Vitest Frontend Tests",
       },
       {
-            "titleKey": "devTools.studio.testing.title",
-            "contentKey": "devTools.studio.testing.description",
-            "code": "scripe e2e --headed",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Run Playwright Browser E2E"
-      }
-],
+        titleKey: "devTools.studio.testing.title",
+        contentKey: "devTools.studio.testing.description",
+        code: "scripe e2e --headed",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Run Playwright Browser E2E",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -158,6 +163,10 @@ registerPage({
   category: "dev-tools",
   order: 14,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

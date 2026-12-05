@@ -2650,7 +2650,8 @@ export const ru = {
         "OtpCode stores time-limited one-time challenges using a keyed HMAC-SHA256 verifier derived from Verification:VerifierKey (never plaintext OTPs). Failed attempts increment up to MaxAttempts (default 5).",
       otpCodeNote:
         "During password recovery, step 2 validates the OTP without burning it (`AdminVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
-      passwordResetTokenTitle: "Сессии Аутентификации и Управление Токенами — PasswordResetToken Entity",
+      passwordResetTokenTitle:
+        "Сессии Аутентификации и Управление Токенами — PasswordResetToken Entity",
       passwordResetTokenIntro:
         "PasswordResetToken persists pre-auth magic-link hashes, single-use step-3 reset grants (`AllowedTenantIdsJson`, `SourceCredentialId`), and OTP tenant scope bindings without global tenant filters (`MaxVerificationAttempts = 5`).",
       passwordHistoryTitle: "Сессии Аутентификации и Управление Токенами — PasswordHistory Entity",

@@ -127,9 +127,7 @@ export function CommercialContent({
                 {categoryInfo ? t(categoryInfo.titleKey) : "Commercial"}
               </span>
               <span className="com-page-hero-tag">Decision memo</span>
-              {lastUpdated && (
-                <span className="com-page-hero-tag">Updated {lastUpdated}</span>
-              )}
+              {lastUpdated && <span className="com-page-hero-tag">Updated {lastUpdated}</span>}
             </motion.div>
 
             {/* Title */}
@@ -196,23 +194,14 @@ export function CommercialContent({
       </header>
 
       {/* ── Content Area ───────────────────────────────────────────── */}
-      <div
-        className={`com-content-area ${headings.length === 0 ? "com-content-area--full" : ""}`}
-      >
+      <div className={`com-content-area ${headings.length === 0 ? "com-content-area--full" : ""}`}>
         {/* TOC Rail */}
         {headings.length > 0 && (
-          <aside
-            className="com-content-rail"
-            aria-label="On this page"
-            style={{ order: 2 }}
-          >
+          <aside className="com-content-rail" aria-label="On this page" style={{ order: 2 }}>
             <span>On this page</span>
             <nav aria-label="Table of contents">
               {headings.slice(0, 10).map((heading) => {
-                const id =
-                  heading.id ||
-                  heading.titleKey.split(".").pop() ||
-                  heading.titleKey;
+                const id = heading.id || heading.titleKey.split(".").pop() || heading.titleKey;
                 return (
                   <a key={id} href={`#${id}`}>
                     {t(heading.titleKey)}

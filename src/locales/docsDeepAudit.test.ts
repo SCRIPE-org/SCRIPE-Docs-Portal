@@ -58,7 +58,7 @@ describe("Deep Audit of All Page Content Keys Across All 7 Languages", () => {
           const val = resolveKey(reg, page.descriptionKey);
           if (!val || val.trim() === "" || val === page.descriptionKey) {
             missing.push(
-              `Page [${page.slug}] [${lang}] descriptionKey missing: ${page.descriptionKey}`
+              `Page [${page.slug}] [${lang}] descriptionKey missing: ${page.descriptionKey}`,
             );
           }
         }

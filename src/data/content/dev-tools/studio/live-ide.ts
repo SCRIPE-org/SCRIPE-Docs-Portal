@@ -54,57 +54,62 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Target Stack Filter Tabs",
-            "Click Full / BE / FE",
-            "Full Stack",
-            "Filters file tree to show all files, backend C# only, or frontend TypeScript only"
+        "Target Stack Filter Tabs",
+        "Click Full / BE / FE",
+        "Full Stack",
+        "Filters file tree to show all files, backend C# only, or frontend TypeScript only",
       ],
       [
-            "Diff Mode Toggle",
-            "Click 'AST Diff'",
-            "Live Preview",
-            "Switches from full file rendering to side-by-side on-disk diff inspection"
+        "Diff Mode Toggle",
+        "Click 'AST Diff'",
+        "Live Preview",
+        "Switches from full file rendering to side-by-side on-disk diff inspection",
       ],
       [
-            "Fuzzy File Search Input",
-            "Ctrl + P / Focus Input",
-            "All Files",
-            "Filters file tree dynamically by typing file path substrings"
+        "Fuzzy File Search Input",
+        "Ctrl + P / Focus Input",
+        "All Files",
+        "Filters file tree dynamically by typing file path substrings",
       ],
       [
-            "Status Badge: + NEW",
-            "Visual Tag",
-            "Green",
-            "Indicates file does not exist on disk and will be newly scaffolded"
+        "Status Badge: + NEW",
+        "Visual Tag",
+        "Green",
+        "Indicates file does not exist on disk and will be newly scaffolded",
       ],
       [
-            "Status Badge: MOD",
-            "Visual Tag",
-            "Yellow",
-            "Indicates existing file will be modified with new registrations or methods"
+        "Status Badge: MOD",
+        "Visual Tag",
+        "Yellow",
+        "Indicates existing file will be modified with new registrations or methods",
       ],
       [
-            "Status Badge: ON DISK",
-            "Visual Tag",
-            "Neutral",
-            "Indicates file already exists on physical disk and is unmodified in this session"
+        "Status Badge: ON DISK",
+        "Visual Tag",
+        "Neutral",
+        "Indicates file already exists on physical disk and is unmodified in this session",
       ],
       [
-            "Mermaid ERD Toolbar (+, -, 100%, Reset)",
-            "Toolbar Buttons",
-            "Interactive",
-            "Allows zooming and panning across the visual entity-relationship diagram"
+        "Mermaid ERD Toolbar (+, -, 100%, Reset)",
+        "Toolbar Buttons",
+        "Interactive",
+        "Allows zooming and panning across the visual entity-relationship diagram",
       ],
       [
-            "Copy Mermaid Markdown",
-            "Click Copy Button",
-            "Copies to Clipboard",
-            "Copies raw Mermaid markdown block for immediate pasting into PRs or docs"
-      ]
-],
+        "Copy Mermaid Markdown",
+        "Click Copy Button",
+        "Copies to Clipboard",
+        "Copies raw Mermaid markdown block for immediate pasting into PRs or docs",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -118,34 +123,34 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.liveIde.title",
-            "contentKey": "devTools.studio.liveIde.description",
-            "code": "Select Target Stack: Backend Only",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Filter File Tree"
+        titleKey: "devTools.studio.liveIde.title",
+        contentKey: "devTools.studio.liveIde.description",
+        code: "Select Target Stack: Backend Only",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Filter File Tree",
       },
       {
-            "titleKey": "devTools.studio.liveIde.title",
-            "contentKey": "devTools.studio.liveIde.description",
-            "code": "Press Ctrl+P and type 'Config'",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Jump to Entity Configuration"
+        titleKey: "devTools.studio.liveIde.title",
+        contentKey: "devTools.studio.liveIde.description",
+        code: "Press Ctrl+P and type 'Config'",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Jump to Entity Configuration",
       },
       {
-            "titleKey": "devTools.studio.liveIde.title",
-            "contentKey": "devTools.studio.liveIde.description",
-            "code": "Toggle AST Diff Mode",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Inspect In-Memory Diff"
+        titleKey: "devTools.studio.liveIde.title",
+        contentKey: "devTools.studio.liveIde.description",
+        code: "Toggle AST Diff Mode",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Inspect In-Memory Diff",
       },
       {
-            "titleKey": "devTools.studio.liveIde.title",
-            "contentKey": "devTools.studio.liveIde.description",
-            "code": "Click 'View ERD' Modal",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 4: Review Visual Relational Map"
-      }
-],
+        titleKey: "devTools.studio.liveIde.title",
+        contentKey: "devTools.studio.liveIde.description",
+        code: "Click 'View ERD' Modal",
+        codeLanguage: "bash",
+        codeFilename: "Step 4: Review Visual Relational Map",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -183,6 +188,10 @@ registerPage({
   category: "dev-tools",
   order: 6,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

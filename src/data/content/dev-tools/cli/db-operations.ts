@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "mutation",
-            "labelKey": "devTools.cli.dbOps.nodeMutation",
-            "type": "primary"
+        id: "mutation",
+        labelKey: "devTools.cli.dbOps.nodeMutation",
+        type: "primary",
       },
       {
-            "id": "outbox",
-            "labelKey": "devTools.cli.dbOps.nodeOutbox",
-            "type": "warning"
+        id: "outbox",
+        labelKey: "devTools.cli.dbOps.nodeOutbox",
+        type: "warning",
       },
       {
-            "id": "dispatcher",
-            "labelKey": "devTools.cli.dbOps.nodeDispatcher",
-            "type": "info"
+        id: "dispatcher",
+        labelKey: "devTools.cli.dbOps.nodeDispatcher",
+        type: "info",
       },
       {
-            "id": "bus",
-            "labelKey": "devTools.cli.dbOps.nodeBus",
-            "type": "success"
-      }
-],
+        id: "bus",
+        labelKey: "devTools.cli.dbOps.nodeBus",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "mutation",
-            "to": "outbox",
-            "labelKey": "devTools.cli.dbOps.edgeAtomic"
+        from: "mutation",
+        to: "outbox",
+        labelKey: "devTools.cli.dbOps.edgeAtomic",
       },
       {
-            "from": "outbox",
-            "to": "dispatcher",
-            "labelKey": "devTools.cli.dbOps.edgePoll"
+        from: "outbox",
+        to: "dispatcher",
+        labelKey: "devTools.cli.dbOps.edgePoll",
       },
       {
-            "from": "dispatcher",
-            "to": "bus",
-            "labelKey": "devTools.cli.dbOps.edgePublish"
-      }
-],
+        from: "dispatcher",
+        to: "bus",
+        labelKey: "devTools.cli.dbOps.edgePublish",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.dbOps.termTitle",
     tabs: [
       {
-            "tabId": "seed",
-            "label": "Database Seeding",
-            "command": "scripe db seed --dev -m Billing",
-            "outputKey": "devTools.cli.dbOps.termOutputSeed"
+        tabId: "seed",
+        label: "Database Seeding",
+        command: "scripe db seed --dev -m Billing",
+        outputKey: "devTools.cli.dbOps.termOutputSeed",
       },
       {
-            "tabId": "backup",
-            "label": "Encrypted Backup",
-            "command": "scripe db backup --all -e staging",
-            "outputKey": "devTools.cli.dbOps.termOutputBackup"
+        tabId: "backup",
+        label: "Encrypted Backup",
+        command: "scripe db backup --all -e staging",
+        outputKey: "devTools.cli.dbOps.termOutputBackup",
       },
       {
-            "tabId": "restore",
-            "label": "Point-in-Time Restore",
-            "command": "scripe db restore ./backups/billing.dump -e staging",
-            "outputKey": "devTools.cli.dbOps.termOutputRestore"
+        tabId: "restore",
+        label: "Point-in-Time Restore",
+        command: "scripe db restore ./backups/billing.dump -e staging",
+        outputKey: "devTools.cli.dbOps.termOutputRestore",
       },
       {
-            "tabId": "outbox",
-            "label": "Outbox Dispatcher",
-            "command": "scripe outbox flush",
-            "outputKey": "devTools.cli.dbOps.termOutputOutbox"
-      }
-],
+        tabId: "outbox",
+        label: "Outbox Dispatcher",
+        command: "scripe outbox flush",
+        outputKey: "devTools.cli.dbOps.termOutputOutbox",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,37 +105,17 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["-m, --module <name>", "string", "-", "Execute seeders for a specific module only"],
+      ["--dev", "boolean", "false", "Include DevSeeder fixtures (test accounts, sample invoices)"],
+      ["--reset", "boolean", "false", "Truncate module tables prior to executing seeders"],
+      ["--dry-run", "boolean", "false", "Preview seeders that would run without inserting rows"],
       [
-            "-m, --module <name>",
-            "string",
-            "-",
-            "Execute seeders for a specific module only"
+        "-e, --env <environment>",
+        "production | development | local",
+        "local",
+        "Target environment",
       ],
-      [
-            "--dev",
-            "boolean",
-            "false",
-            "Include DevSeeder fixtures (test accounts, sample invoices)"
-      ],
-      [
-            "--reset",
-            "boolean",
-            "false",
-            "Truncate module tables prior to executing seeders"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview seeders that would run without inserting rows"
-      ],
-      [
-            "-e, --env <environment>",
-            "production | development | local",
-            "local",
-            "Target environment"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -157,31 +137,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "--all",
-            "boolean",
-            "false",
-            "Backup all database schemas in active cluster"
-      ],
-      [
-            "-m, --module <name>",
-            "string",
-            "-",
-            "Backup single module schema"
-      ],
-      [
-            "-e, --env <env>",
-            "string",
-            "local",
-            "Environment configuration to connect to"
-      ],
-      [
-            "<file>",
-            "string (filepath)",
-            "-",
-            "Backup archive file path for restore operation"
-      ]
-],
+      ["--all", "boolean", "false", "Backup all database schemas in active cluster"],
+      ["-m, --module <name>", "string", "-", "Backup single module schema"],
+      ["-e, --env <env>", "string", "local", "Environment configuration to connect to"],
+      ["<file>", "string (filepath)", "-", "Backup archive file path for restore operation"],
+    ],
   },
   {
     type: "heading",
@@ -202,14 +162,7 @@ const sections: DocSection[] = [
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
-    rows: [
-      [
-            "--keep <n>",
-            "integer",
-            "10",
-            "Number of most recent backup archives to retain"
-      ]
-],
+    rows: [["--keep <n>", "integer", "10", "Number of most recent backup archives to retain"]],
   },
   {
     type: "heading",
@@ -231,13 +184,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "-m, --module <name>",
-            "string",
-            "-",
-            "Specific module target for comparison or snapshot"
-      ]
-],
+      ["-m, --module <name>", "string", "-", "Specific module target for comparison or snapshot"],
+    ],
   },
   {
     type: "heading",
@@ -259,25 +207,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "status",
-            "subcommand",
-            "-",
-            "Inspect unprocessed outbox queue depth and failure counts"
-      ],
-      [
-            "flush",
-            "subcommand",
-            "-",
-            "Force immediate transactional outbox dispatching"
-      ],
-      [
-            "prune --days <n>",
-            "integer",
-            "7",
-            "Delete processed messages older than retention days"
-      ]
-],
+      ["status", "subcommand", "-", "Inspect unprocessed outbox queue depth and failure counts"],
+      ["flush", "subcommand", "-", "Force immediate transactional outbox dispatching"],
+      ["prune --days <n>", "integer", "7", "Delete processed messages older than retention days"],
+    ],
   },
   {
     type: "info",
@@ -294,6 +227,10 @@ registerPage({
   category: "dev-tools",
   order: 7,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

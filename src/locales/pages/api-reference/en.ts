@@ -43,13 +43,15 @@ export const en = {
       tfaEnableDesc: "Generate a TOTP secret and QR code URI for setup in an authenticator app.",
       tfaConfirmDesc: "Confirm 2FA setup by verifying the first TOTP code. Returns backup codes.",
       tfaVerifyDesc: "Complete login via password + code or single-use twoFactorPendingToken.",
-      tfaDisableDesc: "Disable 2FA with password + twoFactorCode (blocked if Require2FA without passkey fallback).",
+      tfaDisableDesc:
+        "Disable 2FA with password + twoFactorCode (blocked if Require2FA without passkey fallback).",
       tfaBackupDesc: "Regenerate a new set of 10 backup codes. Previous codes are invalidated.",
       profileTitle: "Profile Management",
       meDesc:
         "Get the full profile of the currently authenticated admin, including role, permissions, and tenant info.",
       updateProfileDesc: "Update the current admin's name and phone number.",
-      changePasswordDesc: "Change password (verifies current password) and return rotated 200 OK TokenResponse.",
+      changePasswordDesc:
+        "Change password (verifies current password) and return rotated 200 OK TokenResponse.",
       uploadAvatarDesc: "Upload a new avatar image (max 2 MB, jpg/png/webp).",
       removeAvatarDesc: "Remove the current avatar and revert to the default.",
       securityTitle: "Security Endpoints",

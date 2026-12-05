@@ -84,10 +84,7 @@ export function FeatureGrid({ items, columns = 3 }: FeatureGridProps) {
   const { t } = useDocsI18n();
 
   return (
-    <ul
-      className="docs-feature-grid"
-      style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}
-    >
+    <ul className="docs-feature-grid" style={{ gridTemplateColumns: `repeat(${columns}, 1fr)` }}>
       {items.map((item, idx) => {
         const IconComponent = iconMap[item.icon] || DefaultIcon;
         return (

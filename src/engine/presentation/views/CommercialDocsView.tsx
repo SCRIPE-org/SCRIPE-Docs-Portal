@@ -88,8 +88,7 @@ function CommercialFooter() {
         },
         {
           href: "/commercial/investor-overview",
-          labelKey:
-            "commercialMegaMenu.commercial.items.investorOverview.title",
+          labelKey: "commercialMegaMenu.commercial.items.investorOverview.title",
         },
         {
           href: "/commercial/partner-journey",
@@ -125,23 +124,17 @@ function CommercialFooter() {
               />
               <span>{BRAND.nameUpper}</span>
             </Link>
-            <p className="com-footer-tagline">
-              {t("commercialFooter.tagline")}
-            </p>
+            <p className="com-footer-tagline">{t("commercialFooter.tagline")}</p>
           </div>
 
           {/* Link columns */}
           {footerCols.map((col) => (
             <div key={col.titleKey}>
               <h4 className="com-footer-col-title">{t(col.titleKey)}</h4>
-              <ul className="com-footer-links" >
+              <ul className="com-footer-links">
                 {col.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      prefetch={false}
-                      className="com-footer-link"
-                    >
+                    <Link href={link.href} prefetch={false} className="com-footer-link">
                       {t(link.labelKey)}
                     </Link>
                   </li>

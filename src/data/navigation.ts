@@ -1868,7 +1868,6 @@ export const navigationData: DocCategoryData[] = [
     ],
   },
 
-
   // ─── 25. Frontend System ────────────────────────────────────
   {
     id: "frontend",
@@ -2125,7 +2124,6 @@ export const navigationData: DocCategoryData[] = [
       },
     ],
   },
-
 
   // ═══════════════════════════════════════════════════════════
   //  COMMERCIAL DOCUMENTATION

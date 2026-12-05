@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-11-30T10:07:58.247Z",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\light-mode-color-system-review.archify.md",
+    "sha256": "13307a71e423a8b7613ca6becafd08d977c7b40f1d764335c188ea2ed926fde1",
+    "bytes": 7279
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+    "sha256": "64864410e484509b74b5807944774494a33c24ada3654e96c14c5e4881afa4c5",
+    "bytes": 1425235
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\light-mode-color-system-review.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Frontend",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "13307a71e423a8b7613ca6becafd08d977c7b40f1d764335c188ea2ed926fde1",
+          "bytes": 7279
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1183,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\light-mode-color-system-review.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Frontend",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "b6cc35ef-9ee7-425f-87ff-43fcffd88d41",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\light-mode-color-system-review.archify.md",
+        "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+        "explainer": {
+          "preparedSha256": "22201863c1c2cc7413f7ea8ec15be424a5db5f8f0efb9e22528a698fa51d2aa5",
+          "dependencies": [
+            {
+              "kind": "repository",
+              "id": "globals-tokens",
+              "path": "src/app/globals.css",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+              "bytes": 167671
+            },
+            {
+              "kind": "repository",
+              "id": "globals-nx",
+              "path": "src/app/globals.css",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+              "bytes": 167671
+            },
+            {
+              "kind": "repository",
+              "id": "globals-presets",
+              "path": "src/app/globals.css",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+              "bytes": 167671
+            },
+            {
+              "kind": "repository",
+              "id": "button-src",
+              "path": "src/core/ui/button.tsx",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "e8e7fbe18ff4eeaec754b595053a1f301d570c919b0ca5948fa392627eefce0d",
+              "bytes": 10812
+            },
+            {
+              "kind": "repository",
+              "id": "card-src",
+              "path": "src/core/ui/card.tsx",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "e5065202e9293f44466bdc1cbb662d7cbccf05d3f8825bb2254c1d438b31885f",
+              "bytes": 8135
+            },
+            {
+              "kind": "repository",
+              "id": "input-src",
+              "path": "src/core/ui/input.tsx",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "e99e6fb3e6da5da22ffd1552e44e7777775dcf4ab9012dc936f778a30cf7b96b",
+              "bytes": 6997
+            },
+            {
+              "kind": "repository",
+              "id": "design-doc",
+              "path": "DESIGN.md",
+              "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+              "sha256": "00187567d39d4241f65c7270b40ab1a27e8cc07cd53d6a706a041ef5230b4cbf",
+              "bytes": 24707
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "light-token-collision",
+              "inline": true,
+              "sha256": "c8aead4339da1670c99f8f8df162b48b41f274c20dd7a82348b7061c0c14cb08",
+              "bytes": 1698
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "13307a71e423a8b7613ca6becafd08d977c7b40f1d764335c188ea2ed926fde1",
+          "bytes": 7279
+        },
+        "artifact": {
+          "sha256": "64864410e484509b74b5807944774494a33c24ada3654e96c14c5e4881afa4c5",
+          "bytes": 1425235
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 691,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "64864410e484509b74b5807944774494a33c24ada3654e96c14c5e4881afa4c5",
+          "bytes": 1425235
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "66 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "8 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "light-token-collision: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "light-token-collision",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-5DgTVp\\child.html",
+                "artifact": {
+                  "sha256": "9259c75fc05007e48df48ec6fa45c3d48e23e976ea58a305e5e2160ef5eb1934",
+                  "bytes": 941118
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 1,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 19,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.857142857142858,
+                    "maxBends": 3,
+                    "routesOverSuggestedBends": 2,
+                    "maxStretch": 1.238,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 24,
+                    "minInteriorSegmentPx": 54,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [
+                      {
+                        "left": {
+                          "id": "nx-to-btn-1",
+                          "from": "nx",
+                          "to": "btn",
+                          "label": "Lime 1.19:1 / Raised collide",
+                          "collectionIndex": 1,
+                          "artifactIndex": 2
+                        },
+                        "right": {
+                          "id": "nx-to-card-1",
+                          "from": "nx",
+                          "to": "card",
+                          "label": "1.51:1 / 4.28:1 borders",
+                          "collectionIndex": 2,
+                          "artifactIndex": 3
+                        },
+                        "point": [
+                          531.5,
+                          164
+                        ],
+                        "sharedNode": "nx"
+                      }
+                    ],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "nx-to-btn-1",
+                          "from": "nx",
+                          "to": "btn",
+                          "label": "Lime 1.19:1 / Raised collide",
+                          "collectionIndex": 1,
+                          "artifactIndex": 2
+                        },
+                        "bends": 3,
+                        "stretch": 1.21
+                      },
+                      {
+                        "relationship": {
+                          "id": "btn-to-split-1",
+                          "from": "btn",
+                          "to": "split",
+                          "label": "`#C6FF00` vs `#4C6200`",
+                          "collectionIndex": 4,
+                          "artifactIndex": 5
+                        },
+                        "bends": 3,
+                        "stretch": 1.238
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 80,
+                    "emptyTopRatio": 0.203,
+                    "occupiedTop": 80,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 394,
+                    "typicalNodeHeight": 60,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "actualReaderWidth": 960,
+                    "desiredReaderWidth": 960,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "scripe-to-nx-1",
+                      "from": "scripe",
+                      "to": "nx"
+                    },
+                    "minimumSourceTextPx": 10,
+                    "minimumProjectedTextPx": 8.857142857142858,
+                    "semanticTextCount": 11
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "b6cc35ef-9ee7-425f-87ff-43fcffd88d41"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\light-mode-color-system-review.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-11-30T10:08:00.607Z",
+  "durationMs": 2359,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.2",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.2",
+    "severity": "normal",
+    "summary": "Includes archify-pr in default installs, adds offline in-page update notices with Agent prompts, speeds slow update checks, and polishes PR diagrams.",
+    "checkedAt": "2026-11-29T15:42:43.767Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.2. A previous check at 2026-11-29T15:42:43.767Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.2. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:932d915f83fdbf44796cc6b20b085455a763491306e1b8dee92047e11dddc0ea"
+  }
+}

@@ -71,7 +71,8 @@ export const es = {
         tenantContextTitle: "Alcance por Inquilino y Flujo del Super Admin de Plataforma",
         tenantContextContent:
           "Cada entidad, trabajo, preset y ExternalLegacyKeyMap pertenece a un inquilino; las tablas soberanas están bloqueadas por DataExchangeSecurityPolicy. En contexto global de plataforma, el Super Admin selecciona primero el inquilino en el Tenant Switcher superior o sigue DataExchangeTenantRequiredCard.",
-        recoveryTitle: "Modelo de Seguridad: Dry-Run, Lotes Parciales y Cancelación (Sin Rollback Global Posterior)",
+        recoveryTitle:
+          "Modelo de Seguridad: Dry-Run, Lotes Parciales y Cancelación (Sin Rollback Global Posterior)",
         recoveryContent:
           "DataTransfer evita intencionalmente un rollback destructivo tras completar la carga que pudiera revertir cambios concurrentes. DryRunAsync valida antes de escribir, ExecuteImport confirma lotes aislados de 250 filas con libro .xlsx de rechazados y POST /jobs/{id}/cancel reconcilia la cuota con ReconcileReservationLeaseAsync junto a DetachPendingOutboxMessages().",
         outboxTitle: "Arquitectura de Plugins sin Acoplamiento e Integración Outbox",
@@ -104,7 +105,7 @@ export const es = {
         "DataTransferController expone 16 endpoints REST bajo /api/v1/data-transfer (API v1.0) despachados exclusivamente por AstraFlow Mediator devolviendo sobres Result<T> y errores RFC-7807.",
       authNoteTitle: "Autenticación, Contexto de Inquilino y Límites de Tasa",
       authNote:
-        "Todos los endpoints exigen [Authorize], [PermissionRequired(\"datatransfer.*\")] y contexto de inquilino activo — se eliminó [AdminOnly] para admitir los 7 roles autorizados incl. CRM_SALES_REP (6 roles excluyéndolo en migrations.execute; sin inquilino devuelve DataTransfer.TenantRequired y entidad desconocida DataTransfer.UnknownEntity 404). Se aplican per-user (100 req/min), export-heavy (5 req/min) y X-Content-Type-Options: nosniff.",
+        'Todos los endpoints exigen [Authorize], [PermissionRequired("datatransfer.*")] y contexto de inquilino activo — se eliminó [AdminOnly] para admitir los 7 roles autorizados incl. CRM_SALES_REP (6 roles excluyéndolo en migrations.execute; sin inquilino devuelve DataTransfer.TenantRequired y entidad desconocida DataTransfer.UnknownEntity 404). Se aplican per-user (100 req/min), export-heavy (5 req/min) y X-Content-Type-Options: nosniff.',
       discoveryTitle: "Descubrimiento de Entidades, Descriptores y Plantillas",
       discoveryIntro:
         "Consulte entidades autorizadas, obtenga descriptores combinados con Custom Fields (cf:*) y restricciones FLS, y descargue plantillas.",

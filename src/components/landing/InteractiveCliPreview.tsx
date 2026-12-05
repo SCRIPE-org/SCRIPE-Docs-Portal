@@ -2,16 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Terminal,
-  Copy,
-  Check,
-  Play,
-  Sparkles,
-  Code2,
-  Database,
-  Shield,
-} from "lucide-react";
+import { Terminal, Copy, Check, Play, Sparkles, Code2, Database, Shield } from "lucide-react";
 
 interface TabItem {
   id: string;
@@ -232,9 +223,7 @@ export function InteractiveCliPreview() {
             >
               <Play
                 size={12}
-                className={
-                  isRunning ? "animate-spin text-primary" : "text-primary"
-                }
+                className={isRunning ? "animate-spin text-primary" : "text-primary"}
               />
               <span>{isRunning ? "Executing..." : "Simulate Run"}</span>
             </button>

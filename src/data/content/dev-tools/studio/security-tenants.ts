@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Multi-Tenant Schema Inspector",
-            "Inspect Tree",
-            "Dedicated Schemas",
-            "Displays physical schema separation per module (identity, billing, venue)"
+        "Multi-Tenant Schema Inspector",
+        "Inspect Tree",
+        "Dedicated Schemas",
+        "Displays physical schema separation per module (identity, billing, venue)",
       ],
       [
-            "Tenant Quota Gauges",
-            "Inspect Meters",
-            "Tier: Enterprise",
-            "Visualizes active user counts, storage capacity, and rate limit consumption"
+        "Tenant Quota Gauges",
+        "Inspect Meters",
+        "Tier: Enterprise",
+        "Visualizes active user counts, storage capacity, and rate limit consumption",
       ],
       [
-            "PBAC Permission Matrix Editor",
-            "Toggle Checkbox",
-            "Role Mappings",
-            "Maps granular permissions (e.g. CanCreateInvoice) to roles in real-time"
+        "PBAC Permission Matrix Editor",
+        "Toggle Checkbox",
+        "Role Mappings",
+        "Maps granular permissions (e.g. CanCreateInvoice) to roles in real-time",
       ],
       [
-            "RLS Query Simulator",
-            "Run Query Test",
-            "Verified",
-            "Simulates tenant queries ensuring WHERE TenantId = @TenantId is injected"
-      ]
-],
+        "RLS Query Simulator",
+        "Run Query Test",
+        "Verified",
+        "Simulates tenant queries ensuring WHERE TenantId = @TenantId is injected",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.secTenants.title",
-            "contentKey": "devTools.studio.secTenants.description",
-            "code": "scripe tenant provision --name 'Acme Sports'",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Provision New Tenant"
+        titleKey: "devTools.studio.secTenants.title",
+        contentKey: "devTools.studio.secTenants.description",
+        code: "scripe tenant provision --name 'Acme Sports'",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Provision New Tenant",
       },
       {
-            "titleKey": "devTools.studio.secTenants.title",
-            "contentKey": "devTools.studio.secTenants.description",
-            "code": "scripe tenant quota AcmeSports --set users=500",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Configure Resource Quotas"
+        titleKey: "devTools.studio.secTenants.title",
+        contentKey: "devTools.studio.secTenants.description",
+        code: "scripe tenant quota AcmeSports --set users=500",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Configure Resource Quotas",
       },
       {
-            "titleKey": "devTools.studio.secTenants.title",
-            "contentKey": "devTools.studio.secTenants.description",
-            "code": "scripe tenant migrate --all",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Apply Tenant Migrations"
-      }
-],
+        titleKey: "devTools.studio.secTenants.title",
+        contentKey: "devTools.studio.secTenants.description",
+        code: "scripe tenant migrate --all",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Apply Tenant Migrations",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 17,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

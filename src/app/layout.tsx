@@ -7,8 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     template: "%s | SCRIPE Docs Portal",
-    default:
-      "SCRIPE Docs Portal — Technical Architecture & Commercial Operations",
+    default: "SCRIPE Docs Portal — Technical Architecture & Commercial Operations",
   },
   description:
     "Comprehensive technical and commercial documentation for the SCRIPE Sports Operations OS (Venue, Academy, Football Intelligence).",
@@ -26,11 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased transition-colors duration-200 selection:bg-primary/20 selection:text-foreground">

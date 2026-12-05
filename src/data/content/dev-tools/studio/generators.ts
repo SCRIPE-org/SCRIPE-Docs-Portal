@@ -54,39 +54,44 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Generator Catalog Grid",
-            "Click Card",
-            "10 Generators",
-            "Select from Feature, Event, Spec, Validator, Background Job, Hook, Page, Component"
+        "Generator Catalog Grid",
+        "Click Card",
+        "10 Generators",
+        "Select from Feature, Event, Spec, Validator, Background Job, Hook, Page, Component",
       ],
       [
-            "Interactive Wizard Form",
-            "Input Fields",
-            "Default Form",
-            "Provides field validation and auto-generates CLI command preview in real-time"
+        "Interactive Wizard Form",
+        "Input Fields",
+        "Default Form",
+        "Provides field validation and auto-generates CLI command preview in real-time",
       ],
       [
-            "CLI Command Mirror",
-            "Select / Copy",
-            "Read-Only Preview",
-            "Displays the exact scripe command that will execute for complete auditability"
+        "CLI Command Mirror",
+        "Select / Copy",
+        "Read-Only Preview",
+        "Displays the exact scripe command that will execute for complete auditability",
       ],
       [
-            "Dry-Run Safety Toggle",
-            "Click Switch",
-            "Enabled",
-            "Runs generator in virtual AST memory to inspect preview before committing to disk"
+        "Dry-Run Safety Toggle",
+        "Click Switch",
+        "Enabled",
+        "Runs generator in virtual AST memory to inspect preview before committing to disk",
       ],
       [
-            "Execute Generator CTA",
-            "Click Button",
-            "Armed",
-            "Executes generator via Studio Engine daemon and displays terminal output stream"
-      ]
-],
+        "Execute Generator CTA",
+        "Click Button",
+        "Armed",
+        "Executes generator via Studio Engine daemon and displays terminal output stream",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -100,27 +105,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.generators.title",
-            "contentKey": "devTools.studio.generators.description",
-            "code": "Select 'CRUD Slice' Generator",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Pick Generator Template"
+        titleKey: "devTools.studio.generators.title",
+        contentKey: "devTools.studio.generators.description",
+        code: "Select 'CRUD Slice' Generator",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Pick Generator Template",
       },
       {
-            "titleKey": "devTools.studio.generators.title",
-            "contentKey": "devTools.studio.generators.description",
-            "code": "Fill Module: Venue, Entity: Court",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Specify Domain Details"
+        titleKey: "devTools.studio.generators.title",
+        contentKey: "devTools.studio.generators.description",
+        code: "Fill Module: Venue, Entity: Court",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Specify Domain Details",
       },
       {
-            "titleKey": "devTools.studio.generators.title",
-            "contentKey": "devTools.studio.generators.description",
-            "code": "Click 'Dry Run Preview'",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Review In-Memory AST"
-      }
-],
+        titleKey: "devTools.studio.generators.title",
+        contentKey: "devTools.studio.generators.description",
+        code: "Click 'Dry Run Preview'",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Review In-Memory AST",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -158,6 +163,10 @@ registerPage({
   category: "dev-tools",
   order: 7,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

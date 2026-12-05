@@ -16,30 +16,30 @@ const sections: DocSection[] = [
     titleKey: "devTools.cli.buildServers.termTitle",
     tabs: [
       {
-            "tabId": "dev-all",
-            "label": "Dev All Concurrent",
-            "command": "scripe dev all",
-            "outputKey": "devTools.cli.buildServers.termOutputDevAll"
+        tabId: "dev-all",
+        label: "Dev All Concurrent",
+        command: "scripe dev all",
+        outputKey: "devTools.cli.buildServers.termOutputDevAll",
       },
       {
-            "tabId": "build-be",
-            "label": "Backend Roslyn Build",
-            "command": "scripe build backend --release",
-            "outputKey": "devTools.cli.buildServers.termOutputBuildBe"
+        tabId: "build-be",
+        label: "Backend Roslyn Build",
+        command: "scripe build backend --release",
+        outputKey: "devTools.cli.buildServers.termOutputBuildBe",
       },
       {
-            "tabId": "build-fe",
-            "label": "Frontend Turbopack",
-            "command": "scripe build frontend",
-            "outputKey": "devTools.cli.buildServers.termOutputBuildFe"
+        tabId: "build-fe",
+        label: "Frontend Turbopack",
+        command: "scripe build frontend",
+        outputKey: "devTools.cli.buildServers.termOutputBuildFe",
       },
       {
-            "tabId": "start-prod",
-            "label": "Production Boot",
-            "command": "scripe start all --published",
-            "outputKey": "devTools.cli.buildServers.termOutputStart"
-      }
-],
+        tabId: "start-prod",
+        label: "Production Boot",
+        command: "scripe start all --published",
+        outputKey: "devTools.cli.buildServers.termOutputStart",
+      },
+    ],
   },
   {
     type: "heading",
@@ -67,25 +67,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<target>", "backend | frontend | docs | all | cli", "-", "Monorepo subsystem to compile"],
       [
-            "<target>",
-            "backend | frontend | docs | all | cli",
-            "-",
-            "Monorepo subsystem to compile"
+        "--release",
+        "boolean",
+        "false",
+        "Compile backend in Release configuration with optimizations",
       ],
-      [
-            "--release",
-            "boolean",
-            "false",
-            "Compile backend in Release configuration with optimizations"
-      ],
-      [
-            "--no-restore",
-            "boolean",
-            "false",
-            "Skip implicit NuGet restoration during build"
-      ]
-],
+      ["--no-restore", "boolean", "false", "Skip implicit NuGet restoration during build"],
+    ],
   },
   {
     type: "heading",
@@ -107,25 +97,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "<target>",
-            "backend | frontend | docs | all",
-            "-",
-            "Development server target"
-      ],
-      [
-            "--no-browser",
-            "boolean",
-            "false",
-            "Prevent automatic browser launch on startup"
-      ],
-      [
-            "-e, --env <env>",
-            "string",
-            "development",
-            "Target environment variables configuration"
-      ]
-],
+      ["<target>", "backend | frontend | docs | all", "-", "Development server target"],
+      ["--no-browser", "boolean", "false", "Prevent automatic browser launch on startup"],
+      ["-e, --env <env>", "string", "development", "Target environment variables configuration"],
+    ],
   },
   {
     type: "heading",
@@ -147,31 +122,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<target>", "frontend | backend | docs | all", "-", "Production runtime target"],
       [
-            "<target>",
-            "frontend | backend | docs | all",
-            "-",
-            "Production runtime target"
+        "--published",
+        "boolean",
+        "false",
+        "Start backend directly from pre-compiled published DLLs",
       ],
-      [
-            "--published",
-            "boolean",
-            "false",
-            "Start backend directly from pre-compiled published DLLs"
-      ],
-      [
-            "-p, --port <port>",
-            "integer",
-            "3000",
-            "Custom HTTP listening port for frontend"
-      ],
-      [
-            "-e, --env <env>",
-            "string",
-            "production",
-            "Production environment profile"
-      ]
-],
+      ["-p, --port <port>", "integer", "3000", "Custom HTTP listening port for frontend"],
+      ["-e, --env <env>", "string", "production", "Production environment profile"],
+    ],
   },
   {
     type: "info",
@@ -188,6 +148,10 @@ registerPage({
   category: "dev-tools",
   order: 8,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

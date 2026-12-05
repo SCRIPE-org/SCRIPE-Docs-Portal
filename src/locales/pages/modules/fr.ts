@@ -2745,10 +2745,12 @@ export const fr = {
         "OtpCode stores time-limited one-time challenges using a keyed HMAC-SHA256 verifier derived from Verification:VerifierKey (never plaintext OTPs). Failed attempts increment up to MaxAttempts (default 5).",
       otpCodeNote:
         "During password recovery, step 2 validates the OTP without burning it (`AdminVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
-      passwordResetTokenTitle: "Sessions d'Authentification et Gestion des Jetons — PasswordResetToken Entity",
+      passwordResetTokenTitle:
+        "Sessions d'Authentification et Gestion des Jetons — PasswordResetToken Entity",
       passwordResetTokenIntro:
         "PasswordResetToken persists pre-auth magic-link hashes, single-use step-3 reset grants (`AllowedTenantIdsJson`, `SourceCredentialId`), and OTP tenant scope bindings without global tenant filters (`MaxVerificationAttempts = 5`).",
-      passwordHistoryTitle: "Sessions d'Authentification et Gestion des Jetons — PasswordHistory Entity",
+      passwordHistoryTitle:
+        "Sessions d'Authentification et Gestion des Jetons — PasswordHistory Entity",
       passwordHistoryIntro:
         "PasswordHistory records salted `$s2$` digests (`SHA-256` pre-hash + BCrypt work factor 12) per `(PrincipalType, PrincipalId)` to block password reuse within `PasswordHistoryCount` (default 5, range 0..24).",
       qrLoginTitle: "Sessions d'Authentification et Gestion des Jetons — QrLoginSession Entity",

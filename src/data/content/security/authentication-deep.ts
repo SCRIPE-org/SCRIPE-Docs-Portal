@@ -191,14 +191,34 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Claim", "Purpose", "Set By"],
     rows: [
-      ["jti", "Unique token ID (Guid \"N\") for CSRF binding & Redis revocation denylist", "JwtService"],
+      [
+        "jti",
+        'Unique token ID (Guid "N") for CSRF binding & Redis revocation denylist',
+        "JwtService",
+      ],
       ["nameidentifier (sub)", "Principal ID (AdminId or UserId Guid)", "JwtService"],
       ["name", "Username", "JwtService"],
-      ["admin", "\"true\" for Admin, \"false\" for End User", "JwtService"],
-      ["tenantId / hierarchy_path", "Owning tenant context and materialized hierarchy", "JwtService"],
-      ["mcp / mfa_enroll", "Triggers MustChangePasswordMiddleware then RequireMfaEnrollmentMiddleware", "JwtService"],
-      ["imp", "Original impersonator AdminId checked fail-closed against revocation cache", "ImpersonateCommand"],
-      ["scripe_iat_ms / exp", "Millisecond issuance cutoff (revokedAt + 5ms) and 30m default expiry (Jwt:ExpiryMinutes)", "JwtService"],
+      ["admin", '"true" for Admin, "false" for End User', "JwtService"],
+      [
+        "tenantId / hierarchy_path",
+        "Owning tenant context and materialized hierarchy",
+        "JwtService",
+      ],
+      [
+        "mcp / mfa_enroll",
+        "Triggers MustChangePasswordMiddleware then RequireMfaEnrollmentMiddleware",
+        "JwtService",
+      ],
+      [
+        "imp",
+        "Original impersonator AdminId checked fail-closed against revocation cache",
+        "ImpersonateCommand",
+      ],
+      [
+        "scripe_iat_ms / exp",
+        "Millisecond issuance cutoff (revokedAt + 5ms) and 30m default expiry (Jwt:ExpiryMinutes)",
+        "JwtService",
+      ],
     ],
   },
 
@@ -234,11 +254,31 @@ public bool Verify(string password, string hash) =>
     type: "table",
     headers: ["Control", "Default / Scope", "Enforcement Point"],
     rows: [
-      ["Hash Scheme", "$s2$ SHA-256 Base64 pre-hash + BCrypt wf 12", "PasswordHasher.cs (all password writes)"],
-      ["Password History", "5 previous hashes (configurable 0–24)", "PasswordHistory table via IPermission/IPasswordMutationService"],
-      ["Breached Denylist", "8,616 NFKC-normalized entries + repeated-char check", "BreachedPasswordChecker.cs (CheckBreachedPasswords = true)"],
-      ["Context Identifiers", "Rejects email local-part, username, name, tenant code, 'scripe'", "BreachedPasswordChecker.ContainsContextIdentifier"],
-      ["Complexity Bounds", "8–128 chars, Upper=true, Digit=true, Lower/Special configurable", "ITenantPasswordValidator + PasswordValidationService"],
+      [
+        "Hash Scheme",
+        "$s2$ SHA-256 Base64 pre-hash + BCrypt wf 12",
+        "PasswordHasher.cs (all password writes)",
+      ],
+      [
+        "Password History",
+        "5 previous hashes (configurable 0–24)",
+        "PasswordHistory table via IPermission/IPasswordMutationService",
+      ],
+      [
+        "Breached Denylist",
+        "8,616 NFKC-normalized entries + repeated-char check",
+        "BreachedPasswordChecker.cs (CheckBreachedPasswords = true)",
+      ],
+      [
+        "Context Identifiers",
+        "Rejects email local-part, username, name, tenant code, 'scripe'",
+        "BreachedPasswordChecker.ContainsContextIdentifier",
+      ],
+      [
+        "Complexity Bounds",
+        "8–128 chars, Upper=true, Digit=true, Lower/Special configurable",
+        "ITenantPasswordValidator + PasswordValidationService",
+      ],
     ],
   },
 
@@ -257,12 +297,27 @@ public bool Verify(string password, string hash) =>
     nodes: [
       { id: "attempt", label: "Login / 2FA Attempt", type: "primary" },
       { id: "check", label: "Check LockoutEnd > UtcNow", type: "info" },
-      { id: "locked", label: "Account Locked", type: "danger", description: "Return AUTH_ACCOUNT_LOCKED (423)" },
+      {
+        id: "locked",
+        label: "Account Locked",
+        type: "danger",
+        description: "Return AUTH_ACCOUNT_LOCKED (423)",
+      },
       { id: "verify", label: "Verify Credential ($s2$ / TOTP)", type: "warning" },
-      { id: "fail", label: "Invalid Credential", type: "danger", description: "Increment FailedLoginAttempts" },
+      {
+        id: "fail",
+        label: "Invalid Credential",
+        type: "danger",
+        description: "Increment FailedLoginAttempts",
+      },
       { id: "threshold", label: "Attempts >= Effective MaxAttempts (default 5)?", type: "warning" },
       { id: "lock", label: "Lock Account (default 15 min)", type: "danger" },
-      { id: "success", label: "Verification Success", type: "success", description: "ResetFailedAttempts()" },
+      {
+        id: "success",
+        label: "Verification Success",
+        type: "success",
+        description: "ResetFailedAttempts()",
+      },
     ],
     connections: [
       { from: "attempt", to: "check" },
@@ -279,8 +334,16 @@ public bool Verify(string password, string hash) =>
     type: "table",
     headers: ["Setting", "Default Value", "Resolution Source"],
     rows: [
-      ["LoginLockoutThreshold", "5 failed attempts", "TenantSettings / Security:MaxFailedAttempts clamped by Identity.Login.MaxAttempts"],
-      ["LoginLockoutMinutes", "15 minutes", "TenantSettings / Security:LockoutMinutes via ISecurityPolicyService"],
+      [
+        "LoginLockoutThreshold",
+        "5 failed attempts",
+        "TenantSettings / Security:MaxFailedAttempts clamped by Identity.Login.MaxAttempts",
+      ],
+      [
+        "LoginLockoutMinutes",
+        "15 minutes",
+        "TenantSettings / Security:LockoutMinutes via ISecurityPolicyService",
+      ],
       ["Lockout on First Failure", "No", "—"],
       ["Reset Counter on Success", "Yes (automatic)", "—"],
       ["Admin Can Unlock", "Yes (POST /api/v1/admins/{id}/unlock)", "—"],
@@ -475,10 +538,34 @@ public record ExternalUserInfo(
     type: "table",
     headers: ["Credential / Flow", "Crypto / Storage", "Length", "Expiry", "Max Attempts"],
     rows: [
-      ["Email & Phone OTP", "HMAC-SHA256 verifier (Verification:VerifierKey)", "6 digits", "10 min (Verification:ExpirationMinutes)", "5"],
-      ["Password Reset OTP", "HMAC-SHA256 verifier + otp-scope token", "6 digits", "10 min (30 min Production)", "5"],
-      ["Magic Link / Reset Grant", "PasswordResetToken SHA-256 hex digest", "256-bit random", "10 min (30 min Production)", "5 (single-use)"],
-      ["Endpoint Throttle", "Fixed Window password-reset limiter", "—", "15 min window", "5 req / 15 min / IP"],
+      [
+        "Email & Phone OTP",
+        "HMAC-SHA256 verifier (Verification:VerifierKey)",
+        "6 digits",
+        "10 min (Verification:ExpirationMinutes)",
+        "5",
+      ],
+      [
+        "Password Reset OTP",
+        "HMAC-SHA256 verifier + otp-scope token",
+        "6 digits",
+        "10 min (30 min Production)",
+        "5",
+      ],
+      [
+        "Magic Link / Reset Grant",
+        "PasswordResetToken SHA-256 hex digest",
+        "256-bit random",
+        "10 min (30 min Production)",
+        "5 (single-use)",
+      ],
+      [
+        "Endpoint Throttle",
+        "Fixed Window password-reset limiter",
+        "—",
+        "15 min window",
+        "5 req / 15 min / IP",
+      ],
     ],
   },
   {
@@ -515,7 +602,8 @@ public record ExternalUserInfo(
         id: "check",
         label: "Security, Sudo & Lockout",
         type: "danger",
-        description: "Sudo HMAC (15m) + TwoFactorAttemptLockHelper; cannot target superior/protected admins",
+        description:
+          "Sudo HMAC (15m) + TwoFactorAttemptLockHelper; cannot target superior/protected admins",
       },
       {
         id: "token",
@@ -557,7 +645,12 @@ public record ExternalUserInfo(
   { type: "paragraph", contentKey: "security.authDeep.sessionIntro" },
   {
     type: "table",
-    headers: ["Token / Control", "Storage / Mechanism", "Lifetime / Bounds", "Rotation / Revocation"],
+    headers: [
+      "Token / Control",
+      "Storage / Mechanism",
+      "Lifetime / Bounds",
+      "Rotation / Revocation",
+    ],
     rows: [
       [
         "Access Token (JWT)",

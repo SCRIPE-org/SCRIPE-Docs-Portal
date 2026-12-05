@@ -10,12 +10,30 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Feature", "Implementation"],
     rows: [
-      ["Token Algorithm", "HS256 (HMAC-SHA256) for API Bearer JWTs; RS256 for OpenIddict OIDC Server"],
-      ["Access Token Lifetime", "Configurable (default: 30 minutes via Jwt:ExpiryMinutes / SessionPolicy)"],
-      ["Refresh Token Lifetime", "Configurable (default: 7 days; AbsoluteExpiresAt 24h / >=30d / 8h imp)"],
-      ["Token Storage", "Access token in client memory; refresh token in HttpOnly SameSite=Lax cookie ({CookiePrefix}_refresh_token or __Host-scripe_refresh_token relay)"],
-      ["Claims", "jti, sub, admin, tenantId, mcp, mfa_enroll, scripe_iat_ms (roles/permissions live via IAdminPermissionCache)"],
-      ["Revocation & Cookies", "JTI denylist + 5ms millisecond cutoff + BrandingSettings dynamic cookies"],
+      [
+        "Token Algorithm",
+        "HS256 (HMAC-SHA256) for API Bearer JWTs; RS256 for OpenIddict OIDC Server",
+      ],
+      [
+        "Access Token Lifetime",
+        "Configurable (default: 30 minutes via Jwt:ExpiryMinutes / SessionPolicy)",
+      ],
+      [
+        "Refresh Token Lifetime",
+        "Configurable (default: 7 days; AbsoluteExpiresAt 24h / >=30d / 8h imp)",
+      ],
+      [
+        "Token Storage",
+        "Access token in client memory; refresh token in HttpOnly SameSite=Lax cookie ({CookiePrefix}_refresh_token or __Host-scripe_refresh_token relay)",
+      ],
+      [
+        "Claims",
+        "jti, sub, admin, tenantId, mcp, mfa_enroll, scripe_iat_ms (roles/permissions live via IAdminPermissionCache)",
+      ],
+      [
+        "Revocation & Cookies",
+        "JTI denylist + 5ms millisecond cutoff + BrandingSettings dynamic cookies",
+      ],
     ],
   },
 
@@ -79,7 +97,8 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/v1/auth/admin/login",
-        descriptionKey: "Authenticate principal (returns TokenResponse or TwoFactorPendingToken challenge)",
+        descriptionKey:
+          "Authenticate principal (returns TokenResponse or TwoFactorPendingToken challenge)",
         auth: "Public",
       },
       {
@@ -115,7 +134,8 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/v1/auth/admin/reset-password",
-        descriptionKey: "Complete password reset via ResetGrantToken (204 No Content, no auto-login)",
+        descriptionKey:
+          "Complete password reset via ResetGrantToken (204 No Content, no auto-login)",
         auth: "Public",
       },
       {

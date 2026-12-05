@@ -102,7 +102,7 @@ export class DocsRepository implements IDocsRepository {
   search(
     query: string,
     mode?: "technical" | "commercial",
-    t?: (key: string) => string
+    t?: (key: string) => string,
   ): SearchResult[] {
     if (!query.trim()) return [];
 
@@ -126,7 +126,7 @@ export class DocsRepository implements IDocsRepository {
 
       // Search in section heading keys
       const headingSections = page.sections.filter(
-        (s): s is Extract<typeof s, { type: "heading" }> => s.type === "heading"
+        (s): s is Extract<typeof s, { type: "heading" }> => s.type === "heading",
       );
       const headingMatch = headingSections.find((s) => {
         const resolved = t ? t(s.titleKey) : s.titleKey;
@@ -189,7 +189,7 @@ export class DocsRepository implements IDocsRepository {
   private _searchContent(
     page: DocPageData,
     lowerQuery: string,
-    t: (key: string) => string
+    t: (key: string) => string,
   ): { sectionId?: string; snippet?: string } | null {
     let lastSectionId: string | undefined;
 

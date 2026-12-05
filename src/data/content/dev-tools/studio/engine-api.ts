@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "REST API Endpoints Table",
-            "Inspect Specs",
-            "GET/POST/PUT",
-            "Documents /api/workspace, /api/scaffold, /api/diff, and /api/process"
+        "REST API Endpoints Table",
+        "Inspect Specs",
+        "GET/POST/PUT",
+        "Documents /api/workspace, /api/scaffold, /api/diff, and /api/process",
       ],
       [
-            "WebSocket JSON-RPC 2.0 Bus",
-            "Inspect Protocol",
-            "ws://:4201/rpc",
-            "Details real-time terminal streaming, process exits, and file change events"
+        "WebSocket JSON-RPC 2.0 Bus",
+        "Inspect Protocol",
+        "ws://:4201/rpc",
+        "Details real-time terminal streaming, process exits, and file change events",
       ],
       [
-            "X-Studio-Token Security Header",
-            "Inspect Header",
-            "Single-Use Secret",
-            "Secures local daemon communication against unauthorized browser requests"
+        "X-Studio-Token Security Header",
+        "Inspect Header",
+        "Single-Use Secret",
+        "Secures local daemon communication against unauthorized browser requests",
       ],
       [
-            "Virtual Filesystem Sandbox",
-            "Inspect Layer",
-            "In-Memory AST",
-            "Documents the in-memory compiler isolating changes until explicit user apply"
-      ]
-],
+        "Virtual Filesystem Sandbox",
+        "Inspect Layer",
+        "In-Memory AST",
+        "Documents the in-memory compiler isolating changes until explicit user apply",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.engineApi.title",
-            "contentKey": "devTools.studio.engineApi.description",
-            "code": "curl http://localhost:4201/api/workspace",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Query Workspace State"
+        titleKey: "devTools.studio.engineApi.title",
+        contentKey: "devTools.studio.engineApi.description",
+        code: "curl http://localhost:4201/api/workspace",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Query Workspace State",
       },
       {
-            "titleKey": "devTools.studio.engineApi.title",
-            "contentKey": "devTools.studio.engineApi.description",
-            "code": "wscat -c ws://localhost:4201/rpc",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Connect WebSocket RPC"
+        titleKey: "devTools.studio.engineApi.title",
+        contentKey: "devTools.studio.engineApi.description",
+        code: "wscat -c ws://localhost:4201/rpc",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Connect WebSocket RPC",
       },
       {
-            "titleKey": "devTools.studio.engineApi.title",
-            "contentKey": "devTools.studio.engineApi.description",
-            "code": "curl -X POST http://localhost:4201/api/diff",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Compute AST Diff"
-      }
-],
+        titleKey: "devTools.studio.engineApi.title",
+        contentKey: "devTools.studio.engineApi.description",
+        code: "curl -X POST http://localhost:4201/api/diff",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Compute AST Diff",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 20,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

@@ -13,9 +13,7 @@ import type { DocCategory } from "../../domain/entities/DocCategory";
  * Maps request properties to core endpoint paths and delegates HTTP client fetching calls.
  */
 export class DocsService implements IDocsService {
-  constructor(
-    private readonly repository: IDocsRepository
-  ) {}
+  constructor(private readonly repository: IDocsRepository) {}
 
   getPage(slug: string): DocPage | undefined {
     return this.repository.getPage(slug);
@@ -28,7 +26,7 @@ export class DocsService implements IDocsService {
   search(
     query: string,
     mode?: "technical" | "commercial",
-    t?: (key: string) => string
+    t?: (key: string) => string,
   ): SearchResult[] {
     return this.repository.search(query, mode, t);
   }

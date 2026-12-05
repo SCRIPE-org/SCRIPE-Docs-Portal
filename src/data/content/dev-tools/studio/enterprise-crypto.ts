@@ -54,33 +54,38 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Keyring Table",
-            "Inspect Rows",
-            "Active / Retiring",
-            "Lists Key Encryption Keys (KEK) with creation date, status, and algorithm"
+        "Keyring Table",
+        "Inspect Rows",
+        "Active / Retiring",
+        "Lists Key Encryption Keys (KEK) with creation date, status, and algorithm",
       ],
       [
-            "Encrypted Fields Catalog",
-            "Inspect Table",
-            "12 Fields",
-            "Identifies all entity columns protected by [EncryptedField] attribute"
+        "Encrypted Fields Catalog",
+        "Inspect Table",
+        "12 Fields",
+        "Identifies all entity columns protected by [EncryptedField] attribute",
       ],
       [
-            "Rotate Keyring CTA",
-            "Click Button",
-            "Safety Modal",
-            "Generates new active KEK and moves current key to retiring state with zero downtime"
+        "Rotate Keyring CTA",
+        "Click Button",
+        "Safety Modal",
+        "Generates new active KEK and moves current key to retiring state with zero downtime",
       ],
       [
-            "Background Re-encryption Progress",
-            "Live Progress Bar",
-            "100% Rewrapped",
-            "Tracks asynchronous background worker re-encrypting ciphertext with new key"
-      ]
-],
+        "Background Re-encryption Progress",
+        "Live Progress Bar",
+        "100% Rewrapped",
+        "Tracks asynchronous background worker re-encrypting ciphertext with new key",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -94,27 +99,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.enterpriseCrypto.title",
-            "contentKey": "devTools.studio.enterpriseCrypto.description",
-            "code": "scripe crypto rotate-key",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Rotate Key Encryption Key"
+        titleKey: "devTools.studio.enterpriseCrypto.title",
+        contentKey: "devTools.studio.enterpriseCrypto.description",
+        code: "scripe crypto rotate-key",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Rotate Key Encryption Key",
       },
       {
-            "titleKey": "devTools.studio.enterpriseCrypto.title",
-            "contentKey": "devTools.studio.enterpriseCrypto.description",
-            "code": "scripe crypto re-encrypt --all",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Rewrap Field Ciphertexts"
+        titleKey: "devTools.studio.enterpriseCrypto.title",
+        contentKey: "devTools.studio.enterpriseCrypto.description",
+        code: "scripe crypto re-encrypt --all",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Rewrap Field Ciphertexts",
       },
       {
-            "titleKey": "devTools.studio.enterpriseCrypto.title",
-            "contentKey": "devTools.studio.enterpriseCrypto.description",
-            "code": "scripe crypto audit-keys",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Verify Keyring Integrity"
-      }
-],
+        titleKey: "devTools.studio.enterpriseCrypto.title",
+        contentKey: "devTools.studio.enterpriseCrypto.description",
+        code: "scripe crypto audit-keys",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Verify Keyring Integrity",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -152,6 +157,10 @@ registerPage({
   category: "dev-tools",
   order: 16,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

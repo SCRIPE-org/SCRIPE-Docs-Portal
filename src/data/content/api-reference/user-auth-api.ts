@@ -440,7 +440,8 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/v1/auth/user/external-logins/link",
-        descriptionKey: "Removed direct link endpoint (returns 410 Gone; sign in with provider to link)",
+        descriptionKey:
+          "Removed direct link endpoint (returns 410 Gone; sign in with provider to link)",
         auth: "Removed (410 Gone)",
       },
       {

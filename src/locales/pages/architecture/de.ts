@@ -362,7 +362,8 @@ export const de = {
       featureCheckMarkerTitle: "IRequireFeature-Marker",
       featureCheckMarkerIntro:
         "Commands aktivieren das Feature-Gating, indem sie das IRequireFeature-Interface mit einer RequiredFeatureName-Eigenschaft implementieren. Wenn das Entitlements-Modul nicht bereitgestellt ist, gibt NoOpFeatureChecker für alle Prüfungen true zurück — wodurch dieses Behavior zu einem stillen Durchlauf wird.",
-      concurrencySafetyTitle: "Benachrichtigungs-Veröffentlichungsstrategie & Parallelitätssicherheit",
+      concurrencySafetyTitle:
+        "Benachrichtigungs-Veröffentlichungsstrategie & Parallelitätssicherheit",
       concurrencySafetyIntro:
         "In-Process-Domänenereignisse interagieren mit Scoped-EF Core-DbContext-Instanzen. Da DbContext nicht threadsicher ist, führt paralleler Versand zu Concurrency-Fehlern. AstraFlow erzwingt NotificationPublishStrategy.Sequential, um threadsichere Datenbankoperationen im Request-Scope zu garantieren.",
       sequentialStrategyTitle: "Sequenzielle Strategie (Standard)",

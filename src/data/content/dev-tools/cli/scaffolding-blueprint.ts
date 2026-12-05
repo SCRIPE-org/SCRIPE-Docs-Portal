@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "bp",
-            "labelKey": "devTools.cli.scaffBlueprint.nodeBp",
-            "type": "primary"
+        id: "bp",
+        labelKey: "devTools.cli.scaffBlueprint.nodeBp",
+        type: "primary",
       },
       {
-            "id": "schema",
-            "labelKey": "devTools.cli.scaffBlueprint.nodeSchema",
-            "type": "warning"
+        id: "schema",
+        labelKey: "devTools.cli.scaffBlueprint.nodeSchema",
+        type: "warning",
       },
       {
-            "id": "ast",
-            "labelKey": "devTools.cli.scaffBlueprint.nodeAst",
-            "type": "info"
+        id: "ast",
+        labelKey: "devTools.cli.scaffBlueprint.nodeAst",
+        type: "info",
       },
       {
-            "id": "disk",
-            "labelKey": "devTools.cli.scaffBlueprint.nodeDisk",
-            "type": "success"
-      }
-],
+        id: "disk",
+        labelKey: "devTools.cli.scaffBlueprint.nodeDisk",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "bp",
-            "to": "schema",
-            "labelKey": "devTools.cli.scaffBlueprint.edgeValidate"
+        from: "bp",
+        to: "schema",
+        labelKey: "devTools.cli.scaffBlueprint.edgeValidate",
       },
       {
-            "from": "schema",
-            "to": "ast",
-            "labelKey": "devTools.cli.scaffBlueprint.edgeCompile"
+        from: "schema",
+        to: "ast",
+        labelKey: "devTools.cli.scaffBlueprint.edgeCompile",
       },
       {
-            "from": "ast",
-            "to": "disk",
-            "labelKey": "devTools.cli.scaffBlueprint.edgeEmit"
-      }
-],
+        from: "ast",
+        to: "disk",
+        labelKey: "devTools.cli.scaffBlueprint.edgeEmit",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.scaffBlueprint.termTitle",
     tabs: [
       {
-            "tabId": "bp-val",
-            "label": "Validate Blueprint",
-            "command": "scripe blueprint validate ./blueprints/billing.json",
-            "outputKey": "devTools.cli.scaffBlueprint.termOutputVal"
+        tabId: "bp-val",
+        label: "Validate Blueprint",
+        command: "scripe blueprint validate ./blueprints/billing.json",
+        outputKey: "devTools.cli.scaffBlueprint.termOutputVal",
       },
       {
-            "tabId": "bp-init",
-            "label": "Reverse Engineer",
-            "command": "scripe blueprint init -m Logistics",
-            "outputKey": "devTools.cli.scaffBlueprint.termOutputInit"
+        tabId: "bp-init",
+        label: "Reverse Engineer",
+        command: "scripe blueprint init -m Logistics",
+        outputKey: "devTools.cli.scaffBlueprint.termOutputInit",
       },
       {
-            "tabId": "rebrand",
-            "label": "Monorepo Rebrand",
-            "command": "scripe rebrand --name \"SCRIPE\" --confirm",
-            "outputKey": "devTools.cli.scaffBlueprint.termOutputRebrand"
+        tabId: "rebrand",
+        label: "Monorepo Rebrand",
+        command: 'scripe rebrand --name "SCRIPE" --confirm',
+        outputKey: "devTools.cli.scaffBlueprint.termOutputRebrand",
       },
       {
-            "tabId": "verify-cg",
-            "label": "Codegen Gate",
-            "command": "scripe verify-codegen --quick",
-            "outputKey": "devTools.cli.scaffBlueprint.termOutputVerify"
-      }
-],
+        tabId: "verify-cg",
+        label: "Codegen Gate",
+        command: "scripe verify-codegen --quick",
+        outputKey: "devTools.cli.scaffBlueprint.termOutputVerify",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,19 +105,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[file]",
-            "string (filepath)",
-            "-",
-            "Path to .scripe-blueprint.json file to validate"
-      ],
-      [
-            "--all",
-            "boolean",
-            "false",
-            "Scan and validate all blueprints inside .scripe/blueprints/"
-      ]
-],
+      ["[file]", "string (filepath)", "-", "Path to .scripe-blueprint.json file to validate"],
+      ["--all", "boolean", "false", "Scan and validate all blueprints inside .scripe/blueprints/"],
+    ],
   },
   {
     type: "heading",
@@ -140,12 +130,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "-m, --module <module>",
-            "string (required)",
-            "-",
-            "Existing module to inspect and reverse-engineer into a blueprint manifest"
-      ]
-],
+        "-m, --module <module>",
+        "string (required)",
+        "-",
+        "Existing module to inspect and reverse-engineer into a blueprint manifest",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -167,43 +157,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["-n, --name <name>", "string (required)", "-", "New enterprise brand name (e.g., SCRIPE)"],
       [
-            "-n, --name <name>",
-            "string (required)",
-            "-",
-            "New enterprise brand name (e.g., SCRIPE)"
+        "--prefix <prefix>",
+        "string",
+        "lowercase name",
+        "Cookie, local-storage, and Redis key prefix",
       ],
-      [
-            "--prefix <prefix>",
-            "string",
-            "lowercase name",
-            "Cookie, local-storage, and Redis key prefix"
-      ],
-      [
-            "--domain <domain>",
-            "string",
-            "<name>.com",
-            "Default platform domain"
-      ],
-      [
-            "--skip-rename",
-            "boolean",
-            "false",
-            "Skip renaming physical directories and .sln files"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview replacement matches across all files"
-      ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Execute irreversible in-place replacement without prompt"
-      ]
-],
+      ["--domain <domain>", "string", "<name>.com", "Default platform domain"],
+      ["--skip-rename", "boolean", "false", "Skip renaming physical directories and .sln files"],
+      ["--dry-run", "boolean", "false", "Preview replacement matches across all files"],
+      ["--confirm", "boolean", "false", "Execute irreversible in-place replacement without prompt"],
+    ],
   },
   {
     type: "heading",
@@ -226,12 +191,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--quick",
-            "boolean",
-            "false",
-            "Run in-memory AST validation and skip slow compilation passes"
-      ]
-],
+        "--quick",
+        "boolean",
+        "false",
+        "Run in-memory AST validation and skip slow compilation passes",
+      ],
+    ],
   },
   {
     type: "info",
@@ -248,6 +213,10 @@ registerPage({
   category: "dev-tools",
   order: 2,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/codegen-domain", "dev-tools/cli/codegen-application"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/codegen-domain",
+    "dev-tools/cli/codegen-application",
+  ],
   lastUpdated: "2026-03-03",
 });

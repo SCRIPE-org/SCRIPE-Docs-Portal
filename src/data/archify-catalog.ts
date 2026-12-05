@@ -49,9 +49,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 193-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
-    commit: "9dfe79d",
+    commit: "eecd391ac / 94c563c98 / c4a75d7c + d2b1709ab",
     accentColor: "#B7FF00",
-    count: 29,
+    count: 34,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -59,9 +59,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "18 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    commit: "e32ae3f78bf13a607a6351e904a68893166c66b0",
+    commit: "eecd391ac",
     accentColor: "#38BDF8",
-    count: 22,
+    count: 24,
   },
   frontend: {
     label: "SCRIPE-Frontend Deep Dive (Next.js 16 + React 19 MVVM)",
@@ -69,9 +69,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "65+ Isolated Sub-Modules, 5-Layer SOLID MVVM Data Flow, Inversify DI, Sileo UI & Bilingual EN/AR Parity",
     repoName: "SCRIPE-org/SCRIPE-Frontend",
-    commit: "5c36a85e4330548815a4f8eed719c83817e6035a",
+    commit: "94c563c98",
     accentColor: "#A78BFA",
-    count: 18,
+    count: 22,
   },
 };
 
@@ -94,8 +94,167 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 28 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
   // ============================================================================
+  {
+    id: "cli-format-lint-oxc-toolchain-audit",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "CLI QUALITY TOOLCHAIN · OXLM/OXFMT · CSHARPIER · ZOD V4",
+    title:
+      "SCRIPE CLI Quality, Formatting & Oxc Toolchain Audit (format / lint / check / setup.js)",
+    subtitle:
+      "pnpm-workspace Isolation + failOnError=true + Target Validation + oxfmt Auto-Detection + Docs public/** Ignore + Zod 4.6.7 Codegen Fix",
+    description:
+      "Full-stack toolchain audit and remediation explainer covering why scripe db update, setup.js, scripe format, and oxlint failed across the SCRIPE monorepo: root pnpm-workspace.yaml clashing with scripe-cli and ignoring SCRIPR-Frontend msw allowBuilds, Zod v4 z.record(key, val) migration in @scripe/codegen, formatCommand failOnError=true, target validation for all/invalid args, --changed/--base on scripe lint, oxfmt auto-detection, and Docs Portal .oxlintrc.json public/** ignore.",
+    htmlUrl: "/archify-hub/cli-format-lint-oxc-toolchain-audit.html",
+    specUrl: "/archify-hub/specs/cli-format-lint-oxc-toolchain-audit.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "fa202c3 / 7dfc49f",
+    highlights: [
+      "Isolated scripe-cli from root pnpm-workspace.yaml and merged msw/core-js/sharp/unrs-resolver allowBuilds so pnpm exec oxlint and npm-linked scripe never corrupt each other",
+      "Fixed scripe format failOnError=true, 'all' vs invalid target routing, --changed/--base support on scripe lint, and automatic oxfmt detection with clear advisory when oxfmt is absent",
+      "Fixed @scripe/codegen Zod 4.6.7 z.record() 2-argument schemas (49/49 tests) and verified scripe db update --all across 21 PostgreSQL modules",
+      "Added public/** to SCRIPE-Docs-Portal/.oxlintrc.json ignorePatterns, eliminating 8,791 spurious static-asset warnings",
+    ],
+    keySources: [
+      "pnpm-workspace.yaml",
+      "SCRIPE-Docs-Portal/.oxlintrc.json",
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/quality-plan.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/code-quality.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/registrars/quality.ts",
+      "SCRIPE-Dev-Tools/scripe-codegen/src/validate.ts",
+    ],
+  },
+  {
+    id: "unified-data-experience-architecture",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "RESPONSIVE DATA WORKBENCH · 14 MODULES · 9.4/10 UX",
+    title:
+      "SCRIPE Responsive Data Workbench: Persistent Preferences, Server-Side Sorting, DetailDrawer & Mobile Kanban",
+    subtitle:
+      "useDataGridPreferences + End-to-End Server-Side Sorting + Zero H-Scroll Budget (0/22) + CrudDetailDrawer + Mobile Single-Stage Kanban + Tenant PayerDisplayName",
+    description:
+      "End-to-end Super Full-Stack Single Source of Truth explainer board with native Archify architecture and sequence diagrams documenting the SCRIPE Responsive Data Workbench across SCRIPE-Backend and SCRIPE-Frontend: persistent per-tenant/user/table DataGrid state (useDataGridPreferences under scripe:datagrid:v1:${tenantId}:${userId}:${tableId} + DataGridColumnsPanel search, locked primary column, drag/keyboard reorder, and Restore default columns), end-to-end server-side sorting (useCrudViewModel & TanStackCrudTable manualSorting -> [FromQuery] sortBy/sortDirection with typed repository allowlists + .ThenBy(Id) tie-breakers across CRM, Finance, Identity, Tenancy, Audit, Venue, Academy, Entitlements, and WorkManagement), container-width column priority budgets (CELL_HORIZONTAL_OVERHEAD_PX, NARROW_PRIMARY_COL_MAX_MIN_WIDTH_PX, NexusLayout <=1280px auto-collapsed rail, and 390px 3-line DataGridMobileList), GenericCrudView compact shell (collapsible Summary toggle, Filters sheet, < xl icon-only View Switcher, single bulk-bar ownership, and safe CrudDetailDrawer guarded by isInteractiveEventTarget + sanitizeHttpUrl), 256px desktop + < md single-stage Mobile Kanban (KanbanMobileStageView, KanbanStagePickerSheet, KanbanMoveStageSheet), and single-query IPartyReader.GetDisplayNamesByIdsAsync eliminating raw AES-GCM ciphertext — verified across 22/22 unmocked Playwright captures (0/22 horizontal scroll, 0 errors) with UX Verdict ACCEPT (9.4/10).",
+    htmlUrl: "/archify-hub/unified-data-experience-architecture.html",
+    specUrl: "/archify-hub/specs/unified-data-experience-architecture.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548 / 9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Persists per-tenant/user/table column visibility, order, sizing, density, viewMode & summaryExpanded via useDataGridPreferences + DataGridColumnsPanel (locked primary, search, drag/keyboard reorder, reset)",
+      "Wires end-to-end server-side sorting (?sortBy=...&sortDirection=asc|desc) with typed repository allowlists + .ThenBy(Id) tie-breakers across 9 backend domains alongside single-query tenant IPartyReader PayerDisplayName",
+      "Enforces container-width column budgets + <=1280px auto-collapsed shell rail + < xl icon-only View Switcher + collapsible Summary strip + safe CrudDetailDrawer + 390px DataGridMobileList & Mobile Single-Stage Kanban",
+      "Verified live: 22/22 unmocked Chromium captures across 1920/1440/1280/1024/768/390 Light/Dark/RTL with 0/22 horizontalTableScroll, 0 runtime/API errors, 21,507 EN/AR keys, and UX Scorecard 5.1 -> 8.9 -> 9.4 / 10 (ACCEPT)",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/IPartyReader.cs",
+      "SCRIPE-Backend/src/Modules/PartyKernel/PartyKernel.Infrastructure/Services/PartyReader.cs",
+      "SCRIPE-Backend/src/Modules/Finance/Finance.Application/Queries/FinanceQueryHandlers.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Infrastructure/Persistence/Repositories/CrmOpportunityRepository.cs",
+      "SCRIPE-Frontend/src/core/crud/components/generic-crud-view.tsx",
+      "SCRIPE-Frontend/src/core/crud/components/crud-detail-drawer.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/TanStackCrudTable.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/useDataGridPreferences.ts",
+      "SCRIPE-Frontend/src/core/crud/table/DataGridColumnsPanel.tsx",
+      "SCRIPE-Frontend/src/core/crud/table/dataGridUtils.ts",
+      "SCRIPE-Frontend/src/core/crud/table/DataGridMobileList.tsx",
+      "SCRIPE-Frontend/src/core/crud/kanban/KanbanMobileStageView.tsx",
+      "SCRIPE-Frontend/src/core/ui/layout/nexus/nexus-layout.tsx",
+    ],
+  },
+  {
+    id: "scripe-cli-pr-scoped-quality-gate",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "CLI TOOLCHAIN · PR-SCOPED QUALITY GATE",
+    title: "PR-Scoped Quality Gate & Safe Batched Execution (scripe check --changed --base)",
+    subtitle:
+      "git-changed-files.ts (60 files / 6,000 chars) + quality-plan.ts + tryRunFile shell:false + Bounded Transcript Eval + 67/67 Vitest (664/664)",
+    description:
+      "Archify explainer board documenting the SCRIPE-Dev-Tools (5afadbc64) PR-scoped quality gate evolution: resolving global CSharpier drift across 399 untouched origin/development files outside PR #186 without overflowing Windows 8,191/32,767-char CLI buffers via assertSafeGitRef, resolveBaseRef, resolveChangedFiles, and chunkFileArgs (60 files / 6,000 chars), zero-file no-ops in quality-plan.ts, tryRunFile shell:false in check.ts, Windows shell quoting in interceptor.ts, and bounded discoverBrainTranscripts in live-agent-runner.ts — verified across 67/67 Vitest files (664/664 tests) and live 7/7 PR #186 backend check (447 files in 8 CSharpier batches).",
+    htmlUrl: "/archify-hub/scripe-cli-pr-scoped-quality-gate.html",
+    specUrl: "/archify-hub/specs/scripe-cli-pr-scoped-quality-gate.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Dev-Tools",
+    repoCommit: "5afadbc64",
+    featured: true,
+    highlights: [
+      "Eliminates upstream baseline false failures (399 untouched files out of 8,328) via scripe check/format --changed --base <ref>",
+      "git-changed-files.ts enforces assertSafeGitRef + ACMR/untracked resolution + chunkFileArgs (60 files / 6,000 chars) below Windows CLI limits",
+      "check.ts (tryRunFile shell:false) + interceptor.ts (Windows .cmd quoting) + live-agent-runner.ts bounded discoverBrainTranscripts (<=25 files / <=8 MiB)",
+      "Verified: SCRIPE-Dev-Tools 67/67 Vitest files (664/664 tests, exit 0) + live 7/7 PR #186 gate across 447 backend files in 8 CSharpier batches",
+    ],
+    keySources: [
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/git-changed-files.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/quality-plan.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/code-quality.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/check.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/utils/runner.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/ui/engine/interceptor.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/evals/live-agent-runner.ts",
+    ],
+  },
+  {
+    id: "academy-dev-convergence-fullstack",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "ACADEMY × DEV CONVERGENCE · 5 REPOS",
+    title:
+      "Academy × Development Convergence: Unified Full-Stack, Core Contracts & Multi-Repo Verification",
+    subtitle:
+      "SCRIPE-Frontend 9fb8ce89c + SCRIPE-Backend 1a37ad548 + SCRIPE-Coach-App c4a75d7c + SCRIPE-Dev-Tools 5afadbc64 + Docs Portal Archify SSoT",
+    description:
+      "Unified Super Full-Stack Archify explainer board documenting the Academy × Development convergence across all five repositories: Core ISportsCoreContract and single-owner abstractions eliminating cross-module duplication, fail-closed AES-GCM wire IDs (AllowLegacyPlaintextStringFallback = false), public card/{token} safeguarding (footerTokenPreview = null + public-discovery rate-limit), TanStackCrudTable unification across 14 Academy sub-modules, CoachApp 326/326 parity, and CLI FE-037 / BE-043 / BE-036 / FE-034 / PR-scoped --changed gates.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-fullstack.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-fullstack.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Unites SCRIPE-Backend (1a37ad548, PR #186), SCRIPE-Frontend (9fb8ce89c, PR #115), SCRIPE-Coach-App (c4a75d7c), SCRIPE-Dev-Tools (5afadbc64), and SCRIPE-Docs-Portal",
+      "Documents Core reverse-pollination symmetry across ISportsCoreContract, SequenceGenerator, IQrCodeGenerator, AgePolicy, NotificationService, and RegisteredModuleReceiptPurger",
+      "Traces end-to-end encrypted wire IDs, 3-TX idempotency, FLS safeguarding, and public card/[token] non-PII verification (footerTokenPreview = null)",
+      "Records full verified suite: 4,130 Frontend Vitest, 976 API, 856 Core, 326 CoachApp, 280 Academy 3-DB, 223 DataTransfer, 19 SportsCore, and 20/20 cross-tenant tests",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Abstractions/Sports/ISportsCoreContract.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Idempotency/RegisteredModuleReceiptPurger.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Academy/AcademyWireMapping.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Services/IdEncryptionOptions.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Academy/AcademyAthletesController.cs",
+      "SCRIPE-Frontend/src/modules/academy/shared/shared-contracts.ts",
+      "SCRIPE-Frontend/src/core/crud/table/TanStackCrudTable.tsx",
+      "SCRIPE-Frontend/src/app/academy/card/[token]/page.tsx",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-scanner.ts",
+      "SCRIPE-Coach-App/lib/core/di/injection.dart",
+    ],
+  },
+  {
+    id: "scripe-engineering-organization",
+    pillar: "fullstack",
+    mode: "architecture",
+    badge: "10 DEPARTMENTS · CONVERGENCE HIVE",
+    title: "SCRIPE Convergence Engineering Organization (10 Departments)",
+    subtitle:
+      "Hierarchical 10-Department Swarm Topology for SCRIPE Academy × Development Convergence",
+    description:
+      "Native Archify Architecture diagram mapping the 10 specialized engineering departments and governance boundaries across Executive & Architecture, Platform Integration, Backend Engineering, Frontend Engineering, Independent Arch Review, Security & Privacy, Product Experience, Quality Engineering, DevEx & EGM Governance, and Docs/Release/Goldfish closure.",
+    htmlUrl: "/archify-hub/scripe-engineering-organization.html",
+    specUrl: "/archify-hub/specs/scripe-engineering-organization.architecture.json",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Maps 10 hierarchical departments across 4 governance boundaries (Command, Core Implementation, Review/Security/UX, and QA/Governance/Release)",
+      "Validated with check-render-output.mjs showcase composition gate (0 errors, 0 warnings, 0 properCrossings)",
+    ],
+    keySources: [
+      "SCRIPE-Docs-Portal/src/data/archify-catalog.ts",
+      ".agents/rules/archify-docs-portal-ssot.md",
+    ],
+  },
   {
     id: "scripe-internal-sovereign-tenant-architecture",
     pillar: "fullstack",
@@ -163,7 +322,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "IDENTITY & SSO V2 · 36/36 AUDIT + CLI",
-    title: "Identity & Multi-Tenant SSO Security Remediation V2: 36/36 Audit, Smart Adaptive SSO & Hardened CLI",
+    title:
+      "Identity & Multi-Tenant SSO Security Remediation V2: 36/36 Audit, Smart Adaptive SSO & Hardened CLI",
     subtitle:
       "6-Tenant Adaptive SSO + Fail-Closed UNKNOWN_999 · 36/36 Run-2 Findings Mitigated · scripe_sudo_token Session Binding · 1.37 GB Cobertura Stream",
     description:
@@ -226,7 +386,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "ZERO-TRUST IDENTITY · SSO + HYBRID MFA + RUNTIME",
-    title: "Multi-Tenant Identity Provider, Federated SSO, Hybrid MFA & Runtime Security Enforcement",
+    title:
+      "Multi-Tenant Identity Provider, Federated SSO, Hybrid MFA & Runtime Security Enforcement",
     subtitle:
       "Pre-Auth IgnoreQueryFilters + Fail-Closed Encrypted IDs + OIDC/OAuth2/SAML Cryptographic Proof + TwoFactorPendingToken + Sudo Console + Live PAT/API-Key/Delegation/CIDR",
     description:
@@ -325,7 +486,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "DATA EXCHANGE 360° AUDIT · 500 FIX & OWASP",
-    title: "Data Exchange 360° Audit: Resilient Upload Pipeline, 7-Vector OWASP Shield & 10-Provider Parity",
+    title:
+      "Data Exchange 360° Audit: Resilient Upload Pipeline, 7-Vector OWASP Shield & 10-Provider Parity",
     subtitle:
       "ResilientDevelopmentBlobStorage + SpreadsheetValidationException (422/503) + Stream SHA-256 Idempotency + Artifact FLS Clearance + 10-Provider DAG & RTL Studio",
     description:
@@ -493,7 +655,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "DATA EXCHANGE STUDIO",
-    title: "SCRIPE Data Exchange Studio: 16 PBAC Endpoints, Portal UX (z-900), 17-Rule Normalizer, 5-Sheet DAG & 7-Lang Docs",
+    title:
+      "SCRIPE Data Exchange Studio: 16 PBAC Endpoints, Portal UX (z-900), 17-Rule Normalizer, 5-Sheet DAG & 7-Lang Docs",
     subtitle:
       "16 PBAC REST Endpoints (+SetDefaultPreset) + Full-Viewport Portal & ConfirmExitDialog + 17-Rule Popover + 5-Sheet DAG + Unified ⋯ CRUD + 7-Lang Docs",
     description:
@@ -578,7 +741,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "CRM v4.0 + REST CONTRACT",
-    title: "Sovereign REST Endpoints, Principal Permanence, 4-Tier Workflow Engine & 12-Port Studio",
+    title:
+      "Sovereign REST Endpoints, Principal Permanence, 4-Tier Workflow Engine & 12-Port Studio",
     subtitle:
       "12 Sovereign Endpoint Groups + /auth/admin/principal + 4-Tier Dynamic Graph + 12-Port source-Locked Studio + 360 Tabs",
     description:
@@ -592,7 +756,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "12 Sovereign REST endpoint groups across Backend CQRS (GetCurrentPrincipalQuery, CurrentTenantSubscriptionController, MenusController) & Frontend CI contract guard",
       "Principal Session Refresh permanence (/api/v1/auth/admin/principal, admin:principal: cache, MustChangePasswordMiddleware, _permissionCache.PrimeCache)",
       "Strict 4-Tier Dynamic Workflow Graph Evaluation across UniversalWorkflowEngine, MoveOpportunityStageCommandHandler, and crmWorkflowEngine (zero stage-key hijacks)",
-      "12-Port source-locked React Flow Studio wiring (CrmStageFlowHandles type=\"source\", connectOriginRef, onConnectEnd card-body drop, lossless crmWorkflowStudioMappers)",
+      '12-Port source-locked React Flow Studio wiring (CrmStageFlowHandles type="source", connectOriginRef, onConnectEnd card-body drop, lossless crmWorkflowStudioMappers)',
       "Jira-grade @dnd-kit DragOverlay portaled to document.body (0px cursor offset) + 3-state kanban-drop-slot feedback + <= 300-line 360 Tabs",
     ],
     keySources: [
@@ -788,10 +952,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "3 Parallel Tracks: Backend (.NET 10), Frontend (Next.js 16), CLI & Docs SSOT",
       "Tracks Clean Architecture, 5-Layer MVVM, Dual-Mode DB, and AstraFlow 2.3.0 Lock",
     ],
-    keySources: [
-      "AGENTS.md:1-190",
-      ".agents/rules/archify-docs-portal-ssot.md",
-    ],
+    keySources: ["AGENTS.md:1-190", ".agents/rules/archify-docs-portal-ssot.md"],
   },
   {
     id: "identity-auth-recovery-hardening-fullstack",
@@ -824,7 +985,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "fullstack",
     mode: "explainer",
     badge: "CENTRAL FEDERATION · ASVS V10.2.2 SSO CSRF · 14-MODE BFF",
-    title: "Central Identity Federation, ASVS V10.2.2 SSO Login CSRF, 14-Mode HMAC Relay & Dual-RP WebAuthn",
+    title:
+      "Central Identity Federation, ASVS V10.2.2 SSO Login CSRF, 14-Mode HMAC Relay & Dual-RP WebAuthn",
     subtitle:
       "auth.scripe.org + api.scripe.org -> __Host-scripe_sso_nonce & /oidc/start __Host-scripe_oidc_tx -> 14-Mode Custom-Domain BFF Relay -> Redis DataProtection & 3-DB Parity",
     description:
@@ -915,14 +1077,14 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     subtitle:
       "Active-Scope IEmailQueue Dispatch + CommunicationDbContext UoW Flush + 13/13 OWASP Hardening + 40 Templates & Next.js 16 Onboarding UX",
     description:
-      "End-to-end Single Source of Truth explainer board with 4 embedded Archify v3.3 native diagrams (Architecture, Sequence, Workflow, ERD) documenting the SCRIPE Emailing, Multi-DB UnitOfWork, and Admin Onboarding remediation across Slices 6F, 6G, and 7A-fix: replacing detached Task.Run disposed-scope closures in CreateAdminCommandHandler, RegisterTenantSelfServiceCommandHandler, and SignupCheckoutCompletedEventHandler with active-scope URL resolution and priority IEmailQueue ([Queue(\"emails\")]); fixing all 4 Email commands and 5 MessageTemplate commands to flush CommunicationDbContext directly with encrypted IDs (0 Guid.TryParse) and .IgnoreQueryFilters() global template visibility; closing all 13 OWASP P0–P2 vulnerabilities (EmailAttachmentPathPolicy, SafeContainerNameRegex, 10 MB stream cap, OneTimeTokenTemplateKeys retry/resend exclusion, bounded Scriban TemplateContext, H(...) & SafeHttpUrl encoding, LogPiiMasker, and non-destructive AccountSetupService token snapshots); and delivering Next.js 16 Pending Setup badges, mode-aware onboarding toasts, post-replaceState setup token retention, and 1-POST CC/BCC deduplication.",
+      'End-to-end Single Source of Truth explainer board with 4 embedded Archify v3.3 native diagrams (Architecture, Sequence, Workflow, ERD) documenting the SCRIPE Emailing, Multi-DB UnitOfWork, and Admin Onboarding remediation across Slices 6F, 6G, and 7A-fix: replacing detached Task.Run disposed-scope closures in CreateAdminCommandHandler, RegisterTenantSelfServiceCommandHandler, and SignupCheckoutCompletedEventHandler with active-scope URL resolution and priority IEmailQueue ([Queue("emails")]); fixing all 4 Email commands and 5 MessageTemplate commands to flush CommunicationDbContext directly with encrypted IDs (0 Guid.TryParse) and .IgnoreQueryFilters() global template visibility; closing all 13 OWASP P0–P2 vulnerabilities (EmailAttachmentPathPolicy, SafeContainerNameRegex, 10 MB stream cap, OneTimeTokenTemplateKeys retry/resend exclusion, bounded Scriban TemplateContext, H(...) & SafeHttpUrl encoding, LogPiiMasker, and non-destructive AccountSetupService token snapshots); and delivering Next.js 16 Pending Setup badges, mode-aware onboarding toasts, post-replaceState setup token retention, and 1-POST CC/BCC deduplication.',
     htmlUrl: "/archify-hub/scripe-email-architecture-audit.html",
     specUrl: "/archify-hub/specs/scripe-email-architecture-audit.archify.md",
     repoName: "SCRIPE-org/SCRIPE",
     repoCommit: "e32ae3f78 / 5ea144ac1",
     featured: true,
     highlights: [
-      "Eliminates detached Task.Run ObjectDisposedException bugs via active-scope GetTenantUrlAsync resolution and priority IEmailQueue ([Queue(\"emails\")])",
+      'Eliminates detached Task.Run ObjectDisposedException bugs via active-scope GetTenantUrlAsync resolution and priority IEmailQueue ([Queue("emails")])',
       "Fixes CommunicationDbContext vs IdentityDbContext UoW split-brain across all 9 Core.Application email/template write commands, restores global template visibility, and enforces 100% encrypted IDs",
       "Closes all 13 OWASP P0–P2 findings: container traversal shield, 10 MB stream cap, OneTimeTokenTemplateKeys retry exclusion, bounded Scriban sandbox, H(...) & SafeHttpUrl encoding, and PII log masking",
       "Hardens Next.js 16 AdminsView (Pending Setup badge, mode-aware toast), SetupAccountView (post-replaceState token retention), Composer (1-POST CC/BCC deduplication), and 50,000-char template validators",
@@ -976,14 +1138,77 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 22 PAGES
+  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 24 PAGES
   // ============================================================================
+  {
+    id: "hrms-dev-convergence-backend",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "HRMS & ORGCORE BACKEND · .NET 10 + ASTRAFLOW 2.4.7",
+    title: "SCRIPE-Backend HRMS & OrganizationCore Convergence: Batched Readers, EMP Sequences & 3-DB Parity",
+    subtitle:
+      "Core.Domain Egypt Validator + CompositionCycleGuard + DepartmentReader.GetByIdsAsync + EMP-{000000} Floors + Bilingual Leave Notifications",
+    description:
+      "Validated Archify Backend Deep Dive pinned to SCRIPE-Backend commit eecd391ac (arch-check 100/100, 0 build errors, 2,656 passing tests): details zero-peer-ref Core isolation, batched DepartmentReader lookups, Core.Domain Egyptian phone/national-ID validation, CompositionCycleGuard hierarchy checks, HrmsDevDataSeeder.EnsureEmployeeSequenceFloorsAsync atomic sequences, and transactional leave approval/rejection bilingual notifications.",
+    htmlUrl: "/archify-hub/hrms-dev-convergence-backend.html",
+    specUrl: "/archify-hub/specs/hrms-dev-convergence-backend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "eecd391ac",
+    featured: true,
+    highlights: [
+      "8 verified backend sources spanning IBranchReader, DepartmentReader, EgyptPhoneAndNationalIdValidator, CompositionCycleGuard, and HrmsDevDataSeeder",
+      "Maps encrypted wire controllers -> AstraFlow CQRS + IIdempotentCommand -> Core readers -> PG/SQL/Oracle persistence",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Modules/OrganizationCore/OrganizationCore.Application/Services/DepartmentReader.cs",
+      "SCRIPE-Backend/src/Modules/Hrms/Hrms.Infrastructure/Persistence/Seeding/HrmsDevDataSeeder.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Hrms/LeaveReportsController.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Validation/CompositionCycleGuard.cs",
+    ],
+  },
+  {
+    id: "academy-dev-convergence-backend",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "ACADEMY CONVERGENCE · .NET 10 + ASTRAFLOW 2.4.7",
+    title: "SCRIPE-Backend Academy Convergence: Core Contracts, 33/31 CQRS, FLS & 3-DB Parity",
+    subtitle:
+      "ISportsCoreContract + SequenceGenerator + NotificationService + IQrCodeGenerator + Branch Scope + AgePolicy + RegisteredModuleReceiptPurger + 3-DB Migrations",
+    description:
+      "Backend Deep Dive Archify explainer board pinned to SCRIPE-Backend 1a37ad548 (PR #186) detailing zero-peer Core ownership (ISportsCoreContract, SequenceGenerator, NotificationService, IQrCodeGenerator with QRCoder 1.8.0, OperationalScopeAccessResolver.Branch, AgePolicy, RegisteredModuleReceiptPurger), 33 Academy commands and 31 queries across 15 controllers, fail-closed encrypted wire IDs (AllowLegacyPlaintextStringFallback = false), PermissionScopes guard, FLS & CsvFormulaGuard CWE-1236 exports, rate-limit partitioning (per-user, export-heavy, public-discovery), W3-CATCH-06 Invoiced normalization, and 3-DB PG/SQL/Oracle migrations & idempotent seeding.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-backend.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-backend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "1a37ad548",
+    featured: true,
+    highlights: [
+      "Zero peer <ProjectReference> links (BE-021 = 0): Academy & SportsCore communicate solely via Core.Application ISportsCoreContract",
+      "Core owns SequenceGenerator, bilingual NotificationService (IdentityDbContext), single-reference QrCodeGenerator (QRCoder 1.8.0), AgePolicy, and RegisteredModuleReceiptPurger",
+      "33 ICommand + 31 IQuery handlers across 15 controllers with AllowLegacyPlaintextStringFallback = false, [AuditRedacted]/[AstraRedact], FLS, CsvFormulaGuard, and 3 rate-limit tiers",
+      "Identical 3-provider migration counts (9 Academy, 2 SportsCore, 2 Core) + idempotent --seed-uat-academy and transparent documentation of 4 historical non-Academy Oracle peer DDL blockers",
+    ],
+    keySources: [
+      "src/Core/Core.Application/Abstractions/Sports/ISportsCoreContract.cs",
+      "src/Core/Core.Infrastructure/Services/SequenceGenerator.cs",
+      "src/Core/Core.Infrastructure/Services/NotificationService.cs",
+      "src/Core/Core.Infrastructure/Services/QrCodeGenerator.cs",
+      "src/Core/Core.Domain/Utilities/AgePolicy.cs",
+      "src/Modules/Identity/Identity.Infrastructure/Services/OperationalScopeAccessResolver.Branch.cs",
+      "src/Core/Core.Infrastructure/Idempotency/RegisteredModuleReceiptPurger.cs",
+      "src/Host/API/Controllers/Academy/AcademyWireMapping.cs",
+      "src/Modules/Academy/Academy.Application/Queries/ExportAcademyOperationalDataQueryHandler.cs",
+      "src/Modules/Academy/Academy.Infrastructure/Security/AcademyAssignmentScopeGuard.cs",
+      "src/Modules/Academy/Academy.Infrastructure/Persistence/AcademyDbContext.cs",
+      "src/Host/API/Seeding/AcademyUatEnvironmentProvisioner.cs",
+    ],
+  },
   {
     id: "backend-seeding-architecture-review",
     pillar: "backend",
     mode: "explainer",
     badge: "SEEDING REMEDIATED · 19 MODULES · P0–P2",
-    title: "SCRIPE-Backend Two-Tier Seeding Architecture: Fail-Closed P0–P2 Remediation Across 19 Modules",
+    title:
+      "SCRIPE-Backend Two-Tier Seeding Architecture: Fail-Closed P0–P2 Remediation Across 19 Modules",
     subtitle:
       "DatabaseSeeder (sole IHostedService) + 18 IModuleSeeder vs. DevDataSeederRunner + 17 Scoped IModuleDevDataSeeder, SeedingEnvironmentGuard & Paginated Tenant Backfill",
     description:
@@ -1014,7 +1239,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "sequence",
     badge: "36/36 AUDIT · SUDO, RBAC & MEDIA",
-    title: "SCRIPE-Backend Security Remediation V2: Sudo Binding, Critical RBAC & Federated Isolation",
+    title:
+      "SCRIPE-Backend Security Remediation V2: Sudo Binding, Critical RBAC & Federated Isolation",
     subtitle:
       "Auth-First Rate Limiting + sid/jti scripe_sudo_token -> Critical ScopeGrant (#23) / TransferProtection (#27) / Break-Glass (#11) -> Media Shield & Atomic Logout Clear",
     description:
@@ -1067,7 +1293,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "architecture",
     badge: "5 GUIDED VIEWS",
-    title: "SCRIPE-Backend Data Exchange: 16 PBAC Endpoints, 17-Rule MENA Normalizer, 5-Sheet DAG & Worker Architecture",
+    title:
+      "SCRIPE-Backend Data Exchange: 16 PBAC Endpoints, 17-Rule MENA Normalizer, 5-Sheet DAG & Worker Architecture",
     subtitle:
       "16 PBAC Endpoints (+DefaultPreset) -> OWASP + 17-Rule O(n) Normalizer -> 5-Sheet CRM DAG -> IgnoreQueryFilters Worker -> Order 155 Seeder",
     description:
@@ -1098,8 +1325,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     mode: "explainer",
     badge: "HISTORICAL SNAPSHOT · ASTRAFLOW 2.4.2",
     title: "Historical AstraFlow 2.4.2 Assertions Diagnosis",
-    subtitle:
-      "This earlier assertion-gap snapshot was superseded by the AstraFlow 2.4.7 migration",
+    subtitle: "This earlier assertion-gap snapshot was superseded by the AstraFlow 2.4.7 migration",
     description:
       "Historical .NET 10 migration diagnosis for AstraFlow 2.4.2. Its missing assertion overloads and compile failures describe that old package snapshot and are not the current 2.4.7 migration status.",
     htmlUrl: "/archify-hub/astraflow-242-assertion-gap.html",
@@ -1420,7 +1646,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "sequence",
     badge: "POST-MFA BRIDGE · 3-DB PARITY · STORY V2",
-    title: "SCRIPE-Backend Central Identity Federation, Post-MFA Handoff, HMAC Relay & Dual-RP Sequence",
+    title:
+      "SCRIPE-Backend Central Identity Federation, Post-MFA Handoff, HMAC Relay & Dual-RP Sequence",
     subtitle:
       "api.scripe.org OIDC/SAML -> PostMfaHandoffHelper & ExternalAuthHandoffStore (120s SHA-256) -> SessionRelayAuthenticator -> Dual-RP UV=required & Split Logout",
     description:
@@ -1555,8 +1782,128 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 18 PAGES
+  // PILLAR 3: FRONTEND DEEP DIVE (NEXT.JS 16 + REACT 19 MVVM) — 22 PAGES
   // ============================================================================
+  {
+    id: "hrms-dev-convergence-frontend",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "HRMS & ORGCORE FRONTEND · UNIFIED WORKBENCH",
+    title: "SCRIPE-Frontend HRMS Convergence: 0 Raw Tables, Modular Profile, Tree/Kanban & Fail-Closed RBAC",
+    subtitle:
+      "TanStackCrudTable Cutover + TreeView Hierarchy + GenericWorkflowKanban + usePermission + Sileo Toasts + IApiService.getBlob",
+    description:
+      "Validated Archify Frontend Deep Dive pinned to SCRIPE-Frontend commit 94c563c98 (0 arch-check errors, 0 undefined locale keys, 155/155 tests passing, 241/241 Next.js build): details full cutover from 18 raw HTML tables to TanStackCrudTable, EmployeeDirectoryView server sorting + CrudDetailDrawer, DepartmentsView TreeView toggle, RecruitmentView Kanban, modular 8-file EmployeeProfileView, Payroll sensitive-data masking, and authenticated IApiService.getBlob downloads.",
+    htmlUrl: "/archify-hub/hrms-dev-convergence-frontend.html",
+    specUrl: "/archify-hub/specs/hrms-dev-convergence-frontend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "94c563c98",
+    featured: true,
+    highlights: [
+      "8 verified frontend sources spanning TanStackCrudTable, EmployeeDirectoryView, DepartmentsView, RecruitmentDirectoryView, PayrollManagementView, and LeaveManagementView",
+      "Captures 0 raw tables across HRMS/OrgCore, 0 FE-037 violations, 0 FE-V001/FE-V015 violations, and 100% EN/AR RTL parity",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/modules/hrms/hrms/staff-member/src/presentation/views/EmployeeDirectoryView.tsx",
+      "SCRIPE-Frontend/src/modules/organization-core/departments/src/presentation/views/DepartmentsView.tsx",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/leaves/src/presentation/views/LeaveManagementView.tsx",
+      "SCRIPE-Frontend/src/modules/hrms/hrms/payroll/src/presentation/views/PayrollManagementView.tsx",
+    ],
+  },
+  {
+    id: "dark-mode-color-system-review",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "DARK MODE UX AUDIT · RELAY vNEXT",
+    title: "SCRIPE Dark Mode Color System Audit & Redesign Concept",
+    subtitle:
+      "WCAG 2.1 Contrast Audit · 7 Root-Cause Defects · Neutral Obsidian vs. Carbon vs. OLED · Light/Dark Symmetry",
+    description:
+      "Critique-first UX and color system audit of SCRIPE-Frontend Dark Mode (Relay vNext / Nexus tokens at 9fb8ce89c): confirms text (4.59-18.25:1) and status pills (5.21-10.03:1) pass WCAG AA/AAA with monotonic elevation, while pinpointing 7 defects (cool 215-deg blue-slate surfaces clashing with warm green ink & DESIGN.md, missing color-scheme: dark, secondary vs disabled collision on #1F242B, harsh #6E7681 4.24:1 outlines, bright #272D36 modals, Signal Lime halation + button.tsx dark top-edge inset smudge, 28 dead/banned dark presets + 4.41:1 indigo fail, and legacy 285-deg purple --scrim) alongside 3 Dark Mode architectures and Light+Dark pairings.",
+    htmlUrl: "/archify-hub/dark-mode-color-system-review.html",
+    specUrl: "/archify-hub/specs/dark-mode-color-system-review.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Measured Dark Mode WCAG audit: text (4.59-18.25:1) and badges (5.21-10.03:1) pass, while --nx-line-hi (#6E7681) creates 4.24:1 chalky outlines and --nx-line vanishes at 1.14:1 on #272D36 modals",
+      "Identifies 215-deg blue-slate vs warm green ink clash, missing color-scheme: dark, and legacy 285-deg purple --scrim",
+      "Pinpoints secondary-vs-disabled button collision on #1F242B and button.tsx dark top inset smudge on Signal Lime CTAs",
+      "Evaluates 3 Dark architectures (True Neutral Obsidian #09090B, Low-Chroma Carbon #0B0C0E, OLED #000000 + White CTA) and 3 symmetric Light+Dark pairings",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/app/globals.css",
+      "SCRIPE-Frontend/DESIGN.md",
+      "SCRIPE-Frontend/src/core/ui/button.tsx",
+      "SCRIPE-Frontend/src/core/ui/dialog.tsx",
+      "SCRIPE-Frontend/src/core/ui/input.tsx",
+      "SCRIPE-Frontend/src/core/ui/switch.tsx",
+    ],
+  },
+  {
+    id: "light-mode-color-system-review",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "LIGHT MODE UX AUDIT · RELAY vNEXT",
+    title: "SCRIPE Light Mode Color System Review & Redesign Concept",
+    subtitle:
+      "WCAG 2.1 Contrast Audit · 2,079-File Token Census · 6 Structural Defects · 3 Light-Theme Architectures",
+    description:
+      "Critique-first UX and color system audit of SCRIPE-Frontend Light Mode (Relay vNext / Nexus tokens at 9fb8ce89c): proves the canvas is already off-white (#F7F8F5) and pinpoints 6 structural defects (1.19:1 Signal Lime button edges vs #4C6200 olive split-brain, secondary vs disabled collision on #EEF0EB --nx-raised, heavy #CFD4CD/#767C75 outlines, 3-green clash, and 14 ignored data-light-bg-theme presets) alongside 3 candidate Light Mode architectures.",
+    htmlUrl: "/archify-hub/light-mode-color-system-review.html",
+    specUrl: "/archify-hub/specs/light-mode-color-system-review.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Measured WCAG 2.1 contrast audit across --scripe-*, --nx-*, and shadcn tokens showing 1.19:1 Signal Lime button boundaries and 1.07:1 canvas-to-card contrast",
+      "2,079-TSX file token census: border-nx-line (3,082), bg-nx-raised (1,308), bg-nx-surface (1,257), text-nx-accent (1,120), bg-nx-accent-fill (204), text/bg-primary (200)",
+      "Identifies secondary-vs-disabled button collision on bg-nx-raised (#EEF0EB) and inverted elevation on solid/elevated cards",
+      "Compares 3 candidate Light Mode architectures: Ink-Primary Architectural Neutral, Mineral Paper + Anchored Lime, and Crisp Neutral + Deep Pine",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/app/globals.css",
+      "SCRIPE-Frontend/DESIGN.md",
+      "SCRIPE-Frontend/src/core/ui/button.tsx",
+      "SCRIPE-Frontend/src/core/ui/card.tsx",
+      "SCRIPE-Frontend/src/core/ui/input.tsx",
+      "SCRIPE-Frontend/tailwind.config.js",
+    ],
+  },
+  {
+    id: "academy-dev-convergence-frontend",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "ACADEMY CONVERGENCE · NEXT.JS 16 MVVM",
+    title:
+      "SCRIPE-Frontend Academy Convergence: 14 Sub-Modules, TanStackCrudTable & Nexus FE-037 = 0",
+    subtitle:
+      "5-Layer MVVM + useAcademyScope() + TanStackCrudTable (GenericTable Retired) + @core/ui/* Promotions + Minor Safeguarding + EN/AR RTL",
+    description:
+      "Frontend Deep Dive Archify explainer board pinned to SCRIPE-Frontend 9fb8ce89c (PR #115) detailing strict 5-layer MVVM across all 14 Academy sub-modules and public card/[token], permanent retirement of GenericTable (generic-table.tsx, AcademyEffects.tsx, FeesReceivablesTable.tsx, TrainingGroupsListView.tsx, WeeklyScheduleControl.tsx) onto TanStackCrudTable (migrating stage.tsx & customFieldsExtension.tsx), Core UI promotions (QrPassCard, WhatsAppShareButton, PrintActionButton, WeeklySchedulePicker, StatCard, DetailSheet, CrudStatusTabs, CrudCalendarSection), Academy-local TrialRubricScorer YAGNI boundary, FE-037 = 0 Nexus contrast, minor-only guardianPhone safeguarding, and 563/563 Vitest + 228/228 LIVE routes.",
+    htmlUrl: "/archify-hub/academy-dev-convergence-frontend.html",
+    specUrl: "/archify-hub/specs/academy-dev-convergence-frontend.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "9fb8ce89c",
+    featured: true,
+    highlights: [
+      "Strict 5-layer MVVM across 14 Academy sub-modules + card/[token] (0 View-to-DI imports, useAcademyScope() cache keys, Idempotency-Key & CWE-1236 CSV sanitization)",
+      "Permanent GenericTable retirement: stage.tsx & customFieldsExtension.tsx migrated onto TanStackCrudTable with 6 parity/a11y upgrades and 0 remaining legacy references",
+      "Core UI promotions (QrPassCard, WhatsAppShareButton, PrintActionButton, WeeklySchedulePicker, StatCard, DetailSheet) while keeping TrialRubricScorer Academy-local",
+      "FE-037 = 0 Nexus contrast, ar-EG-u-nu-latn RTL parity, minor-only guardianPhone & footerTokenPreview = null safeguarding, 4,130/4,130 Vitest & 228/228 LIVE routes",
+    ],
+    keySources: [
+      "src/modules/academy/shared/shared-contracts.ts",
+      "src/core/crud/table/TanStackCrudTable.tsx",
+      "src/core/settings/presentation/views/settings/stage.tsx",
+      "src/core/ui/qr-pass-card.tsx",
+      "src/core/ui/forms/weekly-schedule-picker.tsx",
+      "src/core/ui/detail-sheet.tsx",
+      "src/modules/academy/athletes/src/presentation/components/AthleteCard.tsx",
+      "src/app/academy/card/[token]/page.tsx",
+      "src/modules/academy/trials/src/presentation/components/TrialRubricScorer.tsx",
+    ],
+  },
   {
     id: "frontend-adaptive-sso-and-cleanup-workflow",
     pillar: "frontend",
@@ -1652,7 +1999,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "frontend",
     mode: "explainer",
     badge: "SILEO UI & THEME PARITY",
-    title: "SCRIPE Sileo Gooey Toast Architecture: Light/Dark/HC Parity, SVG Motion Isolation & RTL",
+    title:
+      "SCRIPE Sileo Gooey Toast Architecture: Light/Dark/HC Parity, SVG Motion Isolation & RTL",
     subtitle:
       "var(--nx-surface) Reactive Fill · [data-sileo-*] 0ms Motion Gate · Single-Mirror RTL · OKLCH Pill Action Buttons",
     description:
@@ -1681,7 +2029,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "frontend",
     mode: "workflow",
     badge: "PORTAL z-900, 17 RULES & ⋯ CRUD",
-    title: "SCRIPE-Frontend Portal Studio (z-900), 17-Rule Smart Popover, Unified ⋯ CRUD & Sileo Workflow",
+    title:
+      "SCRIPE-Frontend Portal Studio (z-900), 17-Rule Smart Popover, Unified ⋯ CRUD & Sileo Workflow",
     subtitle:
       "Unified ⋯ Menus & CardGrid -> Portal Studio (z-900) & Exit Guard -> 17-Rule Popover & 5-Sheet DAG -> Sileo dx-job-{id} Morphing",
     description:
@@ -1710,7 +2059,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "frontend",
     mode: "lifecycle",
     badge: "EXIT GUARD & SILEO LIFECYCLE",
-    title: "SCRIPE-Frontend StudioConfirmExitDialog (z-960) & Sileo dx-job-{id} Morphing State Machine",
+    title:
+      "SCRIPE-Frontend StudioConfirmExitDialog (z-960) & Sileo dx-job-{id} Morphing State Machine",
     subtitle:
       "Portal Upload (z-900) -> Dirty Mapping & ConfirmExitDialog (z-960) -> Lossless Step 3 Back -> Queued/Running/Completed Sileo Morphing",
     description:
@@ -1938,7 +2288,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "frontend",
     mode: "explainer",
     badge: "RELAY vNEXT & OVERLAYS",
-    title: "SCRIPE Relay vNext Design System, WCAG Contrast & Frame-0 Floating Overlay Architecture",
+    title:
+      "SCRIPE Relay vNext Design System, WCAG Contrast & Frame-0 Floating Overlay Architecture",
     subtitle:
       "--scripe-* Token Cascade -> Light/Dark/DEF-03 AA Contrast Calibration -> Radix Popper Wrapper Lock & transition-none Origin Snap",
     description:
@@ -2082,15 +2433,11 @@ export const ARCHIFY_MODES: Array<{
   description: `${ARCHIFY_MODE_META[id].shortBadge} (${ARCHIFY_MODE_META[id].category})`,
 }));
 
-export const ARCHIFY_ARTIFACTS: ArchifyArtifact[] = ARCHIFY_CATALOG.map(
-  (item) => ({
-    ...item,
-    modeLabel: ARCHIFY_MODE_META[item.mode].shortBadge,
-    htmlPath: item.htmlUrl,
-    specPath: item.specUrl,
-    repoLabel: item.repoName,
-    commitSha: item.repoCommit,
-  })
-);
-
-
+export const ARCHIFY_ARTIFACTS: ArchifyArtifact[] = ARCHIFY_CATALOG.map((item) => ({
+  ...item,
+  modeLabel: ARCHIFY_MODE_META[item.mode].shortBadge,
+  htmlPath: item.htmlUrl,
+  specPath: item.specUrl,
+  repoLabel: item.repoName,
+  commitSha: item.repoCommit,
+}));

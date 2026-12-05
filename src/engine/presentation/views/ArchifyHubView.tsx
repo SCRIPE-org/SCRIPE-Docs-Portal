@@ -154,11 +154,7 @@ export function ArchifyHubView({
       const artifactParam = params.get("artifact");
       if (artifactParam && ARCHIFY_CATALOG.some((item) => item.id === artifactParam)) {
         setActiveId(artifactParam);
-      } else if (
-        pillarParam &&
-        pillarParam !== "all" &&
-        !artifactParam
-      ) {
+      } else if (pillarParam && pillarParam !== "all" && !artifactParam) {
         const firstForPillar = ARCHIFY_CATALOG.find((item) => item.pillar === pillarParam);
         if (firstForPillar) {
           setActiveId(firstForPillar.id);
@@ -200,9 +196,7 @@ export function ArchifyHubView({
 
   const activeItem: ArchifyArtifactItem = useMemo(() => {
     return (
-      ARCHIFY_CATALOG.find((item) => item.id === activeId) ||
-      filteredItems[0] ||
-      ARCHIFY_CATALOG[0]
+      ARCHIFY_CATALOG.find((item) => item.id === activeId) || filteredItems[0] || ARCHIFY_CATALOG[0]
     );
   }, [activeId, filteredItems]);
 
@@ -225,7 +219,7 @@ export function ArchifyHubView({
       const nextIdx = (activeIndex + delta + filteredItems.length) % filteredItems.length;
       setActiveId(filteredItems[nextIdx].id);
     },
-    [filteredItems, activeIndex]
+    [filteredItems, activeIndex],
   );
 
   // Sync Docs Portal theme & Explainer style into embedded Archify iframes
@@ -254,7 +248,7 @@ export function ArchifyHubView({
 
         if (isExplainer) {
           const themeBtn = doc.querySelector(
-            `[data-theme-choice="${targetTheme}"]`
+            `[data-theme-choice="${targetTheme}"]`,
           ) as HTMLButtonElement | null;
           if (themeBtn && themeBtn.getAttribute("aria-pressed") !== "true") {
             themeBtn.click();
@@ -267,7 +261,7 @@ export function ArchifyHubView({
           }
 
           const styleBtn = doc.querySelector(
-            `[data-style-choice="${explainerStyle}"]`
+            `[data-style-choice="${explainerStyle}"]`,
           ) as HTMLButtonElement | null;
           if (styleBtn && styleBtn.getAttribute("aria-checked") !== "true") {
             styleBtn.click();
@@ -289,7 +283,7 @@ export function ArchifyHubView({
         // Cross-origin or not yet mounted
       }
     },
-    [resolvedTheme, explainerStyle]
+    [resolvedTheme, explainerStyle],
   );
 
   useEffect(() => {
@@ -357,9 +351,7 @@ export function ArchifyHubView({
   };
 
   const getGithubUrl = (pillar: ArchifyPillar, sourcePath: string, commit: string) => {
-    const cleanPath = sourcePath
-      .replace(/^SCRIPE-Backend\//, "")
-      .replace(/^SCRIPE-Frontend\//, "");
+    const cleanPath = sourcePath.replace(/^SCRIPE-Backend\//, "").replace(/^SCRIPE-Frontend\//, "");
     if (pillar === "backend" || sourcePath.startsWith("SCRIPE-Backend/")) {
       return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${cleanPath}`;
     }
@@ -534,8 +526,7 @@ export function ArchifyHubView({
               {(Object.keys(ARCHIFY_MODE_META) as ArchifyMode[]).map((mode) => {
                 const count = ARCHIFY_CATALOG.filter(
                   (i) =>
-                    i.mode === mode &&
-                    (selectedPillar === "all" || i.pillar === selectedPillar)
+                    i.mode === mode && (selectedPillar === "all" || i.pillar === selectedPillar),
                 ).length;
                 return (
                   <option key={mode} value={mode}>
@@ -649,7 +640,9 @@ export function ArchifyHubView({
                     <div key={group.pillar} className="py-2">
                       <div className="px-3 pb-1.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                         <span className="flex items-center gap-1.5 font-semibold">
-                          <span className={`w-1.5 h-1.5 rounded-full ${getPillarDot(group.pillar)}`} />
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${getPillarDot(group.pillar)}`}
+                          />
                           {group.label}
                         </span>
                         <span>{group.items.length}</span>
@@ -685,7 +678,9 @@ export function ArchifyHubView({
                               <div className="min-w-0 flex-1">
                                 <div
                                   className={`text-xs font-medium leading-snug truncate ${
-                                    isSelected ? "text-foreground font-semibold" : "text-foreground/90"
+                                    isSelected
+                                      ? "text-foreground font-semibold"
+                                      : "text-foreground/90"
                                   }`}
                                 >
                                   {item.title}
@@ -750,7 +745,7 @@ export function ArchifyHubView({
 
                 <span
                   className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border shrink-0 ${getPillarBadgeClass(
-                    activeItem.pillar
+                    activeItem.pillar,
                   )}`}
                 >
                   {getPillarIcon(activeItem.pillar)}
@@ -768,22 +763,20 @@ export function ArchifyHubView({
                 {activeItem.mode === "explainer" ? (
                   <div className="hidden lg:flex items-center gap-1 bg-background/80 border border-border rounded-md px-1.5 py-0.5">
                     <Palette className="w-3 h-3 text-muted-foreground mr-0.5" />
-                    {(["editorial", "clean", "product", "swiss"] as ExplainerStyle[]).map(
-                      (st) => (
-                        <button
-                          key={st}
-                          type="button"
-                          onClick={() => setExplainerStyle(st)}
-                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono capitalize transition-colors ${
-                            explainerStyle === st
-                              ? "bg-primary text-primary-foreground font-semibold"
-                              : "text-muted-foreground hover:text-foreground"
-                          }`}
-                        >
-                          {st}
-                        </button>
-                      )
-                    )}
+                    {(["editorial", "clean", "product", "swiss"] as ExplainerStyle[]).map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={() => setExplainerStyle(st)}
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono capitalize transition-colors ${
+                          explainerStyle === st
+                            ? "bg-primary text-primary-foreground font-semibold"
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
                   </div>
                 ) : (
                   <div className="hidden lg:flex items-center gap-1">
@@ -932,7 +925,9 @@ export function ArchifyHubView({
                         <div className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
                           Executive Summary
                         </div>
-                        <p className="text-foreground/90 leading-relaxed">{activeItem.description}</p>
+                        <p className="text-foreground/90 leading-relaxed">
+                          {activeItem.description}
+                        </p>
                       </div>
 
                       {/* 3 Key Highlights */}
@@ -1251,7 +1246,7 @@ export function ArchifyHubView({
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-mono font-semibold border ${getPillarBadgeClass(
-                        item.pillar
+                        item.pillar,
                       )}`}
                     >
                       {getPillarIcon(item.pillar)}

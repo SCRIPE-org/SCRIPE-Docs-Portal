@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d0f58ef4-fdee-4cab-b4f7-e0d12f5e64b7",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "d:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-table-ux-audit-brainstorm-20261130\\candidate.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\table-ux-audit-and-redesign-brainstorm.html",
+  "specification": {
+    "sha256": "8ea7795cd0b94c0e91c5933cd2ce0cb986758216f25fef1834dcea9f5170f845",
+    "bytes": 8881
+  },
+  "artifact": {
+    "sha256": "595ffcc3acfd1084aaf68f45d262f68a7d5788deb44784948f5264129a921fdf",
+    "bytes": 686441
+  },
+  "explainer": {
+    "preparedSha256": "905cd0a9472c9dafbb08f18704a043cf14a769f67df17eaac3f23399f8f1db2c",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "table-strata-flow",
+        "inline": true,
+        "sha256": "7bf771c4a510886239dc0d13321c55a39b979ff2ddbf9004d75d9e93d96681ff",
+        "bytes": 2449
+      }
+    ]
+  }
+}

@@ -4,8 +4,7 @@ import path from "path";
 
 const parentDir = path.resolve(__dirname, "..");
 const isMonorepoParent =
-  !process.env.VERCEL &&
-  fs.existsSync(path.join(parentDir, "SCRIPE-Backend"));
+  !process.env.VERCEL && fs.existsSync(path.join(parentDir, "SCRIPE-Backend"));
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -69,4 +68,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-

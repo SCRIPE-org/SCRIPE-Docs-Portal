@@ -71,7 +71,8 @@ export const ar = {
         tenantContextTitle: "التنفيذ على مستوى المستأجر وسير عمل مشرف المنصة العام",
         tenantContextContent:
           "جميع الكيانات والمهام والقوالب و ExternalLegacyKeyMap مقيدة بسياق المستأجر، وتمنع DataExchangeSecurityPolicy جداول المنصة السيادية. يختار مشرف المنصة العام المستأجر المستهدف من مبدّل المستأجر في الشريط العلوي (أو يتبع بطاقة DataExchangeTenantRequiredCard) لتفعيل صفحات تبادل البيانات بأمان.",
-        recoveryTitle: "نموذج الأمان والتعافي: التجربة الصفرية والحزم الجزئية والإلغاء التعاوني (دون تراجع شامل)",
+        recoveryTitle:
+          "نموذج الأمان والتعافي: التجربة الصفرية والحزم الجزئية والإلغاء التعاوني (دون تراجع شامل)",
         recoveryContent:
           "لا يوفر DataTransfer مهمة تراجع شاملة بعد الاكتمال قد تمسح تعديلات متزامنة؛ بل يتحقق DryRunAsync مسبقاً دون كتابة، وتلتزم ExecuteImport بحزم معزولة من 250 صفاً وتصدر ملف المرفوضات (.xlsx) بأعمدة التشخيص الخمسة، ويعيد POST /jobs/{id}/cancel الحصص غير المستهلكة عبر ReconcileReservationLeaseAsync مع DetachPendingOutboxMessages().",
         outboxTitle: "هيكلة الإضافات عديمة الاقتران وتكامل Outbox",
@@ -90,8 +91,7 @@ export const ar = {
         normalizationPipelineIntro:
           "تعمل قواعد DataExchangeTransformRule المفعّلة بتتابع زمني خطي O(n) قبل التحليل الصارم للأنواع لتنظيف النصوص العربية والعملات والأرقام الهاتفية والتواريخ بتطابق تام بين المعاينة والتجربة الصفرية والعامل الخلفي.",
         editionsTitle: "مصفوفة الباقات والتراخيص (EditionSeeder)",
-        editionsIntro:
-          "تُحسم الصلاحيات ديناميكياً عبر محرك الاستحقاقات وفق باقة اشتراك المستأجر.",
+        editionsIntro: "تُحسم الصلاحيات ديناميكياً عبر محرك الاستحقاقات وفق باقة اشتراك المستأجر.",
       },
     },
   },
@@ -104,7 +104,7 @@ export const ar = {
         "يوفر DataTransferController 16 نقطة نهاية REST تحت المسار /api/v1/data-transfer (الإصدار 1.0) عبر AstraFlow Mediator، مع إرجاع أغلفة Result<T> القياسية وتفاصيل RFC-7807 عند الفشل.",
       authNoteTitle: "المصادقة وسياق المستأجر وحدود المعدل",
       authNote:
-        "تتطلب جميع النقاط [Authorize] و [PermissionRequired(\"datatransfer.*\")] وسياق مستأجر نشطاً — أُزيل قيد [AdminOnly] عمداً لتعمل الأدوار الـ 7 المصرح لها بسلاسة شاملةً CRM_SALES_REP (و6 أدوار بدونه لـ migrations.execute؛ وغياب المستأجر يرجع DataTransfer.TenantRequired والكيان المجهول DataTransfer.UnknownEntity 404). تُطبَّق حدود per-user (100/دقيقة) و export-heavy (5/دقيقة) مع X-Content-Type-Options: nosniff.",
+        'تتطلب جميع النقاط [Authorize] و [PermissionRequired("datatransfer.*")] وسياق مستأجر نشطاً — أُزيل قيد [AdminOnly] عمداً لتعمل الأدوار الـ 7 المصرح لها بسلاسة شاملةً CRM_SALES_REP (و6 أدوار بدونه لـ migrations.execute؛ وغياب المستأجر يرجع DataTransfer.TenantRequired والكيان المجهول DataTransfer.UnknownEntity 404). تُطبَّق حدود per-user (100/دقيقة) و export-heavy (5/دقيقة) مع X-Content-Type-Options: nosniff.',
       discoveryTitle: "اكتشاف الكيانات والأوصاف والقوالب الذكية",
       discoveryIntro:
         "استعلام الكيانات المتاحة لصلاحيات المستدعي، واسترداد الأوصاف المدمجة مع الحقول المخصصة (cf:*) وحجب FLS، وتنزيل القوالب المنسقة.",
@@ -131,23 +131,20 @@ export const ar = {
       epExportAsyncDesc:
         "يجدول مهمة تصدير ثقيلة للعمل في الخلفية بحفظ 24 ساعة ويعيد 202 Accepted مع كائن DataTransferJobDto.",
       presetsTitle: "قوالب مطابقة الأعمدة المحفوظة",
-      presetsIntro:
-        "إدارة قوالب مطابقة الأعمدة وقواعد التحويل المعاد استخدامها على مستوى المستأجر.",
+      presetsIntro: "إدارة قوالب مطابقة الأعمدة وقواعد التحويل المعاد استخدامها على مستوى المستأجر.",
       epListPresetsDesc:
         "يعرض قوالب المطابقة المحفوظة للمستأجر مع إمكانية التصفية حسب entityKey أو search.",
       epSavePresetDesc:
         "ينشئ قالباً جديداً للمطابقة أو يحدّث قالباً قائماً ضمن المستأجر الحالي عبر DataTransferMaps.",
       epSetDefaultPresetDesc:
         "يرقّي قالباً محفوظاً ليصبح الافتراضي لنفس الكيان داخل المستأجر، مع إلغاء تفعيل الافتراضيات السابقة وتسجيل حدث التدقيق DATA_EXCHANGE_PRESET_DEFAULT_SET.",
-      epDeletePresetDesc:
-        "يحذف قالباً محفوظاً منطقياً للمستأجر ويعيد 204 No Content.",
+      epDeletePresetDesc: "يحذف قالباً محفوظاً منطقياً للمستأجر ويعيد 204 No Content.",
       jobsTitle: "سجل المهام والإلغاء وتنزيل المخرجات",
       jobsIntro:
         "متابعة المهام بالخلفية عبر ProcessedRows و ProgressPercent، وإلغاء التنفيذ مع تسوية الحصص تلقائياً، وتنزيل ملفات التصدير والمرفوضات.",
       epListJobsDesc:
         "يعرض سجل مهام DataTransferJobDto مُرقّماً للمستأجر (page >= 1 و pageSize بين 1 و 100) مع التصفية بالحالة والكيان.",
-      epGetJobDesc:
-        "يسترد عدادات الصفوف وحالة التقدم وروابط المخرجات والتوقيتات UTC لمهمة محددة.",
+      epGetJobDesc: "يسترد عدادات الصفوف وحالة التقدم وروابط المخرجات والتوقيتات UTC لمهمة محددة.",
       epCancelJobDesc:
         "يرسل إشارة إلغاء تعاونية لمهمة منتظرة أو قيد التشغيل ويسوّي الحصة غير المستخدمة ويسجل حدثاً تدقيقياً غير قابل للتعديل.",
       epDownloadArtifactDesc:

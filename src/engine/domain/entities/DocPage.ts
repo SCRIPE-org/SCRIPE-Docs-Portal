@@ -68,7 +68,7 @@ export class DocPage {
   /** Extract heading sections for Table of Contents */
   getHeadings() {
     return this.data.sections.filter(
-      (s): s is Extract<DocSection, { type: "heading" }> => s.type === "heading"
+      (s): s is Extract<DocSection, { type: "heading" }> => s.type === "heading",
     );
   }
 

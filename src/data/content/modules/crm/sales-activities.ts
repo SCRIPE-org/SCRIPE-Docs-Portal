@@ -20,11 +20,31 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Activity Kind", "Business Purpose", "WorkManagement Task Delegation"],
     rows: [
-      ["Call", "Outbound or inbound phone touchpoint with decision makers", "Creates follow-up call task with due date"],
-      ["Meeting", "Product demonstration, pitch meeting, or contract negotiation", "Creates preparation task or proposal transmittal milestone"],
-      ["Email", "Direct correspondence, RFP submissions, or quote follow-ups", "Generates reminder to track client confirmation"],
-      ["Task", "Internal commercial operational action items", "Directly synchronized to assignee's task backlog"],
-      ["Note", "Unstructured qualitative context and account observations", "Informational audit trail; does not require task creation"],
+      [
+        "Call",
+        "Outbound or inbound phone touchpoint with decision makers",
+        "Creates follow-up call task with due date",
+      ],
+      [
+        "Meeting",
+        "Product demonstration, pitch meeting, or contract negotiation",
+        "Creates preparation task or proposal transmittal milestone",
+      ],
+      [
+        "Email",
+        "Direct correspondence, RFP submissions, or quote follow-ups",
+        "Generates reminder to track client confirmation",
+      ],
+      [
+        "Task",
+        "Internal commercial operational action items",
+        "Directly synchronized to assignee's task backlog",
+      ],
+      [
+        "Note",
+        "Unstructured qualitative context and account observations",
+        "Informational audit trail; does not require task creation",
+      ],
     ],
   },
   {
@@ -87,8 +107,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Method", "Endpoint Route", "Required Permission", "Description"],
     rows: [
-      ["GET", "/api/v1/crm/activities", "crm.activities.read", "Query chronological sales interaction timeline filtered by account or opportunity"],
-      ["POST", "/api/v1/crm/activities", "crm.activities.create", "Log append-only sales touchpoint and optionally delegate follow-up task to WorkManagement"],
+      [
+        "GET",
+        "/api/v1/crm/activities",
+        "crm.activities.read",
+        "Query chronological sales interaction timeline filtered by account or opportunity",
+      ],
+      [
+        "POST",
+        "/api/v1/crm/activities",
+        "crm.activities.create",
+        "Log append-only sales touchpoint and optionally delegate follow-up task to WorkManagement",
+      ],
     ],
   },
 ];

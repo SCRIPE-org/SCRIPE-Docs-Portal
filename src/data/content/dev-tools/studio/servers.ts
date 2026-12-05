@@ -54,45 +54,50 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["Interface Control", "Trigger / Hotkey", "Default State", "Operational Behavior & Effect"],
+    headers: [
+      "Interface Control",
+      "Trigger / Hotkey",
+      "Default State",
+      "Operational Behavior & Effect",
+    ],
     rows: [
       [
-            "Process Card: Backend API",
-            "Click Restart / Stop",
-            "Port 5001 (Running)",
-            "Controls dotnet watch process running ASP.NET Core API with hot-reload"
+        "Process Card: Backend API",
+        "Click Restart / Stop",
+        "Port 5001 (Running)",
+        "Controls dotnet watch process running ASP.NET Core API with hot-reload",
       ],
       [
-            "Process Card: Frontend Portal",
-            "Click Restart / Stop",
-            "Port 3000 (Running)",
-            "Controls Next.js Turbopack development server with React Fast Refresh"
+        "Process Card: Frontend Portal",
+        "Click Restart / Stop",
+        "Port 3000 (Running)",
+        "Controls Next.js Turbopack development server with React Fast Refresh",
       ],
       [
-            "Process Card: Docs Portal",
-            "Click Restart / Stop",
-            "Port 3002 (Running)",
-            "Controls Next.js documentation portal server"
+        "Process Card: Docs Portal",
+        "Click Restart / Stop",
+        "Port 3002 (Running)",
+        "Controls Next.js documentation portal server",
       ],
       [
-            "Process Card: Studio Engine",
-            "Click Restart",
-            "Port 4201 (Daemon)",
-            "Controls Node.js Studio RPC daemon and WebSocket terminal stream"
+        "Process Card: Studio Engine",
+        "Click Restart",
+        "Port 4201 (Daemon)",
+        "Controls Node.js Studio RPC daemon and WebSocket terminal stream",
       ],
       [
-            "Port Conflict Guard",
-            "Alert Banner",
-            "Automated",
-            "Detects rogue processes occupying required ports and offers one-click termination"
+        "Port Conflict Guard",
+        "Alert Banner",
+        "Automated",
+        "Detects rogue processes occupying required ports and offers one-click termination",
       ],
       [
-            "Live Terminal Stream Tab",
-            "Click Tab",
-            "Console Output",
-            "Streams stdout and stderr logs for each process with pause and clear controls"
-      ]
-],
+        "Live Terminal Stream Tab",
+        "Click Tab",
+        "Console Output",
+        "Streams stdout and stderr logs for each process with pause and clear controls",
+      ],
+    ],
   },
 
   // ─── Junior Developer Step-by-Step Guide ────────────────────
@@ -106,27 +111,27 @@ const sections: DocSection[] = [
     type: "step-guide",
     steps: [
       {
-            "titleKey": "devTools.studio.servers.title",
-            "contentKey": "devTools.studio.servers.description",
-            "code": "scripe dev backend",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 1: Start Backend in Watch Mode"
+        titleKey: "devTools.studio.servers.title",
+        contentKey: "devTools.studio.servers.description",
+        code: "scripe dev backend",
+        codeLanguage: "bash",
+        codeFilename: "Step 1: Start Backend in Watch Mode",
       },
       {
-            "titleKey": "devTools.studio.servers.title",
-            "contentKey": "devTools.studio.servers.description",
-            "code": "scripe dev frontend",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 2: Start Frontend with Turbopack"
+        titleKey: "devTools.studio.servers.title",
+        contentKey: "devTools.studio.servers.description",
+        code: "scripe dev frontend",
+        codeLanguage: "bash",
+        codeFilename: "Step 2: Start Frontend with Turbopack",
       },
       {
-            "titleKey": "devTools.studio.servers.title",
-            "contentKey": "devTools.studio.servers.description",
-            "code": "scripe dev all",
-            "codeLanguage": "bash",
-            "codeFilename": "Step 3: Launch Full Orchestrated Stack"
-      }
-],
+        titleKey: "devTools.studio.servers.title",
+        contentKey: "devTools.studio.servers.description",
+        code: "scripe dev all",
+        codeLanguage: "bash",
+        codeFilename: "Step 3: Launch Full Orchestrated Stack",
+      },
+    ],
   },
 
   // ─── Code Snippet ───────────────────────────────────────────
@@ -164,6 +169,10 @@ registerPage({
   category: "dev-tools",
   order: 9,
   sections,
-  relatedSlugs: ["dev-tools/studio/overview", "dev-tools/studio/dashboard", "dev-tools/studio/schema-designer"],
+  relatedSlugs: [
+    "dev-tools/studio/overview",
+    "dev-tools/studio/dashboard",
+    "dev-tools/studio/schema-designer",
+  ],
   lastUpdated: "2026-10-23",
 });

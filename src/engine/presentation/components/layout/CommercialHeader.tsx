@@ -6,26 +6,14 @@
  */
 "use client";
 
-import {
-  useState,
-  useRef,
-  useEffect,
-  useCallback,
-  type KeyboardEvent,
-} from "react";
+import { useState, useRef, useEffect, useCallback, type KeyboardEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@core/ui/button";
 import { useDocsI18n } from "../../providers/DocsI18nProvider";
 import { BRAND } from "@core/config/branding";
-import {
-  ChevronDown,
-  SearchIcon,
-  DocsIcon,
-  ArrowIcon,
-  MenuIcon,
-} from "./CommercialHeaderIcons";
+import { ChevronDown, SearchIcon, DocsIcon, ArrowIcon, MenuIcon } from "./CommercialHeaderIcons";
 import {
   NAV_SECTIONS,
   MEGA_PANEL_ID,
@@ -48,10 +36,7 @@ export interface CommercialHeaderProps {
 /**
  * Main header component for commercial documentation and showcase routes.
  */
-export function CommercialHeader({
-  onSearchOpen,
-  onMobileMenuOpen,
-}: CommercialHeaderProps) {
+export function CommercialHeader({ onSearchOpen, onMobileMenuOpen }: CommercialHeaderProps) {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [panelVisible, setPanelVisible] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -161,9 +146,7 @@ export function CommercialHeader({
             </span>
             <span className="com-header-brand-copy">
               <span className="com-header-logo-name">{BRAND.nameUpper}</span>
-              <span className="com-header-logo-badge">
-                {t("common.commercial")}
-              </span>
+              <span className="com-header-logo-badge">{t("common.commercial")}</span>
             </span>
           </Link>
 
@@ -225,9 +208,7 @@ export function CommercialHeader({
                 <SearchIcon />
               </span>
               <span>{t("commercialHeader.searchLabel")}</span>
-              <kbd className="com-header-search-shortcut">
-                {t("common.searchShortcut")}
-              </kbd>
+              <kbd className="com-header-search-shortcut">{t("common.searchShortcut")}</kbd>
             </Button>
 
             {/* Tech docs link */}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d0c137ca-ff9d-4f32-a88f-c9c1f41de574",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\dark-mode-color-system-review.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\dark-mode-color-system-review.html",
+  "specification": {
+    "sha256": "98c92130b13675dbf8944324981a9a820965c19486a6b5a6edfaf5d93cd0cc49",
+    "bytes": 7044
+  },
+  "artifact": {
+    "sha256": "f4bcb841eb7712a2e3514b39f67031c05065c65b077719dd35efdf65c1275332",
+    "bytes": 1454191
+  },
+  "explainer": {
+    "preparedSha256": "4c7d9b711a67835a634c8f16ddb6a1f5f5da06627c63277b416bc83d23c50a02",
+    "dependencies": [
+      {
+        "kind": "repository",
+        "id": "globals-dark",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "globals-nx-dark",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "globals-dark-presets",
+        "path": "src/app/globals.css",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "b73bcffbc7b89e9894e8567bf51869ddd3bc64cdb0d90e1db15a084c90836fba",
+        "bytes": 167671
+      },
+      {
+        "kind": "repository",
+        "id": "button-dark",
+        "path": "src/core/ui/button.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "e8e7fbe18ff4eeaec754b595053a1f301d570c919b0ca5948fa392627eefce0d",
+        "bytes": 10812
+      },
+      {
+        "kind": "repository",
+        "id": "dialog-dark",
+        "path": "src/core/ui/dialog.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "d58d6d357d9dba5f538a37584552f8b1a236437330a42b9c94854554e5837e5e",
+        "bytes": 22019
+      },
+      {
+        "kind": "repository",
+        "id": "switch-dark",
+        "path": "src/core/ui/switch.tsx",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "dcd938bc53ddc4e40481dc7b267abcc75f3b98df49bb2f4d2b0b3cdf2e3f5144",
+        "bytes": 12121
+      },
+      {
+        "kind": "repository",
+        "id": "design-dark",
+        "path": "DESIGN.md",
+        "revision": "9fb8ce89c7e098cd425ea84d0d51b8b0aaf4befc",
+        "sha256": "00187567d39d4241f65c7270b40ab1a27e8cc07cd53d6a706a041ef5230b4cbf",
+        "bytes": 24707
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "dark-token-collision",
+        "inline": true,
+        "sha256": "a5a186420cdf0586ea4bba4e2a7fe8a2f328052f4ce7a2c9629a2a29f381160d",
+        "bytes": 1727
+      }
+    ]
+  }
+}

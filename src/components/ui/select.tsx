@@ -28,8 +28,7 @@ export function Select({
 }) {
   const [internalVal, setInternalVal] = React.useState(defaultValue || "");
   const [open, setOpen] = React.useState(false);
-  const [selectedLabel, setSelectedLabel] =
-    React.useState<React.ReactNode>(null);
+  const [selectedLabel, setSelectedLabel] = React.useState<React.ReactNode>(null);
 
   const currentVal = value !== undefined ? value : internalVal;
   const handleValChange = (newVal: string) => {
@@ -42,17 +41,13 @@ export function Select({
 
   React.useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
     if (open) {
       document.addEventListener("mousedown", handleOutsideClick);
-      return () =>
-        document.removeEventListener("mousedown", handleOutsideClick);
+      return () => document.removeEventListener("mousedown", handleOutsideClick);
     }
   }, [open]);
 

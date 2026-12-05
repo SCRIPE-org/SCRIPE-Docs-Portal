@@ -12,30 +12,30 @@ const sections: DocSection[] = [
     titleKey: "devTools.cli.qualityTests.termTitle",
     tabs: [
       {
-            "tabId": "test-all",
-            "label": "Run All Tests",
-            "command": "scripe test --coverage",
-            "outputKey": "devTools.cli.qualityTests.termOutputTestAll"
+        tabId: "test-all",
+        label: "Run All Tests",
+        command: "scripe test --coverage",
+        outputKey: "devTools.cli.qualityTests.termOutputTestAll",
       },
       {
-            "tabId": "test-be",
-            "label": "xUnit + Moq Backend",
-            "command": "scripe test backend --verbose",
-            "outputKey": "devTools.cli.qualityTests.termOutputTestBe"
+        tabId: "test-be",
+        label: "xUnit + Moq Backend",
+        command: "scripe test backend --verbose",
+        outputKey: "devTools.cli.qualityTests.termOutputTestBe",
       },
       {
-            "tabId": "test-e2e",
-            "label": "Playwright UI Mode",
-            "command": "scripe e2e --ui",
-            "outputKey": "devTools.cli.qualityTests.termOutputE2e"
+        tabId: "test-e2e",
+        label: "Playwright UI Mode",
+        command: "scripe e2e --ui",
+        outputKey: "devTools.cli.qualityTests.termOutputE2e",
       },
       {
-            "tabId": "storybook",
-            "label": "Storybook Catalog",
-            "command": "scripe storybook --build",
-            "outputKey": "devTools.cli.qualityTests.termOutputSb"
-      }
-],
+        tabId: "storybook",
+        label: "Storybook Catalog",
+        command: "scripe storybook --build",
+        outputKey: "devTools.cli.qualityTests.termOutputSb",
+      },
+    ],
   },
   {
     type: "heading",
@@ -63,31 +63,16 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["[target]", "frontend | backend | docs | e2e", "all", "Test runner target"],
       [
-            "[target]",
-            "frontend | backend | docs | e2e",
-            "all",
-            "Test runner target"
+        "--coverage",
+        "boolean",
+        "false",
+        "Generate code coverage report with threshold enforcement",
       ],
-      [
-            "--coverage",
-            "boolean",
-            "false",
-            "Generate code coverage report with threshold enforcement"
-      ],
-      [
-            "--watch",
-            "boolean",
-            "false",
-            "Watch mode: re-execute affected test files on code change"
-      ],
-      [
-            "--verbose",
-            "boolean",
-            "false",
-            "Display full test case names and duration breakdown"
-      ]
-],
+      ["--watch", "boolean", "false", "Watch mode: re-execute affected test files on code change"],
+      ["--verbose", "boolean", "false", "Display full test case names and duration breakdown"],
+    ],
   },
   {
     type: "heading",
@@ -109,37 +94,12 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "[suite]",
-            "string (filepath)",
-            "-",
-            "Specific Playwright test spec to execute"
-      ],
-      [
-            "--headed",
-            "boolean",
-            "false",
-            "Launch visible Chromium/WebKit/Firefox browser instances"
-      ],
-      [
-            "--ui",
-            "boolean",
-            "false",
-            "Open interactive Playwright UI trace inspector"
-      ],
-      [
-            "--debug",
-            "boolean",
-            "false",
-            "Pause at every step for manual debugging"
-      ],
-      [
-            "--update-snapshots",
-            "boolean",
-            "false",
-            "Update visual regression baseline PNGs"
-      ]
-],
+      ["[suite]", "string (filepath)", "-", "Specific Playwright test spec to execute"],
+      ["--headed", "boolean", "false", "Launch visible Chromium/WebKit/Firefox browser instances"],
+      ["--ui", "boolean", "false", "Open interactive Playwright UI trace inspector"],
+      ["--debug", "boolean", "false", "Pause at every step for manual debugging"],
+      ["--update-snapshots", "boolean", "false", "Update visual regression baseline PNGs"],
+    ],
   },
   {
     type: "heading",
@@ -161,19 +121,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "--build",
-            "boolean",
-            "false",
-            "Compile static Storybook HTML catalog into dist/storybook"
-      ],
-      [
-            "--port <port>",
-            "integer",
-            "6006",
-            "Custom HTTP listening port for Storybook dev server"
-      ]
-],
+      ["--build", "boolean", "false", "Compile static Storybook HTML catalog into dist/storybook"],
+      ["--port <port>", "integer", "6006", "Custom HTTP listening port for Storybook dev server"],
+    ],
   },
   {
     type: "info",
@@ -190,6 +140,10 @@ registerPage({
   category: "dev-tools",
   order: 11,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

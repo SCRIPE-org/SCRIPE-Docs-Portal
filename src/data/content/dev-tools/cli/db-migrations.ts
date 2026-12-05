@@ -11,73 +11,73 @@ const sections: DocSection[] = [
     type: "flowchart",
     nodes: [
       {
-            "id": "model",
-            "labelKey": "devTools.cli.dbMigrations.nodeModel",
-            "type": "primary"
+        id: "model",
+        labelKey: "devTools.cli.dbMigrations.nodeModel",
+        type: "primary",
       },
       {
-            "id": "pg",
-            "labelKey": "devTools.cli.dbMigrations.nodePg",
-            "type": "info"
+        id: "pg",
+        labelKey: "devTools.cli.dbMigrations.nodePg",
+        type: "info",
       },
       {
-            "id": "sql",
-            "labelKey": "devTools.cli.dbMigrations.nodeSql",
-            "type": "warning"
+        id: "sql",
+        labelKey: "devTools.cli.dbMigrations.nodeSql",
+        type: "warning",
       },
       {
-            "id": "ora",
-            "labelKey": "devTools.cli.dbMigrations.nodeOra",
-            "type": "success"
-      }
-],
+        id: "ora",
+        labelKey: "devTools.cli.dbMigrations.nodeOra",
+        type: "success",
+      },
+    ],
     connections: [
       {
-            "from": "model",
-            "to": "pg",
-            "labelKey": "devTools.cli.dbMigrations.edgePg"
+        from: "model",
+        to: "pg",
+        labelKey: "devTools.cli.dbMigrations.edgePg",
       },
       {
-            "from": "model",
-            "to": "sql",
-            "labelKey": "devTools.cli.dbMigrations.edgeSql"
+        from: "model",
+        to: "sql",
+        labelKey: "devTools.cli.dbMigrations.edgeSql",
       },
       {
-            "from": "model",
-            "to": "ora",
-            "labelKey": "devTools.cli.dbMigrations.edgeOra"
-      }
-],
+        from: "model",
+        to: "ora",
+        labelKey: "devTools.cli.dbMigrations.edgeOra",
+      },
+    ],
   },
   {
     type: "interactive-terminal",
     titleKey: "devTools.cli.dbMigrations.termTitle",
     tabs: [
       {
-            "tabId": "add-mig",
-            "label": "Add Tri-Provider Migration",
-            "command": "scripe db add-migration AddInvoiceLineItems -m Billing",
-            "outputKey": "devTools.cli.dbMigrations.termOutputAdd"
+        tabId: "add-mig",
+        label: "Add Tri-Provider Migration",
+        command: "scripe db add-migration AddInvoiceLineItems -m Billing",
+        outputKey: "devTools.cli.dbMigrations.termOutputAdd",
       },
       {
-            "tabId": "upd-all",
-            "label": "Update All Modules",
-            "command": "scripe db update --all",
-            "outputKey": "devTools.cli.dbMigrations.termOutputUpd"
+        tabId: "upd-all",
+        label: "Update All Modules",
+        command: "scripe db update --all",
+        outputKey: "devTools.cli.dbMigrations.termOutputUpd",
       },
       {
-            "tabId": "status",
-            "label": "Migration Status",
-            "command": "scripe db status --all",
-            "outputKey": "devTools.cli.dbMigrations.termOutputStatus"
+        tabId: "status",
+        label: "Migration Status",
+        command: "scripe db status --all",
+        outputKey: "devTools.cli.dbMigrations.termOutputStatus",
       },
       {
-            "tabId": "diff",
-            "label": "Schema Diff",
-            "command": "scripe db diff -m Billing",
-            "outputKey": "devTools.cli.dbMigrations.termOutputDiff"
-      }
-],
+        tabId: "diff",
+        label: "Schema Diff",
+        command: "scripe db diff -m Billing",
+        outputKey: "devTools.cli.dbMigrations.termOutputDiff",
+      },
+    ],
   },
   {
     type: "heading",
@@ -105,37 +105,27 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["<name>", "string (required)", "-", "Migration name in PascalCase"],
+      ["-m, --module <module>", "string (required)", "-", "Target backend module name"],
       [
-            "<name>",
-            "string (required)",
-            "-",
-            "Migration name in PascalCase"
+        "-p, --provider <provider>",
+        "SqlServer | Oracle | PostgreSql",
+        "All",
+        "Generate for a specific provider only (default: all 3 simultaneously)",
       ],
       [
-            "-m, --module <module>",
-            "string (required)",
-            "-",
-            "Target backend module name"
+        "-e, --env <environment>",
+        "production | development | local",
+        "local",
+        "Target environment configuration",
       ],
       [
-            "-p, --provider <provider>",
-            "SqlServer | Oracle | PostgreSql",
-            "All",
-            "Generate for a specific provider only (default: all 3 simultaneously)"
+        "--no-build",
+        "boolean",
+        "false",
+        "Use existing build outputs and skip EF Core's solution compilation",
       ],
-      [
-            "-e, --env <environment>",
-            "production | development | local",
-            "local",
-            "Target environment configuration"
-      ],
-      [
-            "--no-build",
-            "boolean",
-            "false",
-            "Use existing build outputs and skip EF Core's solution compilation"
-      ]
-],
+    ],
   },
   {
     type: "heading",
@@ -157,55 +147,35 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["-m, --module <module>", "string", "-", "Target backend module name"],
+      ["--all", "boolean", "false", "Update all modules across active database provider"],
       [
-            "-m, --module <module>",
-            "string",
-            "-",
-            "Target backend module name"
+        "-p, --provider <provider>",
+        "SqlServer | Oracle | PostgreSql",
+        "Configured",
+        "Specific database provider",
       ],
       [
-            "--all",
-            "boolean",
-            "false",
-            "Update all modules across active database provider"
+        "-e, --env <environment>",
+        "production | development | local",
+        "local",
+        "Target environment",
       ],
       [
-            "-p, --provider <provider>",
-            "SqlServer | Oracle | PostgreSql",
-            "Configured",
-            "Specific database provider"
+        "--confirm",
+        "boolean",
+        "false",
+        "Required when applying migrations to Production environment",
       ],
+      ["--no-build", "boolean", "false", "Use existing build outputs to accelerate execution"],
       [
-            "-e, --env <environment>",
-            "production | development | local",
-            "local",
-            "Target environment"
+        "--show-errors",
+        "boolean",
+        "false",
+        "Display detailed diagnostic cards and stack traces on failure",
       ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Required when applying migrations to Production environment"
-      ],
-      [
-            "--no-build",
-            "boolean",
-            "false",
-            "Use existing build outputs to accelerate execution"
-      ],
-      [
-            "--show-errors",
-            "boolean",
-            "false",
-            "Display detailed diagnostic cards and stack traces on failure"
-      ],
-      [
-            "-v, --verbose",
-            "boolean",
-            "false",
-            "Enable verbose error logs and connection telemetry"
-      ]
-],
+      ["-v, --verbose", "boolean", "false", "Enable verbose error logs and connection telemetry"],
+    ],
   },
   {
     type: "heading",
@@ -227,37 +197,22 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
+      ["-m, --module <module>", "string (required)", "-", "Target backend module name"],
       [
-            "-m, --module <module>",
-            "string (required)",
-            "-",
-            "Target backend module name"
+        "-p, --provider <provider>",
+        "SqlServer | Oracle | PostgreSql",
+        "-",
+        "Specific provider to revert",
       ],
+      ["-e, --env <environment>", "string", "local", "Target environment"],
       [
-            "-p, --provider <provider>",
-            "SqlServer | Oracle | PostgreSql",
-            "-",
-            "Specific provider to revert"
+        "--force",
+        "boolean",
+        "false",
+        "Force removal and roll back an applied migration in database",
       ],
-      [
-            "-e, --env <environment>",
-            "string",
-            "local",
-            "Target environment"
-      ],
-      [
-            "--force",
-            "boolean",
-            "false",
-            "Force removal and roll back an applied migration in database"
-      ],
-      [
-            "--no-build",
-            "boolean",
-            "false",
-            "Skip EF Core project compilation"
-      ]
-],
+      ["--no-build", "boolean", "false", "Skip EF Core project compilation"],
+    ],
   },
   {
     type: "heading",
@@ -280,12 +235,12 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       [
-            "--all",
-            "boolean",
-            "true",
-            "Inspect applied vs pending migrations across all registered modules"
-      ]
-],
+        "--all",
+        "boolean",
+        "true",
+        "Inspect applied vs pending migrations across all registered modules",
+      ],
+    ],
   },
   {
     type: "heading",
@@ -306,14 +261,7 @@ const sections: DocSection[] = [
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
-    rows: [
-      [
-            "-m, --module <module>",
-            "string (required)",
-            "-",
-            "Target backend module name"
-      ]
-],
+    rows: [["-m, --module <module>", "string (required)", "-", "Target backend module name"]],
   },
   {
     type: "heading",
@@ -335,31 +283,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-            "-m, --module <name>",
-            "string",
-            "-",
-            "Single module to roll back and reapply"
-      ],
-      [
-            "--all",
-            "boolean",
-            "false",
-            "Reset all modules in database (destructive)"
-      ],
-      [
-            "--confirm",
-            "boolean",
-            "false",
-            "Bypass confirmation prompt"
-      ],
-      [
-            "--dry-run",
-            "boolean",
-            "false",
-            "Preview rollback sequence"
-      ]
-],
+      ["-m, --module <name>", "string", "-", "Single module to roll back and reapply"],
+      ["--all", "boolean", "false", "Reset all modules in database (destructive)"],
+      ["--confirm", "boolean", "false", "Bypass confirmation prompt"],
+      ["--dry-run", "boolean", "false", "Preview rollback sequence"],
+    ],
   },
   {
     type: "info",
@@ -376,6 +304,10 @@ registerPage({
   category: "dev-tools",
   order: 6,
   sections,
-  relatedSlugs: ["dev-tools/cli/scaffolding-module", "dev-tools/cli/scaffolding-blueprint", "dev-tools/cli/codegen-domain"],
+  relatedSlugs: [
+    "dev-tools/cli/scaffolding-module",
+    "dev-tools/cli/scaffolding-blueprint",
+    "dev-tools/cli/codegen-domain",
+  ],
   lastUpdated: "2026-03-03",
 });

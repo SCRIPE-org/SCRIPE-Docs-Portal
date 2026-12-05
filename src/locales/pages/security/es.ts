@@ -231,7 +231,8 @@ export const es = {
       title: "Pipeline de Middleware",
       description:
         "33 etapas ordenadas en MiddlewarePipeline.cs: cabeceras, autenticación JWT/API Key, Rate Limiting post-auth, Trusted CIDR, mcp=true, mfa_enroll=true y proyección de campos.",
-      intro: "La canalización HTTP de SCRIPE ejecuta 33 etapas en orden estricto dentro de MiddlewarePipeline.cs.",
+      intro:
+        "La canalización HTTP de SCRIPE ejecuta 33 etapas en orden estricto dentro de MiddlewarePipeline.cs.",
       overviewTitle: "Visión General del Pipeline",
       overviewIntro:
         "El proceso es de caída libre: un error superior cancelará la ejecución de las capas subyacentes.",
