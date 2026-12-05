@@ -52,7 +52,6 @@ export const ARCHIFY_PILLAR_META: Record<
     commit: "eecd391ac / 94c563c98 / c4a75d7c + d2b1709ab",
     accentColor: "#B7FF00",
     count: 34,
-    count: 34,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
