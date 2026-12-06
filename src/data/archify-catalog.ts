@@ -59,7 +59,7 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "18 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    commit: "eecd391ac",
+    commit: "63822abc4",
     accentColor: "#38BDF8",
     count: 26,
   },
@@ -1148,19 +1148,19 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     title:
       "SCRIPE Enterprise Multi-DB Row-Level Security (RLS) Architecture: 7-Layer Defense, Supavisor :6543 & 3-Provider Parity",
     subtitle:
-      "4 Scoped EF Interceptors + ConditionalWeakTable Ambient-Tx + 377-Entity 5-Tier Registry + Oracle RAW(16) Parity + Zero-Downtime Supabase Cutover + scripe db rls / BE-044..045",
+      "4 Scoped EF Interceptors + ConditionalWeakTable Ambient-Tx + 377-Entity 10-Tier Registry + Oracle RAW(16) Parity + Zero-Downtime Supabase Cutover + CLI-Only Migrations & EF LINQ Backfills + scripe db rls / BE-044..045",
     description:
-      "Authoritative Single Source of Truth explainer board with 3 embedded native Archify diagrams (Architecture, Sequence, Workflow) and a 377-entity breakdown chart documenting SCRIPE's implemented Enterprise Multi-DB Row-Level Security architecture across 22 DbContexts and 3 database engines: 7-layer defense-in-depth (HTTP/JWT edge -> AstraFlow PBAC -> EF query filters -> TenantWriteGuardInterceptor -> 3 scoped RLS interceptors -> RlsRuntimeRoleVerifier -> native DB RLS), Supavisor Transaction Mode (:6543) vs Direct (:5432) safety via transaction-local set_config(..., true) and ConditionalWeakTable<DbCommand, DbTransaction> ambient transactions without SQL rewriting, the 377-entity 5-tier policy matrix (72 Tier A, 136 Tier B1, 18 Tier B2, 37 Tier C [12 denormalized + 23 parent-FK EXISTS + 2 cross-tenant Identity], 114 Tier D, plus Tier E pre-auth overlay), PostgreSQL/SQL Server/Oracle VPD parity (including InitPlan STABLE helpers with SET search_path = '', SCHEMABINDING TVFs with FILTER/BLOCK PREDICATEs, and Oracle Guid.ToByteArray() mixed-endian RAW(16) with <=30-char identifiers), zero-downtime 4-phase Supabase SCRIPE-Platform cutover and 2-level zero-DDL rollback, plus scripe db rls CLI, BE-044/BE-045 static gates, and the 2-tier zero-mock adversarial verification matrix.",
+      "Authoritative Single Source of Truth explainer board with 3 embedded native Archify diagrams (Architecture, Sequence, Workflow) and a 377-entity breakdown chart documenting SCRIPE's hardened Enterprise Multi-DB Row-Level Security architecture across all 22 DbContexts and 3 database engines (`SCRIPE-Backend` `63822abc4`, `SCRIPE-Dev-Tools` `704afddc8`, `SCRIPE-Frontend` `455ea4264`): 7-layer defense-in-depth (HTTP/JWT/403 EN-AR edge -> AstraFlow PBAC -> EF query filters -> TenantWriteGuardInterceptor -> 3 scoped RLS interceptors -> RlsRuntimeRoleVerifier -> native DB RLS), Supavisor Transaction Mode (:6543) vs Direct (:5432) safety via transaction-local set_config(..., true) and ConditionalWeakTable<DbCommand, DbTransaction> ambient transactions without SQL rewriting, full 377/377 entity classification across 10 RlsTableTier policies (76 StrictTenant, 146 HybridStrict, 17 HybridGlobalInheritedRead, 28 ChildParentScoped, 23 PlatformInfraTenantScoped, 2 CrossTenantIdentity, 31 PlatformOnly, 22 OutboxWriteAppend, 32 PlatformGlobalWriteFenced, 0 unprotected PlatformGlobal) and 14 RlsElevationReason scopes, CLI-generated Tier C migrations backed by pure EF Core LINQ backfill seeders with fail-closed Guid.Empty orphan guards, PostgreSQL/SQL Server/Oracle VPD parity, zero-downtime 4-phase Supabase SCRIPE-Platform cutover, 4 scripe db rls commands, BE-044/BE-045 arch-check gates (100/100), and verified 24/24 live PG 18.6 + SQL Server 17 + 119/119 Core + 700/700 CLI + 36/36 Frontend test receipts.",
     htmlUrl: "/archify-hub/enterprise-multi-db-rls-architecture.html",
     specUrl: "/archify-hub/specs/enterprise-multi-db-rls-architecture.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    repoCommit: "f5cf4a3e9",
+    repoCommit: "63822abc4",
     featured: true,
     highlights: [
-      "7-layer fail-closed defense uniting TenantWriteGuardInterceptor, scoped RLS transaction/command/connection interceptors, RlsRuntimeRoleVerifier, and native DB policies",
+      "7-layer fail-closed defense uniting HTTP/Frontend EN-AR 403 clearing, TenantWriteGuardInterceptor, scoped RLS transaction/command/connection interceptors, RlsRuntimeRoleVerifier, and native DB policies",
       "Supavisor :6543 Transaction Mode & SplitQuery safety via ConditionalWeakTable<DbCommand, DbTransaction> ambient transactions and transaction-local set_config(..., true) with zero SQL rewriting",
-      "Complete 377-entity 5-tier classification (72 A + 136 B1 + 18 B2 + 37 C [12 denormalized + 23 parent-FK + 2 cross-tenant] + 114 D) with PostgreSQL InitPlan, SQL Server SCHEMABINDING TVF, and Oracle mixed-endian RAW(16) parity",
-      "Zero-downtime 4-phase Supabase SCRIPE-Platform cutover (scripe_app NOSUPERUSER NOBYPASSRLS), 4 scripe db rls commands, BE-044/BE-045 arch-check gates (100/100), and 2-tier zero-mock adversarial verification",
+      "Complete 377/377 entity 10-tier taxonomy (0 unprotected PlatformGlobal, incl. PlatformOnly, OutboxWriteAppend, PlatformGlobalWriteFenced), 14 RlsElevationReason scopes, CLI-generated migrations, and EF Core LINQ backfill seeders",
+      "Zero-downtime 4-phase Supabase SCRIPE-Platform cutover (scripe_app NOSUPERUSER NOBYPASSRLS), 4 scripe db rls commands, BE-044/BE-045 gates (100/100), and 24/24 live PG 18.6 + SQL Server 17 + HTTP E2E verification",
     ],
     keySources: [
       "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsDbCommandInterceptor.cs",
@@ -1171,6 +1171,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "SCRIPE-Backend/docs/security/enterprise-assurance/SUPABASE_MULTI_DB_RLS_CUTOVER_RUNBOOK.md",
       "SCRIPE-Dev-Tools/scripe-cli/src/commands/db-rls.ts",
       "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-security-rules.ts",
+      "SCRIPE-Frontend/src/core/services/api.service.ts",
     ],
   },
   {
