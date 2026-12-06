@@ -47,7 +47,7 @@ export const ARCHIFY_PILLAR_META: Record<
     label: "Super Full-Stack (Both Backend + Frontend)",
     shortLabel: "Super Full-Stack",
     tagline:
-      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 193-Command CLI",
+      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 202-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
     commit: "eecd391ac / 94c563c98 / c4a75d7c + d2b1709ab",
     accentColor: "#B7FF00",
@@ -61,7 +61,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE-Backend",
     commit: "eecd391ac",
     accentColor: "#38BDF8",
-    count: 24,
+    count: 26,
   },
   frontend: {
     label: "SCRIPE-Frontend Deep Dive (Next.js 16 + React 19 MVVM)",
@@ -1138,8 +1138,71 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   },
 
   // ============================================================================
-  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 24 PAGES
+  // PILLAR 2: BACKEND DEEP DIVE (.NET 10 & ASTRAFLOW 2.4.7) — 26 PAGES
   // ============================================================================
+  {
+    id: "enterprise-multi-db-rls-architecture",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "MULTI-DB RLS · 377 ENTITIES · PG / SQL / ORACLE",
+    title:
+      "SCRIPE Enterprise Multi-DB Row-Level Security (RLS) Architecture: 7-Layer Defense, Supavisor :6543 & 3-Provider Parity",
+    subtitle:
+      "4 Scoped EF Interceptors + ConditionalWeakTable Ambient-Tx + 377-Entity 5-Tier Registry + Oracle RAW(16) Parity + Zero-Downtime Supabase Cutover + scripe db rls / BE-044..045",
+    description:
+      "Authoritative Single Source of Truth explainer board with 3 embedded native Archify diagrams (Architecture, Sequence, Workflow) and a 377-entity breakdown chart documenting SCRIPE's implemented Enterprise Multi-DB Row-Level Security architecture across 22 DbContexts and 3 database engines: 7-layer defense-in-depth (HTTP/JWT edge -> AstraFlow PBAC -> EF query filters -> TenantWriteGuardInterceptor -> 3 scoped RLS interceptors -> RlsRuntimeRoleVerifier -> native DB RLS), Supavisor Transaction Mode (:6543) vs Direct (:5432) safety via transaction-local set_config(..., true) and ConditionalWeakTable<DbCommand, DbTransaction> ambient transactions without SQL rewriting, the 377-entity 5-tier policy matrix (72 Tier A, 136 Tier B1, 18 Tier B2, 37 Tier C [12 denormalized + 23 parent-FK EXISTS + 2 cross-tenant Identity], 114 Tier D, plus Tier E pre-auth overlay), PostgreSQL/SQL Server/Oracle VPD parity (including InitPlan STABLE helpers with SET search_path = '', SCHEMABINDING TVFs with FILTER/BLOCK PREDICATEs, and Oracle Guid.ToByteArray() mixed-endian RAW(16) with <=30-char identifiers), zero-downtime 4-phase Supabase SCRIPE-Platform cutover and 2-level zero-DDL rollback, plus scripe db rls CLI, BE-044/BE-045 static gates, and the 2-tier zero-mock adversarial verification matrix.",
+    htmlUrl: "/archify-hub/enterprise-multi-db-rls-architecture.html",
+    specUrl: "/archify-hub/specs/enterprise-multi-db-rls-architecture.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "f5cf4a3e9",
+    featured: true,
+    highlights: [
+      "7-layer fail-closed defense uniting TenantWriteGuardInterceptor, scoped RLS transaction/command/connection interceptors, RlsRuntimeRoleVerifier, and native DB policies",
+      "Supavisor :6543 Transaction Mode & SplitQuery safety via ConditionalWeakTable<DbCommand, DbTransaction> ambient transactions and transaction-local set_config(..., true) with zero SQL rewriting",
+      "Complete 377-entity 5-tier classification (72 A + 136 B1 + 18 B2 + 37 C [12 denormalized + 23 parent-FK + 2 cross-tenant] + 114 D) with PostgreSQL InitPlan, SQL Server SCHEMABINDING TVF, and Oracle mixed-endian RAW(16) parity",
+      "Zero-downtime 4-phase Supabase SCRIPE-Platform cutover (scripe_app NOSUPERUSER NOBYPASSRLS), 4 scripe db rls commands, BE-044/BE-045 arch-check gates (100/100), and 2-tier zero-mock adversarial verification",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsDbCommandInterceptor.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsProviderSqlAdapter.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/TenantWriteGuardInterceptor.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsRuntimeRoleVerifier.cs",
+      "SCRIPE-Backend/src/Core/Core.Domain/RowLevelSecurity/RlsTableTier.cs",
+      "SCRIPE-Backend/docs/security/enterprise-assurance/SUPABASE_MULTI_DB_RLS_CUTOVER_RUNBOOK.md",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/db-rls.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-security-rules.ts",
+    ],
+  },
+  {
+    id: "db-layer-rls-multi-tenancy-audit",
+    pillar: "backend",
+    mode: "explainer",
+    badge: "PRE-RLS BASELINE · SUPERSEDED BY ENTERPRISE MULTI-DB RLS",
+    title:
+      "SCRIPE Database-Layer Row-Level Security (DB-RLS) Pre-Implementation Baseline Audit (Historical)",
+    subtitle:
+      "Historical Pre-RLS Baseline (Superseded by Enterprise Multi-DB RLS Architecture) — App-Layer EF Core Filters vs. Native DB-RLS",
+    description:
+      "Historical pre-RLS baseline security audit of SCRIPE-Backend (f5cf4a3e9) — now superseded by the implemented Enterprise Multi-DB RLS Architecture (`enterprise-multi-db-rls-architecture`). Preserved as before-state evidence documenting the original 0 DB RLS policies, 0 DbConnectionInterceptor hooks, 1,002 IgnoreQueryFilters call sites, 76 entity files without TenantId, missing SaveChanges write guards, privileged DB logins, and 6 GuardianTriggerSeeder integrity triggers that motivated the 7-layer Multi-DB RLS rollout.",
+    htmlUrl: "/archify-hub/db-layer-rls-multi-tenancy-audit.html",
+    specUrl: "/archify-hub/specs/db-layer-rls-multi-tenancy-audit.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "f5cf4a3e9",
+    featured: false,
+    highlights: [
+      "Confirms multi-tenancy currently runs strictly in the .NET 10 application layer (21/21 domain DbContexts call ApplyTenantFilters; 0 native DB RLS policies)",
+      "Quantifies bypass surface: 1,002 IgnoreQueryFilters() call sites, 76 domain entity files without TenantId, no SaveChanges TenantId write guard, and superuser DB logins",
+      "Distinguishes existing DB-layer GuardianTriggerSeeder (6 DML integrity triggers) from true tenant Row-Level Security",
+      "Provides a concrete PostgreSQL / SQL Server / Oracle VPD rollout plan with least-privilege NOBYPASSRLS role and transaction-local session context",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Database/BaseDbContext.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Database/DatabaseExtensions.cs",
+      "SCRIPE-Backend/src/Host/API/Middleware/TenantContextMiddleware.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/Persistence/Seeding/GuardianTriggerSeeder.Postgres.cs",
+      "SCRIPE-Backend/src/Modules/Integrations/Integrations.Infrastructure/Persistence/IntegrationsDbContext.cs",
+    ],
+  },
   {
     id: "hrms-dev-convergence-backend",
     pillar: "backend",
