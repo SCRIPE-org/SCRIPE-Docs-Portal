@@ -351,12 +351,26 @@ export function ArchifyHubView({
   };
 
   const getGithubUrl = (pillar: ArchifyPillar, sourcePath: string, commit: string) => {
-    const cleanPath = sourcePath.replace(/^SCRIPE-Backend\//, "").replace(/^SCRIPE-Frontend\//, "");
-    if (pillar === "backend" || sourcePath.startsWith("SCRIPE-Backend/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${cleanPath}`;
+    if (sourcePath.startsWith("SCRIPE-Dev-Tools/")) {
+      return `https://github.com/SCRIPE-org/SCRIPE-Dev-Tools/blob/${commit}/${sourcePath.slice("SCRIPE-Dev-Tools/".length)}`;
     }
-    if (pillar === "frontend" || sourcePath.startsWith("SCRIPE-Frontend/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/${commit}/${cleanPath}`;
+    if (sourcePath.startsWith("SCRIPE-Frontend/")) {
+      return `https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/${commit}/${sourcePath.slice("SCRIPE-Frontend/".length)}`;
+    }
+    if (sourcePath.startsWith("SCRIPE-Docs-Portal/")) {
+      return `https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/blob/${commit}/${sourcePath.slice("SCRIPE-Docs-Portal/".length)}`;
+    }
+    if (sourcePath.startsWith("SCRIPE-Coach-App/")) {
+      return `https://github.com/SCRIPE-org/SCRIPE-Coach-App/blob/${commit}/${sourcePath.slice("SCRIPE-Coach-App/".length)}`;
+    }
+    if (sourcePath.startsWith("SCRIPE-Backend/")) {
+      return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${sourcePath.slice("SCRIPE-Backend/".length)}`;
+    }
+    if (pillar === "backend") {
+      return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${sourcePath}`;
+    }
+    if (pillar === "frontend") {
+      return `https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/${commit}/${sourcePath}`;
     }
     return `https://github.com/SCRIPE-org/SCRIPE/blob/${commit}/${sourcePath}`;
   };
@@ -471,7 +485,7 @@ export function ArchifyHubView({
               }`}
             >
               <span>All Pillars</span>
-              <span className="text-[10px] font-mono opacity-75">23</span>
+              <span className="text-[10px] font-mono opacity-75">{ARCHIFY_CATALOG.length}</span>
             </button>
             <button
               type="button"
@@ -484,7 +498,9 @@ export function ArchifyHubView({
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span>Full-Stack</span>
-              <span className="text-[10px] font-mono opacity-75">7</span>
+              <span className="text-[10px] font-mono opacity-75">
+                {ARCHIFY_PILLAR_META.fullstack.count}
+              </span>
             </button>
             <button
               type="button"
@@ -497,7 +513,9 @@ export function ArchifyHubView({
             >
               <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
               <span>Backend</span>
-              <span className="text-[10px] font-mono opacity-75">8</span>
+              <span className="text-[10px] font-mono opacity-75">
+                {ARCHIFY_PILLAR_META.backend.count}
+              </span>
             </button>
             <button
               type="button"
@@ -510,7 +528,9 @@ export function ArchifyHubView({
             >
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
               <span>Frontend</span>
-              <span className="text-[10px] font-mono opacity-75">8</span>
+              <span className="text-[10px] font-mono opacity-75">
+                {ARCHIFY_PILLAR_META.frontend.count}
+              </span>
             </button>
           </div>
 
@@ -522,7 +542,7 @@ export function ArchifyHubView({
               onChange={(e) => setSelectedMode(e.target.value as ArchifyMode | "all")}
               className="h-8 px-2.5 rounded-md border border-border bg-background text-xs font-medium text-foreground focus:outline-hidden focus:border-primary transition-colors cursor-pointer"
             >
-              <option value="all">All 11 Modes (23)</option>
+              <option value="all">All 11 Modes ({ARCHIFY_CATALOG.length})</option>
               {(Object.keys(ARCHIFY_MODE_META) as ArchifyMode[]).map((mode) => {
                 const count = ARCHIFY_CATALOG.filter(
                   (i) =>
@@ -591,7 +611,7 @@ export function ArchifyHubView({
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">23-Page Atlas</span>
+              <span className="hidden sm:inline">{ARCHIFY_CATALOG.length}-Page Atlas</span>
             </button>
           </div>
         </div>
@@ -619,7 +639,7 @@ export function ArchifyHubView({
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Filter 23 diagrams or source files..."
+                      placeholder={`Filter ${ARCHIFY_CATALOG.length} diagrams or source files...`}
                       className="w-full h-8 pl-8 pr-7 rounded-md bg-background border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary transition-colors"
                     />
                     {searchQuery && (
@@ -707,7 +727,7 @@ export function ArchifyHubView({
                 <div className="px-3 py-2 border-t border-border bg-card/80 flex items-center justify-between text-[10px] font-mono text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                    23/23 Verified (0 Errors)
+                    {ARCHIFY_CATALOG.length}/{ARCHIFY_CATALOG.length} Verified (0 Errors)
                   </span>
                   <span>Theme: {resolvedTheme === "light" ? "Light" : "Dark"}</span>
                 </div>
@@ -1216,7 +1236,7 @@ export function ArchifyHubView({
                 <span>SCRIPE v6.0 Single Source of Truth Atlas</span>
               </div>
               <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                23 Verified Archify Explainers & Native Diagrams
+                {ARCHIFY_CATALOG.length} Verified Archify Explainers & Native Diagrams
               </h1>
               <p className="text-sm text-muted-foreground mt-1">
                 Every artifact is compiled to self-contained static HTML with zero external runtime
@@ -1229,7 +1249,7 @@ export function ArchifyHubView({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 23 artifacts, C# or TS files..."
+                placeholder={`Search ${ARCHIFY_CATALOG.length} artifacts, C# or TS files...`}
                 className="w-full h-9 pl-9 pr-4 rounded-lg bg-card border border-border text-xs text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:border-primary"
               />
             </div>
