@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Commercial Settlement T06 Negotiation, Snapshot Binding & Cross-Branch Invoice Redaction",
+    "locale": "en",
+    "output": "SCRIPE-Docs-Portal/public/archify-hub/commercial-settlement-redacted-sequence.html",
+    "quality_profile": "showcase",
+    "parentHref": "functional-modularity-backend.html",
+    "repository": {
+      "url": "https://github.com/SCRIPE-org/SCRIPE-Backend.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "420db516f2b28ac39cac4ef9ef83c2d07f76e511"
+    }
+  },
+  "participants": [
+    {
+      "id": "ctrl",
+      "type": "security",
+      "label": "API Controllers",
+      "sublabel": "Reservations + Finance",
+      "sources": [
+        {
+          "path": "src/Host/API/Controllers/Venue/ReservationsController.cs",
+          "line": 129,
+          "end_line": 188,
+          "label": "Confirm & External Settlement API"
+        },
+        {
+          "path": "src/Host/API/Controllers/Finance/CustomerInvoicesController.cs",
+          "line": 34,
+          "end_line": 120,
+          "label": "CustomerInvoices Endpoints"
+        }
+      ]
+    },
+    {
+      "id": "venue_cmd",
+      "type": "backend",
+      "label": "ConfirmReservation",
+      "sublabel": "Hold CAS + T06 Plan",
+      "sources": [
+        {
+          "path": "src/Modules/Venue/Venue.Application/Commands/Booking/ConfirmReservationCommandHandler.Commercial.cs",
+          "line": 20,
+          "end_line": 146,
+          "label": "Settlement Mode Negotiation"
+        },
+        {
+          "path": "src/Modules/Venue/Venue.Application/Commands/Booking/ConfirmReservationCommandHandler.Persistence.cs",
+          "line": 17,
+          "end_line": 222,
+          "label": "Hold CAS & Snapshot Transaction"
+        }
+      ]
+    },
+    {
+      "id": "cat_cap",
+      "type": "backend",
+      "label": "Capability & Snapshot",
+      "sublabel": "Core + CatalogPricing",
+      "sources": [
+        {
+          "path": "src/Core/Core.Application/Services/CommercialCapabilityResolver.cs",
+          "line": 1,
+          "end_line": 154,
+          "label": "CommercialCapabilityResolver"
+        },
+        {
+          "path": "src/Modules/CatalogPricing/CatalogPricing.Application/Services/PriceSnapshotCaptureService.cs",
+          "line": 61,
+          "end_line": 90,
+          "label": "PriceSnapshotCaptureService"
+        }
+      ]
+    },
+    {
+      "id": "fin_cmd",
+      "type": "backend",
+      "label": "Finance Ledger",
+      "sublabel": "Lines + Allocation",
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/IssueCustomerInvoiceCommandHandler.Lines.cs",
+          "line": 11,
+          "end_line": 161,
+          "label": "Line Scope Authorization"
+        },
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/AllocatePaymentCommandHandler.Replay.cs",
+          "line": 14,
+          "end_line": 157,
+          "label": "Line Allocation & Version++ Save"
+        }
+      ]
+    },
+    {
+      "id": "fin_query",
+      "type": "security",
+      "label": "Finance Query PDP",
+      "sublabel": "Guard + Redact Mapper",
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Queries/FinanceQueryHandlers.cs",
+          "line": 185,
+          "end_line": 293,
+          "label": "GetCustomerInvoiceById Partition"
+        },
+        {
+          "path": "src/Modules/Finance/Finance.Application/Queries/FinanceQueryMapper.cs",
+          "line": 51,
+          "end_line": 171,
+          "label": "Synthetic Redacted Summary Row"
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 152,
+      "to": 350,
+      "label": "1. T06 Settlement Mode Negotiation & Snapshot Binding"
+    },
+    {
+      "from": 364,
+      "to": 442,
+      "label": "2. Outbox Commercial Commitment & Line-Level Settlement"
+    },
+    {
+      "from": 454,
+      "to": 576,
+      "label": "3. Branch-Scoped Consolidated Invoice Query & Redaction"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "ctrl",
+      "to": "venue_cmd",
+      "y": 172,
+      "label": "POST confirm (QuoteId, SettlementMode, Key)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "venue_cmd",
+      "to": "cat_cap",
+      "y": 204,
+      "label": "ResolveAsync + ResolveSettlementModeAsync",
+      "variant": "security"
+    },
+    {
+      "id": "m3",
+      "from": "cat_cap",
+      "to": "venue_cmd",
+      "y": 236,
+      "label": "Mode (NativeFinance / External / Free)",
+      "variant": "return"
+    },
+    {
+      "id": "m4",
+      "from": "venue_cmd",
+      "to": "cat_cap",
+      "y": 268,
+      "label": "Hold CAS + CapturePendingAsync(PriceSnapshot)",
+      "variant": "emphasis",
+      "note": "Free and External commit without CatalogPricing."
+    },
+    {
+      "id": "m5",
+      "from": "cat_cap",
+      "to": "venue_cmd",
+      "y": 332,
+      "label": "Pending PriceSnapshotId -> MarkBoundAsync",
+      "variant": "return"
+    },
+    {
+      "id": "m6",
+      "from": "venue_cmd",
+      "to": "fin_cmd",
+      "y": 384,
+      "label": "Commitment Outbox + Issue & Allocate Invoice",
+      "variant": "dashed",
+      "note": "Authorizes line Branch/Site/Dept scopes and saves Version++."
+    },
+    {
+      "id": "m7",
+      "from": "ctrl",
+      "to": "fin_query",
+      "y": 474,
+      "label": "GET customer-invoices/{id} (Branch Operator)",
+      "variant": "emphasis",
+      "note": "ScopeGuard partitions visibleLines vs redactedLines."
+    },
+    {
+      "id": "m8",
+      "from": "fin_query",
+      "to": "ctrl",
+      "y": 546,
+      "label": "200 DTO + Other branches (restricted) row",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "venue_cmd",
+      "from": 168,
+      "to": 390,
+      "type": "backend"
+    },
+    {
+      "participant": "cat_cap",
+      "from": 200,
+      "to": 338,
+      "type": "backend"
+    },
+    {
+      "participant": "fin_cmd",
+      "from": 380,
+      "to": 424,
+      "type": "backend"
+    },
+    {
+      "participant": "fin_query",
+      "from": 470,
+      "to": 554,
+      "type": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Capability-Driven Confirmation",
+      "items": [
+        "ICommercialCapabilityResolver verifies DI availability and live Edition entitlements before accepting PriceQuoteId or NativeFinance.",
+        "Quota confirmation runs post-commit in ConfirmQuotaSlotAsync regardless of settlement mode."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Reconciled Cross-Branch Redaction",
+      "items": [
+        "When a Consolidated invoice contains unauthorized branch lines, ToInvoice emits one synthetic IsRedacted summary row preserving invoice arithmetic (VisibleSum + RedactedLinesAmount == TotalAmount).",
+        "Inaccessible header BranchId, SiteId, DepartmentId, and Source provenance fields are stripped to null."
+      ]
+    }
+  ]
+}

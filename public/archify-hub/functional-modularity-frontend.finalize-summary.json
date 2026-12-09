@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-frontend.archify.md",
+    "sha256": "7bfbc0df6918fc56b9e430a9cbcc00880082fcf30894cb70bdd591a1762b684f",
+    "bytes": 8618
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-frontend.html",
+    "sha256": "fbae1f1c1ed887b69f922e4159fc9c289464676ef590848afd9b1af940ed8403",
+    "bytes": 1043614
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-frontend.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-frontend.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 22995,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

@@ -1378,7 +1378,7 @@ export const de = {
         modelIntro: "Verwaltet Entitäten wie BusinessUnit, Branch, Site und Department.",
         permsTitle: "Berechtigungen",
         permsIntro:
-          "Verwaltet über organization.view, organization.create, organization.update und organization.delete.",
+          "Verwaltet über ressourcenspezifische PBAC-Berechtigungen: legal-entities.*, business-units.*, branches.* (inkl. branches.scope-override), sites.*, departments.* und teams.*.",
         archTitle: "Organisations- & Standortarchitektur",
         archIntro:
           "Modellierung vielschichtiger Holdingstrukturen, Franchise-Akademien und regionaler Sportanlagen.",
@@ -1408,7 +1408,7 @@ export const de = {
           "Die Branchensuche normalisiert arabische und lateinische Namen mit versionierten Unicode-Regeln. Sie lädt Kandidaten aus einem tenantbezogenen Index; für Token mit vier oder fünf Runen werden neben Trigrammen auch Bigramme verwendet, damit akzeptierte kurze Tippfehler den Fuzzy-Scorer erreichen. Token unter vier Runen müssen exakt übereinstimmen; längere Token erlauben eine Änderung. Seiten sind auf 100 Ergebnisse begrenzt.",
         searchSafetyTitle: "Suchbereich und Indexaufbau",
         searchSafetyContent:
-          "Tenant- und Plattformbereich werden vor Bewertung und Trefferzählung angewendet. Ähnlichkeit dient nur der Suche und identifiziert oder vereinigt keine Personen oder Organisationen. Neue Brancheneinträge aktualisieren den Index. Ein Plattform-Superadmin kann vorhandene Einträge in begrenzten Stapeln mit POST /api/v1/Branches/search-index/backfill?batchSize=200 nachpflegen; wiederholen, bis die Antwort updated=0 meldet. Nicht indizierte Einträge bleiben währenddessen suchbar.",
+          "Tenant- und Plattformbereich werden vor Bewertung und Trefferzählung angewendet. Ähnlichkeit dient nur der Suche und identifiziert oder vereinigt keine Personen oder Organisationen. Neue Brancheneinträge aktualisieren den Index. Ein Plattform-Superadmin kann vorhandene Einträge in begrenzten Stapeln mit POST /api/v1/branches/search-index/backfill?batchSize=200 nachpflegen; wiederholen, bis die Antwort updated=0 meldet. Nicht indizierte Einträge bleiben währenddessen suchbar.",
         apiTitle: "Organisations-API-Endpunkte",
         apiIntro:
           "Zentrale Schnittstellen zur Pflege von Unternehmensstrukturen, Standorten und Liegenschaften.",
@@ -1455,8 +1455,10 @@ export const de = {
         createLegalEntity: "Neue juristische Einheit im Mandantenkontext gründen",
         listBusinessUnits: "Strategische Geschäftsbereiche und operative Divisionen abfragen",
         listBranches: "Operative Niederlassungen mit regionaler Standortzuordnung abrufen",
-        createBranch: "Neue Niederlassung verknüpft mit juristischer Person registrieren",
-        listSites: "Physische Campusstandorte, Trainingszentren und Sportkomplexe auflisten",
+        createBranch: "Neue Niederlassung verknüpft mit einer Geschäftseinheit registrieren",
+        listSites: "Physische Campusstandorte, Trainingszentren und Anlagen auflisten",
+        listDepartments: "Zugängliche Abteilungen innerhalb erlaubter Niederlassungen abrufen",
+        listTeams: "Operative Teams innerhalb zugänglicher Abteilungen auflisten",
       },
     },
     orgCore: {

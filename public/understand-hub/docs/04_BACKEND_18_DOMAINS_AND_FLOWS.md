@@ -276,32 +276,32 @@
   - **3. Compile-Time DTO Projection ([AstraGenerateMapping])**: Maps Hrms entities to response DTOs using static partial extension methods with zero reflection. (`src/Host/API/Controllers/Hrms/CertificationsController.cs:1-75`)
   - **4. Result<PagedResult<T>> HTTP Serialization**: Unwraps Result<T> into a standardized JSON response envelope with pagination metadata. (`src/Modules/Hrms/Hrms.Application/DTOs/CertificationListResponse.cs:1-75`)
 
-### Domain: OrganizationCore: OrganizationCore, Branches & Hierarchy (`domain:organization-core`)
+### Domain: OrganizationCore: OrganizationCore, Branches & Hierarchy (`domain:organizationcore`)
 
-- **Summary**: Multi-branch organizational hierarchy, business units, operating hours, locations, and regional settings. Comprises 6 domain entities, 0 HTTP endpoints, 19 commands, 13 queries, and 7 database tables in schema 'organization_core'.
-- **Entities**: `Branch`, `BusinessUnit`, `Department`, `LegalEntity`, `Site`, `Team`
+- **Summary**: Multi-branch organizational hierarchy (`LegalEntity`, `BusinessUnit`, `Branch`, `Site`, `Department`, `Team`) and versioned multilingual search terms (`BranchSearchTerm`). Comprises 6 domain entities, 32 HTTP endpoints across 6 controllers (`LegalEntitiesController`, `BusinessUnitsController`, `BranchesController`, `SitesController`, `DepartmentsController`, `TeamsController`), 19 command handlers, 12 query handlers, and 7 database tables in schema 'organizationcore'.
+- **Entities**: `Branch`, `BusinessUnit`, `Department`, `LegalEntity`, `Site`, `Team` (+ infrastructure `BranchSearchTerm`)
 - **Business Rules**:
-  - All OrganizationCore entities inherit from AuditableEntity and enforce automatic TenantId query filtering in schema 'organization_core'.
-  - All 19 Commands and 13 Queries execute through AstraFlow 2.2.0 and return Result<T> (zero business exceptions).
-  - Cross-module communication from OrganizationCore uses logical Guid IDs, Scripe.Core Contracts, and transactional Outbox domain events.
-  - All 0 HTTP endpoints in OrganizationCore enforce declarative PBAC policies via [PermissionRequired].
+  - All OrganizationCore entities inherit from `AuditableEntity<Guid>` (`Branch` and `Team` promote to `AggregateRoot<Guid>`) and enforce automatic `TenantId` query filtering in schema `'organizationcore'`.
+  - All 19 command handlers and 12 query handlers execute through AstraFlow 2.4.7 and return `Result<T>` (zero business exceptions).
+  - Cross-module communication from OrganizationCore uses logical `Guid` IDs, `Core.Application` contracts (`IBranchReader`, `IDepartmentReader`, `ISiteReader`, `IBranchOperationsReader`), and transactional Outbox domain events (`EntityDeletedEvent`).
+  - All 32 HTTP endpoints in OrganizationCore enforce declarative PBAC policies via `[PermissionRequired]` (`legal-entities.*`, `business-units.*`, `branches.*`, `sites.*`, `departments.*`, `teams.*`) or `[AdminOnly]` (search backfill) plus fail-closed `IOperationalScopeAccessResolver` branch checks (`HasTenantWideScopeAsync` for Branch topology changes; accessible-branch filtering on queries and lookups).
 - **Cross-Domain Interactions**:
-  - Authenticates actors and evaluates PBAC permissions via Identity & Entitlements contracts.
-  - Publishes transactional Outbox domain events to Communication, Analytics, and Audit pipelines.
+  - Authenticates actors and evaluates PBAC + operational branch scope via Identity contracts and Entitlements (`OrganizationCore.Enabled`).
+  - Publishes transactional Outbox domain events (`organization.branch`, `organization.team`) to CustomFields and downstream consumers.
 
-#### Flow: OrganizationCore Command & Transactional Write Flow (BackfillBranchSearchNamesCommand) (`POST /api/v1/organization-core` · `http-command`)
-- End-to-end transactional mutation flow for OrganizationCore: PBAC authorization -> FluentValidation -> BackfillBranchSearchNamesCommandHandler -> OrganizationCoreDbContext ('organization_core') + Outbox event persistence.
-  - **1. Controller & PBAC Guard**: Validates JWT tenant context, checks [PermissionRequired], and dispatches BackfillBranchSearchNamesCommand via AstraFlow ISender. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:1-75`)
-  - **2. FluentValidation Pipeline**: Executes BackfillBranchSearchNamesCommandValidator rules in ValidationBehavior; returns HTTP 400/422 ProblemDetails if invalid. (`src/Modules/OrganizationCore/OrganizationCore.Application/Commands/CreateBranchCommandValidator.cs:1-75`)
-  - **3. AstraFlow CommandHandler & Domain Logic**: Invokes BackfillBranchSearchNamesCommandHandler, enforces OrganizationCore aggregate invariants, and raises domain events on the entity. (`src/Modules/OrganizationCore/OrganizationCore.Application/Commands/CreateBranchCommandHandler.cs:1-75`)
-  - **4. Schema-Isolated DbContext & Outbox Commit**: Persists entity changes and OutboxMessage atomically inside schema 'organization_core' via OrganizationCoreDbContext. (`src/Modules/OrganizationCore/OrganizationCore.Infrastructure/Migrations/Oracle/OracleOrganizationCoreDbContextModelSnapshot.cs:1-75`)
+#### Flow: OrganizationCore Command & Transactional Write Flow (BackfillBranchSearchNamesCommand) (`POST /api/v1/branches/search-index/backfill` · `http-command`)
+- End-to-end transactional mutation flow for OrganizationCore: PBAC / Admin guard -> FluentValidation -> CommandHandler -> OrganizationCoreDbContext ('organizationcore') + Outbox event persistence.
+  - **1. Controller & Auth Guard**: Validates JWT tenant context, checks `[AdminOnly]` / `[PermissionRequired]`, and dispatches commands via AstraFlow `ISender`. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:62-73`)
+  - **2. FluentValidation Pipeline**: Executes command validator rules in `ValidationBehavior`; returns HTTP 400/422 ProblemDetails if invalid. (`src/Modules/OrganizationCore/OrganizationCore.Application/Commands/CreateBranchCommandValidator.cs:1-75`)
+  - **3. AstraFlow CommandHandler & Scope Check**: Enforces parent tenant isolation, `HasTenantWideScopeAsync` / `CanAccessBranchAsync` operational scope, and OrganizationCore aggregate invariants. (`src/Modules/OrganizationCore/OrganizationCore.Application/Commands/CreateBranchCommandHandler.cs:1-90`)
+  - **4. Schema-Isolated DbContext & Outbox Commit**: Persists entity changes, `BranchSearchTerm` projections, and `OutboxMessage` atomically inside schema `'organizationcore'` via `OrganizationCoreDbContext`. (`src/Modules/OrganizationCore/OrganizationCore.Infrastructure/Persistence/OrganizationCoreDbContext.cs:15-55`)
 
-#### Flow: OrganizationCore High-Speed Query & Projection Flow (GetBranchesQuery) (`GET /api/v1/organization-core` · `http-query`)
-- Zero-tracking read and compile-time DTO projection flow for OrganizationCore: executes GetBranchesQueryHandler with AsNoTracking(), TenantId filter, pagination guard (<= 100), and [AstraGenerateMapping].
-  - **1. Query Endpoint Dispatch**: Binds pagination/filter query parameters and sends GetBranchesQuery to the AstraFlow mediator pipeline. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:1-75`)
-  - **2. AsNoTracking Tenant-Isolated Query**: Executes GetBranchesQueryHandler against OrganizationCoreDbContext with AsNoTracking() and automatic TenantId filtering. (`src/Modules/OrganizationCore/OrganizationCore.Application/Queries/GetBranchByIdQueryHandler.cs:1-75`)
-  - **3. Compile-Time DTO Projection ([AstraGenerateMapping])**: Maps OrganizationCore entities to response DTOs using static partial extension methods with zero reflection. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:1-75`)
-  - **4. Result<PagedResult<T>> HTTP Serialization**: Unwraps Result<T> into a standardized JSON response envelope with pagination metadata. (`src/Modules/OrganizationCore/OrganizationCore.Application/DTOs/BranchListResponse.cs:1-75`)
+#### Flow: OrganizationCore High-Speed Query & Projection Flow (GetBranchesQuery) (`GET /api/v1/branches` · `http-query`)
+- Zero-tracking read and operational-scope-filtered query flow for OrganizationCore: executes `GetBranchesQueryHandler` with `AsNoTracking()`, `TenantId` filter, `IOperationalScopeAccessResolver` branch filtering, and pagination guard (`<= 100`).
+  - **1. Query Endpoint Dispatch**: Binds pagination/filter query parameters and sends `GetBranchesQuery` to the AstraFlow mediator pipeline. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:38-56`)
+  - **2. AsNoTracking Tenant & Branch-Filtered Query**: Executes `GetBranchesQueryHandler` against `OrganizationCoreDbContext` with `AsNoTracking()`, automatic `TenantId` filtering, and caller branch scope filtering. (`src/Modules/OrganizationCore/OrganizationCore.Application/Queries/GetBranchByIdQueryHandler.cs:1-85`)
+  - **3. DTO Projection**: Maps OrganizationCore entities to response DTOs without reflection. (`src/Host/API/Controllers/OrganizationCore/BranchesController.cs:38-86`)
+  - **4. `Result<PagedResult<T>>` HTTP Serialization**: Unwraps `Result<T>` into a standardized JSON response envelope with pagination metadata. (`src/Modules/OrganizationCore/OrganizationCore.Application/DTOs/BranchListResponse.cs:1-75`)
 
 ### Domain: Plugins: Plugins, Webhooks & Extension Runtime (`domain:plugins`)
 

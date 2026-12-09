@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f1e6ca45-8431-4b05-808e-575cc4448fc2",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-fullstack.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-fullstack.html",
+  "specification": {
+    "sha256": "49bbd63c736d514f4bf2290ef63f3ccb843b14db9b398f7806c54b09ee4950a4",
+    "bytes": 9838
+  },
+  "artifact": {
+    "sha256": "8ad18556d37b6cccfe7577af9d37e7c12dc50af56e7c9a947d7629ceebb4ff51",
+    "bytes": 1486865
+  },
+  "explainer": {
+    "preparedSha256": "1ce93c6679e69a34e284b97b558f6e35f60eac1c06dac37a659f3b38245edda9",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "fs-arch",
+        "inline": true,
+        "sha256": "6c33a3c8802d7fd40794e95e15e6fdb7636e4a02b94c6ba4a2e4ac051b1da24f",
+        "bytes": 1775
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "fs-seq-redact",
+        "inline": true,
+        "sha256": "e38c221998fa8241c4fa26f172ab6b924d61848856ddf08e2adbde2b4404b0b5",
+        "bytes": 1163
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "fs-wf-gates",
+        "inline": true,
+        "sha256": "17ed2c56320a0e9bc44f4da1387241c70ff2f8259283254519ed9e0e94116ce7",
+        "bytes": 1249
+      }
+    ]
+  }
+}

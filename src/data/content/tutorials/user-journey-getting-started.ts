@@ -192,7 +192,8 @@ scripe admin create \\
   {
     type: "code",
     language: "json",
-    filename: "Organization Core Topology (POST /api/v1/organization-core/topology)",
+    filename:
+      "Organization Core Topology (/api/v1/legal-entities, /api/v1/business-units, /api/v1/branches, /api/v1/departments, /api/v1/teams)",
     code: `{
   "organization": {
     "name": "Acme Global Sports Corporation",

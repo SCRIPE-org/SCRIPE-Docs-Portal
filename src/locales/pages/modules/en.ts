@@ -2625,9 +2625,9 @@ export const en = {
         featureTeams: "Operational Teams",
         featureTeamsDesc:
           "Tactical task forces and coaching squads assembled for specific tournaments, age brackets, or seasonal events.",
-        modelTitle: "Domain Aggregate Root: LegalEntity",
+        modelTitle: "Domain Entities: LegalEntity & Branch",
         modelIntro:
-          "The LegalEntity aggregate root governs corporate tax configurations, operational branch registries, and organizational events.",
+          "LegalEntity models corporate registration metadata, while Branch (AggregateRoot) binds to a BusinessUnit and raises EntityDeletedEvent alongside versioned multilingual search projections.",
         treeFlowTitle: "6-Tier Hierarchy Tree & Scoping Resolution Pipeline",
         treeFlowIntro:
           "How data and permissions cascade downward through the organizational topology:",
@@ -2636,21 +2636,23 @@ export const en = {
           "Branch lookup uses versioned Unicode-aware normalization for Arabic and Latin names. It retrieves candidates from a tenant-scoped search-term index, using trigrams plus bigrams for four- and five-rune tokens so accepted short typos reach the fuzzy scorer. Tokens shorter than four runes require an exact match; longer tokens tolerate one edit. Results are deterministic and page sizes are capped at 100.",
         searchSafetyTitle: "Search Scope and Backfill",
         searchSafetyContent:
-          "Tenant and platform-row scope is applied before candidate ranking and result counts. Search similarity is for lookup only; it does not identify or merge people or organizations. New branch writes maintain the index. A platform superadmin can backfill existing rows in bounded batches with POST /api/v1/Branches/search-index/backfill?batchSize=200; repeat until the response reports updated=0. Legacy and unindexed rows remain searchable during that transition.",
+          "Tenant and platform-row scope is applied before candidate ranking and result counts. Search similarity is for lookup only; it does not identify or merge people or organizations. New branch writes maintain the index. A platform superadmin can backfill existing rows in bounded batches with POST /api/v1/branches/search-index/backfill?batchSize=200; repeat until the response reports updated=0. Legacy and unindexed rows remain searchable during that transition.",
         apiTitle: "Primary API Endpoints",
         apiIntro:
-          "Key endpoints exposed by OrganizationCoreControllers for legal entity configuration, branch hierarchy, and site queries.",
+          "Key kebab-case endpoints exposed by OrganizationCore controllers for legal entities, business units, branches, sites, departments, and teams.",
         permsTitle: "Permissions",
         permsIntro:
-          "Administered via organization.view, organization.create, organization.update, and organization.delete.",
+          "Administered via resource-specific PBAC permissions: legal-entities.*, business-units.*, branches.* (plus branches.scope-override), sites.*, departments.*, and teams.*.",
       },
       api: {
         listLegalEntities: "List registered corporate legal entities with tax configurations",
         createLegalEntity: "Incorporate a new legal entity within tenant scope",
         listBusinessUnits: "Query strategic business units and operational divisions",
-        listBranches: "Retrieve operational branches with regional site mappings",
-        createBranch: "Register a new branch linked to an existing legal entity",
-        listSites: "List physical campus sites, training centers, and sports complexes",
+        listBranches: "Retrieve accessible operational branches within caller scope",
+        createBranch: "Register a new branch linked to an existing business unit",
+        listSites: "List physical campus sites, training centers, and facilities",
+        listDepartments: "Retrieve accessible branch departments and nested sub-departments",
+        listTeams: "List operational teams within accessible branch departments",
       },
       hierarchy: {
         title: "Multi-Tier Organization Tree",

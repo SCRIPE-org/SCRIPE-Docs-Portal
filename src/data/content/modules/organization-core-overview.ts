@@ -66,27 +66,26 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "src/Modules/OrganizationCore/OrganizationCore.Domain/Entities/LegalEntity.cs",
-    code: `public sealed class LegalEntity : TenantAggregateRoot
+    filename:
+      "src/Modules/OrganizationCore/OrganizationCore.Domain/Entities/LegalEntity.cs & Branch.cs",
+    code: `public class LegalEntity : AuditableEntity<Guid>, ITenantAwareEntity
 {
-    public string Code { get; private set; } = string.Empty;
-    public string LegalNameEn { get; private set; } = string.Empty;
-    public string LegalNameAr { get; private set; } = string.Empty;
-    public string TaxRegistrationNumber { get; private set; } = string.Empty;
-    public string JurisdictionCountryCode { get; private set; } = "SA";
-    public List<BusinessUnit> BusinessUnits { get; private set; } = new();
-    public List<Branch> Branches { get; private set; } = new();
+    public Guid? TenantId { get; set; }
+    public string Name { get; set; } = null!;
+    public string? RegistrationNumber { get; set; }
+    public string Country { get; set; } = null!;
+    public string? DefaultTimeZone { get; set; }
+}
 
-    public Result AddBranch(string branchCode, string nameEn, string nameAr, Guid siteId)
-    {
-        if (Branches.Any(b => b.Code == branchCode))
-            return Result.Failure("Branch with code already exists within this legal entity.");
-
-        var branch = new Branch(Id, TenantId, branchCode, nameEn, nameAr, siteId);
-        Branches.Add(branch);
-        RaiseDomainEvent(new BranchCreatedDomainEvent(branch.Id, TenantId, Id, branchCode));
-        return Result.Success();
-    }
+public class Branch : AggregateRoot<Guid>, ITenantAwareEntity
+{
+    public Guid? TenantId { get; set; }
+    public string Name { get; set; } = null!;
+    public string? NormalizedSearchName { get; set; }
+    public int? SearchProfileVersion { get; set; }
+    public Guid BusinessUnitId { get; set; }
+    public virtual BusinessUnit BusinessUnitNavigation { get; set; } = null!;
+    public string? TimeZone { get; set; }
 }`,
   },
 
@@ -108,17 +107,19 @@ const sections: DocSection[] = [
         label: "LegalEntity (Registered Corporate Incorporation & Tax Number)",
         type: "primary",
       },
-      { id: "C", label: "BusinessUnit (Strategic P&L Division)", type: "info" },
+      { id: "C", label: "BusinessUnit (Self-Parentable P&L Division)", type: "info" },
       { id: "D", label: "Branch (Regional Operational Center)", type: "info" },
-      { id: "E", label: "Site (Physical Real Estate Campus or Complex)", type: "warning" },
-      { id: "F", label: "Department & Squad Teams (Operational execution units)", type: "success" },
+      { id: "E", label: "Site (Physical Campus or Complex)", type: "warning" },
+      { id: "F", label: "Department (Self-Parentable Unit)", type: "success" },
+      { id: "G", label: "Team (Operational Squad)", type: "success" },
     ],
     connections: [
       { from: "A", to: "B" },
       { from: "B", to: "C" },
       { from: "C", to: "D" },
       { from: "D", to: "E" },
-      { from: "E", to: "F" },
+      { from: "D", to: "F" },
+      { from: "F", to: "G" },
     ],
   },
 
@@ -150,45 +151,59 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/organization-core/legal-entities",
+        path: "/api/v1/legal-entities",
         descriptionKey: "modules.organizationCore.api.listLegalEntities",
         auth: "Bearer JWT",
-        permission: "organization-core.legal-entities.view",
+        permission: "legal-entities.view",
       },
       {
         method: "POST",
-        path: "/api/v1/organization-core/legal-entities",
+        path: "/api/v1/legal-entities",
         descriptionKey: "modules.organizationCore.api.createLegalEntity",
         auth: "Bearer JWT",
-        permission: "organization-core.legal-entities.create",
+        permission: "legal-entities.create",
       },
       {
         method: "GET",
-        path: "/api/v1/organization-core/business-units",
+        path: "/api/v1/business-units",
         descriptionKey: "modules.organizationCore.api.listBusinessUnits",
         auth: "Bearer JWT",
-        permission: "organization-core.business-units.view",
+        permission: "business-units.view",
       },
       {
         method: "GET",
-        path: "/api/v1/organization-core/branches",
+        path: "/api/v1/branches",
         descriptionKey: "modules.organizationCore.api.listBranches",
         auth: "Bearer JWT",
-        permission: "organization-core.branches.view",
+        permission: "branches.view",
       },
       {
         method: "POST",
-        path: "/api/v1/organization-core/branches",
+        path: "/api/v1/branches",
         descriptionKey: "modules.organizationCore.api.createBranch",
         auth: "Bearer JWT",
-        permission: "organization-core.branches.create",
+        permission: "branches.create",
       },
       {
         method: "GET",
-        path: "/api/v1/organization-core/sites",
+        path: "/api/v1/sites",
         descriptionKey: "modules.organizationCore.api.listSites",
         auth: "Bearer JWT",
-        permission: "organization-core.sites.view",
+        permission: "sites.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/departments",
+        descriptionKey: "modules.organizationCore.api.listDepartments",
+        auth: "Bearer JWT",
+        permission: "departments.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/teams",
+        descriptionKey: "modules.organizationCore.api.listTeams",
+        auth: "Bearer JWT",
+        permission: "teams.view",
       },
     ],
   },

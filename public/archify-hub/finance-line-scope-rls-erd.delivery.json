@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f7b6b488-f1ef-4b2d-83e7-26cebe77de9e",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\finance-line-scope-rls-erd.erd.json",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\finance-line-scope-rls-erd.html",
+  "specification": {
+    "sha256": "9fee8b4230be967d5c716e65d3b1d0472e267faed540987f713da708ee1056a0",
+    "bytes": 15826
+  },
+  "artifact": {
+    "sha256": "8e788b561f2118c00da479b8a970543a908622c7ff66f8b86e474bc5f8f4ad7b",
+    "bytes": 1015403
+  }
+}
