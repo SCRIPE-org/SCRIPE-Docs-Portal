@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-fullstack.archify.md",
+    "sha256": "49bbd63c736d514f4bf2290ef63f3ccb843b14db9b398f7806c54b09ee4950a4",
+    "bytes": 9838
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-fullstack.html",
+    "sha256": "8ad18556d37b6cccfe7577af9d37e7c12dc50af56e7c9a947d7629ceebb4ff51",
+    "bytes": 1486865
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-fullstack.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-fullstack.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 30668,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

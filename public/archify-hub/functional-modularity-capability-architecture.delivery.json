@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5bf27e19-2862-4c4b-a729-13c32a4c9128",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-capability-architecture.architecture.json",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-capability-architecture.html",
+  "specification": {
+    "sha256": "8578f874bfa159d5336666170b926fb2ee87e86077295f2e1545823da62a17cb",
+    "bytes": 9442
+  },
+  "artifact": {
+    "sha256": "e1285d62dffcca6901159ddfec2c25a08f3d2b8efe610e55ec612c9092bfc3b3",
+    "bytes": 979960
+  }
+}

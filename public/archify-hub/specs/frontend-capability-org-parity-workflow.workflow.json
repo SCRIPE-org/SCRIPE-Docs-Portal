@@ -1,0 +1,286 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "SCRIPE-Frontend Capability Routing, Scope Coercion & Tenant Reset Workflow",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "SCRIPE-Docs-Portal/public/archify-hub/frontend-capability-org-parity-workflow.html",
+    "parentHref": "functional-modularity-frontend.html",
+    "repository": {
+      "url": "https://github.com/SCRIPE-org/SCRIPE-Frontend.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "61dae8972715d63b134b4ac48bc0420f1099a326"
+    }
+  },
+  "lanes": [
+    {
+      "id": "capability_lane",
+      "label": "1. RouteGuard & Capability Negotiation"
+    },
+    {
+      "id": "sovereign_ux_lane",
+      "label": "2. Sovereign Workspaces & Redacted Lines"
+    },
+    {
+      "id": "isolation_guard_lane",
+      "label": "3. 403 Context Reset & Cache Hygiene",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase_gate",
+      "label": "1. Capability Gate",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "phase_ops",
+      "label": "2. Scoped Execution",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "phase_isolation",
+      "label": "3. Tenant Isolation",
+      "fromCol": 4,
+      "toCol": 4,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "route_guard",
+    "feature_probe",
+    "booking_settlement",
+    "catalog_finance_ui",
+    "tenant_query_keys",
+    "signalr_context"
+  ],
+  "nodes": [
+    {
+      "id": "route_guard",
+      "lane": "capability_lane",
+      "col": 0,
+      "type": "security",
+      "label": "RouteGuard Gate",
+      "sublabel": "PBAC + Entitlements",
+      "tag": "Layer 1",
+      "sources": [
+        {
+          "path": "src/core/providers/route-guard.tsx",
+          "line": 1,
+          "end_line": 90,
+          "label": "RouteGuard Access Check"
+        }
+      ]
+    },
+    {
+      "id": "feature_probe",
+      "lane": "capability_lane",
+      "col": 1,
+      "type": "frontend",
+      "label": "Capability Helper",
+      "sublabel": "Nav Feature Availability",
+      "tag": "Fail-Closed",
+      "sources": [
+        {
+          "path": "src/core/navigation/domain/utils/module-capabilities.ts",
+          "line": 34,
+          "end_line": 89,
+          "label": "Feature Availability Util"
+        }
+      ]
+    },
+    {
+      "id": "booking_settlement",
+      "lane": "sovereign_ux_lane",
+      "col": 2,
+      "type": "frontend",
+      "label": "Settlement Mode UI",
+      "sublabel": "Native / External / Free",
+      "tag": "Venue Booking",
+      "sources": [
+        {
+          "path": "src/modules/venue/booking/src/presentation/components/BookingSettlementModePanel.tsx",
+          "line": 1,
+          "end_line": 88,
+          "label": "Settlement Coercion Panel"
+        }
+      ]
+    },
+    {
+      "id": "catalog_finance_ui",
+      "lane": "sovereign_ux_lane",
+      "col": 3,
+      "type": "frontend",
+      "label": "Catalog & Finance UI",
+      "sublabel": "Scopes + Restricted Row",
+      "tag": "MVVM UI",
+      "sources": [
+        {
+          "path": "src/modules/catalog-pricing/src/presentation/components/CatalogScopeSelectors.tsx",
+          "line": 37,
+          "end_line": 65,
+          "label": "CatalogScopeSelectors"
+        },
+        {
+          "path": "src/modules/finance/src/presentation/components/FinanceInvoiceLinesPanel.tsx",
+          "line": 80,
+          "end_line": 172,
+          "label": "Invoice Redacted Lines UI"
+        }
+      ]
+    },
+    {
+      "id": "tenant_query_keys",
+      "lane": "sovereign_ux_lane",
+      "col": 4,
+      "type": "frontend",
+      "label": "OSEC-15 Query Keys",
+      "sublabel": "Scoped Cache Prefixing",
+      "tag": "TanStack Query",
+      "sources": [
+        {
+          "path": "src/modules/catalog-pricing/src/presentation/utils/catalogPricingKeys.ts",
+          "line": 1,
+          "end_line": 23,
+          "label": "CatalogPricing QueryKeys"
+        },
+        {
+          "path": "src/modules/finance/src/presentation/utils/financeKeys.ts",
+          "line": 10,
+          "end_line": 38,
+          "label": "Finance QueryKeys"
+        }
+      ]
+    },
+    {
+      "id": "signalr_context",
+      "lane": "capability_lane",
+      "col": 4,
+      "type": "messagebus",
+      "label": "SignalR Tenant Sync",
+      "sublabel": "Active Tenant Hub State",
+      "tag": "Real-Time",
+      "sources": [
+        {
+          "path": "src/core/providers/signalr-provider.tsx",
+          "line": 68,
+          "end_line": 95,
+          "label": "SignalRProvider Tenant Sync"
+        },
+        {
+          "path": "src/core/hooks/use-active-tenant-scope.ts",
+          "line": 1,
+          "end_line": 43,
+          "label": "useActiveTenantScope"
+        }
+      ]
+    },
+    {
+      "id": "forbidden_reset",
+      "lane": "isolation_guard_lane",
+      "col": 3,
+      "type": "security",
+      "label": "403 Reset Event Bus",
+      "sublabel": "Clear Tenant Context",
+      "tag": "Fail-Closed",
+      "sources": [
+        {
+          "path": "src/core/services/api.service.ts",
+          "line": 385,
+          "end_line": 434,
+          "label": "ApiService 403 Interceptor"
+        },
+        {
+          "path": "src/core/services/tenant-context-reset.ts",
+          "line": 1,
+          "end_line": 79,
+          "label": "Tenant Context Reset Bus"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "fe_e1",
+      "from": "route_guard",
+      "to": "feature_probe",
+      "label": "Nav flags",
+      "variant": "security"
+    },
+    {
+      "id": "fe_e2",
+      "from": "feature_probe",
+      "to": "booking_settlement",
+      "label": "Capability check",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fe_e3",
+      "from": "booking_settlement",
+      "to": "catalog_finance_ui",
+      "label": "Quote + Invoice",
+      "variant": "default"
+    },
+    {
+      "id": "fe_e4",
+      "from": "catalog_finance_ui",
+      "to": "tenant_query_keys",
+      "label": "Tenant key",
+      "variant": "default"
+    },
+    {
+      "id": "fe_e5",
+      "from": "tenant_query_keys",
+      "to": "signalr_context",
+      "label": "Live sync",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fe_e6",
+      "from": "catalog_finance_ui",
+      "to": "forbidden_reset",
+      "label": "403 TENANT_*",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "fe_e7",
+      "from": "forbidden_reset",
+      "to": "route_guard",
+      "label": "Reset drill-down",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Capability-Driven UX Coercion",
+      "items": [
+        "BookingSettlementModePanel blocks NativeFinance when Finance.Enabled is false and hides CatalogPricing quote selectors when CatalogPricing.Enabled is false.",
+        "CRM athlete bindings fail closed via resolveNavigationFeatureAvailability when SportsCore is inactive."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cross-Branch Consolidated Invoice Safety",
+      "items": [
+        "FinanceInvoiceLinesPanel renders backend redacted rows as Other branches (restricted) with reconciliation summary formula.",
+        "Action buttons guard against unallocated or restricted rows instead of fabricating hidden branch metadata."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "OSEC-15 Cache & 403 Context Reset",
+      "items": [
+        "catalogPricingKeys and financeKeys prefix every TanStack Query key with tenantScope/tenantId.",
+        "ApiService clears X-Tenant-Context and notifies SignalR/subscribers on 403 TENANT_CONTEXT_* or TENANT_ISOLATION_VIOLATION."
+      ]
+    }
+  ]
+}

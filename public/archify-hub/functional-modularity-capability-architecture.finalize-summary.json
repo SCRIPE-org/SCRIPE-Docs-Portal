@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-capability-architecture.architecture.json",
+    "sha256": "8578f874bfa159d5336666170b926fb2ee87e86077295f2e1545823da62a17cb",
+    "bytes": 9442
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-capability-architecture.html",
+    "sha256": "e1285d62dffcca6901159ddfec2c25a08f3d2b8efe610e55ec612c9092bfc3b3",
+    "bytes": 979960
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-capability-architecture.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-capability-architecture.finalize-summary.json",
+    "browserCheckReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-capability-architecture.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-09T10:48:13.683Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.0 → 3.3.5. A previous check at 2026-12-09T10:48:13.683Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5245,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 5,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "from": "fe_route_guard",
+            "to": "fe_catalog_views",
+            "label": "Capability + tenant key",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "right": {
+            "from": "host_di",
+            "to": "core_commercial",
+            "label": "Registers enabled probes",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            501.25,
+            364
+          ]
+        },
+        {
+          "left": {
+            "from": "fe_route_guard",
+            "to": "fe_finance_views",
+            "label": "Capability + 403 reset",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "right": {
+            "from": "cli_gate",
+            "to": "rls_registry",
+            "label": "BE-043 3-DB Parity",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            814,
+            244
+          ]
+        },
+        {
+          "left": {
+            "from": "core_commercial",
+            "to": "finance_mod",
+            "label": "Commercial Outbox events",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "right": {
+            "from": "cli_gate",
+            "to": "rls_registry",
+            "label": "BE-043 3-DB Parity",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            814,
+            504
+          ]
+        },
+        {
+          "left": {
+            "from": "finance_mod",
+            "to": "identity_scope",
+            "label": "Per-line Branch/Site PDP",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "from": "cli_gate",
+            "to": "rls_registry",
+            "label": "BE-043 3-DB Parity",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "point": [
+            814,
+            522
+          ]
+        },
+        {
+          "left": {
+            "from": "catalog_pricing",
+            "to": "rls_registry",
+            "label": "Tenant RLS + Cat Schema",
+            "collectionIndex": 16,
+            "artifactIndex": 17
+          },
+          "right": {
+            "from": "org_core",
+            "to": "rls_registry",
+            "label": "Tenant RLS + Org Schema",
+            "collectionIndex": 17,
+            "artifactIndex": 18
+          },
+          "point": [
+            518.5,
+            1064.9169947557416
+          ],
+          "sharedNode": "rls_registry"
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "from": "cli_gate",
+            "to": "rls_registry",
+            "label": "BE-043 3-DB Parity",
+            "collectionIndex": 19,
+            "artifactIndex": 20
+          },
+          "bends": 4,
+          "stretch": 1.281,
+          "directCorridorBlockers": [
+            {
+              "id": "fe_route_guard",
+              "label": "RouteGuard &amp; Reset Bus",
+              "box": [
+                549.5,
+                188,
+                207,
+                72
+              ]
+            },
+            {
+              "id": "fe_booking_panel",
+              "label": "Booking Settlement UI",
+              "box": [
+                553,
+                328,
+                200,
+                72
+              ]
+            },
+            {
+              "id": "core_commercial",
+              "label": "Core Commercial Contracts",
+              "box": [
+                539,
+                608,
+                228,
+                72
+              ]
+            },
+            {
+              "id": "identity_scope",
+              "label": "Identity Operational Scope",
+              "box": [
+                535,
+                888,
+                236,
+                72
+              ]
+            },
+            {
+              "id": "venue_mod",
+              "label": "Venue Booking Module",
+              "box": [
+                557,
+                468,
+                192,
+                72
+              ]
+            },
+            {
+              "id": "catalog_pricing",
+              "label": "CatalogPricing Module",
+              "box": [
+                553,
+                748,
+                200,
+                72
+              ]
+            },
+            {
+              "id": "org_core",
+              "label": "OrganizationCore Topology",
+              "box": [
+                539,
+                1028,
+                228,
+                72
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "fe_route_guard → fe_catalog_views crosses host_di → core_commercial: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "fe_route_guard → fe_finance_views crosses cli_gate → rls_registry: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "core_commercial → finance_mod crosses cli_gate → rls_registry: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "finance_mod → identity_scope crosses cli_gate → rls_registry: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "catalog_pricing → rls_registry and org_core → rls_registry cross next to rls_registry: move node catalog_pricing or org_core so the two reach rls_registry from different sides (for example one level with it, one directly above or below it)."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

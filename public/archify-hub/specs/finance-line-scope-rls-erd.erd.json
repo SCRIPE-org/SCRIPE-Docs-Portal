@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "CatalogPricing Quotes, Finance Line-Level Scope & Settlement Physical Schema (ERD)",
+    "locale": "en",
+    "output": "SCRIPE-Docs-Portal/public/archify-hub/finance-line-scope-rls-erd.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/SCRIPE-org/SCRIPE-Backend.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "420db516f2b28ac39cac4ef9ef83c2d07f76e511"
+    },
+    "views": [
+      {
+        "id": "quote_to_invoice_lineage",
+        "label": "1. Quote -> Snapshot -> Invoice Lines",
+        "focus": [
+          "offerings",
+          "price_quotes",
+          "price_snapshots",
+          "price_snapshot_lines",
+          "customer_invoices",
+          "customer_invoice_lines"
+        ],
+        "note": "Immutable CatalogPricing snapshots preserve logical scalar IDs to finance invoices and line items across module boundaries."
+      },
+      {
+        "id": "line_scope_settlement",
+        "label": "2. Line-Level Allocation & Refund Ledger",
+        "focus": [
+          "customer_invoices",
+          "customer_invoice_lines",
+          "recorded_payments",
+          "payment_allocations",
+          "payment_allocation_lines",
+          "payment_refunds",
+          "payment_refund_lines"
+        ],
+        "note": "Allocations and refunds track line-scoped attribution columns alongside optimistic concurrency Version tokens."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapY": 44,
+    "gapX": 68
+  },
+  "entities": [
+    {
+      "id": "offerings",
+      "label": "Offerings",
+      "tag": "catalog_pricing",
+      "row": 0,
+      "col": 0,
+      "sources": [
+        {
+          "path": "src/Modules/CatalogPricing/CatalogPricing.Domain/Entities/Offering.cs",
+          "line": 13,
+          "end_line": 52,
+          "label": "Offering Aggregate"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "CatalogItemId", "type": "uuid" },
+        { "name": "Status", "type": "OfferingStatus" },
+        { "name": "DefaultCurrencyCode", "type": "char(3)" },
+        { "name": "BranchId", "type": "uuid?" },
+        { "name": "SiteId", "type": "uuid?" },
+        { "name": "DepartmentId", "type": "uuid?" }
+      ]
+    },
+    {
+      "id": "price_quotes",
+      "label": "PriceQuotes",
+      "tag": "catalog_pricing",
+      "row": 1,
+      "col": 0,
+      "sources": [
+        {
+          "path": "src/Modules/CatalogPricing/CatalogPricing.Domain/Entities/PriceQuote.cs",
+          "line": 14,
+          "end_line": 84,
+          "label": "PriceQuote Aggregate"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "OfferingId", "type": "uuid", "key": "fk", "references": "offerings.Id" },
+        { "name": "PartyId", "type": "uuid" },
+        { "name": "QuoteNumber", "type": "varchar(64)" },
+        { "name": "GrandTotal", "type": "decimal(18,4)" },
+        { "name": "CurrencyCode", "type": "char(3)" },
+        { "name": "Status", "type": "PriceQuoteStatus" },
+        { "name": "BranchId", "type": "uuid?" }
+      ]
+    },
+    {
+      "id": "price_snapshots",
+      "label": "PriceSnapshots",
+      "tag": "catalog_pricing",
+      "row": 2,
+      "col": 0,
+      "sources": [
+        {
+          "path": "src/Modules/CatalogPricing/CatalogPricing.Domain/Entities/PriceSnapshot.cs",
+          "line": 9,
+          "end_line": 44,
+          "label": "PriceSnapshot Aggregate"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PriceQuoteId", "type": "uuid", "key": "fk", "references": "price_quotes.Id" },
+        { "name": "OfferingId", "type": "uuid", "key": "fk", "references": "offerings.Id" },
+        { "name": "ReservationId", "type": "uuid" },
+        { "name": "PayerPartyId", "type": "uuid" },
+        { "name": "GrandTotal", "type": "decimal(18,4)" },
+        { "name": "CaptureIdempotencyKey", "type": "varchar(120)" },
+        { "name": "Status", "type": "PriceSnapshotStatus" }
+      ]
+    },
+    {
+      "id": "price_snapshot_lines",
+      "label": "PriceSnapshotLines",
+      "tag": "catalog_pricing",
+      "row": 3,
+      "col": 0,
+      "sources": [
+        {
+          "path": "src/Modules/CatalogPricing/CatalogPricing.Domain/Entities/PriceSnapshotLine.cs",
+          "line": 9,
+          "end_line": 17,
+          "label": "PriceSnapshotLine Entity"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PriceSnapshotId", "type": "uuid", "key": "fk", "references": "price_snapshots.Id" },
+        { "name": "Description", "type": "varchar(500)" },
+        { "name": "LineType", "type": "PriceQuoteLineType" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "SortOrder", "type": "int" }
+      ]
+    },
+    {
+      "id": "recorded_payments",
+      "label": "RecordedPayments",
+      "tag": "finance.payments",
+      "row": 0,
+      "col": 2,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Infrastructure/Persistence/Configurations/RecordedPaymentConfiguration.cs",
+          "line": 13,
+          "end_line": 53,
+          "label": "RecordedPayment Config & Version Token"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PaymentNumber", "type": "varchar(50)" },
+        { "name": "Status", "type": "PaymentStatus" },
+        { "name": "ScopeLevel", "type": "OperationalScopeLevel" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "AllocatedAmount", "type": "decimal(18,4)" },
+        { "name": "Version", "type": "bigint" },
+        { "name": "IdempotencyKey", "type": "varchar(120)" }
+      ]
+    },
+    {
+      "id": "payment_refunds",
+      "label": "PaymentRefunds",
+      "tag": "finance.refunds",
+      "row": 1,
+      "col": 1,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Domain/Entities/PaymentRefund.cs",
+          "line": 10,
+          "end_line": 22,
+          "label": "PaymentRefund Aggregate"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "RecordedPaymentId", "type": "uuid", "key": "fk", "references": "recorded_payments.Id" },
+        { "name": "CustomerInvoiceId", "type": "uuid", "key": "fk", "references": "customer_invoices.Id" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "Reason", "type": "varchar(500)" },
+        { "name": "IdempotencyKey", "type": "varchar(120)" }
+      ]
+    },
+    {
+      "id": "payment_refund_lines",
+      "label": "PaymentRefundLines",
+      "tag": "finance.refunds",
+      "row": 1,
+      "col": 2,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/RefundPaymentCommandHandler.Replay.cs",
+          "line": 138,
+          "end_line": 152,
+          "label": "PaymentRefundLine Persistence"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PaymentRefundId", "type": "uuid", "key": "fk", "references": "payment_refunds.Id" },
+        { "name": "CustomerInvoiceLineId", "type": "uuid", "key": "fk", "references": "customer_invoice_lines.Id" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "ScopeLevel", "type": "OperationalScopeLevel" },
+        { "name": "BranchId", "type": "uuid?" }
+      ]
+    },
+    {
+      "id": "customer_invoices",
+      "label": "CustomerInvoices",
+      "tag": "finance.receivables",
+      "row": 2,
+      "col": 1,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/IssueCustomerInvoiceCommandHandler.Persistence.cs",
+          "line": 59,
+          "end_line": 88,
+          "label": "CustomerInvoice Fields"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "InvoiceNumber", "type": "varchar(50)" },
+        { "name": "Status", "type": "InvoiceStatus" },
+        { "name": "PayerPartyId", "type": "uuid" },
+        { "name": "ReservationId", "type": "uuid?" },
+        { "name": "PriceSnapshotId", "type": "uuid?" },
+        { "name": "ScopeLevel", "type": "OperationalScopeLevel" },
+        { "name": "TotalAmount", "type": "decimal(18,4)" },
+        { "name": "PaidAmount", "type": "decimal(18,4)" }
+      ]
+    },
+    {
+      "id": "customer_invoice_lines",
+      "label": "CustomerInvoiceLines",
+      "tag": "finance.receivables",
+      "row": 2,
+      "col": 2,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/IssueCustomerInvoiceCommandHandler.Persistence.cs",
+          "line": 94,
+          "end_line": 116,
+          "label": "CustomerInvoiceLine Scope & Attribution"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "InvoiceId", "type": "uuid", "key": "fk", "references": "customer_invoices.Id" },
+        { "name": "PriceSnapshotLineId", "type": "uuid?" },
+        { "name": "ScopeLevel", "type": "OperationalScopeLevel" },
+        { "name": "BranchId", "type": "uuid?" },
+        { "name": "SiteId", "type": "uuid?" },
+        { "name": "DepartmentId", "type": "uuid?" },
+        { "name": "TotalAmount", "type": "decimal(18,4)" },
+        { "name": "AllocatedAmount", "type": "decimal(18,4)" },
+        { "name": "RefundedAmount", "type": "decimal(18,4)" }
+      ]
+    },
+    {
+      "id": "payment_allocations",
+      "label": "PaymentAllocations",
+      "tag": "finance.allocations",
+      "row": 3,
+      "col": 1,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Domain/Entities/PaymentAllocation.cs",
+          "line": 8,
+          "end_line": 17,
+          "label": "PaymentAllocation Aggregate"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PaymentId", "type": "uuid", "key": "fk", "references": "recorded_payments.Id" },
+        { "name": "InvoiceId", "type": "uuid", "key": "fk", "references": "customer_invoices.Id" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "IdempotencyKey", "type": "varchar(120)" }
+      ]
+    },
+    {
+      "id": "payment_allocation_lines",
+      "label": "PaymentAllocationLines",
+      "tag": "finance.allocations",
+      "row": 3,
+      "col": 2,
+      "sources": [
+        {
+          "path": "src/Modules/Finance/Finance.Application/Commands/AllocatePaymentCommandHandler.Replay.cs",
+          "line": 126,
+          "end_line": 141,
+          "label": "PaymentAllocationLine Persistence"
+        }
+      ],
+      "attributes": [
+        { "name": "Id", "type": "uuid", "key": "pk" },
+        { "name": "TenantId", "type": "uuid?" },
+        { "name": "PaymentAllocationId", "type": "uuid", "key": "fk", "references": "payment_allocations.Id" },
+        { "name": "CustomerInvoiceLineId", "type": "uuid", "key": "fk", "references": "customer_invoice_lines.Id" },
+        { "name": "Amount", "type": "decimal(18,4)" },
+        { "name": "ScopeLevel", "type": "OperationalScopeLevel" },
+        { "name": "BranchId", "type": "uuid?" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel_offering_quote",
+      "from": "price_quotes",
+      "to": "offerings",
+      "label": "prices",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_quote_snapshot",
+      "from": "price_snapshots",
+      "to": "price_quotes",
+      "label": "captures",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_snapshot_lines",
+      "from": "price_snapshot_lines",
+      "to": "price_snapshots",
+      "label": "itemizes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_snapshot_invoice",
+      "from": "customer_invoices",
+      "to": "price_snapshots",
+      "label": "scalar snapshot ref",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false
+    },
+    {
+      "id": "rel_invoice_lines",
+      "from": "customer_invoice_lines",
+      "to": "customer_invoices",
+      "label": "contains",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_alloc_pay",
+      "from": "payment_allocations",
+      "to": "recorded_payments",
+      "label": "allocates from",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_alloc_inv",
+      "from": "payment_allocations",
+      "to": "customer_invoices",
+      "label": "settles",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_alloc_line_hdr",
+      "from": "payment_allocation_lines",
+      "to": "payment_allocations",
+      "label": "distributes",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_alloc_line_inv",
+      "from": "payment_allocation_lines",
+      "to": "customer_invoice_lines",
+      "label": "credits line",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_refund_pay",
+      "from": "payment_refunds",
+      "to": "recorded_payments",
+      "label": "refunds",
+      "fromSide": "top",
+      "toSide": "left",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_refund_inv",
+      "from": "payment_refunds",
+      "to": "customer_invoices",
+      "label": "reverses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_refund_line_hdr",
+      "from": "payment_refund_lines",
+      "to": "payment_refunds",
+      "label": "reverses",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "rel_refund_line_inv",
+      "from": "payment_refund_lines",
+      "to": "customer_invoice_lines",
+      "label": "debits line",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Physical vs Logical Foreign Keys",
+      "items": [
+        "All solid lines represent physical EF Core FKs strictly inside catalog_pricing.* or finance.* schemas.",
+        "CustomerInvoice.PriceSnapshotId and CustomerInvoiceLine.PriceSnapshotLineId store immutable scalar UUIDs with zero cross-module DB joins."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Pure Tenant RLS vs Line-Level PDP",
+      "items": [
+        "RlsPolicyRegistry enforces TenantId isolation at PostgreSQL, SQL Server, and Oracle level across both schemas.",
+        "CustomerInvoiceLine.BranchId/SiteId/DepartmentId drive Application-layer redaction so Consolidated totals remain accurate."
+      ]
+    }
+  ]
+}

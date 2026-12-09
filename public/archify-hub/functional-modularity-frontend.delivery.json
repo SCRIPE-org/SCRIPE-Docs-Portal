@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "aec9f720-76f6-4db6-862b-bf508b950bd6",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\functional-modularity-frontend.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\functional-modularity-frontend.html",
+  "specification": {
+    "sha256": "7bfbc0df6918fc56b9e430a9cbcc00880082fcf30894cb70bdd591a1762b684f",
+    "bytes": 8618
+  },
+  "artifact": {
+    "sha256": "fbae1f1c1ed887b69f922e4159fc9c289464676ef590848afd9b1af940ed8403",
+    "bytes": 1043614
+  },
+  "explainer": {
+    "preparedSha256": "6f4b7247fc087b3d39c8466e0e1283b9929b8ae0ba374d3cf4bb3d66abf1d60b",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "fe-sov-arch",
+        "inline": true,
+        "sha256": "bac444b1595cc69f7ccfa1525fa66129ebaa5677ab108ed6c0d320510574ae02",
+        "bytes": 1437
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "fe-seq-reset",
+        "inline": true,
+        "sha256": "5b73f27988bfef2fb78ceff7b855a83057f454a9b659cacbcfe1dccad815197e",
+        "bytes": 950
+      }
+    ]
+  }
+}
