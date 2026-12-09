@@ -21,12 +21,13 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "text",
-    filename: "5-Tier Organizational Hierarchy Structure",
-    code: `Level 1: Legal Entity [Acme Holding Corp, Delaware LLC]
-└── Level 2: Branch [Europe Regional Hub - London]
-    └── Level 3: Department [Sports & Athletics Facilities]
-        └── Level 4: Business Unit [Olympic Stadium Complex]
-            └── Level 5: Operational Team [Groundskeeping & Court Prep]`,
+    filename: "OrganizationCore Single-Parent Hierarchy Structure",
+    code: `Level 1: LegalEntity [Acme Holding Corp]
+└── Level 2: BusinessUnit [EMEA & Sports Divisions (self-parentable)]
+    └── Level 3: Branch [Regional Hub - London]
+        ├── Level 4a: Site [Physical Campus / Facility Complex]
+        └── Level 4b: Department [Coaching & Medical (self-parentable)]
+            └── Level 5: Team [Operational Squad]`,
   },
 
   // ─── Legal Entity Consolidation & Fiscal Reporting ────────────────
@@ -50,17 +51,17 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/organization-core/branches",
+        path: "/api/v1/branches",
         descriptionKey: "modules.orgCore.hierarchy.apiBranches",
         auth: "Bearer JWT",
-        permission: "org.branches.view",
+        permission: "branches.view",
       },
       {
         method: "POST",
-        path: "/api/v1/organization-core/legal-entities",
+        path: "/api/v1/legal-entities",
         descriptionKey: "modules.orgCore.hierarchy.apiEntities",
         auth: "Bearer JWT",
-        permission: "org.entities.manage",
+        permission: "legal-entities.create",
       },
     ],
   },

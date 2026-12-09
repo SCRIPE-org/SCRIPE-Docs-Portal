@@ -1211,7 +1211,7 @@ export const zh = {
         modelIntro: "管理 BusinessUnit, Branch, Site, Department 等实体。",
         permsTitle: "权限",
         permsIntro:
-          "通过 organization.view, organization.create, organization.update 和 organization.delete 进行管理。",
+          "通过按资源划分的 PBAC 权限进行管理：legal-entities.*、business-units.*、branches.*（含 branches.scope-override）、sites.*、departments.* 与 teams.*。",
         archTitle: "集团企业组织与空间拓扑架构",
         archIntro:
           "专为精准数字化映射大型集团控股公司、多校区连锁青训加盟体系及跨区域体育综合体量身构建。",
@@ -1240,7 +1240,7 @@ export const zh = {
           "分支搜索使用带版本的 Unicode 规则规范化阿拉伯语和拉丁语名称，并从租户范围的索引检索候选项。四到五个 Unicode 字符的词项同时使用二元组和三元组，使可接受的短词拼写错误能够进入模糊评分；少于四个字符的词项必须完全匹配，较长词项允许一次编辑。每页最多返回 100 条，并采用确定性排序。",
         searchSafetyTitle: "搜索范围与索引补全",
         searchSafetyContent:
-          "租户和平台记录范围会在排序和计数前应用。相似度仅用于搜索，不用于识别或合并个人及组织。新建分支会维护索引。平台超级管理员可通过 POST /api/v1/Branches/search-index/backfill?batchSize=200 分批补全现有记录；重复调用，直到响应显示 updated=0。等待补全的记录仍可通过过渡查询搜索。",
+          "租户和平台记录范围会在排序和计数前应用。相似度仅用于搜索，不用于识别或合并个人及组织。新建分支会维护索引。平台超级管理员可通过 POST /api/v1/branches/search-index/backfill?batchSize=200 分批补全现有记录；重复调用，直到响应显示 updated=0。等待补全的记录仍可通过过渡查询搜索。",
         apiTitle: "企业组织核心架构 API 服务接口",
         apiIntro:
           "由 OrganizationCore 控制器暴露的权威接口，用于配置法人主体、分支机构树以及综合体物理坐标查询。",
@@ -1276,8 +1276,10 @@ export const zh = {
         createLegalEntity: "在租户范围内设立新的法人实体",
         listBusinessUnits: "查询战略业务单元和运营部门",
         listBranches: "获取与区域场地映射的运营分支机构",
-        createBranch: "注册关联至现有法人实体的分支机构",
-        listSites: "列出实体园区基地、训练中心及体育综合体",
+        createBranch: "注册关联至现有业务单元的分支机构",
+        listSites: "列出实体园区基地、训练中心及场地设施",
+        listDepartments: "检索可访问分支机构下的部门及子部门",
+        listTeams: "列出可访问部门下的运营团队",
       },
     },
     orgCore: {

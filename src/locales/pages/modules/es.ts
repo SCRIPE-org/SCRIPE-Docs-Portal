@@ -1412,7 +1412,7 @@ export const es = {
         modelIntro: "Rige entidades como BusinessUnit, Branch, Site y Department.",
         permsTitle: "Permisos",
         permsIntro:
-          "Administrado mediante organization.view, organization.create, organization.update y organization.delete.",
+          "Administrado mediante permisos PBAC por recurso: legal-entities.*, business-units.*, branches.* (incl. branches.scope-override), sites.*, departments.* y teams.*.",
         archTitle: "Arquitectura Organizacional y Territorial",
         archIntro:
           "Concebida para reflejar estructuras corporativas complejas, franquicias y redes de complejos deportivos.",
@@ -1442,7 +1442,7 @@ export const es = {
           "La búsqueda de sucursales normaliza nombres árabes y latinos con reglas Unicode versionadas. Obtiene candidatos de un índice limitado al tenant; para tokens de cuatro o cinco runas usa bigramas además de trigramas para que los errores cortos aceptados lleguen al evaluador difuso. Los tokens de menos de cuatro runas deben coincidir exactamente; los más largos toleran una edición. Cada página se limita a 100 resultados.",
         searchSafetyTitle: "Alcance de búsqueda y carga inicial del índice",
         searchSafetyContent:
-          "El alcance del tenant y de las filas de plataforma se aplica antes de ordenar y contar resultados. La similitud solo sirve para buscar; no identifica ni fusiona personas u organizaciones. Las nuevas sucursales mantienen el índice. Un superadministrador de plataforma puede actualizar registros existentes en lotes limitados con POST /api/v1/Branches/search-index/backfill?batchSize=200; repite la solicitud hasta que la respuesta indique updated=0. Los registros pendientes siguen siendo buscables durante la actualización.",
+          "El alcance del tenant y de las filas de plataforma se aplica antes de ordenar y contar resultados. La similitud solo sirve para buscar; no identifica ni fusiona personas u organizaciones. Las nuevas sucursales mantienen el índice. Un superadministrador de plataforma puede actualizar registros existentes en lotes limitados con POST /api/v1/branches/search-index/backfill?batchSize=200; repite la solicitud hasta que la respuesta indique updated=0. Los registros pendientes siguen siendo buscables durante la actualización.",
         apiTitle: "API de Estructura Organizativa",
         apiIntro:
           "Endpoints para definir sociedades, dependencias entre delegaciones y recintos deportivos.",
@@ -1489,9 +1489,11 @@ export const es = {
         createLegalEntity: "Constituir una nueva entidad legal dentro del alcance del inquilino",
         listBusinessUnits: "Consultar unidades estratégicas de negocio y divisiones operativas",
         listBranches: "Recuperar sucursales operativas con mapeo de sedes regionales",
-        createBranch: "Registrar una nueva sucursal vinculada a una entidad legal existente",
+        createBranch: "Registrar una nueva sucursal vinculada a una unidad de negocio existente",
         listSites:
-          "Listar sedes de campus físicos, centros de entrenamiento y complejos deportivos",
+          "Listar sedes de campus físicos, centros de entrenamiento e instalaciones",
+        listDepartments: "Recuperar departamentos accesibles dentro del alcance de sucursales",
+        listTeams: "Listar equipos operativos dentro de departamentos accesibles",
       },
     },
     orgCore: {
