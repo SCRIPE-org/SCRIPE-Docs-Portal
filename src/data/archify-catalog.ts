@@ -51,7 +51,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "420db516f / 61dae8972 / 74e3623",
     accentColor: "#B7FF00",
-    count: 36,
+    count: 37,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -94,9 +94,40 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 37 PAGES
   // ============================================================================
+  {
+    id: "enterprise-bound-grant-authorization",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "BOUND-GRANT AUTHZ · ORGCORE TEAMS · CRM OWD · 3-DB RLS",
+    title:
+      "SCRIPE Enterprise Bound-Grant Authorization, OrganizationCore Teams, CRM OWD & 3-DB RLS",
+    subtitle:
+      "BoundGrantEvaluator (8-Axis Tuples) + TeamMembership & IStaffReader + CrmPipelineAccess ACLs + Private OWD + Pipe-Role Approvals + 3-DB Native RLS",
+    description:
+      "End-to-end Super Full-Stack Single Source of Truth explainer board covering ADR-044, ADR-045, and ADR-046 (superseding ADR-033 and naive D4/B scalar scope interpretation): indivisible 8-axis BoundGrantEvaluator composition preventing cross-tenant widening, fail-closed DataScopeService normalization, OrganizationCore TeamMembership (StrictTenant) and HRMS reporting tree readers, CRM private OWD defaults with per-action CrmRecordVisibilityPolicy, Restricted CrmPipelineAccess ACLs, pipe_role approval gates, 1-click Lead Claim (crm.leads.triage_unassigned), cross-owner AssignOwner danger audit reasons, AccessScopeBadge + CrmWorkspaceScopeBar UX, and 3-DB Coarse Native RLS.",
+    htmlUrl: "/archify-hub/enterprise-bound-grant-authorization.html",
+    specUrl: "/archify-hub/specs/enterprise-bound-grant-authorization.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "93ff116ec / 2ae1d4cae",
+    featured: true,
+    highlights: [
+      "Replaces scalar scope ranking with BoundGrantEvaluator 8-axis indivisible tuple evaluation (Action, TenantContext, RecordScope, Org/ResourceConstraints, Ceilings)",
+      "Establishes OrganizationCore TeamMembership (/organization/teams) and HRMS IStaffReader direct/tree reporting scopes without duplicating org tables inside CRM",
+      "Restores Private OWD CRM defaults with CrmPipelineAccess Standard/Restricted ACLs, pipe_role workflow approvals, 1-click Lead Claim, and >=5-char custody transfer audit reasons",
+      "Preserves coarse 3-DB native tenant RLS isolation (SQL Server, PostgreSQL Supavisor transaction-local, Oracle VPD) cleanly separated from rich App-Layer PDP rules",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Authorization/BoundGrantEvaluator.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Services/DataScopeService.cs",
+      "SCRIPE-Backend/src/Modules/OrganizationCore/OrganizationCore.Domain/Entities/TeamMembership.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Infrastructure/Authorization/CrmRecordVisibilityPolicyExtensions.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Application/Commands/Opportunities/MoveOpportunityStageCommandHandler.ContextBuilder.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsPolicyRegistry.cs",
+      "SCRIPE-Frontend/src/core/components/authorization/AccessScopeBadge.tsx",
+    ],
+  },
   {
     id: "cli-format-lint-oxc-toolchain-audit",
     pillar: "fullstack",

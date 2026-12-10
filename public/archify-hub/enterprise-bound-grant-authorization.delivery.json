@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e5a79293-64e7-4448-beaf-64e818178826",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\.archify\\enterprise-bound-grant-authorization.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-bound-grant-authorization.html",
+  "specification": {
+    "sha256": "2c897dff7d613e13e25d62f22c2d3bacbc9aaf7f3150b97cc49709f43435e634",
+    "bytes": 6818
+  },
+  "artifact": {
+    "sha256": "87b86ef70c09da3a9f8a341acd5191ab30090e5a9991267529a4ceffb8d96ad2",
+    "bytes": 1040531
+  },
+  "explainer": {
+    "preparedSha256": "08ef786826bf7a999d48c0e7fc34fec68d74f3fd15e650bcc6b04e0f8bd79761",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "authz-layer-arch",
+        "inline": true,
+        "sha256": "816354f4767945f8670b4b903e4daea23ab382bd71daf67f102f691499d9222f",
+        "bytes": 1273
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "crm-custody-seq",
+        "inline": true,
+        "sha256": "35fa4fefcfd0cd1174c93e67f9ab1d1b70923fe102e739f1d75e9517f6dced38",
+        "bytes": 1223
+      }
+    ]
+  }
+}
