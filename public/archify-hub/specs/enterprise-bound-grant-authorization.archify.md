@@ -1,6 +1,6 @@
 # How does SCRIPE compose bound-grant authorization across modules and RLS? {#enterprise-bound-grant-authorization}
 
-SCRIBE composes permissions, tenant boundaries, record scopes, and resource restrictions as indivisible tuples via `BoundGrantEvaluator`, backed by coarse database RLS and explicit workflow governance.
+SCRIPE composes permissions, tenant boundaries, record scopes, and resource restrictions as indivisible tuples via `BoundGrantEvaluator`, backed by coarse database RLS and explicit workflow governance.
 
 - Grant evaluation keeps `TenantA/tenant_all` bound to Tenant A so combining with `TenantB/own` never widens access across tenants.[](source:bound_grant)
 - `CRM` defaults to private organization-wide ownership (`Own`) while per-action roles, `OrganizationCore` teams, `Hrms` reporting trees, and `CrmPipelineAccess` ACLs control visibility.[](source:crm_vis)

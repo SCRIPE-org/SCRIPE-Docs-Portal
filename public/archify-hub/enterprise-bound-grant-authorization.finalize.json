@@ -5,15 +5,15 @@
   "status": "pass",
   "type": "explainer",
   "quality": "showcase",
-  "startedAt": "2026-12-10T17:11:29.903Z",
+  "startedAt": "2026-12-10T17:16:13.439Z",
   "specification": {
     "path": "D:\\01_PROJECTS\\SCRIPE\\.archify\\enterprise-bound-grant-authorization.archify.md",
-    "sha256": "2c897dff7d613e13e25d62f22c2d3bacbc9aaf7f3150b97cc49709f43435e634",
+    "sha256": "ebfef96dc510e338c905528460078c91bcfee6ce4dffa6575f395d652b498f66",
     "bytes": 6818
   },
   "artifact": {
     "path": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-bound-grant-authorization.html",
-    "sha256": "87b86ef70c09da3a9f8a341acd5191ab30090e5a9991267529a4ceffb8d96ad2",
+    "sha256": "26d7a2b9ca10bb44367f453d145bb2077af0771f4c945bd44f7728f82eeb9820",
     "bytes": 1040531
   },
   "stages": {
@@ -44,7 +44,7 @@
         "ok": true,
         "command": "validate",
         "specification": {
-          "sha256": "2c897dff7d613e13e25d62f22c2d3bacbc9aaf7f3150b97cc49709f43435e634",
+          "sha256": "ebfef96dc510e338c905528460078c91bcfee6ce4dffa6575f395d652b498f66",
           "bytes": 6818
         },
         "validation": {
@@ -60,7 +60,7 @@
     "deliver": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 1456,
+      "durationMs": 1668,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -76,14 +76,14 @@
       ],
       "receipt": {
         "schemaVersion": 1,
-        "receiptId": "e5a79293-64e7-4448-beaf-64e818178826",
+        "receiptId": "6c5b97e9-9add-4521-aa21-e243237dd0c6",
         "ok": true,
         "command": "deliver",
         "type": "explainer",
         "input": "D:\\01_PROJECTS\\SCRIPE\\.archify\\enterprise-bound-grant-authorization.archify.md",
         "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-bound-grant-authorization.html",
         "explainer": {
-          "preparedSha256": "08ef786826bf7a999d48c0e7fc34fec68d74f3fd15e650bcc6b04e0f8bd79761",
+          "preparedSha256": "8b5a763bc56e52a2161821bb1e8efcb7181331dfc1a9c3c3c38b487abd78caca",
           "dependencies": [
             {
               "kind": "diagram-spec",
@@ -102,11 +102,11 @@
           ]
         },
         "specification": {
-          "sha256": "2c897dff7d613e13e25d62f22c2d3bacbc9aaf7f3150b97cc49709f43435e634",
+          "sha256": "ebfef96dc510e338c905528460078c91bcfee6ce4dffa6575f395d652b498f66",
           "bytes": 6818
         },
         "artifact": {
-          "sha256": "87b86ef70c09da3a9f8a341acd5191ab30090e5a9991267529a4ceffb8d96ad2",
+          "sha256": "26d7a2b9ca10bb44367f453d145bb2077af0771f4c945bd44f7728f82eeb9820",
           "bytes": 1040531
         },
         "validation": {
@@ -133,7 +133,7 @@
     "check": {
       "status": "pass",
       "exitCode": 0,
-      "durationMs": 965,
+      "durationMs": 1066,
       "command": [
         "C:\\Program Files\\nodejs\\node.exe",
         "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
@@ -146,7 +146,7 @@
         "file": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-bound-grant-authorization.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "87b86ef70c09da3a9f8a341acd5191ab30090e5a9991267529a4ceffb8d96ad2",
+          "sha256": "26d7a2b9ca10bb44367f453d145bb2077af0771f4c945bd44f7728f82eeb9820",
           "bytes": 1040531
         },
         "checks": [
@@ -192,7 +192,7 @@
               "id": "authz-layer-arch",
               "receipt": {
                 "ok": true,
-                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-tWp8Rd\\child.html",
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-ifdy7u\\child.html",
                 "artifact": {
                   "sha256": "20c02b6f8306c29a3b76394c257ddbfa34f3d484879e9f48a63eabc277a89bde",
                   "bytes": 941077
@@ -341,7 +341,7 @@
               "id": "crm-custody-seq",
               "receipt": {
                 "ok": true,
-                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-HYgIiA\\child.html",
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-RLk3oM\\child.html",
                 "artifact": {
                   "sha256": "8ff7002965a4ded0d7c98b7fbcaa69da0c6118c96633d449affaa59190c28c41",
                   "bytes": 936697
@@ -480,7 +480,7 @@
         },
         "diagnostics": [],
         "provenance": "current",
-        "deliveryReceiptId": "e5a79293-64e7-4448-beaf-64e818178826"
+        "deliveryReceiptId": "6c5b97e9-9add-4521-aa21-e243237dd0c6"
       }
     }
   },
@@ -494,8 +494,8 @@
     "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-bound-grant-authorization.finalize-summary.json"
   },
   "visualReview": "not-requested",
-  "finishedAt": "2026-12-10T17:11:32.747Z",
-  "durationMs": 2843,
+  "finishedAt": "2026-12-10T17:16:16.675Z",
+  "durationMs": 3236,
   "update": {
     "status": "unavailable",
     "installedVersion": null,
