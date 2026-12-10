@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-reader-fit="intrinsic-height" data-archify-artifact="workflow" data-quality-profile="showcase">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="archify-reader-contract" content="declared-wide-v1">
+  <title>SCRIPE Venue &amp; Academy remediation workflow</title>
+  <style>
+    :root{color-scheme:dark;background:#0c101a;color:#e8edf5;font:16px/1.5 system-ui,sans-serif}body{margin:0;padding:2rem;max-width:1100px;margin-inline:auto}h1{font-size:2rem}p{color:#aab6c8}.diagram{background:#111827;border:1px solid #334155;border-radius:14px;padding:1rem}svg{width:100%;height:auto}text{font-family:system-ui,sans-serif}.node{fill:#172033;stroke:#9be22d;stroke-width:2}.node.decision{stroke:#38bdf8}.node.end{stroke:#34d399}.edge{stroke:#94a3b8;stroke-width:2;fill:none;marker-end:url(#arrow)}.label{fill:#e8edf5;font-size:15px;font-weight:600}.sub{fill:#aab6c8;font-size:12px}.edge-label{fill:#cbd5e1;font-size:12px}.legend{margin-top:1rem;color:#aab6c8;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Venue &amp; Academy remediation and verification</h1>
+    <p>Root-cause classification keeps implementation defects separate from expected security behavior, configuration follow-up, and blocked runtime acceptance.</p>
+    <section class="diagram" aria-label="Remediation workflow diagram">
+      <svg viewBox="0 0 1080 360" role="img" aria-labelledby="diagram-title diagram-desc" data-quality-profile="showcase" data-reader-fit="intrinsic-height">
+        <title id="diagram-title">SCRIPE Venue and Academy remediation workflow</title>
+        <desc id="diagram-desc">Findings are classified, fixed within architecture, regression-tested, promoted to a live runtime gate, and handed off with evidence.</desc>
+        <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L10,3 L0,6 z" fill="#94a3b8"/></marker></defs>
+        <path class="edge" data-edge-from="report" data-edge-to="root" data-edge-label="reproduce and inspect" d="M170 180 H210"/>
+        <path class="edge" data-edge-from="root" data-edge-to="fix" data-edge-label="apply scoped remediation" d="M350 180 H390"/>
+        <path class="edge" data-edge-from="fix" data-edge-to="focused" data-edge-label="prove regression" d="M530 180 H570"/>
+        <path class="edge" data-edge-from="focused" data-edge-to="runtime" data-edge-label="promote to acceptance" d="M710 180 H750"/>
+        <path class="edge" data-edge-from="runtime" data-edge-to="handoff" data-edge-label="pass or record blocker" d="M890 180 H930"/>
+        <g data-node-id="report"><rect class="node" x="20" y="135" width="150" height="90" rx="12"/><text class="label" x="95" y="170" text-anchor="middle">TestSprite findings</text><text class="sub" x="95" y="194" text-anchor="middle">V-1..V-6 · A-1..A-3</text></g>
+        <g data-node-id="root"><rect class="node" x="210" y="135" width="140" height="90" rx="12"/><text class="label" x="280" y="170" text-anchor="middle">Classify root cause</text><text class="sub" x="280" y="194" text-anchor="middle">defect / config / security</text></g>
+        <g data-node-id="fix"><rect class="node" x="390" y="135" width="140" height="90" rx="12"/><text class="label" x="460" y="170" text-anchor="middle">Preserving fix</text><text class="sub" x="460" y="194" text-anchor="middle">Result · PBAC · MVVM</text></g>
+        <g data-node-id="focused"><rect class="node" x="570" y="135" width="140" height="90" rx="12"/><text class="label" x="640" y="170" text-anchor="middle">Focused suites</text><text class="sub" x="640" y="194" text-anchor="middle">backend + frontend</text></g>
+        <g data-node-id="runtime"><rect class="node decision" x="750" y="135" width="140" height="90" rx="12"/><text class="label" x="820" y="170" text-anchor="middle">Live runtime gate</text><text class="sub" x="820" y="194" text-anchor="middle">Docker · DB · browser</text></g>
+        <g data-node-id="handoff"><rect class="node end" x="930" y="135" width="130" height="90" rx="12"/><text class="label" x="995" y="170" text-anchor="middle">Evidence handoff</text><text class="sub" x="995" y="194" text-anchor="middle">five reports + PRs</text></g>
+      </svg>
+    </section>
+    <p class="legend">Green = implementation path; blue = environment-dependent acceptance gate. See the companion evidence reports in the repository <code>docs/</code> folder.</p>
+  </main>
+</body>
+</html>
+
