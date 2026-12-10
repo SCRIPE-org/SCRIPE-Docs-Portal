@@ -93,6 +93,32 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "venue-academy-remediation",
+    pillar: "fullstack",
+    mode: "workflow",
+    badge: "VENUE × ACADEMY · ROOT-CAUSE & VERIFICATION",
+    title: "SCRIPE Venue & Academy Remediation and Verification Workflow",
+    subtitle: "TestSprite findings → architecture-preserving fixes → focused proof → live runtime gate → review handoff",
+    description: "Evidence-backed workflow for V-1..V-6, A-1..A-3, and QA-01. It distinguishes implementation defects from expected fail-closed security, canonical seeding configuration, and environment-blocked runtime acceptance.",
+    htmlUrl: "/archify-hub/venue-academy-remediation.html",
+    specUrl: "/archify-hub/specs/venue-academy-remediation.workflow.json",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "working-tree evidence",
+    featured: true,
+    highlights: [
+      "Set-based identity session stamps remove stale-row collisions without weakening lockout or password-expiry policy",
+      "Facility deletion blocks active schedulable resources and soft-archives orphaned profiles to preserve history",
+      "Runtime blockers are recorded explicitly: Docker/PostgreSQL/JWT/browser evidence is not claimed as passed"
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Persistence/UnitOfWork.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/Persistence/Repositories/AdminRepository.cs",
+      "SCRIPE-Backend/src/Modules/Venue/Venue.Infrastructure/Persistence/Repositories/FacilityRepository.cs",
+      "SCRIPE-Frontend/src/modules/venue/operations-calendar/src/presentation/viewmodels/useClickToBookViewModel.ts",
+      "docs/SCRIPE_VENUE_ACADEMY_TEST_REPORT.md"
+    ]
+  },
   // ============================================================================
   // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
   // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
