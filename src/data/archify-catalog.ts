@@ -47,19 +47,19 @@ export const ARCHIFY_PILLAR_META: Record<
     label: "Super Full-Stack (Both Backend + Frontend)",
     shortLabel: "Super Full-Stack",
     tagline:
-      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 202-Command CLI",
+      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 204-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
-    commit: "420db516f / 61dae8972 / 74e3623",
+    commit: "fd91a9798 / 67b3651be",
     accentColor: "#B7FF00",
-    count: 38,
+    count: 39,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
     shortLabel: "Backend (.NET 10)",
     tagline:
-      "18 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
+      "21 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
     repoName: "SCRIPE-org/SCRIPE-Backend",
-    commit: "420db516f",
+    commit: "fd91a9798",
     accentColor: "#38BDF8",
     count: 29,
   },
@@ -93,6 +93,40 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "data-exchange-reporting-architecture",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "ADR-049 · DATA TRANSFER × REPORTING × DOCGEN",
+    title:
+      "Unified Data Exchange, Branded Reporting & Synchronous Document Generation Architecture",
+    subtitle:
+      "3-Slice DataTransfer + Stateless Core.Infrastructure/Documents + IDocumentGenerationService vs IReportDatasetProvider + White-Label WCAG + Phone/CSV",
+    description:
+      "End-to-end Super Full-Stack Single Source of Truth explainer board for ADR-049 and constitutional reconciliation: 3-slice DataTransfer ownership (DataExchange, Reporting, Governance), stateless Core.Infrastructure/Documents (QuestPDF, SkiaSharp CVD charts, ScripeCsvWriter, SpreadsheetStreamEngine) with zero 3rd-party doc libs in business modules (BE-046..BE-049), zero-circularity IDocumentGenerationService vs normal-RLS IReportDatasetProvider, 7 DocumentArtifactClass categories, DocumentBrandContextResolver white-label WCAG >= 4.5:1 suppression vs static BrandingSettings, OpenXML QuotePrefix phone preservation vs RFC-4180 CSV CWE-1236 neutralization, and Frontend @core/ui/data-exchange + @core/common/file-download convergence (FE-038).",
+    htmlUrl: "/archify-hub/data-exchange-reporting-architecture.html",
+    specUrl: "/archify-hub/specs/data-exchange-reporting-architecture.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "fd91a9798 / 67b3651be",
+    featured: true,
+    highlights: [
+      "Enforces 3-slice DataTransfer separation + stateless Core.Infrastructure/Documents with zero QuestPDF/ClosedXML/CsvHelper/OpenXml/SkiaSharp in src/Modules/* (BE-046..BE-049)",
+      "Separates request-side IDocumentGenerationService from provider-side IReportDatasetProvider under normal tenant DB-RLS with AsyncLocal re-entrancy guards",
+      "Reconciles DESIGN.md, ui-components.md, Tailwind 4.3.5, 21 modules, 204 CLI commands, and Core.Application/Abstractions contracts",
+      "Preserves clean international +phone values via OpenXML QuotePrefix in .xlsx while enforcing strict leading-apostrophe neutralization in .csv/.tsv and file-download.ts (FE-038)",
+    ],
+    keySources: [
+      "docs/adr/ADR-049-unified-data-exchange-reporting-and-document-generation.md",
+      "SCRIPE-Backend/src/Core/Core.Application/Documents/IDocumentGenerationService.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Documents/IReportDatasetProvider.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Documents/NexusDocumentPalette.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Documents/DocumentRenderEngine.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/DataExchange/SpreadsheetStreamEngine.OpenXmlStyles.cs",
+      "SCRIPE-Backend/src/Modules/DataTransfer/DataTransfer.Infrastructure/Slices/Reporting/DocumentBrandContextResolver.cs",
+      "SCRIPE-Frontend/src/core/common/file-download.ts",
+      "SCRIPE-Frontend/src/core/ui/data-exchange/ReportExportDialog.tsx",
+    ],
+  },
   {
     id: "venue-academy-remediation",
     pillar: "fullstack",
