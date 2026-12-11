@@ -51,7 +51,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "420db516f / 61dae8972 / 74e3623",
     accentColor: "#B7FF00",
-    count: 36,
+    count: 38,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -93,10 +93,69 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "venue-academy-remediation",
+    pillar: "fullstack",
+    mode: "workflow",
+    badge: "VENUE × ACADEMY · ROOT-CAUSE & VERIFICATION",
+    title: "SCRIPE Venue & Academy Remediation and Verification Workflow",
+    subtitle:
+      "TestSprite findings → architecture-preserving fixes → focused proof → live runtime gate → review handoff",
+    description:
+      "Evidence-backed workflow for V-1..V-6, A-1..A-3, and QA-01. It distinguishes implementation defects from expected fail-closed security, canonical seeding configuration, and environment-blocked runtime acceptance.",
+    htmlUrl: "/archify-hub/venue-academy-remediation.html",
+    specUrl: "/archify-hub/specs/venue-academy-remediation.workflow.json",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "working-tree evidence",
+    featured: true,
+    highlights: [
+      "Set-based identity session stamps remove stale-row collisions without weakening lockout or password-expiry policy",
+      "Facility deletion blocks active schedulable resources and soft-archives orphaned profiles to preserve history",
+      "Runtime blockers are recorded explicitly: Docker/PostgreSQL/JWT/browser evidence is not claimed as passed",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Persistence/UnitOfWork.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/Persistence/Repositories/AdminRepository.cs",
+      "SCRIPE-Backend/src/Modules/Venue/Venue.Infrastructure/Persistence/Repositories/FacilityRepository.cs",
+      "SCRIPE-Frontend/src/modules/venue/operations-calendar/src/presentation/viewmodels/useClickToBookViewModel.ts",
+      "docs/SCRIPE_VENUE_ACADEMY_TEST_REPORT.md",
+    ],
+  },
   // ============================================================================
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
-  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 34 PAGES
+  // PILLAR 1: SUPER FULL-STACK (BOTH BACKEND + FRONTEND + ECOSYSTEM) — 37 PAGES
   // ============================================================================
+  {
+    id: "enterprise-bound-grant-authorization",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "BOUND-GRANT AUTHZ · ORGCORE TEAMS · CRM OWD · 3-DB RLS",
+    title:
+      "SCRIPE Enterprise Bound-Grant Authorization, OrganizationCore Teams, CRM OWD & 3-DB RLS",
+    subtitle:
+      "BoundGrantEvaluator (8-Axis Tuples) + TeamMembership & IStaffReader + CrmPipelineAccess ACLs + Private OWD + Pipe-Role Approvals + 3-DB Native RLS",
+    description:
+      "End-to-end Super Full-Stack Single Source of Truth explainer board covering ADR-044, ADR-045, and ADR-046 (superseding ADR-033 and naive D4/B scalar scope interpretation): indivisible 8-axis BoundGrantEvaluator composition preventing cross-tenant widening, fail-closed DataScopeService normalization, OrganizationCore TeamMembership (StrictTenant) and HRMS reporting tree readers, CRM private OWD defaults with per-action CrmRecordVisibilityPolicy, Restricted CrmPipelineAccess ACLs, pipe_role approval gates, 1-click Lead Claim (crm.leads.triage_unassigned), cross-owner AssignOwner danger audit reasons, AccessScopeBadge + CrmWorkspaceScopeBar UX, and 3-DB Coarse Native RLS.",
+    htmlUrl: "/archify-hub/enterprise-bound-grant-authorization.html",
+    specUrl: "/archify-hub/specs/enterprise-bound-grant-authorization.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "93ff116ec / 2ae1d4cae",
+    featured: true,
+    highlights: [
+      "Replaces scalar scope ranking with BoundGrantEvaluator 8-axis indivisible tuple evaluation (Action, TenantContext, RecordScope, Org/ResourceConstraints, Ceilings)",
+      "Establishes OrganizationCore TeamMembership (/organization/teams) and HRMS IStaffReader direct/tree reporting scopes without duplicating org tables inside CRM",
+      "Restores Private OWD CRM defaults with CrmPipelineAccess Standard/Restricted ACLs, pipe_role workflow approvals, 1-click Lead Claim, and >=5-char custody transfer audit reasons",
+      "Preserves coarse 3-DB native tenant RLS isolation (SQL Server, PostgreSQL Supavisor transaction-local, Oracle VPD) cleanly separated from rich App-Layer PDP rules",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Authorization/BoundGrantEvaluator.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/Services/DataScopeService.cs",
+      "SCRIPE-Backend/src/Modules/OrganizationCore/OrganizationCore.Domain/Entities/TeamMembership.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Infrastructure/Authorization/CrmRecordVisibilityPolicyExtensions.cs",
+      "SCRIPE-Backend/src/Modules/CRM/CRM.Application/Commands/Opportunities/MoveOpportunityStageCommandHandler.ContextBuilder.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsPolicyRegistry.cs",
+      "SCRIPE-Frontend/src/core/components/authorization/AccessScopeBadge.tsx",
+    ],
+  },
   {
     id: "cli-format-lint-oxc-toolchain-audit",
     pillar: "fullstack",
@@ -1209,7 +1268,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "explainer",
     badge: "HRMS & ORGCORE BACKEND · .NET 10 + ASTRAFLOW 2.4.7",
-    title: "SCRIPE-Backend HRMS & OrganizationCore Convergence: Batched Readers, EMP Sequences & 3-DB Parity",
+    title:
+      "SCRIPE-Backend HRMS & OrganizationCore Convergence: Batched Readers, EMP Sequences & 3-DB Parity",
     subtitle:
       "Core.Domain Egypt Validator + CompositionCycleGuard + DepartmentReader.GetByIdsAsync + EMP-{000000} Floors + Bilingual Leave Notifications",
     description:
@@ -1853,7 +1913,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "frontend",
     mode: "explainer",
     badge: "HRMS & ORGCORE FRONTEND · UNIFIED WORKBENCH",
-    title: "SCRIPE-Frontend HRMS Convergence: 0 Raw Tables, Modular Profile, Tree/Kanban & Fail-Closed RBAC",
+    title:
+      "SCRIPE-Frontend HRMS Convergence: 0 Raw Tables, Modular Profile, Tree/Kanban & Fail-Closed RBAC",
     subtitle:
       "TanStackCrudTable Cutover + TreeView Hierarchy + GenericWorkflowKanban + usePermission + Sileo Toasts + IApiService.getBlob",
     description:
@@ -2498,8 +2559,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     mode: "architecture",
     badge: "4 GUIDED VIEWS · 15 NODES",
     title: "SCRIPE Functional Modularity, Commercial Settlement & Scope Isolation Architecture",
-    subtitle:
-      "End-to-End Super Full-Stack Capability Topology (ADR-047 & ADR-048)",
+    subtitle: "End-to-End Super Full-Stack Capability Topology (ADR-047 & ADR-048)",
     description:
       "Native Archify Architecture diagram with 4 Guided Views mapping sovereign capability ports, 3-mode booking settlement orchestration, line-level scope redaction vs pure TenantId RLS, and Next.js 16 capability isolation + Tailwind CSS 4.3.5 FE-037 governance.",
     htmlUrl: "/archify-hub/functional-modularity-capability-architecture.html",
@@ -2523,7 +2583,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "explainer",
     badge: "ADR-047 & ADR-048 · .NET 10",
-    title: "SCRIPE-Backend Functional Modularity, Line Scope Redaction & OrganizationCore Hardening",
+    title:
+      "SCRIPE-Backend Functional Modularity, Line Scope Redaction & OrganizationCore Hardening",
     subtitle:
       "Core Ports + Split-Host ModuleRegistration + Line-Level Finance Ledger + Fail-Closed Branch Scope + 380 Tenant RLS Policies",
     description:
@@ -2554,7 +2615,8 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "sequence",
     badge: "10 CITATIONS · REPO VERIFIED",
-    title: "Commercial Settlement T06 Negotiation, Snapshot Binding & Cross-Branch Invoice Redaction",
+    title:
+      "Commercial Settlement T06 Negotiation, Snapshot Binding & Cross-Branch Invoice Redaction",
     subtitle:
       "ReservationsController -> ConfirmReservation -> CommercialCapabilityResolver -> PriceSnapshot -> Finance Ledger & Redacted Query PDP",
     description:
