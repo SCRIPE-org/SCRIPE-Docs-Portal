@@ -1,0 +1,789 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-11T19:03:47.426Z",
+  "specification": {
+    "path": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\data-exchange-reporting-architecture.archify.md",
+    "sha256": "eea0b79268c524f75df1bfd08c9929aa5cf6cc446343d74d018fa5a7cbee9ac3",
+    "bytes": 13917
+  },
+  "artifact": {
+    "path": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+    "sha256": "5090cbe816abf9ceb63c84680a86584ecded9107b54d301017dbe64d56a8630a",
+    "bytes": 1592724
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\data-exchange-reporting-architecture.archify.md",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "eea0b79268c524f75df1bfd08c9929aa5cf6cc446343d74d018fa5a7cbee9ac3",
+          "bytes": 13917
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2168,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\data-exchange-reporting-architecture.archify.md",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "695671c1-4a69-4acf-920e-1d1a921d5096",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\data-exchange-reporting-architecture.archify.md",
+        "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+        "explainer": {
+          "preparedSha256": "a74af4870af85134b3790c92e9e9378fdaa9285da29f228e59ade055661af7d2",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "dx-reporting-arch",
+              "inline": true,
+              "sha256": "b883e082288c323762a4f5e7c6e731356545ce1f78bec3b4838153635268f76f",
+              "bytes": 2810
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "report-gen-seq",
+              "inline": true,
+              "sha256": "c79cc29b33231471ec303dd997fb843dba2c3a1336a153680d4c801a73e3a5d2",
+              "bytes": 1842
+            },
+            {
+              "kind": "diagram-spec",
+              "id": "formula-defense-flow",
+              "inline": true,
+              "sha256": "d89194a41f896b48607fb5ebeb3e1437aa311dd7f7ecb7ec03e4ee7fd819f97b",
+              "bytes": 1813
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "eea0b79268c524f75df1bfd08c9929aa5cf6cc446343d74d018fa5a7cbee9ac3",
+          "bytes": 13917
+        },
+        "artifact": {
+          "sha256": "5090cbe816abf9ceb63c84680a86584ecded9107b54d301017dbe64d56a8630a",
+          "bytes": 1592724
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1496,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "d:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "5090cbe816abf9ceb63c84680a86584ecded9107b54d301017dbe64d56a8630a",
+          "bytes": 1592724
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "112 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "3 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "dx-reporting-arch: pass",
+              "report-gen-seq: pass",
+              "formula-defense-flow: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "dx-reporting-arch",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-fLjCXT\\child.html",
+                "artifact": {
+                  "sha256": "448444818d2ce4e79804c8a3711ff5452ce10e2940af9550e1b5817298c827eb",
+                  "bytes": 957490
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 4,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 10.3,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.5,
+                    "maxBends": 4,
+                    "routesOverSuggestedBends": 4,
+                    "maxStretch": 1.197,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 19,
+                    "minInteriorSegmentPx": 19,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [
+                      {
+                        "left": {
+                          "id": "dt_exchange-to-mod_prov-1",
+                          "from": "dt_exchange",
+                          "to": "mod_prov",
+                          "label": "IEntityDataExchangeProvider",
+                          "collectionIndex": 6,
+                          "artifactIndex": 7
+                        },
+                        "right": {
+                          "id": "dt_report-to-dt_gov-1",
+                          "from": "dt_report",
+                          "to": "dt_gov",
+                          "label": "Async Spillover &amp; Guards",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "point": [
+                          801,
+                          241
+                        ]
+                      },
+                      {
+                        "left": {
+                          "id": "dt_exchange-to-mod_prov-1",
+                          "from": "dt_exchange",
+                          "to": "mod_prov",
+                          "label": "IEntityDataExchangeProvider",
+                          "collectionIndex": 6,
+                          "artifactIndex": 7
+                        },
+                        "right": {
+                          "id": "dt_exchange-to-dt_gov-1",
+                          "from": "dt_exchange",
+                          "to": "dt_gov",
+                          "label": "250-Row Chunks &amp; Cleanup",
+                          "collectionIndex": 8,
+                          "artifactIndex": 9
+                        },
+                        "point": [
+                          801,
+                          164
+                        ],
+                        "sharedNode": "dt_exchange"
+                      },
+                      {
+                        "left": {
+                          "id": "dt_report-to-dt_gov-1",
+                          "from": "dt_report",
+                          "to": "dt_gov",
+                          "label": "Async Spillover &amp; Guards",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "right": {
+                          "id": "dt_exchange-to-dt_gov-1",
+                          "from": "dt_exchange",
+                          "to": "dt_gov",
+                          "label": "250-Row Chunks &amp; Cleanup",
+                          "collectionIndex": 8,
+                          "artifactIndex": 9
+                        },
+                        "point": [
+                          911,
+                          164
+                        ],
+                        "sharedNode": "dt_gov"
+                      },
+                      {
+                        "left": {
+                          "id": "dt_report-to-core_eng-1",
+                          "from": "dt_report",
+                          "to": "core_eng",
+                          "label": "RenderReportAsync",
+                          "collectionIndex": 9,
+                          "artifactIndex": 10
+                        },
+                        "right": {
+                          "id": "dt_docgen-to-core_eng-1",
+                          "from": "dt_docgen",
+                          "to": "core_eng",
+                          "label": "RenderTransactionalAsync",
+                          "collectionIndex": 10,
+                          "artifactIndex": 11
+                        },
+                        "point": [
+                          1622.9,
+                          296
+                        ],
+                        "sharedNode": "core_eng"
+                      }
+                    ],
+                    "detours": [
+                      {
+                        "relationship": {
+                          "id": "mod_prov-to-dt_docgen-1",
+                          "from": "mod_prov",
+                          "to": "dt_docgen",
+                          "label": "IDocumentGenerationService",
+                          "collectionIndex": 4,
+                          "artifactIndex": 5
+                        },
+                        "bends": 3,
+                        "stretch": 1.197
+                      },
+                      {
+                        "relationship": {
+                          "id": "dt_report-to-dt_gov-1",
+                          "from": "dt_report",
+                          "to": "dt_gov",
+                          "label": "Async Spillover &amp; Guards",
+                          "collectionIndex": 7,
+                          "artifactIndex": 8
+                        },
+                        "bends": 3,
+                        "stretch": 1
+                      },
+                      {
+                        "relationship": {
+                          "id": "dt_exchange-to-dt_gov-1",
+                          "from": "dt_exchange",
+                          "to": "dt_gov",
+                          "label": "250-Row Chunks &amp; Cleanup",
+                          "collectionIndex": 8,
+                          "artifactIndex": 9
+                        },
+                        "bends": 3,
+                        "stretch": 1.177
+                      },
+                      {
+                        "relationship": {
+                          "id": "dt_exchange-to-core_eng-1",
+                          "from": "dt_exchange",
+                          "to": "core_eng",
+                          "label": "RenderStyledSpreadsheet",
+                          "collectionIndex": 11,
+                          "artifactIndex": 12
+                        },
+                        "bends": 4,
+                        "stretch": 1.05,
+                        "directCorridorBlockers": [
+                          {
+                            "id": "dt_gov",
+                            "label": "Governance &amp; Job Workers",
+                            "box": [
+                              943,
+                              80,
+                              175,
+                              60
+                            ]
+                          },
+                          {
+                            "id": "dt_db",
+                            "label": "datatransfer Schema (6 RLS)",
+                            "box": [
+                              1244,
+                              80,
+                              195,
+                              60
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "leadingSpace": {
+                    "measured": true,
+                    "emptyTopPx": 66.5,
+                    "emptyTopRatio": 0.159,
+                    "occupiedTop": 66.5,
+                    "viewBoxTop": 0,
+                    "canvasHeight": 418,
+                    "typicalNodeHeight": 60,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "recognized-declared-wide",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 1329.75,
+                    "actualBudgetPx": 1329.75,
+                    "actualReaderWidth": 1359.75,
+                    "desiredReaderWidth": 1359.75,
+                    "viewportCap": 1376,
+                    "limit": "source-size",
+                    "requestedTargetPx": 7.5,
+                    "requestedTargetMet": true,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "fe_dialog-to-api_ctrl-1",
+                      "from": "fe_dialog",
+                      "to": "api_ctrl"
+                    },
+                    "minimumSourceTextPx": 10,
+                    "minimumProjectedTextPx": 7.5,
+                    "semanticTextCount": 23
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "report-gen-seq",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-gtkE32\\child.html",
+                "artifact": {
+                  "sha256": "671c385ecd3dc7acae70f63f53cc7ea359e9a72d69ddb93cf737583bdefa1eee",
+                  "bytes": 941014
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 28,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 8.82857142857143,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 153.8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "sequenceColumnSpace": {
+                    "measured": true,
+                    "columnFit": "spread",
+                    "participantCount": 6,
+                    "occupiedRight": 1045,
+                    "viewBoxLeft": 0,
+                    "canvasWidth": 1085,
+                    "emptyRightPx": 40,
+                    "emptyRightRatio": 0.037,
+                    "typicalParticipantWidth": 144,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "node",
+                      "id": "prov"
+                    },
+                    "minimumSourceTextPx": 10.3,
+                    "minimumProjectedTextPx": 8.82857142857143,
+                    "semanticTextCount": 15
+                  },
+                  "issues": []
+                }
+              }
+            },
+            {
+              "id": "formula-defense-flow",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-qhKFjs\\child.html",
+                "artifact": {
+                  "sha256": "0fcc3ad7f883be7d09a77af682e0c1f862833d66cc1fbb56c4b0baba71598756",
+                  "bytes": 943179
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 22,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 7.395626242544732,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 8,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 4,
+                    "shortEndpointSegmentCount": 4,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "csv_guard-to-csv_apos-1",
+                      "from": "csv_guard",
+                      "to": "csv_apos"
+                    },
+                    "minimumSourceTextPx": 8,
+                    "minimumProjectedTextPx": 7.395626242544732,
+                    "semanticTextCount": 14
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "695671c1-4a69-4acf-920e-1d1a921d5096"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [],
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-11T19:03:51.601Z",
+  "durationMs": 4175,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "check-failed"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "695671c1-4a69-4acf-920e-1d1a921d5096",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\data-exchange-reporting-architecture.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\data-exchange-reporting-architecture.html",
+  "specification": {
+    "sha256": "eea0b79268c524f75df1bfd08c9929aa5cf6cc446343d74d018fa5a7cbee9ac3",
+    "bytes": 13917
+  },
+  "artifact": {
+    "sha256": "5090cbe816abf9ceb63c84680a86584ecded9107b54d301017dbe64d56a8630a",
+    "bytes": 1592724
+  },
+  "explainer": {
+    "preparedSha256": "a74af4870af85134b3790c92e9e9378fdaa9285da29f228e59ade055661af7d2",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "dx-reporting-arch",
+        "inline": true,
+        "sha256": "b883e082288c323762a4f5e7c6e731356545ce1f78bec3b4838153635268f76f",
+        "bytes": 2810
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "report-gen-seq",
+        "inline": true,
+        "sha256": "c79cc29b33231471ec303dd997fb843dba2c3a1336a153680d4c801a73e3a5d2",
+        "bytes": 1842
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "formula-defense-flow",
+        "inline": true,
+        "sha256": "d89194a41f896b48607fb5ebeb3e1437aa311dd7f7ecb7ec03e4ee7fd819f97b",
+        "bytes": 1813
+      }
+    ]
+  }
+}
