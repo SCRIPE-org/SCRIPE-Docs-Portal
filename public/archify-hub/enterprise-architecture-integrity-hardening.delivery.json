@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "receiptId": "dcf34eed-19d6-41ec-8b5f-2ba29a4bca27",
+  "receiptId": "3c5c16be-b434-4e02-8e27-3a67592c44f2",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
-  "input": "D:\\01_PROJECTS\\SCRIPE\\.archify\\explainer-enterprise-architecture-integrity-hardening\\candidate.archify.md",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-architecture-integrity-hardening.archify.md",
   "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-architecture-integrity-hardening.html",
   "specification": {
-    "sha256": "1164076d820f24d3bf046fa40d4d07b74ec976ab4aadd759f4379c726364ef1b",
-    "bytes": 8865
+    "sha256": "7b60353e5b4cd999ca4819a339dad55ed3c49fda639e33f5f1f542b3cb788b6a",
+    "bytes": 9246
   },
   "artifact": {
-    "sha256": "96e1d471cff6a6f6971a9952985374a5afe029af8e0bb1455c3d825c2bff409b",
-    "bytes": 1098249
+    "sha256": "8749f3220eca1df012df0499e66991ebd836359ad2d38a292f447ec6c2baee43",
+    "bytes": 1099966
   },
   "explainer": {
-    "preparedSha256": "0310440d31d480fbd348c85b37ef93e46e3ec855670d34ae812a1ddc97dcd987",
+    "preparedSha256": "49c8d317212caa0af4b951e7643d80518add29d485e437d72e0b1dd0a358fb63",
     "dependencies": [
       {
         "kind": "diagram-spec",
