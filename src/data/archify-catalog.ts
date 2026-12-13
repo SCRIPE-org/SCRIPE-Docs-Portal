@@ -49,9 +49,9 @@ export const ARCHIFY_PILLAR_META: Record<
     tagline:
       "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 204-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
-    commit: "fd91a9798 / 67b3651be",
+    commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 39,
+    count: 40,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -93,6 +93,36 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "enterprise-architecture-integrity-hardening",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "ADR-050 · MODULAR MONOLITH HARDENING · ZERO CYCLES",
+    title: "Enterprise Modular Monolith Boundary Enforcement & Zero-Cycle Governance",
+    subtitle:
+      "BE-050/051 Cross-Module & Layer Gates · FE-039..041 Core Bridges & Three-Tier Barrels · Hardened CLI & CI Verification",
+    description:
+      "Super Full-Stack Single Source of Truth explainer for ADR-050 uniting all three architectural pillars: Backend .NET 10 module isolation, AstraFlow CQRS idempotency classification, and ModularMonolithArchitectureTests (BE-008/BE-050/BE-051); Frontend Next.js 16 core-bridge inversion (FE-039), presentation-service isolation (FE-040), DI container isolation (FE-041), and zero-cycle shared/core/types barrels eliminating all 98 intra-module cycles; and Dev-Tools recursive scanner hardening with blocking CI/CD workflow gates while keeping Section 8 frozen surfaces and SCRIPE-Coach-App untouched.",
+    htmlUrl: "/archify-hub/enterprise-architecture-integrity-hardening.html",
+    specUrl: "/archify-hub/specs/enterprise-architecture-integrity-hardening.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "4fcda4873 / 02f123a06 / 98d114b",
+    featured: true,
+    highlights: [
+      "Closes scripe arch-check -m security bypasses and enforces recursive BE-050, BE-051, FE-039, FE-040, FE-041, and MO-004 boundary gates (CRITICAL=0)",
+      "Eliminates all 98 intra-module barrel cycles across crm, venue, shared/home, and billing/entitlements via @core/services/module-bridges.ts and shared/core/types DAGs",
+      "Adds blocking ModularMonolithArchitectureTests in Backend CI, Permission/Tenant/Endpoint parity Vitest gates in Frontend CI, and expanded governance checks in Meta CI",
+      "Reconciles .agents/rules/frontend-architecture.md, backend-architecture.md, and ADR-050 while leaving Section 8 UI/UX surfaces and SCRIPe-Coach-App unmutated",
+    ],
+    keySources: [
+      "docs/adr/INDEX.md",
+      ".agents/rules/backend-architecture.md",
+      ".agents/rules/frontend-architecture.md",
+      "SCRIPE-Backend/tests/API.UnitTests/Architecture/ModularMonolithArchitectureTests.cs",
+      "SCRIPE-Frontend/src/core/services/module-bridges.ts",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-security-rules.ts",
+    ],
+  },
   {
     id: "data-exchange-reporting-architecture",
     pillar: "fullstack",
