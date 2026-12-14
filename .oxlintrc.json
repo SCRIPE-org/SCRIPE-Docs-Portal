@@ -12,6 +12,7 @@
     "dist/**",
     "out/**",
     "public/**",
+    ".archify/**",
     "next-env.d.ts"
   ]
 }
