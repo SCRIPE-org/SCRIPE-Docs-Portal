@@ -8,11 +8,11 @@ SCRIPE modernizes cross-repo static governance, `.NET 10` auth caching, and `Nex
 
 @answer scope="SCRIPE-842/786 · .NET 10 · Next.js 16 · CLI"
 @meta locale=en style=editorial quality_profile=showcase
-@source scr_root title="SCRIPE Root Rule & Meta-CI Governance (PR #72)" url=https://github.com/SCRIPE-org/SCRIPE/tree/development/.agents/rules
-@source scr_cli title="SCRIPE CLI Arch-Check & Manifest (Dev-Tools PR #59)" url=https://github.com/SCRIPE-org/SCRIPE-Dev-Tools/tree/development/scripe-cli/src
-@source scr_be title="SCRIPE-Backend .NET 10 AstraFlow 2.4.7 (PRs #216-#221)" url=https://github.com/SCRIPE-org/SCRIPE-Backend/tree/development/src
-@source scr_fe title="SCRIPE-Frontend Next.js 16 React 19 (PRs #195-#212)" url=https://github.com/SCRIPE-org/SCRIPE-Frontend/tree/development/src
-@source scr_docs title="SCRIPE-Docs-Portal Archify SSOT Catalog" url=https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/blob/development/src/data/archify-catalog.ts
+@source scr_root title="SCRIPE Root Rule & Meta-CI Governance (PR #72 @ 7d8a89f)" url=https://github.com/SCRIPE-org/SCRIPE/tree/7d8a89fa2/.agents/rules
+@source scr_cli title="SCRIPE CLI Arch-Check & Manifest (Dev-Tools PR #59 @ f49464c)" url=https://github.com/SCRIPE-org/SCRIPE-Dev-Tools/tree/f49464c42/scripe-cli/src
+@source scr_be title="SCRIPE-Backend .NET 10 AstraFlow 2.4.7 (PR #221 @ d61670e)" url=https://github.com/SCRIPE-org/SCRIPE-Backend/tree/d61670ea9/src
+@source scr_fe title="SCRIPE-Frontend Next.js 16 React 19 (PR #212 @ 2d767dc)" url=https://github.com/SCRIPE-org/SCRIPE-Frontend/tree/2d767dc28/src
+@source scr_docs title="SCRIPE-Docs-Portal Archify SSOT Catalog (Docs #24 @ 584aa9f)" url=https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/blob/584aa9f0d/src/data/archify-catalog.ts
 
 ## How do cross-repo PR waves align governance, backend, and frontend? {#fullstack-governance-wave}
 
