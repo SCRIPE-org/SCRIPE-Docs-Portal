@@ -51,7 +51,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 40,
+    count: 41,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -75,6 +75,11 @@ export const ARCHIFY_PILLAR_META: Record<
   },
 };
 
+export const ARCHIFY_TOTAL_COUNT =
+  ARCHIFY_PILLAR_META.fullstack.count +
+  ARCHIFY_PILLAR_META.backend.count +
+  ARCHIFY_PILLAR_META.frontend.count;
+
 export const ARCHIFY_MODE_META: Record<
   ArchifyMode,
   { label: string; shortBadge: string; category: "board" | "diagram" }
@@ -93,6 +98,36 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "platform-modernization-architecture",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "SCRIPE-842 & SCRIPE-786 · PLATFORM MODERNIZATION",
+    title: "Platform Modernization Architecture: Governance, .NET 10 Auth & Next.js 16 Isolation",
+    subtitle:
+      "Cross-Repo PR Wave · REC-011 Zero-Grace & Node Security Cache · 5-Plane Cache Isolation · UX-DEC-02 · SCR-2 & V04 S02 / SCRIPE-822 Seam",
+    description:
+      "Integrated Single Source of Truth deep dive for the SCRIPE Platform Modernization Program (SCRIPE-842 / SCRIPE-786): Super Full-Stack governance across SCRIPE-Dev-Tools #59 (FE-035..047, BE-051, --changed/--base) and SCRIPE #72 (meta-ci-governance, D-1..D-5); Backend .NET 10 / AstraFlow 2.4.7 hardening across BE #216 (merged) through BE #221 (0/21 Application leaks, 18/18 EF parity, REC-011 0ms rotation, NAT-safe 120/min + 10/min limits preserving Coach App Origin==null, and node-level SecurityPolicyService.Cache) plus zero-overlap SCRIPE-811 BE; and Frontend Next.js 16 / React 19 isolation across FE #195..#212 (10-state UX-DEC-02, navigator.locks + BroadcastChannel, 5-plane scope tuple with __unresolved__ gate and contextCacheEpoch fence), empirical SCR-2 Candidate A recommendation, and SCRIPE-822 ShellSwitchHost defaulting to Legacy Nexus alongside opt-in V04 S02.",
+    htmlUrl: "/archify-hub/platform-modernization-architecture.html",
+    specUrl: "/archify-hub/specs/platform-modernization-architecture.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "7d8a89fa2 / f49464c42 / d61670ea9",
+    featured: true,
+    highlights: [
+      "Hardens SCRIPE-Dev-Tools #59 (FE-035..047, BE-051, overallScore 86, 67/67 Vitest) and SCRIPE #72 meta-ci doc-parity checks under a 45,581 B always_on budget",
+      "Ships REC-011 0ms refresh rotation, dual-token 400 anti-smuggling, NAT-safe throttling, and per-node SecurityPolicyService.Cache ancestry eviction in BE #221",
+      "Implements FE #200 10-state UX-DEC-02, FE #201 navigator.locks coordination, and FE #212 5-plane cache isolation with contextCacheEpoch fence (remediating #270/#272/#278)",
+      "Documents SCR-2 Candidate A recommendation (+0 B gz CSS, 0.000 CLS, pending Founder signoff) and SCRIPE-822 ShellSwitchHost defaulting to html[data-shell='legacy-nexus']",
+    ],
+    keySources: [
+      ".agents/rules/archify-docs-portal-ssot.md",
+      ".github/workflows/meta-ci.yml",
+      "SCRIPE-Dev-Tools/scripe-cli/src/commands/arch-check-security-rules.ts",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Commands/Auth/RefreshTokenCommandHandler.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/Services/SecurityPolicyService.Cache.cs",
+      "SCRIPE-Frontend/src/core/cache/effective-scope-math.ts",
+    ],
+  },
   {
     id: "enterprise-architecture-integrity-hardening",
     pillar: "fullstack",

@@ -7,6 +7,7 @@ import type { DocCategory, DocNavItem } from "../../../domain/entities/DocCatego
 import { useState, useCallback } from "react";
 import { X, ChevronRight } from "lucide-react";
 import { docsIcons } from "./DocsSidebar";
+import { ARCHIFY_TOTAL_COUNT } from "@/data/archify-catalog";
 
 interface DocsMobileNavProps {
   categories: DocCategory[];
@@ -185,7 +186,7 @@ export function DocsMobileNav({
                 onClick={onClose}
                 className="px-2.5 py-1.5 rounded border border-nx-accent/40 bg-nx-accent-wash text-nx-accent font-semibold"
               >
-                Archify SSOT (23)
+                Archify SSOT ({ARCHIFY_TOTAL_COUNT})
               </Link>
             </div>
           </div>
