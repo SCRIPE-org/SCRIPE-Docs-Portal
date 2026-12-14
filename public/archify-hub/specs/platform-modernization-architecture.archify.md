@@ -4,7 +4,7 @@ SCRIPE modernizes cross-repo static governance, `.NET 10` auth caching, and `Nex
 
 - **Super Full-Stack (`fullstack`)**: Hardens `93+` static architecture rules and `108` CLI namespaces, while wiring `meta-ci` doc-parity checks across `58` Sprint 187 issues.[](source:scr_cli)
 - **Backend (`backend`)**: Enforces `0/21` `Application` infra leaks, `REC-011` `0ms` zero-grace rotation, NAT-safe rate limits, and per-node security policy caching.[](source:scr_be)
-- **Frontend (`frontend`)**: Delivers `UX-DEC-02` 10-state queries, 5-plane cache keys with monotonic epoch fences, `SCR-2` Candidate A primitives, and `SCRIPE-822` shell switching.[](source:scr_fe)
+- **Frontend (`frontend`)**: Delivers `UX-DEC-02` 10-state queries and 5-plane epoch-fenced cache keys, evaluates `SCR-2` Candidate A skeletons (pending approval), and specifies `SCRIPE-822`.[](source:scr_fe)
 
 @answer scope="SCRIPE-842/786 · .NET 10 · Next.js 16 · CLI"
 @meta locale=en style=editorial quality_profile=showcase
@@ -43,7 +43,7 @@ Because GitHub Actions hits an organization billing cap and Vercel blocks Hobby 
 | fs_st_root | Root Meta-CI Rules | `SCRIPE #72` runs `meta-ci-governance.test.mjs` (`8/8` passing) and fixes `D-1..D-5` doc drifts within a `45,581 B` `always_on` budget under `48 KB`. | mod-wave-topology | arch_root |
 | fs_st_be_auth | BE Auth and Node Cache | `BE #219..#221` isolate branding preview, tenant hierarchy cache, `REC-011` zero-grace rotation, NAT rate limits, and node security caching. | mod-wave-topology | arch_be_auth |
 | fs_st_fe_cache | FE Five-Plane Cache | `FE #212` builds 5-plane scope keys, `"__unresolved__"` gates, and monotonic epoch fences, while closing findings `#270`, `#272`, and `#278`. | mod-wave-topology | arch_fe_cache |
-| fs_st_fe_shell | FE Shell Switch Host | `FE #197` evaluates `SCR-2` skeletons, while `SCRIPE-822` defaults `html[data-shell]` to `"legacy-nexus"` with opt-in `V04 S02`. | mod-wave-topology | arch_fe_shell |
+| fs_st_fe_shell | FE Shell Switch Host | `FE #197` evaluates `SCR-2` skeletons (pending signoff), while `SCRIPE-822` specifies the `18`-file `<ShellSwitchHost>` seam defaulting to `html[data-shell="legacy-nexus"]`. | mod-wave-topology | arch_fe_shell |
 
 | Repository & PR | Head / Files | Key Verification Result |
 | --- | --- | --- |
@@ -117,7 +117,7 @@ Frontend PRs `#195..#201` delete the 1,925-line `TRAP-01` stagger animation, san
 | fe_st_tuple | Five-Plane Scope Key | `effective-scope-math.ts` computes 5-plane keys, enforces `"__unresolved__"` fail-closed gates, and splits `qk.crm.pipelines` (5-way) plus `qk.crm.accountLookup` (4-way). | fe-state-shell-flow | wf_tuple |
 | fe_st_epoch | Monotonic Epoch Fence | `context-cache-orchestrator.ts` runs `F-SEC-006` cache cleanup while remediation closes `#270`, `#272`, and `#278` (stale-epoch guards plus Platform-Admin derivation). | fe-state-shell-flow | wf_epoch |
 | fe_st_uxdec | Ten-State UX-DEC-02 | `FE #200` maps active, idle, revalidating, and error views through `resolveQueryUiState` (`37/37` Vitest), ready for `SCR-2` `<LoadingRegion>` slots. | fe-state-shell-flow | wf_uxdec |
-| fe_st_shell | Legacy or V04 S02 Shell | `SCRIPE-822` introduces an `18`-file `<ShellSwitchHost>` in `DashboardLayout` defaulting to `html[data-shell="legacy-nexus"]` while hosting opt-in `V04 S02`. | fe-state-shell-flow | wf_shell |
+| fe_st_shell | Legacy or V04 S02 Shell | `SCRIPE-822` specifies an `18`-file `<ShellSwitchHost>` seam in `DashboardLayout` defaulting to `html[data-shell="legacy-nexus"]` while allowing opt-in `V04 S02`. | fe-state-shell-flow | wf_shell |
 
 ## Why does SCR-2 recommend Candidate A skeletons over Radix Themes and react-loading-skeleton? {#scr2-skeleton-bakeoff}
 
@@ -140,28 +140,31 @@ Candidate C (`react-loading-skeleton@3.5.0`) adds `+452 B` gz CSS and `+1,643 B`
 
 ## How does V04 S02 evolve the Adaptive Shell while preserving Legacy Nexus rollback? {#shell-v04-vs-nexus}
 
-The visual contract moves through `V02 S00` (`bca0f70c...21b`), `V03 S01` (`c77a313c...6bb5`, fixing drawer opacity, tablet layout, `Alt+B`, z-ladder, and `inert` traps), to `V04 S02` (`82374ca8...1ad7`). `V04 S02` adopts single-sidebar `< Back to workspace` drill-down navigation and WCAG AA Light contrast (`--nx-ink-3` `6.14:1`, `--nx-line-hi` `>=3.88:1`), while `S03 Hub` and `EX-01..09` stay excluded.[](source:scr_docs)
+`V02 S00` (`bca0f70c...21b`) and `V03 S01` (`c77a313c...6bb5`, fixing drawer opacity, tablet layout, `Alt+B`, z-ladder, and `inert` traps) evolve into `V04 S02` (`82374ca8...1ad7`), defining single-sidebar `< Back to workspace` drill-down and overlay flyouts. Static `V02`–`V04` prototype HTML still carries Light contrast defects (`#7E8794`, `#dce0e5`, borderless `#C6FF00`). Production implementation blueprints (`SCRIPE-816`/`818`) enforce WCAG 2.2 AA Light contrast (`--nx-ink-3` `6.14:1`, `--nx-line-hi` `>=3.88:1`, `#c6ff00` focus ring inside `[data-nav-chrome="dark"]`).[](source:scr_docs)
 
-| Shell State / Revision | Revision or Hook | Operational Boundary |
+| Shell State / Boundary | Contract Anchor | Governance Status |
 | --- | --- | --- |
-| `V04 S02` Adaptive | `2026-12-14T01:58+0200` (`82374ca8...1ad7`) | Single-sidebar `< Back to workspace`, rail flyouts, searchable `>=6` pickers {good:Approved Spec} |
-| Legacy Nexus Rollback | `html[data-shell="legacy-nexus"]` | Default shell inside `<ShellSwitchHost>`; renders zero breaking tokens {good:Default Safe} |
-| `S03 Hub` & `EX-01..09` | Future roadmap concepts | Excluded from active PRs until explicit Founder approval {bad:Gated Out} |
+| `V04 S02` Blueprint | `2026-12-14T01:58+0200` (`82374ca8...1ad7`) | Single-sidebar `< Back to workspace` + flyouts (`SCRIPE-816`/`818` AA contrast) {good:Approved Spec} |
+| Legacy Nexus Rollback | `html[data-shell="legacy-nexus"]` | Default shell specified by `SCRIPE-822` `<ShellSwitchHost>` {good:Default Safe} |
+| `S03 Hub`, `819..821`, `825..827`, `SCR-2` | Founder-gated roadmap items | Excluded from active merge until explicit Founder approval {caution:Founder Gated} |
+| `EX-01..09` Prototypes | Obsolete demo & Rule 11 exclusions | Permanently prohibited prototype artifacts; never port to code {bad:Prohibited} |
 
-@tree id=scope-boundary-tree title="Modernization Scope: Active Deliverables vs Founder-Gated Boundaries"
+@tree id=scope-boundary-tree title="Modernization Scope: Active Deliverables, Gated Roadmap & Prohibited Prototypes"
 | tree_root | SCRIPE-842 & SCRIPE-786 Program | - |
 | tree_gov | CLI & Docs Governance (Dev-Tools #59, SCRIPE #72, Docs Portal) | tree_root |
 | tree_be | Backend (.NET 10 / AstraFlow 2.4.7: #216..#221 + SCRIPE-811) | tree_root |
-| tree_fe | Frontend (Next.js 16 / React 19: #195..#212 + SCRIPE-822) | tree_root |
-| tree_gate | Founder-Gated Scope (Hold Before Activation) | tree_root |
+| tree_fe | Frontend (Next.js 16 / React 19: #195..#212 + SCRIPE-822 Seam) | tree_root |
+| tree_gate | Founder-Gated Scope (Hold Until Approved) | tree_root |
 | tree_scr2 | FE #197 (SCR-2): Candidate A Shadcn + Slot vs B/C | tree_gate |
-| tree_s03 | S03 Hub & EX-01..09 Experimental Surfaces | tree_gate |
+| tree_s03 | S03 Hub, SCRIPE-819..821 & SCRIPE-825..827 Roadmap | tree_gate |
+| tree_prohibit | Permanently Prohibited Prototype Artifacts (Never Port) | tree_root |
+| tree_ex | EX-01..09 Obsolete Mock KPIs, Demo JS & Rule 11 Exclusions | tree_prohibit |
 
 @facts id=program-invariants
 | Rule Coverage | `BE-051` plus `FE-035..047` enforce Application purity, sandboxed iframes, and `UX-DEC-04` scope keys (`overallScore: 86`). |
 | Zero-Grace Security | `BE #221` plus `FE #201` pair `0ms` `REC-011` rotation with `navigator.locks`, `120/min` NAT throttling, and `Origin == null` mobile refresh. |
 | Fail-Closed Cache | `FE #212` gates unresolved queries via `"__unresolved__"` and rejects stale writes using monotonic `contextCacheEpoch`. |
-| Rollback Safety | `SCRIPE-822` defaults `html[data-shell]` to `"legacy-nexus"`, keeping `V04 S02` opt-in and `S03 Hub` excluded. |
+| Rollback & Scope | `SCRIPE-822` specifies `html[data-shell="legacy-nexus"]` default; `S03 Hub` is Founder-gated and `EX-01..09` are prohibited. |
 
 ## What checks remain before merging the modernization wave? {#verification-checklist}
 
