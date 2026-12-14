@@ -13,6 +13,14 @@ export type ArchifyMode =
   | "timeline"
   | "waterfall";
 
+export type ArchifySourceRepo =
+  | "SCRIPE"
+  | "SCRIPE-Dev-Tools"
+  | "SCRIPE-Backend"
+  | "SCRIPE-Frontend"
+  | "SCRIPE-Docs-Portal"
+  | "SCRIPE-Coach-App";
+
 export interface ArchifyArtifactItem {
   id: string;
   pillar: ArchifyPillar;
@@ -25,10 +33,53 @@ export interface ArchifyArtifactItem {
   specUrl: string;
   repoName: string;
   repoCommit: string;
+  sourceRevisions?: Partial<Record<ArchifySourceRepo, string>>;
   featured?: boolean;
   highlights: string[];
   keySources: string[];
   viewsCount?: number;
+}
+
+const SINGLE_GIT_REVISION_RE = /^[A-Za-z0-9._-]+$/;
+
+const PREFIXED_SOURCE_REPOS: readonly ArchifySourceRepo[] = [
+  "SCRIPE-Dev-Tools",
+  "SCRIPE-Frontend",
+  "SCRIPE-Docs-Portal",
+  "SCRIPE-Coach-App",
+  "SCRIPE-Backend",
+];
+
+/**
+ * Resolves the target repository and relative path for an Archify `keySources` entry.
+ */
+export function resolveArchifySourceRepo(
+  pillar: ArchifyPillar,
+  sourcePath: string,
+): { repo: ArchifySourceRepo; path: string } {
+  for (const repo of PREFIXED_SOURCE_REPOS) {
+    const prefix = `${repo}/`;
+    if (sourcePath.startsWith(prefix)) {
+      return { repo, path: sourcePath.slice(prefix.length) };
+    }
+  }
+  if (pillar === "backend") return { repo: "SCRIPE-Backend", path: sourcePath };
+  if (pillar === "frontend") return { repo: "SCRIPE-Frontend", path: sourcePath };
+  return { repo: "SCRIPE", path: sourcePath };
+}
+
+/**
+ * Builds a valid GitHub blob URL for a `keySources` item, binding per-repository
+ * revisions when available and falling back to `"development"` for display-only multi-SHA strings.
+ */
+export function resolveArchifySourceGithubUrl(
+  item: Pick<ArchifyArtifactItem, "pillar" | "repoCommit" | "sourceRevisions">,
+  sourcePath: string,
+): string {
+  const { repo, path: repoPath } = resolveArchifySourceRepo(item.pillar, sourcePath);
+  const candidateRef = item.sourceRevisions?.[repo] ?? item.repoCommit;
+  const safeRef = SINGLE_GIT_REVISION_RE.test(candidateRef) ? candidateRef : "development";
+  return `https://github.com/SCRIPE-org/${repo}/blob/${safeRef}/${repoPath}`;
 }
 
 export const ARCHIFY_PILLAR_META: Record<
@@ -107,17 +158,23 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     subtitle:
       "Cross-Repo PR Wave · REC-011 Zero-Grace & Node Security Cache · 5-Plane Cache Isolation · UX-DEC-02 · SCR-2 & V04 S02 / SCRIPE-822 Seam",
     description:
-      "Integrated Single Source of Truth deep dive for the SCRIPE Platform Modernization Program (SCRIPE-842 / SCRIPE-786): Super Full-Stack governance across SCRIPE-Dev-Tools #59 (FE-035..047, BE-051, --changed/--base) and SCRIPE #72 (meta-ci-governance, D-1..D-5); Backend .NET 10 / AstraFlow 2.4.7 hardening across BE #216 (merged) through BE #221 (0/21 Application leaks, 18/18 EF parity, REC-011 0ms rotation, NAT-safe 120/min + 10/min limits preserving Coach App Origin==null, and node-level SecurityPolicyService.Cache) plus zero-overlap SCRIPE-811 BE; and Frontend Next.js 16 / React 19 isolation across FE #195..#212 (10-state UX-DEC-02, navigator.locks + BroadcastChannel, 5-plane scope tuple with __unresolved__ gate and contextCacheEpoch fence), empirical SCR-2 Candidate A recommendation, and SCRIPE-822 ShellSwitchHost defaulting to Legacy Nexus alongside opt-in V04 S02.",
+      "Integrated Single Source of Truth deep dive for the SCRIPE Platform Modernization Program (SCRIPE-842 / SCRIPE-786): Super Full-Stack governance across SCRIPE-Dev-Tools #59 (FE-035..047, BE-051, --changed/--base) and SCRIPE #72 (meta-ci-governance, D-1..D-5); Backend .NET 10 / AstraFlow 2.4.7 hardening across BE #216 (merged) through BE #221 (0/21 Application leaks, 18/18 EF parity, REC-011 0ms rotation, NAT-safe 120/min + 10/min limits preserving Coach App Origin==null, and node-level SecurityPolicyService.Cache) plus zero-overlap SCRIPE-811 BE; and Frontend Next.js 16 / React 19 isolation across FE #195..#212 (10-state UX-DEC-02, navigator.locks + BroadcastChannel, 5-plane scope tuple with __unresolved__ gate and contextCacheEpoch fence), empirical SCR-2 Candidate A evaluation (pending Founder signoff), the specified SCRIPE-822 ShellSwitchHost seam defaulting to Legacy Nexus alongside opt-in V04 S02 (with SCRIPE-816/818 AA Light contrast), Founder-gated roadmap boundaries (S03 Hub, SCRIPE-819..821, SCRIPE-825..827), and permanently prohibited EX-01..09 prototype artifacts.",
     htmlUrl: "/archify-hub/platform-modernization-architecture.html",
     specUrl: "/archify-hub/specs/platform-modernization-architecture.archify.md",
     repoName: "SCRIPE-org/SCRIPE",
-    repoCommit: "7d8a89fa2 / f49464c42 / d61670ea9",
+    repoCommit: "7d8a89fa2",
+    sourceRevisions: {
+      SCRIPE: "7d8a89fa2",
+      "SCRIPE-Dev-Tools": "f49464c42",
+      "SCRIPE-Backend": "d61670ea9",
+      "SCRIPE-Frontend": "2d767dc28",
+    },
     featured: true,
     highlights: [
       "Hardens SCRIPE-Dev-Tools #59 (FE-035..047, BE-051, overallScore 86, 67/67 Vitest) and SCRIPE #72 meta-ci doc-parity checks under a 45,581 B always_on budget",
       "Ships REC-011 0ms refresh rotation, dual-token 400 anti-smuggling, NAT-safe throttling, and per-node SecurityPolicyService.Cache ancestry eviction in BE #221",
       "Implements FE #200 10-state UX-DEC-02, FE #201 navigator.locks coordination, and FE #212 5-plane cache isolation with contextCacheEpoch fence (remediating #270/#272/#278)",
-      "Documents SCR-2 Candidate A recommendation (+0 B gz CSS, 0.000 CLS, pending Founder signoff) and SCRIPE-822 ShellSwitchHost defaulting to html[data-shell='legacy-nexus']",
+      "Evaluates SCR-2 Candidate A skeletons (+0 B gz CSS, 0.000 CLS, pending Founder signoff) and specifies SCRIPE-822 ShellSwitchHost defaulting to html[data-shell='legacy-nexus'] with SCRIPE-816/818 AA contrast and EX-01..09 permanently prohibited",
     ],
     keySources: [
       ".agents/rules/archify-docs-portal-ssot.md",

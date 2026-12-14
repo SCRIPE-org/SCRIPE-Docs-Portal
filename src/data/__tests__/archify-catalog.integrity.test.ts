@@ -1,7 +1,13 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ARCHIFY_CATALOG, ARCHIFY_PILLAR_META, ARCHIFY_TOTAL_COUNT } from "../archify-catalog";
+import {
+  ARCHIFY_CATALOG,
+  ARCHIFY_PILLAR_META,
+  ARCHIFY_TOTAL_COUNT,
+  resolveArchifySourceGithubUrl,
+} from "../archify-catalog";
 
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
@@ -49,7 +55,25 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
     expect(statSync(specPath).size).toBeGreaterThan(2_000);
     expect(existsSync(receiptPath), `Missing delivery receipt at ${receiptPath}`).toBe(true);
 
-    const specText = readFileSync(specPath, "utf8");
+    const htmlBuffer = readFileSync(htmlPath);
+    const specBuffer = readFileSync(specPath);
+    const receiptBuffer = readFileSync(receiptPath);
+    expect(htmlBuffer.includes("\r\n")).toBe(false);
+    expect(specBuffer.includes("\r\n")).toBe(false);
+    expect(receiptBuffer.includes("\r\n")).toBe(false);
+
+    const receipt = JSON.parse(receiptBuffer.toString("utf8")) as {
+      specification: { sha256: string; bytes: number };
+      artifact: { sha256: string; bytes: number };
+    };
+    expect(receipt.specification.bytes).toBe(specBuffer.length);
+    expect(receipt.specification.sha256).toBe(
+      createHash("sha256").update(specBuffer).digest("hex"),
+    );
+    expect(receipt.artifact.bytes).toBe(htmlBuffer.length);
+    expect(receipt.artifact.sha256).toBe(createHash("sha256").update(htmlBuffer).digest("hex"));
+
+    const specText = specBuffer.toString("utf8");
     const sourceUrls = specText
       .split(/\r?\n/)
       .filter((line) => line.startsWith("@source "))
@@ -57,6 +81,31 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
     expect(sourceUrls.length).toBeGreaterThanOrEqual(5);
     for (const url of sourceUrls) {
       expect(url.startsWith("https://github.com/SCRIPE-org/")).toBe(true);
+    }
+
+    const renderedSources = entry!.keySources.map((src) =>
+      resolveArchifySourceGithubUrl(entry!, src),
+    );
+    expect(renderedSources).toEqual([
+      "https://github.com/SCRIPE-org/SCRIPE/blob/7d8a89fa2/.agents/rules/archify-docs-portal-ssot.md",
+      "https://github.com/SCRIPE-org/SCRIPE/blob/7d8a89fa2/.github/workflows/meta-ci.yml",
+      "https://github.com/SCRIPE-org/SCRIPE-Dev-Tools/blob/f49464c42/scripe-cli/src/commands/arch-check-security-rules.ts",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/d61670ea9/src/Modules/Identity/Identity.Application/Commands/Auth/RefreshTokenCommandHandler.cs",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/d61670ea9/src/Modules/Identity/Identity.Infrastructure/Services/SecurityPolicyService.Cache.cs",
+      "https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/2d767dc28/src/core/cache/effective-scope-math.ts",
+    ]);
+  });
+
+  it("resolves clean GitHub blob URLs for every catalog entry keySources link", () => {
+    const validGithubBlobUrlRe =
+      /^https:\/\/github\.com\/SCRIPE-org\/[^/\s]+\/blob\/[A-Za-z0-9._-]+\/\S+$/;
+    for (const item of ARCHIFY_CATALOG) {
+      for (const src of item.keySources) {
+        const resolved = resolveArchifySourceGithubUrl(item, src);
+        expect(resolved, `${item.id}: malformed GitHub link for ${src}`).toMatch(
+          validGithubBlobUrlRe,
+        );
+      }
     }
   });
 
