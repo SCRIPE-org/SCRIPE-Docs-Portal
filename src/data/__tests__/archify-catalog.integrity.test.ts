@@ -6,6 +6,7 @@ import {
   ARCHIFY_CATALOG,
   ARCHIFY_PILLAR_META,
   ARCHIFY_TOTAL_COUNT,
+  isSafeGitRevision,
   resolveArchifySourceGithubUrl,
 } from "../archify-catalog";
 
@@ -81,6 +82,7 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
     expect(sourceUrls.length).toBeGreaterThanOrEqual(5);
     for (const url of sourceUrls) {
       expect(url.startsWith("https://github.com/SCRIPE-org/")).toBe(true);
+      expect(url).not.toMatch(/\/(tree|blob)\/development\//);
     }
 
     const renderedSources = entry!.keySources.map((src) =>
@@ -96,17 +98,43 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
     ]);
   });
 
-  it("resolves clean GitHub blob URLs for every catalog entry keySources link", () => {
-    const validGithubBlobUrlRe =
-      /^https:\/\/github\.com\/SCRIPE-org\/[^/\s]+\/blob\/[A-Za-z0-9._-]+\/\S+$/;
+  it("resolves clean GitHub blob URLs for every catalog entry keySources link and preserves slash-named branch refs", () => {
+    const validGithubBlobUrlRe = /^https:\/\/github\.com\/SCRIPE-org\/[^/\s]+\/blob\/\S+$/;
     for (const item of ARCHIFY_CATALOG) {
       for (const src of item.keySources) {
         const resolved = resolveArchifySourceGithubUrl(item, src);
         expect(resolved, `${item.id}: malformed GitHub link for ${src}`).toMatch(
           validGithubBlobUrlRe,
         );
+        expect(resolved).not.toContain(" ");
       }
     }
+
+    const crmBranchEntry = ARCHIFY_CATALOG.find(
+      (item) => item.id === "scripe-internal-sovereign-tenant-architecture",
+    );
+    expect(crmBranchEntry).toBeDefined();
+    expect(
+      resolveArchifySourceGithubUrl(crmBranchEntry!, crmBranchEntry!.keySources[0]!),
+    ).toContain("/blob/Update/CRM/");
+
+    const securityBranchEntry = ARCHIFY_CATALOG.find(
+      (item) => item.id === "scripe-security-remediation-program-2026-11-27",
+    );
+    expect(securityBranchEntry).toBeDefined();
+    expect(
+      resolveArchifySourceGithubUrl(securityBranchEntry!, securityBranchEntry!.keySources[0]!),
+    ).toContain("/blob/security/unified-identity-platform-remediation/");
+
+    expect(isSafeGitRevision("Update/CRM")).toBe(true);
+    expect(isSafeGitRevision("security/unified-identity-platform-remediation")).toBe(true);
+    expect(isSafeGitRevision("7d8a89fa2")).toBe(true);
+    expect(isSafeGitRevision("4fcda4873 / 02f123a06 / 98d114b")).toBe(false);
+    expect(isSafeGitRevision("working-tree evidence")).toBe(false);
+    expect(isSafeGitRevision("/leading-slash")).toBe(false);
+    expect(isSafeGitRevision("trailing-slash/")).toBe(false);
+    expect(isSafeGitRevision("double//slash")).toBe(false);
+    expect(isSafeGitRevision("parent..ref")).toBe(false);
   });
 
   it("ensures every registered Archify catalog entry points to existing local HTML and spec files", () => {

@@ -40,7 +40,14 @@ export interface ArchifyArtifactItem {
   viewsCount?: number;
 }
 
-const SINGLE_GIT_REVISION_RE = /^[A-Za-z0-9._-]+$/;
+const SAFE_GIT_REVISION_RE = /^(?!.*(?:^\/|\/$|\/\/|\.\.))[A-Za-z0-9._/-]+$/;
+
+/**
+ * Checks whether `revision` is a single safe Git SHA, tag, or branch ref (including slash-named branches).
+ */
+export function isSafeGitRevision(revision: string): boolean {
+  return SAFE_GIT_REVISION_RE.test(revision);
+}
 
 const PREFIXED_SOURCE_REPOS: readonly ArchifySourceRepo[] = [
   "SCRIPE-Dev-Tools",
@@ -78,7 +85,7 @@ export function resolveArchifySourceGithubUrl(
 ): string {
   const { repo, path: repoPath } = resolveArchifySourceRepo(item.pillar, sourcePath);
   const candidateRef = item.sourceRevisions?.[repo] ?? item.repoCommit;
-  const safeRef = SINGLE_GIT_REVISION_RE.test(candidateRef) ? candidateRef : "development";
+  const safeRef = isSafeGitRevision(candidateRef) ? candidateRef : "development";
   return `https://github.com/SCRIPE-org/${repo}/blob/${safeRef}/${repoPath}`;
 }
 
