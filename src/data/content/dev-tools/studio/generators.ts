@@ -64,8 +64,8 @@ const sections: DocSection[] = [
       [
         "Generator Catalog Grid",
         "Click Card",
-        "10 Generators",
-        "Select from Feature, Event, Spec, Validator, Background Job, Hook, Page, Component",
+        "26 Catalog Generators",
+        "Split-screen live preview (/api/generators/catalog, /preview, /run) via @scripe/codegen across Backend, Frontend, and Quality",
       ],
       [
         "Interactive Wizard Form",

@@ -167,7 +167,7 @@ export const en = {
           "Synchronizes markdown documentation and OpenAPI contracts with TypeScript client models and Zod validation schemas.",
         cmdGraph: "Graph Command",
         cmdGraphDesc:
-          "Generates an interactive visual dependency graph of all C# assemblies and Next.js frontend submodules in DOT or JSON format.",
+          "Generates an interactive visual dependency graph of all C# assemblies and Next.js frontend submodules in Mermaid, text, or JSON format.",
         cmdSearch: "Search Command",
         cmdSearchDesc:
           "Performs an AST-aware semantic search across all entities, CQRS handlers, and endpoints without noise from generated files.",
@@ -175,7 +175,7 @@ export const en = {
         cmdUnusedDesc:
           "Scans the monorepo for dead code, unused exports, orphaned DTOs, and unreferenced database repositories.",
         description:
-          "Comprehensive architectural reference and operational manual for archIntel within the SCRIPE ecosystem.",
+          "Audit 99 Clean Architecture & security rules (arch-check), visualize dependency graphs, measure complexity, find dead code, and manage 13 docs CLI workflows.",
         edgeEnforce: "Enforce Transition",
         edgeEvaluate: "Evaluate Transition",
         edgeParse: "Parse Transition",
@@ -202,7 +202,7 @@ export const en = {
       buildServers: {
         cmdBuild: "Build Command",
         cmdBuildDesc:
-          "Compiles monorepo targets (backend .NET 9, frontend Next.js 15, or docs portal) with TreatWarningsAsErrors enabled.",
+          "Compiles monorepo targets (backend .NET 10, frontend Next.js 16, or docs portal) with TreatWarningsAsErrors enabled.",
         cmdDev: "Dev Command",
         cmdDevDesc:
           "Launches concurrent development servers with hot-reload (dotnet watch for API on :5001, Next.js Turbopack on :3000, docs on :3002).",
@@ -210,7 +210,7 @@ export const en = {
         cmdStartDesc:
           "Boots release production builds of backend services and frontend applications in standalone container-optimized mode.",
         description:
-          "Comprehensive architectural reference and operational manual for buildServers within the SCRIPE ecosystem.",
+          "Compile .NET 10 backend, Next.js 16 frontend, Docs Portal, and Flutter mobile targets, and manage dev/production servers.",
         intro:
           "Deep architectural dive and developer guide for buildServers, detailing operational workflows, parameters, and verification gates.",
         termOutputBuildBe:
@@ -241,7 +241,7 @@ export const en = {
         cmdWebhookTestDesc:
           "Dispatches a synthetic webhook payload to registered tenant endpoints to test HMAC signature verification and delivery.",
         description:
-          "Comprehensive architectural reference and operational manual for cacheFeat within the SCRIPE ecosystem.",
+          "Flush or inspect Redis cache partitions and list or toggle tenant-scoped feature flags.",
         edgeCheckL1: "CheckL1 Transition",
         edgeCheckRedis: "CheckRedis Transition",
         edgeMissDb: "MissDb Transition",
@@ -288,7 +288,7 @@ export const en = {
         cmdNewServiceDesc:
           "Generates domain application service implementing clean business orchestration between entities and outbox.",
         description:
-          "Comprehensive architectural reference and operational manual for codeApp within the SCRIPE ecosystem.",
+          "Generate AstraFlow CQRS commands/queries, DTOs, mappers, controllers, validators, services, and background jobs.",
         edgePersist: "Persist Transition",
         edgeQuery: "Query Transition",
         edgeSend: "Send Transition",
@@ -332,7 +332,7 @@ export const en = {
         cmdNewValidatorDesc:
           "Generates FluentValidation rules classes enforcing business constraints, string limits, and cascade failure modes.",
         description:
-          "Comprehensive architectural reference and operational manual for codeDomain within the SCRIPE ecosystem.",
+          "Scaffold domain entities, value events, specifications, enums, state machines, cross-module contracts, and evolve existing entities.",
         edgeCapture: "Capture Transition",
         edgeRaise: "Raise Transition",
         edgeTransition: "Transition Transition",
@@ -360,6 +360,8 @@ export const en = {
         cmdNewE2e: "NewE2e Command",
         cmdNewE2eDesc:
           "Generates Playwright end-to-end browser journey tests verifying critical user flows across Chromium, Firefox, and WebKit.",
+        cmdMobileGen: "Flutter BLoC & Screen Generators (new-bloc, new-screen)",
+        cmdMobileGenDesc: "Generate SafeBloc state-management triads and Flutter screens/widgets inside SCRIPE-Coach-App.",
         cmdNewHook: "NewHook Command",
         cmdNewHookDesc:
           "Scaffolds a TanStack React Query hook (useQuery / useMutation) with automatic cache invalidation and DI injection.",
@@ -379,7 +381,7 @@ export const en = {
         cmdSyncApiDesc:
           "Regenerates TypeScript types, API client services, and Zod schemas directly from the backend OpenAPI endpoint.",
         description:
-          "Comprehensive architectural reference and operational manual for codeUi within the SCRIPE ecosystem.",
+          "Generate Next.js 16 MVVM hooks, @core/ui components, PBAC pages, Zod v4 schemas, Zustand v5 stores, Storybook stories, Playwright E2E specs, Flutter BLoCs/screens, and OpenAPI clients.",
         edgeGenerate: "Generate Transition",
         edgeRender: "Render Transition",
         edgeValidate: "Validate Transition",
@@ -423,7 +425,7 @@ export const en = {
         cmdCryptoVerifyDesc:
           "Executes platform operational workflow for CryptoVerify with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for cryptoEnvelope within the SCRIPE ecosystem.",
+          "Manage AES-256-GCM + HKDF-SHA256 Magic Frame v2 keyrings: inspect status, rotate keys, run zero-downtime rewraps, verify payloads, and revoke compromised keys.",
         edgeEncrypt: "Encrypt Transition",
         edgePersist: "Persist Transition",
         edgeWrap: "Wrap Transition",
@@ -454,6 +456,8 @@ export const en = {
         cmdDiff: "Diff Command",
         cmdDiffDesc:
           "Executes platform operational workflow for Diff with type-safe parameters, verification gates, and dry-run preview support.",
+        cmdRls: "scripe db rls",
+        cmdRlsDesc: "Inspect, apply, verify, and provision Multi-DB Row-Level Security policies and least-privilege runtime roles (scripe_app / scripe_migrator) across SQL Server, PostgreSQL, and Oracle.",
         cmdRemoveMigration: "RemoveMigration Command",
         cmdRemoveMigrationDesc:
           "Executes platform operational workflow for RemoveMigration with type-safe parameters, verification gates, and dry-run preview support.",
@@ -467,7 +471,7 @@ export const en = {
         cmdUpdateDesc:
           "Executes platform operational workflow for Update with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for dbMigrations within the SCRIPE ecosystem.",
+          "Author and apply Multi-DB EF Core migrations across SQL Server, Oracle, and PostgreSQL, inspect schema drift (db diff), and manage Multi-DB RLS policies.",
         edgeOra: "Ora Transition",
         edgePg: "Pg Transition",
         edgeSql: "Sql Transition",
@@ -505,7 +509,7 @@ export const en = {
         cmdSeedDesc:
           "Executes platform operational workflow for Seed with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for dbOps within the SCRIPE ecosystem.",
+          "Run idempotent production/dev seeders, physical backups & restores, schema snapshots, SQL exports, and transactional Outbox/Inbox replay/purge.",
         edgeAtomic: "Atomic Transition",
         edgePoll: "Poll Transition",
         edgePublish: "Publish Transition",
@@ -549,7 +553,7 @@ export const en = {
         cmdPublishDesc:
           "Executes platform operational workflow for Publish with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for dockerCompose within the SCRIPE ecosystem.",
+          "Control Docker Compose stacks, monolith/observability profiles, container builds, log streaming, and health status.",
         edgeDeps: "Deps Transition",
         edgeOrch: "Orch Transition",
         edgeUpstream: "Upstream Transition",
@@ -596,7 +600,7 @@ export const en = {
         cmdEnvValidateDesc:
           "Executes platform operational workflow for EnvValidate with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for envConfig within the SCRIPE ecosystem.",
+          "Initialize and validate .env and appsettings configurations, generate frontend .env files, and mint cryptographic secrets and X.509 certificates.",
         edgeInject: "Inject Transition",
         edgeMerge: "Merge Transition",
         edgeSchema: "Schema Transition",
@@ -640,7 +644,7 @@ export const en = {
         cmdValidateLocalesDesc:
           "Executes platform operational workflow for ValidateLocales with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for locEngine within the SCRIPE ecosystem.",
+          "Audit EN/AR and 7-language Docs Portal locale parity, scaffold new languages, sync missing keys, and export localization reports.",
         edgeBackfill: "Backfill Transition",
         edgeCompare: "Compare Transition",
         edgeExtract: "Extract Transition",
@@ -678,7 +682,7 @@ export const en = {
         cmdRestoreDesc:
           "Executes platform operational workflow for Restore with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for packagesEnv within the SCRIPE ecosystem.",
+          "Add, remove, audit, and inspect dependencies across NuGet (.NET 10) and pnpm (Next.js / CLI) packages.",
         edgeCache: "Cache Transition",
         edgeRestoreBe: "RestoreBe Transition",
         edgeRestoreFe: "RestoreFe Transition",
@@ -725,7 +729,7 @@ export const en = {
         cmdUndoDesc:
           "Executes platform operational workflow for Undo with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for platDiag within the SCRIPE ecosystem.",
+          "Run platform diagnostics (info, doctor), Undo Journal rollbacks, 20-theme customization, PR workflows, mobile checks, skill search, and OpenTelemetry tracing.",
         edgeCheckDb: "CheckDb Transition",
         edgeCheckTools: "CheckTools Transition",
         edgeVerify: "Verify Transition",
@@ -758,9 +762,9 @@ export const en = {
           "Formats all source code (.cs, .ts, .tsx, .json, .md) according to repository styling rules.",
         cmdLint: "Lint Command",
         cmdLintDesc:
-          "Runs Oxlint and ESLint across frontend TypeScript code enforcing accessibility and modern React patterns.",
+          "Runs Oxlint (TypeScript) and Roslynator (C#) across frontend TypeScript code enforcing accessibility and modern React patterns.",
         description:
-          "Comprehensive architectural reference and operational manual for qualityCheck within the SCRIPE ecosystem.",
+          "Execute the universal pre-push quality gate (oxlint, Roslynator, CSharpier, oxfmt, build, test, locales, EF diff) with --changed/--base PR scoping.",
         intro:
           "Deep architectural dive and developer guide for qualityCheck, detailing operational workflows, parameters, and verification gates.",
         termOutputAnalyze:
@@ -788,7 +792,7 @@ export const en = {
         cmdTestDesc:
           "Executes platform operational workflow for Test with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for qualityTests within the SCRIPE ecosystem.",
+          "Run .NET backend tests, Vitest suites, Playwright E2E browsers, Storybook builds, and Cobertura/LCOV coverage merges.",
         intro:
           "Deep architectural dive and developer guide for qualityTests, detailing operational workflows, parameters, and verification gates.",
         termOutputE2e:
@@ -816,7 +820,7 @@ export const en = {
         cmdVerifyDesc:
           "Executes platform operational workflow for Verify with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for scaffBlueprint within the SCRIPE ecosystem.",
+          "Reverse-engineer and validate BlueprintV1 JSON specs, verify @scripe/codegen parity, reconcile essential DB catalogs, and execute platform rebranding.",
         edgeCompile: "Compile Transition",
         edgeEmit: "Emit Transition",
         edgeValidate: "Validate Transition",
@@ -860,7 +864,7 @@ export const en = {
         cmdScaffoldFullDesc:
           "Scaffolds a comprehensive enterprise module with entities, seeders, background jobs, webhooks, and tests.",
         description:
-          "Comprehensive architectural reference and operational manual for scaffModule within the SCRIPE ecosystem.",
+          "Scaffold complete 3-project Clean Architecture backend modules and 5-layer Next.js MVVM sub-modules with deterministic DI and Undo Journal tracking.",
         edgeDdd: "Ddd Transition",
         edgeMvvm: "Mvvm Transition",
         edgeWire: "Wire Transition",
@@ -904,7 +908,7 @@ export const en = {
         cmdSecretsGenDesc:
           "Executes platform operational workflow for SecretsGen with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for secAudit within the SCRIPE ecosystem.",
+          "Run dependency vulnerability audits, license compliance checks, source secret scans, CORS policy verification, and PBAC permission audits.",
         edgeDepScan: "DepScan Transition",
         edgeScan: "Scan Transition",
         edgeValidate: "Validate Transition",
@@ -942,7 +946,7 @@ export const en = {
         cmdTenantVerifyDesc:
           "Executes platform operational workflow for TenantVerify with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Comprehensive architectural reference and operational manual for tenantMgmt within the SCRIPE ecosystem.",
+          "List, clone, GDPR-export, and verify multi-tenant boundaries and EF query filters across modules.",
         edgeIsolate: "Isolate Transition",
         edgeResolve: "Resolve Transition",
         edgeScope: "Scope Transition",
@@ -969,6 +973,123 @@ export const en = {
       title: "CLI Tools",
     },
     studio: {
+      catalog: {
+        title: "Catalog Sync",
+        description: "Visual baseline reconciliation (/catalog) comparing code-defined permissions, roles, features, editions, workspaces, and menus against the database.",
+        intro: "The Catalog Sync page (/catalog) provides a visual interface over `scripe catalog discover`, `diff`, and `sync`, detecting missing, modified, renamed, or orphaned baseline records across environments.",
+        nDiscover: "Code Discovery",
+        nDiff: "DB Diff",
+        nReview: "Domain Filter",
+        nSync: "Catalog Sync",
+        eCompare: "Inspect",
+        eFilter: "Classify",
+        eApply: "Reconcile",
+        hControls: "Page Controls",
+        thControl: "Control",
+        thBehavior: "Behavior",
+        cEnv: "Environment Selector",
+        cEnvD: "Switch between development, local, and production targets for diffing and reconciliation.",
+        cDomains: "Domain Tabs",
+        cDomainsD: "Inspect Permissions, Roles, Features, Editions, Workspaces, Menus, and Internal Tenant health.",
+        cFilter: "Drift Filter",
+        cFilterD: "Filter items by all, missing, modified, renamed, or orphaned status.",
+        cPrune: "Prune Orphans Guard",
+        cPruneD: "Opt-in toggle protected by an explicit ConfirmationDialog when targeting production.",
+        cDryRun: "Dry Run & Live Sync",
+        cDryRunD: "Preview exact reconciliation actions before applying changes to the database.",
+        hApi: "Engine API",
+        thMethod: "Method",
+        thPath: "Endpoint",
+        aDiscover: "Discover code-defined baseline catalog definitions.",
+        aDiff: "Compute drift between code catalogs and persisted DB state.",
+        aSync: "Execute `scripe catalog sync` with optional `--prune-orphans` and `--dry-run`.",
+        warnTitle: "Production Safety",
+        warnBody: "Orphan pruning in production requires explicit confirmation through the Critical ConfirmationDialog and `--confirm` flag.",
+      },
+      crypto: {
+        title: "Cryptography Studio",
+        description: "Live keyring monitoring, Magic Frame v2 status, key rotation, and zero-downtime database rewrap console (/crypto).",
+        intro: "The Cryptography page (/crypto) surfaces live platform keyring state (`AES-256-GCM + HKDF-SHA256`, Magic Frame v2), active key versions, and encrypted record rewrap controls backed by `GET /api/crypto/status` and `scripe crypto`.",
+        nKeyring: "Platform Keyring",
+        nRotate: "Key Rotation",
+        nRewrap: "Batch Rewrap",
+        nVerify: "Tag Verification",
+        eRotate: "Rotate",
+        eRewrap: "Re-encrypt",
+        eVerify: "Verify",
+        hSurface: "Page Surface",
+        thControl: "Component",
+        thBehavior: "Behavior",
+        sMetrics: "Summary Cards",
+        sMetricsD: "Shows active key ID, wire format (`Magic Frame v2`), encrypted record count, and active DB provider.",
+        sKeyring: "KeyringTable",
+        sKeyringD: "Displays every key version, status, algorithm, UTC creation timestamp, and masked fingerprint.",
+        sRotate: "Rotate Platform Key",
+        sRotateD: "Executes `scripe crypto rotate --platform` and refreshes keyring status.",
+        sRewrap: "RewrapJobMonitor",
+        sRewrapD: "Executes `scripe crypto rewrap --batch 500` for zero-downtime ciphertext migration.",
+        noteTitle: "Zero-Plaintext Exposure",
+        noteBody: "Key material is always masked in API responses (`materialMasked`); raw keys never appear in Studio UI.",
+      },
+      documentation: {
+        title: "Documentation Hub",
+        description: "Browse, search, score, validate, and export SCRIPE documentation across all 7 languages from Studio (/documentation).",
+        intro: "The Documentation Hub (/documentation) integrates `scripe docs` operations into Studio: inspect total word counts, per-page health scores (0–100), stale pages, tree structure, full-text search, and 7-language parity.",
+        nPortal: "Portal TS Source",
+        nSync: "Docs Sync",
+        nHealth: "Health Scorer",
+        nExport: "Book / PDF / DOCX",
+        eCompile: "Render",
+        eScore: "Audit",
+        eBundle: "Export",
+        hTabs: "Hub Tabs & Workflows",
+        thControl: "Tab / Feature",
+        thBehavior: "Behavior",
+        tOverview: "Overview Tab",
+        tOverviewD: "Displays total pages, word count, average health score, reading time, and language sync badges.",
+        tHealth: "Health & Stale Tab",
+        tHealthD: "Ranks pages by 0–100 health score with actionable suggestions and flags pages untouched past threshold.",
+        tBrowser: "Tree & Markdown Reader",
+        tBrowserD: "Interactive directory tree with syntax-highlighted GFM Markdown preview.",
+        tSearch: "Full-Text Search",
+        tSearchD: "Searches across generated Markdown files with file, line number, and context snippets.",
+        tActions: "Docs Engine Actions",
+        tActionsD: "Triggers `docs sync`, `validate`, `coverage`, `diff`, `clean`, `export`, and `ci` via Studio Engine.",
+        hApi: "Engine API",
+        thMethod: "Method",
+        thPath: "Endpoint",
+        aRead: "Browse docs tree, read Markdown files, inspect aggregate stats, and search content.",
+        aAudit: "Inspect coverage gaps, stale pages, health scores, and 7-language parity.",
+        aSync: "Reconcile and ingest Docs Portal metadata into Studio SQLite (`docs_pages`).",
+        aActions: "Dispatch CLI documentation actions with real-time terminal streaming.",
+        tipTitle: "Single Source of Truth",
+        tipBody: "Edit documentation inside `SCRIPE-Docs-Portal/src/data/content/` and locales, then run `scripe docs sync --lang all` to regenerate Markdown exports.",
+      },
+      themes: {
+        title: "Theme Lab (20)",
+        description: "Interactive showcase and live switcher for all 20 SCRIPE CLI and Studio visual directions (/themes).",
+        intro: "Theme Lab (/themes) showcases all 20 curated SCRIPE visual directions (`tri-material`, `titanium-cyber`, `hyper-neon`, etc.) with live ASCII banners, box-drawing glyphs, and color swatches, persisting selections via `scripe theme set`.",
+        nCatalog: "20 Themes",
+        nPreview: "Live Preview",
+        nPersist: "scripe.config.json",
+        eSelect: "Inspect",
+        eApply: "Persist",
+        hCategories: "Theme Categories",
+        thCategory: "Category",
+        thDetails: "Included Visual Directions & Purpose",
+        cFlagship: "Flagship",
+        cFlagshipD: "Includes `tri-material` (Direction #8) grounded in SCRIPE Signal Lime (#C6FF00), Mineral Silver, and Graphite Slate.",
+        cEnterprise: "Enterprise",
+        cEnterpriseD: "High-contrast datacenter palettes such as `titanium-cyber` for precision daily engineering.",
+        cCyber: "Cyber",
+        cCyberD: "Vibrant neon/synth palettes such as `hyper-neon` with high-contrast terminal accents.",
+        cSports: "Sports",
+        cSportsD: "Club-inspired telemetry palettes tailored for Football Academy OS vertical engineering.",
+        cMinimal: "Minimal",
+        cMinimalD: "Low-glare monochrome and distraction-free palettes for long debugging sessions.",
+        noteTitle: "Shared CLI & Studio State",
+        noteBody: "Activating a theme in Studio updates `scripe.config.json` so both `scripe` CLI banners and Studio components stay aligned.",
+      },
       astraflow: {
         aBaseline: "Save a baseline.",
         aBaselineGet: "Fetch one baseline by name (JSON).",
@@ -1107,7 +1228,7 @@ export const en = {
       },
       dashboard: {
         description:
-          "Comprehensive architectural reference and operational manual for dashboard within the SCRIPE ecosystem.",
+          "Live 0–100 platform health score with sparkline history, module overview, activity feed, and one-click quick actions.",
         edgePoll: "Poll Transition",
         edgeProbe: "Probe Transition",
         edgeStream: "Stream Transition",
@@ -1126,7 +1247,7 @@ export const en = {
       },
       database: {
         description:
-          "Comprehensive architectural reference and operational manual for database within the SCRIPE ecosystem.",
+          "Visual Multi-DB migration manager, seeding, backups, schema comparison, snapshots, migration history, and SQL export.",
         edgeMigrate: "Migrate Transition",
         edgePlan: "Plan Transition",
         intro:
@@ -1147,7 +1268,7 @@ export const en = {
       },
       docker: {
         description:
-          "Comprehensive architectural reference and operational manual for docker within the SCRIPE ecosystem.",
+          "Visual Docker Compose orchestration with per-service checkboxes, log tailing, and volume-safe teardown.",
         edgeApi: "Api Transition",
         edgeDeploy: "Deploy Transition",
         edgeOrch: "Orch Transition",
@@ -1166,7 +1287,7 @@ export const en = {
       },
       engineApi: {
         description:
-          "Comprehensive architectural reference and operational manual for engineApi within the SCRIPE ecosystem.",
+          "Express 5 + Socket.io + better-sqlite3 v12 Engine internals: 17 DI controllers, 182 REST endpoints, Bearer token auth, and @scripe/codegen preview.",
         edgeBidirectional: "Bidirectional Transition",
         edgeHandle: "Handle Transition",
         edgeHttp: "Http Transition",
@@ -1185,7 +1306,7 @@ export const en = {
       },
       enterpriseCrypto: {
         description:
-          "Comprehensive architectural reference and operational manual for enterpriseCrypto within the SCRIPE ecosystem.",
+          "Manage tenant isolation, Redis cache, feature flags, webhooks, and cryptographic keyring workflows from Studio.",
         edgeEncrypt: "Encrypt Transition",
         edgeWrapDek: "WrapDek Transition",
         edgeWrapKek: "WrapKek Transition",
@@ -1204,7 +1325,7 @@ export const en = {
       },
       environment: {
         description:
-          "Comprehensive architectural reference and operational manual for environment within the SCRIPE ecosystem.",
+          "Tabbed .env and appsettings*.json editor with regex-based secret auto-masking, validation, and secret minting.",
         edgeDecrypt: "Decrypt Transition",
         edgeMerge: "Merge Transition",
         edgeValidate: "Validate Transition",
@@ -1223,7 +1344,7 @@ export const en = {
       },
       generators: {
         description:
-          "Comprehensive architectural reference and operational manual for generators within the SCRIPE ecosystem.",
+          "Split-screen visual IDE for 26 catalog-driven generators with live @scripe/codegen file preview and dry-run diffing.",
         edgeCompile: "Compile Transition",
         edgeEmit: "Emit Transition",
         edgeSelect: "Select Transition",
@@ -1245,7 +1366,7 @@ export const en = {
       },
       liveIde: {
         description:
-          "Comprehensive architectural reference and operational manual for liveIde within the SCRIPE ecosystem.",
+          "Real-time code preview pane powered by @scripe/codegen showing generated C#, TypeScript, SQL DDL, and Mermaid diagrams before disk apply.",
         edgePersist: "Persist Transition",
         edgeStream: "Stream Transition",
         edgeTransform: "Transform Transition",
@@ -1264,7 +1385,7 @@ export const en = {
       },
       localization: {
         description:
-          "Comprehensive architectural reference and operational manual for localization within the SCRIPE ecosystem.",
+          "Visual EN/AR and 7-language documentation parity auditor with one-click placeholder fixing and language scaffolding.",
         edgeSeed: "Seed Transition",
         edgeSync: "Sync Transition",
         edgeValidate: "Validate Transition",
@@ -1283,7 +1404,7 @@ export const en = {
       },
       modules: {
         description:
-          "Comprehensive architectural reference and operational manual for modules within the SCRIPE ecosystem.",
+          "Full-stack module explorer and lifecycle manager: create/delete modules, map frontends, and launch the Visual Schema Designer.",
         edgeDdd: "Ddd Transition",
         edgeDispatch: "Dispatch Transition",
         edgeImpl: "Impl Transition",
@@ -1302,7 +1423,7 @@ export const en = {
       },
       monitoring: {
         description:
-          "Comprehensive architectural reference and operational manual for monitoring within the SCRIPE ecosystem.",
+          "Health endpoint probes (/health, /health/ready), Serilog and Docker log streaming, Redis stats, and OpenTelemetry tracing.",
         edgeEmit: "Emit Transition",
         edgeExport: "Export Transition",
         edgeRender: "Render Transition",
@@ -1324,7 +1445,7 @@ export const en = {
       },
       overview: {
         description:
-          "Comprehensive architectural reference and operational manual for overview within the SCRIPE ecosystem.",
+          "Architecture and quick tour of SCRIPE Studio v5.1.0 (Next.js 16.4.5 UI on :4200 + Express 5 Engine on :4201 + @scripe/codegen).",
         edgeFs: "Fs Transition",
         edgeRpc: "Rpc Transition",
         edgeWs: "Ws Transition",
@@ -1345,7 +1466,7 @@ export const en = {
       },
       packages: {
         description:
-          "Comprehensive architectural reference and operational manual for packages within the SCRIPE ecosystem.",
+          "Manage pnpm frontend packages and module/layer-targeted NuGet packages with outdated dependency alerts.",
         edgeAudit: "Audit Transition",
         edgeResolveDotnet: "ResolveDotnet Transition",
         edgeResolveNode: "ResolveNode Transition",
@@ -1367,7 +1488,7 @@ export const en = {
       },
       propBuilder: {
         description:
-          "Comprehensive architectural reference and operational manual for propBuilder within the SCRIPE ecosystem.",
+          "Visual Property DSL editor supporting all scalar types, enums, foreign keys, validation constraints, PII flags, and UI hints.",
         edgeEmit: "Emit Transition",
         edgeInfer: "Infer Transition",
         edgeParse: "Parse Transition",
@@ -1386,7 +1507,7 @@ export const en = {
       },
       qualityArch: {
         description:
-          "Comprehensive architectural reference and operational manual for qualityArch within the SCRIPE ecosystem.",
+          "Run oxlint, Roslynator, CSharpier, oxfmt, full check gates, and the 99-rule Architecture Compliance Auditor with DOCX/HTML export.",
         edgeEnforce: "Enforce Transition",
         edgeLint: "Lint Transition",
         edgeMap: "Map Transition",
@@ -1408,7 +1529,7 @@ export const en = {
       },
       schemaDesigner: {
         description:
-          "Comprehensive architectural reference and operational manual for schemaDesigner within the SCRIPE ecosystem.",
+          "Interactive @xyflow/react Crow's Foot Relations Canvas and Entity Builder synced live with BlueprintV1 and Mermaid ERD.",
         edgeAst: "Ast Transition",
         edgeCard: "Card Transition",
         edgeSync: "Sync Transition",
@@ -1430,7 +1551,7 @@ export const en = {
       },
       secTenants: {
         description:
-          "Comprehensive architectural reference and operational manual for secTenants within the SCRIPE ecosystem.",
+          "Inspect multi-tenant schema isolation, RLS verification, and PBAC permission matrices across modules.",
         edgeAuthorize: "Authorize Transition",
         edgeBind: "Bind Transition",
         edgeEnforce: "Enforce Transition",
@@ -1449,7 +1570,7 @@ export const en = {
       },
       servers: {
         description:
-          "Comprehensive architectural reference and operational manual for servers within the SCRIPE ecosystem.",
+          "Launch and monitor backend, frontend, and docs servers in development or published production modes with port checks.",
         edgeWatch: "Watch Transition",
         intro:
           "Deep architectural dive and developer guide for servers, detailing operational workflows, parameters, and verification gates.",
@@ -1466,7 +1587,7 @@ export const en = {
       },
       termPalette: {
         description:
-          "Comprehensive architectural reference and operational manual for termPalette within the SCRIPE ecosystem.",
+          "Multi-tab Socket.io ANSI terminal and Ctrl+K Command Palette with 88 static shortcuts plus dynamic workspace modules.",
         edgeDispatch: "Dispatch Transition",
         edgeSearch: "Search Transition",
         edgeTrigger: "Trigger Transition",
@@ -1488,7 +1609,7 @@ export const en = {
       },
       testing: {
         description:
-          "Comprehensive architectural reference and operational manual for testing within the SCRIPE ecosystem.",
+          "Run .NET, Vitest, and Playwright E2E test suites with dynamic Cobertura/LCOV coverage parsing and test scaffolding.",
         edgeE2e: "E2e Transition",
         edgeReport: "Report Transition",
         edgeUnit: "Unit Transition",

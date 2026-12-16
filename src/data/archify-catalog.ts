@@ -105,7 +105,7 @@ export const ARCHIFY_PILLAR_META: Record<
     label: "Super Full-Stack (Both Backend + Frontend)",
     shortLabel: "Super Full-Stack",
     tagline:
-      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 204-Command CLI",
+      "End-to-End Platform Single Source of Truth uniting Next.js 16 MVVM, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 202-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",

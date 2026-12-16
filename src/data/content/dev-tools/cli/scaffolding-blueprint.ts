@@ -184,18 +184,14 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe verify-codegen [--quick]\n\n# Real-world usage:\n$ scripe verify-codegen --quick`,
+    code: `$ scripe verify-codegen [--quick]\n$ scripe catalog <discover|diff|sync> [-e <env>] [--dry-run]\n\n# Real-world usage (powered by @scripe/codegen v5.0.0):\n$ scripe verify-codegen --quick\n$ scripe catalog diff -e development`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "--quick",
-        "boolean",
-        "false",
-        "Run in-memory AST validation and skip slow compilation passes",
-      ],
+      ["--quick", "boolean", "false", "Run @scripe/codegen BlueprintV1 validation and golden checks without slow builds"],
+      ["catalog discover | diff | sync", "subcommand", "-", "Reconcile code-defined permissions, roles, features, editions, workspaces, and menus against DB"],
     ],
   },
   {

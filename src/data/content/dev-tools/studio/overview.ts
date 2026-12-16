@@ -65,7 +65,7 @@ const sections: DocSection[] = [
         "Global Command Palette",
         "Ctrl + K / Cmd + K",
         "Hidden",
-        "Fuzzy search across all 60+ commands, pages, and generators with instant execution",
+        "Fuzzy search across 88 static commands, generators, blueprints, and dynamic workspace modules",
       ],
       [
         "Live IDE File Search",
@@ -113,7 +113,7 @@ const sections: DocSection[] = [
       {
         titleKey: "devTools.studio.overview.title",
         contentKey: "devTools.studio.overview.description",
-        code: "pnpm studio:dev",
+        code: "scripe studio --dev",
         codeLanguage: "bash",
         codeFilename: "Step 1: Launch Studio Daemon & UI",
       },

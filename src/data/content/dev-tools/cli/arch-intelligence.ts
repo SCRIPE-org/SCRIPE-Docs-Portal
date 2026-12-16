@@ -56,13 +56,13 @@ const sections: DocSection[] = [
       {
         tabId: "arch",
         label: "Clean Arch Verification",
-        command: "scripe arch-check --strict",
+        command: "scripe arch-check --changed --base origin/development",
         outputKey: "devTools.cli.archIntel.termOutputArch",
       },
       {
         tabId: "graph",
         label: "Module Dependency Graph",
-        command: "scripe graph --svg ./dist/graph.svg",
+        command: "scripe graph --format mermaid",
         outputKey: "devTools.cli.archIntel.termOutputGraph",
       },
       {
@@ -99,25 +99,18 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe arch-check [--target frontend|backend] [--json] [--strict]\n\n# Real-world usage:\n$ scripe arch-check --strict`,
+    code: `$ scripe arch-check [--target all|frontend|backend|mobile] [--depth quick|standard|deep] [--rules <ids...>] [--changed] [--base <ref>] [--export html|docx|json] [--fix] [--json]\n\n# Real-world usage (99 active rules: 50 BE, 44 FE, 5 MO):\n$ scripe arch-check --changed --base origin/development`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "--target <target>",
-        "frontend | backend | all",
-        "all",
-        "Scope architecture enforcement to specific layer",
-      ],
-      ["--json", "boolean", "false", "Output dependency graph violations as structured JSON"],
-      [
-        "--strict",
-        "boolean",
-        "false",
-        "Fail immediately if Domain imports Application, or View imports IApiService",
-      ],
+      ["--target <target>", "all | frontend | backend | mobile", "all", "Scope audit to backend (BE-000..051), frontend (FE-001..047), or mobile (MO-001..005)"],
+      ["--depth <depth>", "quick | standard | deep", "deep", "Scan depth from structural checks to full AST/security rules"],
+      ["--rules <rules...>", "string[]", "all", "Run specific rules (e.g. BE-043,BE-044,BE-045,FE-037)"],
+      ["--changed / --base <ref>", "boolean / string", "false", "Scope reported violations to PR-changed files against git base ref"],
+      ["--export <fmt> / -o <dir>", "docx | html | json", "-", "Export compliance report or emit JSON to stdout (--json)"],
+      ["--fix", "boolean", "false", "Auto-remediate supported frontend barrel/import findings"],
     ],
   },
   {
@@ -163,24 +156,14 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe graph [--format dot|json|svg] [--out <path>]\n\n# Real-world usage:\n$ scripe graph --format svg --out ./dist/modules.svg`,
+    code: `$ scripe graph [--format mermaid|text|json] [--json]\n\n# Real-world usage:\n$ scripe graph --format mermaid`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "--format <fmt>",
-        "dot | json | svg",
-        "dot",
-        "Output diagram format for visual graph visualization",
-      ],
-      [
-        "--out <path>",
-        "string (filepath)",
-        "-",
-        "Destination file path for generated module dependency diagram",
-      ],
+      ["--format <fmt>", "mermaid | text | json", "mermaid", "Output dependency graph diagram format"],
+      ["--json", "boolean", "false", "Emit machine-readable adjacency graph JSON"],
     ],
   },
   {
@@ -255,24 +238,16 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe docs sync [--validate] [--coverage]\n\n# Real-world usage:\n$ scripe docs sync --validate`,
+    code: `$ scripe docs <sync|validate|coverage|health|stats|list|search|diff|open|new|export|clean|ci> [options]\n\n# Sync dev-tools across all 7 languages & run CI drift gate:\n$ scripe docs sync --category dev-tools --lang all\n$ scripe docs export --format pdf --book --toc --lang en\n$ scripe docs ci --fail-on-drift --fail-on-orphans`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "--validate",
-        "boolean",
-        "false",
-        "Assert all TypeScript symbols and API routes match documentation specs",
-      ],
-      [
-        "--coverage",
-        "boolean",
-        "false",
-        "Calculate documentation coverage percentage across all platform modules",
-      ],
+      ["sync / validate / coverage / health", "subcommand", "-", "Compile Portal TS sources to 7-language Markdown, audit quality, and score pages (0–100)"],
+      ["export --format <md|html|pdf|docx>", "subcommand", "-", "Export single pages or full --book bundles with --toc, --cover, and --theme"],
+      ["list / search / diff / open / new / clean", "subcommand", "-", "Browse, full-text search, diff, scaffold, or prune generated docs"],
+      ["ci --fail-on-drift", "subcommand", "-", "CI gate exiting 1 on drift, orphans, missing coverage, or low health"],
     ],
   },
   {
