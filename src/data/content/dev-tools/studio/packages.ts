@@ -64,7 +64,7 @@ const sections: DocSection[] = [
       [
         "Package Manager Tabs",
         "Click NuGet / pnpm",
-        "NuGet (.NET 9)",
+        "NuGet (.NET 10)",
         "Toggles between backend C# package tree and frontend Node.js dependencies",
       ],
       [

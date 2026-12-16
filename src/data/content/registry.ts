@@ -27,7 +27,7 @@ import "./dev-tools/cli/platform-diagnostics";
 import "./dev-tools/cli/arch-intelligence";
 import "./dev-tools/cli/astraflow";
 
-// Developer Tools — SCRIPE Studio Suite (20 Deep Pages)
+// Developer Tools — SCRIPE Studio Suite (25 Deep Pages)
 import "./dev-tools/studio/overview";
 import "./dev-tools/studio/dashboard";
 import "./dev-tools/studio/modules";
@@ -49,6 +49,10 @@ import "./dev-tools/studio/terminal-palette";
 import "./dev-tools/studio/monitoring";
 import "./dev-tools/studio/engine-api";
 import "./dev-tools/studio/astraflow";
+import "./dev-tools/studio/catalog";
+import "./dev-tools/studio/documentation";
+import "./dev-tools/studio/themes";
+import "./dev-tools/studio/crypto";
 
 // Master Class Tutorials (5 Pages)
 import "./tutorials/master-module-generation";
