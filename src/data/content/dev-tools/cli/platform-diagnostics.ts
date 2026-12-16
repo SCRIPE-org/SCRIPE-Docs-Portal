@@ -68,7 +68,7 @@ const sections: DocSection[] = [
       {
         tabId: "undo",
         label: "Safe Scaffolding Undo",
-        command: "scripe undo --last",
+        command: "scripe undo --dry-run",
         outputKey: "devTools.cli.platDiag.termOutputUndo",
       },
       {
@@ -161,30 +161,16 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe undo [--last] [--id <transactionId>] [--confirm]\n\n# Real-world usage:\n$ scripe undo --last`,
+    code: `$ scripe undo [--list] [--id <transactionId>] [--dry-run] [--force]\n\n# Backups stored in .scripe/undo/<id>/manifest.json & blobs/:\n$ scripe undo --list\n$ scripe undo --dry-run`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "--last",
-        "boolean",
-        "true",
-        "Roll back the most recent scaffolding operation using transaction ledger",
-      ],
-      [
-        "--id <id>",
-        "string",
-        "-",
-        "Specific scaffolding journal transaction ID to selectively reverse",
-      ],
-      [
-        "--confirm",
-        "boolean",
-        "false",
-        "Bypass interactive terminal confirmation before file deletions",
-      ],
+      ["--list", "boolean", "false", "List journaled generator/scaffolding runs"],
+      ["--id <id>", "string", "latest", "Roll back a specific journaled run ID"],
+      ["--dry-run", "boolean", "false", "Preview files that will be deleted or restored"],
+      ["--force", "boolean", "false", "Revert even if files were manually edited after generation"],
     ],
   },
   {
@@ -230,18 +216,13 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe theme [default|matrix|cyberpunk|minimal]\n\n# Real-world usage:\n$ scripe theme cyberpunk`,
+    code: `$ scripe theme <list|current|preview|set> [theme] [--all] [--json]\n\n# Choose from 20 visual directions (1-20 or ID e.g. tri-material):\n$ scripe theme list\n$ scripe theme set tri-material`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "[name]",
-        "string",
-        "default",
-        "CLI terminal aesthetic palette to activate for terminal outputs",
-      ],
+      ["list | current | preview | set", "subcommand", "-", "List all 20 themes, inspect active config, preview banners, or persist theme"],
     ],
   },
   {
@@ -322,18 +303,17 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe trace <traceId>\n\n# Real-world usage:\n$ scripe trace tr-8f92a104`,
+    code: `$ scripe trace [--port <port>]\n$ scripe pr <create|status> [-r <repo>] [-t <title>]\n$ scripe mobile check [--analyze-only|--tests-only]\n$ scripe skill <list|find> [query] [--json]\n$ scripe eval-agent [--suite <name>] [--json]\n\n# Real-world usage:\n$ scripe pr status\n$ scripe skill find "database rls"`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      [
-        "<traceId>",
-        "string (required)",
-        "-",
-        "Distributed OpenTelemetry activity trace ID to inspect across microservices",
-      ],
+      ["trace [-p <port>]", "command", "4317", "Start terminal OpenTelemetry trace viewer"],
+      ["pr <create|status>", "subcommand", "-", "Open template-populated PRs and inspect check-run readiness across repos"],
+      ["mobile check", "command", "-", "Run flutter analyze & unit tests in SCRIPE-Coach-App"],
+      ["skill <list|find>", "subcommand", "-", "Discover SCRIPE skills, CLI commands, and platform rules"],
+      ["eval-agent", "command", "-", "Run agent discovery & safety benchmark suite"],
     ],
   },
   {

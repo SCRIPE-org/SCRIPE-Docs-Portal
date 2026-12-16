@@ -256,12 +256,45 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe db diff -m <module>\n\n# Real-world usage:\n$ scripe db diff -m Billing`,
+    code: `$ scripe db diff [-m <module>] [-p <provider>] [--all-providers] [-e <env>] [--no-build]\n\n# Real-world usage:\n$ scripe db diff --all-providers -m Billing`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
-    rows: [["-m, --module <module>", "string (required)", "-", "Target backend module name"]],
+    rows: [
+      ["-m, --module <module>", "string", "-", "Target backend module name"],
+      ["-p, --provider <provider>", "SqlServer | Oracle | PostgreSql", "Configured", "Inspect a single provider"],
+      ["--all-providers", "boolean", "false", "Check EF Core model parity across SqlServer, Oracle, and PostgreSql"],
+      ["-e, --env <environment>", "production | development | local", "local", "Target environment"],
+      ["--no-build", "boolean", "false", "Skip Host API pre-build before running dotnet ef diff"],
+    ],
+  },
+  {
+    type: "heading",
+    level: 3,
+    titleKey: "devTools.cli.dbMigrations.cmdRls",
+    id: "db-rls",
+  },
+  {
+    type: "paragraph",
+    contentKey: "devTools.cli.dbMigrations.cmdRlsDesc",
+  },
+  {
+    type: "code",
+    language: "bash",
+    filename: "Syntax & Example",
+    code: `$ scripe db rls <status|apply|verify|setup-dev-role> [-m <module> | --all] [-e <env>]\n\n# Inspect role privileges & table policy coverage:\n$ scripe db rls status --all\n\n# Idempotently apply RLS policies & FORCE ROW LEVEL SECURITY:\n$ scripe db rls apply --all --mode enforce\n\n# Verify NOSUPERUSER / NOBYPASSRLS role & fail-closed canary isolation:\n$ scripe db rls verify --all\n\n# Provision local dev scripe_app + scripe_migrator roles (blocked in Production):\n$ scripe db rls setup-dev-role`,
+  },
+  {
+    type: "table",
+    headers: ["Parameter / Flag", "Type", "Default", "Description"],
+    rows: [
+      ["status | apply | verify | setup-dev-role", "subcommand", "-", "RLS inspection, policy application, canary verification, or dev role provisioning"],
+      ["-m, --module <name> / --all", "string / boolean", "-", "Target one module or all 22 EF Core DbContext schemas"],
+      ["--mode <off|audit|enforce>", "string", "enforce", "RLS enforcement mode for `db rls apply`"],
+      ["-e, --env <environment>", "string", "local", "Target environment; Production requires `--confirm` (`setup-dev-role` is permanently blocked)"],
+      ["--dry-run / --json", "boolean", "false", "Preview DDL without mutating or emit JSON report"],
+    ],
   },
   {
     type: "heading",

@@ -74,7 +74,7 @@ const sections: DocSection[] = [
       {
         tabId: "outbox",
         label: "Outbox Dispatcher",
-        command: "scripe outbox flush",
+        command: "scripe db outbox status --all",
         outputKey: "devTools.cli.dbOps.termOutputOutbox",
       },
     ],
@@ -107,7 +107,7 @@ const sections: DocSection[] = [
     rows: [
       ["-m, --module <name>", "string", "-", "Execute seeders for a specific module only"],
       ["--dev", "boolean", "false", "Include DevSeeder fixtures (test accounts, sample invoices)"],
-      ["--reset", "boolean", "false", "Truncate module tables prior to executing seeders"],
+      ["--verify-idempotent", "boolean", "false", "Run seeders twice consecutively to prove 2x idempotency"],
       ["--dry-run", "boolean", "false", "Preview seeders that would run without inserting rows"],
       [
         "-e, --env <environment>",
@@ -201,15 +201,15 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: `$ scripe outbox status / flush / prune [--days <n>]\n\n# Real-world usage:\n$ scripe outbox prune --days 7`,
+    code: `$ scripe db outbox <status|replay|purge> [-m <name> | --all] [options]\n\n# Real-world usage:\n$ scripe db outbox status --all\n$ scripe db outbox replay -m Billing\n$ scripe db outbox purge --all --older-than 30 --confirm`,
   },
   {
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      ["status", "subcommand", "-", "Inspect unprocessed outbox queue depth and failure counts"],
-      ["flush", "subcommand", "-", "Force immediate transactional outbox dispatching"],
-      ["prune --days <n>", "integer", "7", "Delete processed messages older than retention days"],
+      ["status", "subcommand", "-", "Inspect unprocessed Outbox/Inbox queue depth and schema topology"],
+      ["replay [--id <guid>]", "subcommand", "-", "Reset dead-letter messages for automatic redelivery"],
+      ["purge --older-than <days> --confirm", "subcommand (DESTRUCTIVE)", "30", "Purge processed Outbox/Inbox records past retention"],
     ],
   },
   {

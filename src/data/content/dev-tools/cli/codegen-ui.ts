@@ -319,6 +319,22 @@ const sections: DocSection[] = [
     ],
   },
   {
+    type: "heading",
+    level: 3,
+    titleKey: "devTools.cli.codeUi.cmdMobileGen",
+    id: "flutter-codegen",
+  },
+  {
+    type: "paragraph",
+    contentKey: "devTools.cli.codeUi.cmdMobileGenDesc",
+  },
+  {
+    type: "code",
+    language: "bash",
+    filename: "Flutter BLoC & Screen (SCRIPE-Coach-App)",
+    code: `$ scripe new-bloc <feature> [blocName] [--dry-run]\n$ scripe new-screen <feature> [screenName] [--with-bloc] [--with-repository] [--dry-run]\n\n# Real-world usage:\n$ scripe new-screen training SessionPlanner --with-bloc --with-repository`,
+  },
+  {
     type: "info",
     variant: "info",
     titleKey: "devTools.cli.codeUi.title",
