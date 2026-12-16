@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useDocsI18n } from "../../providers/DocsI18nProvider";
 import { BRAND } from "@/lib/branding";
+import { ARCHIFY_TOTAL_COUNT } from "@/data/archify-catalog";
 
 interface DocsHeaderProps {
   onSearchOpen: () => void;
@@ -105,7 +106,7 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
               <Sparkles size={13} className="text-primary" />
               <span>Archify SSOT</span>
               <span className="px-1 py-0.2 rounded bg-primary/15 text-primary text-[10px] font-mono font-bold">
-                23
+                {ARCHIFY_TOTAL_COUNT}
               </span>
             </Link>
             <Link
@@ -206,7 +207,7 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
           }`}
         >
           <Sparkles size={12} />
-          <span>Archify SSOT (23)</span>
+          <span>Archify SSOT ({ARCHIFY_TOTAL_COUNT})</span>
         </Link>
       </nav>
     </header>

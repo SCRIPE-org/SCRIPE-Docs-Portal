@@ -7,6 +7,7 @@ import {
   ARCHIFY_CATALOG,
   ARCHIFY_PILLAR_META,
   ARCHIFY_MODE_META,
+  resolveArchifySourceGithubUrl,
   type ArchifyArtifactItem,
   type ArchifyPillar,
   type ArchifyMode,
@@ -350,30 +351,8 @@ export function ArchifyHubView({
     setTimeout(() => setCopiedLink(false), 2000);
   };
 
-  const getGithubUrl = (pillar: ArchifyPillar, sourcePath: string, commit: string) => {
-    if (sourcePath.startsWith("SCRIPE-Dev-Tools/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Dev-Tools/blob/${commit}/${sourcePath.slice("SCRIPE-Dev-Tools/".length)}`;
-    }
-    if (sourcePath.startsWith("SCRIPE-Frontend/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/${commit}/${sourcePath.slice("SCRIPE-Frontend/".length)}`;
-    }
-    if (sourcePath.startsWith("SCRIPE-Docs-Portal/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/blob/${commit}/${sourcePath.slice("SCRIPE-Docs-Portal/".length)}`;
-    }
-    if (sourcePath.startsWith("SCRIPE-Coach-App/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Coach-App/blob/${commit}/${sourcePath.slice("SCRIPE-Coach-App/".length)}`;
-    }
-    if (sourcePath.startsWith("SCRIPE-Backend/")) {
-      return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${sourcePath.slice("SCRIPE-Backend/".length)}`;
-    }
-    if (pillar === "backend") {
-      return `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${commit}/${sourcePath}`;
-    }
-    if (pillar === "frontend") {
-      return `https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/${commit}/${sourcePath}`;
-    }
-    return `https://github.com/SCRIPE-org/SCRIPE/blob/${commit}/${sourcePath}`;
-  };
+  const getGithubUrl = (item: ArchifyArtifactItem, sourcePath: string) =>
+    resolveArchifySourceGithubUrl(item, sourcePath);
 
   const getPillarIcon = (pillar: ArchifyPillar) => {
     switch (pillar) {
@@ -979,21 +958,25 @@ export function ArchifyHubView({
                           </span>
                         </div>
                         <div className="space-y-1.5">
-                          {activeItem.keySources.map((src) => (
-                            <a
-                              key={src}
-                              href={getGithubUrl(activeItem.pillar, src, activeItem.repoCommit)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-background border border-border hover:border-primary/50 text-foreground transition-colors group"
-                            >
-                              <span className="flex items-center gap-2 font-mono text-[11px] truncate">
-                                <FileCode2 className="w-3.5 h-3.5 text-primary shrink-0" />
-                                <span className="truncate">{src}</span>
-                              </span>
-                              <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-primary shrink-0" />
-                            </a>
-                          ))}
+                          {activeItem.keySources.map((src) => {
+                            const href = getGithubUrl(activeItem, src);
+                            return (
+                              <a
+                                key={src}
+                                href={href}
+                                title={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center justify-between gap-2 px-3 py-2 rounded-md bg-background border border-border hover:border-primary/50 text-foreground transition-colors group"
+                              >
+                                <span className="flex items-center gap-2 font-mono text-[11px] truncate">
+                                  <FileCode2 className="w-3.5 h-3.5 text-primary shrink-0" />
+                                  <span className="truncate">{src}</span>
+                                </span>
+                                <ExternalLink className="w-3 h-3 text-muted-foreground group-hover:text-primary shrink-0" />
+                              </a>
+                            );
+                          })}
                         </div>
                       </div>
 

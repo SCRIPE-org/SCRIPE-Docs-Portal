@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f4a84f5a-b3d0-4362-a302-67c0d0e3c406",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\platform-modernization-architecture.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\platform-modernization-architecture.html",
+  "specification": {
+    "sha256": "5923ceee04d3e10aa985a8994b0e68016d67e7eb78c35e9a8540ab883b4dd041",
+    "bytes": 17013
+  },
+  "artifact": {
+    "sha256": "325e70a25ad0252fb3c70691ce92b3477145ace552e9fae29b6574a98f7427db",
+    "bytes": 2007924
+  },
+  "explainer": {
+    "preparedSha256": "19dcb5a603f0a2ca0174ea5cead4aae874fce20452ac0847c2865ca18513c14b",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "mod-wave-topology",
+        "inline": true,
+        "sha256": "0da36bcb88adf81bf2ed2fb27c8e6c2b6b215ac6a402d44aa7ed9b8f3d69bbd6",
+        "bytes": 2059
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "be-rec011-seq",
+        "inline": true,
+        "sha256": "933636cd30bd2a1d53e37e354faf09cec3ab1d95c58de69a5d722edc454e05b6",
+        "bytes": 1804
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "fe-state-shell-flow",
+        "inline": true,
+        "sha256": "10c0097c9d396f26ccd6f36a8d1b96366f96385f7b5f48c323795f06ec32250c",
+        "bytes": 1347
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "scope-boundary-tree",
+        "inline": true,
+        "sha256": "8f41bb0fbbc830012f5f1a97c2bc0ffdd79249ede86ad3ff5e827af9171376d5",
+        "bytes": 1122
+      }
+    ]
+  }
+}

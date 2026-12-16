@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useDocsI18n } from "../../providers/DocsI18nProvider";
 import type { DocCategory, DocNavItem } from "../../../domain/entities/DocCategory";
+import { ARCHIFY_TOTAL_COUNT } from "@/data/archify-catalog";
 import { useState, useCallback } from "react";
 import {
   Rocket,
@@ -318,7 +319,7 @@ export function DocsSidebar({ categories, activeSlug, basePath = "/technical" }:
             <span>Archify SSOT Atlas</span>
           </span>
           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-bold">
-            23 PAGES
+            {ARCHIFY_TOTAL_COUNT} PAGES
           </span>
         </Link>
         <Link

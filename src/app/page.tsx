@@ -28,6 +28,11 @@ import { DocsSearch } from "@/engine/presentation/components/ui/DocsSearch";
 import { ArchitectureRadar } from "@/components/landing/ArchitectureRadar";
 import { InteractiveCliPreview } from "@/components/landing/InteractiveCliPreview";
 import { docsContainer } from "@/di";
+import {
+  ARCHIFY_MODE_META,
+  ARCHIFY_PILLAR_META,
+  ARCHIFY_TOTAL_COUNT,
+} from "@/data/archify-catalog";
 
 export default function DocsLandingHub() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -362,9 +367,10 @@ export default function DocsLandingHub() {
                   </h2>
                 </Link>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                  23 showcase-verified interactive Explainer Boards and native diagrams across all
-                  11 Archify modes (Architecture, Sequence, Workflow, ERD, Class, Lifecycle,
-                  Dataflow, Tree, Timeline, Waterfall) with Split Compare and live comet animations.
+                  {ARCHIFY_TOTAL_COUNT} showcase-verified interactive Explainer Boards and native
+                  diagrams across all {Object.keys(ARCHIFY_MODE_META).length} Archify modes
+                  (Architecture, Sequence, Workflow, ERD, Class, Lifecycle, Dataflow, Tree,
+                  Timeline, Waterfall) with Split Compare and live comet animations.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-6">
@@ -372,26 +378,26 @@ export default function DocsLandingHub() {
                     href="/archify?pillar=fullstack&artifact=fullstack-master-explainer"
                     className="px-3 py-2 rounded-lg border border-primary/40 bg-primary/10 hover:bg-primary/20 text-xs font-mono font-semibold text-primary transition-colors"
                   >
-                    1. Super Full-Stack (7) →
+                    1. Super Full-Stack ({ARCHIFY_PILLAR_META.fullstack.count}) →
                   </Link>
                   <Link
                     href="/archify?pillar=backend&artifact=backend-master-explainer"
                     className="px-3 py-2 rounded-lg border border-border bg-muted/60 hover:border-primary/50 text-xs font-mono font-semibold text-foreground transition-colors"
                   >
-                    2. Backend .NET 10 (8) →
+                    2. Backend .NET 10 ({ARCHIFY_PILLAR_META.backend.count}) →
                   </Link>
                   <Link
                     href="/archify?pillar=frontend&artifact=frontend-master-explainer"
                     className="px-3 py-2 rounded-lg border border-border bg-muted/60 hover:border-primary/50 text-xs font-mono font-semibold text-foreground transition-colors"
                   >
-                    3. Frontend Next 16 (8) →
+                    3. Frontend Next 16 ({ARCHIFY_PILLAR_META.frontend.count}) →
                   </Link>
                 </div>
 
                 <div className="flex flex-wrap gap-2 mb-6">
                   {[
-                    "23 Verified Pages",
-                    "11 Archify Modes",
+                    `${ARCHIFY_TOTAL_COUNT} Verified Pages`,
+                    `${Object.keys(ARCHIFY_MODE_META).length} Archify Modes`,
                     "4 Style Switchers",
                     "Route Probe & Lens",
                     "Split Compare Mode",
