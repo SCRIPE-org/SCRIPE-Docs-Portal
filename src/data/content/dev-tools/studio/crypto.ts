@@ -45,7 +45,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Equivalent CLI & Engine Endpoints",
-    code: `# Engine status endpoint:\nGET /api/crypto/status\n\n# Equivalent CLI lifecycle:\n$ scripe crypto status --json\n$ scripe crypto rotate --platform\n$ scripe crypto rewrap --batch 500\n$ scripe crypto verify`,
+    code: `# Engine status endpoint:\n# GET /api/crypto/status\n\n# Equivalent CLI lifecycle:\nscripe crypto status --json\nscripe crypto rotate --platform\nscripe crypto rewrap --batch 500\nscripe crypto verify`,
   },
   {
     type: "info",

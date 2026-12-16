@@ -167,7 +167,7 @@ export const en = {
           "Synchronizes markdown documentation and OpenAPI contracts with TypeScript client models and Zod validation schemas.",
         cmdGraph: "Graph Command",
         cmdGraphDesc:
-          "Generates an interactive visual dependency graph of all C# assemblies and Next.js frontend submodules in DOT or JSON format.",
+          "Generates an interactive visual dependency graph of all C# assemblies and Next.js frontend submodules in Mermaid, text, or JSON format.",
         cmdSearch: "Search Command",
         cmdSearchDesc:
           "Performs an AST-aware semantic search across all entities, CQRS handlers, and endpoints without noise from generated files.",

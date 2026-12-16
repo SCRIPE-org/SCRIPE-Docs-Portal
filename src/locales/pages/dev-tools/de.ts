@@ -173,7 +173,7 @@ export const de = {
           "Synchronisiert Markdown-Dokumentation und OpenAPI-Verträge mit TypeScript-Client-Modellen und Zod-Validierungsschemata.",
         cmdGraph: "Graph-Befehl",
         cmdGraphDesc:
-          "Generiert einen interaktiven visuellen Abhängigkeitsgraphen aller C#-Assemblys und Next.js-Frontend-Submodule im DOT- oder JSON-Format.",
+          "Generiert einen interaktiven visuellen Abhängigkeitsgraphen aller C#-Assemblys und Next.js-Frontend-Submodule im Mermaid-, Text- oder JSON-Format.",
         cmdSearch: "Search-Befehl",
         cmdSearchDesc:
           "Führt eine AST-bewusste semantische Suche über alle Entitäten, CQRS-Handler und Endpunkte ohne Rauschen aus generierten Dateien durch.",

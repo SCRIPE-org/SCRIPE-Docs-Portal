@@ -66,7 +66,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Equivalent CLI Commands",
-    code: `$ scripe docs sync --category dev-tools --lang all\n$ scripe docs validate --strict\n$ scripe docs export --format pdf --book --toc --lang en\n$ scripe docs ci --fail-on-drift --fail-on-orphans`,
+    code: `scripe docs sync --category dev-tools --lang all\nscripe docs validate --strict\nscripe docs export --format pdf --book --toc --lang en\nscripe docs ci --fail-on-drift --fail-on-orphans`,
   },
   {
     type: "info",

@@ -65,7 +65,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Equivalent CLI Commands",
-    code: `$ scripe catalog discover\n$ scripe catalog diff -e development --fail-on-drift\n$ scripe catalog sync -e development --dry-run\n$ scripe catalog sync -e development --confirm`,
+    code: `scripe catalog discover\nscripe catalog diff -e development --fail-on-drift\nscripe catalog sync -e development --dry-run\nscripe catalog sync -e development --confirm`,
   },
   {
     type: "info",

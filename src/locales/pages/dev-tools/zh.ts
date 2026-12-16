@@ -160,7 +160,7 @@ export const zh = {
           "将 Markdown 文档与 OpenAPI 契约同步至 TypeScript 客户端模型与 Zod 校验架构。",
         cmdGraph: "Graph 指令",
         cmdGraphDesc:
-          "以 DOT 或 JSON 格式生成所有 C# 程序集与 Next.js 前端子模块的交互式可视化依赖图谱。",
+          "以 Mermaid、文本或 JSON 格式生成所有 C# 程序集与 Next.js 前端子模块的交互式可视化依赖图谱。",
         cmdSearch: "Search 指令",
         cmdSearchDesc:
           "对所有实体、CQRS 处理程序和终端节点执行感知 AST 的语义搜索，排除生成文件的干扰。",

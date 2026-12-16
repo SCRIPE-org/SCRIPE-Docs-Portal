@@ -44,7 +44,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Equivalent CLI Commands",
-    code: `$ scripe theme list\n$ scripe theme current\n$ scripe theme preview tri-material\n$ scripe theme set tri-material`,
+    code: `scripe theme list\nscripe theme current\nscripe theme preview tri-material\nscripe theme set tri-material`,
   },
   {
     type: "info",

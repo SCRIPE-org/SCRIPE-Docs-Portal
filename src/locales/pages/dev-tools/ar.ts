@@ -163,7 +163,7 @@ export const ar = {
           "يزامن توثيق markdown وعقود OpenAPI مع نماذج عميل TypeScript ومخططات التحقق Zod.",
         cmdGraph: "أمر Graph",
         cmdGraphDesc:
-          "يولد رسما بيانيا مرئيا وتفاعليا لجميع تجميعات C# ووحدات Next.js الفرعية الأمامية بتنسيق DOT أو JSON.",
+          "يولد رسما بيانيا مرئيا وتفاعليا لجميع تجميعات C# ووحدات Next.js الفرعية الأمامية بتنسيق Mermaid أو text أو JSON.",
         cmdSearch: "أمر Search",
         cmdSearchDesc:
           "ينفذ بحثا دلاليا واعيا بـ AST عبر جميع الكيانات ومعالجات CQRS ونقاط النهاية دون ضوضاء من الملفات المولدة.",
