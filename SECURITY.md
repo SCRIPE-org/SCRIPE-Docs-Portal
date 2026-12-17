@@ -1,76 +1,44 @@
-# Security Policy
+# Security Policy (`SCRIPE-Docs-Portal`)
 
-The **SCRIPE Platform** engineering team is dedicated to delivering sports operations infrastructure that adheres to enterprise-grade security standards. This policy outlines our vulnerability disclosure process, supported versions, and expectations for responsible reporting.
-
----
+> **Proprietary Closed-Source Software:** `SCRIPE-Docs-Portal` is commercial, confidential software governed by [LICENSE](./LICENSE). Do **not** open public GitHub issues, pull requests, or discussions for security vulnerabilities.
 
 ## 1. Supported Versions
 
-We provide active security maintenance and rapid patch releases for the current release stream of the documentation portal and related platform assets:
-
-| Version                |     Supported      | Status                       | Release Date   |
-| :--------------------- | :----------------: | :--------------------------- | :------------- |
-| `v2.4.x` (Current LTS) | :white_check_mark: | Active Security Maintenance  | October 2026   |
-| `v2.3.x`               | :white_check_mark: | Critical Security Fixes Only | August 2026    |
-| `< v2.3`               |        :x:         | End of Life (EOL)            | Prior Releases |
-
-If you are using an older version, we strongly recommend upgrading to the latest release to ensure all security patches are applied.
+| Version / Branch | Supported | Status |
+|---|---|---|
+| `development` (`Next.js 16.4.6` / `React 19.3.1`) | Yes | Active security maintenance |
+| Older unmaintained branches | No | Not supported |
 
 ---
 
 ## 2. Reporting a Vulnerability
 
-If you discover a security vulnerability, flaw, or data leakage in `SCRIPE-Docs-Portal` or the documentation content, **do NOT create a public GitHub issue, pull request, or discussion**.
+If you discover a security vulnerability, flaw, or confidential data leakage in `SCRIPE-Docs-Portal` or its documentation content, report it privately through:
 
-Please report all security vulnerabilities privately through one of the following channels:
+1. **GitHub Private Security Advisory (Preferred):** <https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/security/advisories/new>
+2. **Security Team Email:** `security@scripe.org` (Subject: `[SECURITY] SCRIPE-Docs-Portal — <Summary>`)
 
-1. **GitHub Private Vulnerability Reporting:**
-   Navigate to the [Security Advisory](https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/security/advisories/new) tab of this repository and submit a draft advisory.
-2. **Security Team Direct Email:**
-   Send an encrypted email to `security@scripe.org` or `seif.moustafa516@gmail.com`.
+### What to Include
 
-### What to Include in Your Report
+- Clear description of the vulnerability or data exposure and its impact
+- Affected route, Archify hub spec, component, or content file path
+- Step-by-step reproduction instructions or minimal proof of concept
+- Suggested remediation, if known
 
-To help us validate and triage your report quickly, please include:
+### Response Timeline (CVSS-Driven)
 
-- A clear description of the vulnerability and its potential impact.
-- Affected URL, route, component, or file path.
-- Step-by-step reproduction instructions or a minimal Proof of Concept (PoC).
-- Screenshots, HTTP request/response dumps, or command outputs if applicable.
-- Any suggested remediation or patches, if known.
-
----
-
-## 3. Vulnerability Response Timeline & SLA
-
-We follow a strict, coordinated vulnerability management lifecycle:
-
-- **Initial Acknowledgment:** Within **24 hours** of submission.
-- **Triage & Reproducibility Assessment:** Within **72 hours**.
-- **Remediation & Patch Target:** Within **7 business days** for critical severity (`CVSS >= 9.0`), and **14 business days** for high/medium severity.
-- **Public Disclosure:** Coordinated with the reporter after the fix is merged and released to production.
+| Milestone | SLA |
+|---|---|
+| Initial acknowledgment | Within **24 hours** |
+| Triage & reproducibility assessment | Within **72 hours** |
+| Critical (`CVSS >= 9.0`) patch target | Within **7 business days** |
+| High (`CVSS 7.0–8.9`) patch target | Within **14 business days** |
 
 ---
 
-## 4. Documentation Content Invariants
+## 3. Documentation Content Security Invariants
 
-As an architectural and commercial documentation portal:
-
-- **Zero Secrets Policy:** Never commit secrets, real connection strings, private API keys, JWT signing keys, or database credentials. All examples must use explicit dummy placeholders (e.g. `CHANGE-THIS-PER-DEPLOYMENT`, `00000000-0000-0000-0000-000000000000`, `user@example.com`).
-- **Sanitized Configurations:** All code snippets must adhere to defense-in-depth principles (PBAC authorization, input validation, SQL injection prevention, and tenant isolation).
-- **Automated Secret Scanning:** All commits are scanned for accidentally committed credentials and tokens prior to deployment.
-
----
-
-## 5. Safe Harbor
-
-If you conduct vulnerability research in good faith and in compliance with this policy:
-
-- We consider your research authorized and will not initiate legal action against you.
-- We will work cooperatively with you to understand and resolve the issue promptly.
-- We will acknowledge your contribution in our security release notes (unless you prefer anonymity).
-
-We ask that you:
-
-- Avoid privacy violations, destruction of data, and interruption or degradation of our services (e.g., DoS/DDoS attacks).
-- Give us reasonable time to correct the issue before disclosing it publicly.
+- **Zero Secrets Policy:** Never commit real connection strings, API keys, JWT signing keys, private certificates, or default production credentials. All examples must use explicit placeholders (e.g., `CHANGE-THIS-PER-DEPLOYMENT`, `00000000-0000-0000-0000-000000000000`, `user@example.com`).
+- **Sanitized Examples:** Code snippets and Archify architecture specifications must reflect defense-in-depth patterns (PBAC authorization, input validation, Multi-DB RLS, tenant isolation).
+- **Safe HTML / Archify Rendering:** Compiled Archify artifacts under `public/archify-hub/` must pass `check-render-output.mjs` with zero errors and zero unescaped script injection vectors.
+- **Automated Secret Scanning:** All commits and PRs are subject to automated secret-scanning checks prior to merge.
