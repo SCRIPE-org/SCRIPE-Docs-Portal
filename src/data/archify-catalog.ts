@@ -129,7 +129,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE-Frontend",
     commit: "61dae8972",
     accentColor: "#A78BFA",
-    count: 24,
+    count: 25,
   },
 };
 
@@ -156,6 +156,32 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "frontend-tanstack-migration",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "FRONTEND MIGRATION STUDY",
+    title: "SCRIPE on Vite and TanStack Router",
+    subtitle: "React 19, Tailwind 4 and the five identity endpoints",
+    description:
+      "Compare Next.js and the isolated build across navigation, English and Arabic rendering, session handling and asset size.",
+    htmlUrl: "/archify-hub/frontend-tanstack-migration.html",
+    specUrl: "/archify-hub/specs/frontend-tanstack-migration.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "e2b08191b",
+    highlights: [
+      "Map 234 URLs and 14 layouts to the original route manifest.",
+      "Trace the standalone Node host, signed session requests and bilingual first paint.",
+      "Review the evidence required before switching production traffic.",
+    ],
+    keySources: [
+      "src/app/layout.tsx",
+      "src/proxy.ts",
+      "src/core/config/app-route-manifest.ts",
+      "src/core/locales/module-registry.ts",
+      "src/core/services/session-relay-hmac.ts",
+    ],
+  },
   {
     id: "platform-modernization-architecture",
     pillar: "fullstack",
