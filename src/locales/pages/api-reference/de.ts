@@ -63,11 +63,11 @@ export const de = {
       ssoHandoffDesc:
         "[AllowAnonymous] Atomares einmaliges Einlösen eines ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256}) in Sitzungstokens oder 2FA-/Workspace-Status.",
       relayEstablishDesc:
-        "First-Party Next.js BFF Micro-Relay mit HMAC-SHA256 X-Scripe-Session-Relay-* Headern zum Setzen von __Host-scripe_refresh_token.",
+        "First-Party Node.js BFF Micro-Relay mit HMAC-SHA256 X-Scripe-Session-Relay-* Headern zum Setzen von __Host-scripe_refresh_token.",
       relayRefreshDesc:
-        "First-Party Next.js BFF Micro-Relay zur Rotation von __Host-scripe_refresh_token über HMAC-signierten API-Aufruf.",
+        "First-Party Node.js BFF Micro-Relay zur Rotation von __Host-scripe_refresh_token über HMAC-signierten API-Aufruf.",
       relayLogoutDesc:
-        "First-Party Next.js BFF Micro-Relay zur Weiterleitung von logoutScope ('app' oder 'central') und Löschung von __Host-scripe_refresh_token.",
+        "First-Party Node.js BFF Micro-Relay zur Weiterleitung von logoutScope ('app' oder 'central') und Löschung von __Host-scripe_refresh_token.",
       getExternalLoginsDesc: "Verknüpfte externe SSO- und Identitätsanbieter des Kontos auflisten.",
       linkExternalLoginDesc:
         "Sudo-geschützte föderierte OIDC/SAML-Verknüpfung starten (/external-logins/link liefert 410 Gone).",

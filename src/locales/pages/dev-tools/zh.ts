@@ -160,7 +160,7 @@ export const zh = {
           "将 Markdown 文档与 OpenAPI 契约同步至 TypeScript 客户端模型与 Zod 校验架构。",
         cmdGraph: "Graph 指令",
         cmdGraphDesc:
-          "以 Mermaid、文本或 JSON 格式生成所有 C# 程序集与 Next.js 前端子模块的交互式可视化依赖图谱。",
+          "以 Mermaid、文本或 JSON 格式生成所有 C# 程序集与 React + Vite 前端子模块的交互式可视化依赖图谱。",
         cmdSearch: "Search 指令",
         cmdSearchDesc:
           "对所有实体、CQRS 处理程序和终端节点执行感知 AST 的语义搜索，排除生成文件的干扰。",
@@ -189,10 +189,10 @@ export const zh = {
       buildServers: {
         cmdBuild: "Build 指令",
         cmdBuildDesc:
-          "以开启 TreatWarningsAsErrors 严格模式编译代码库目标（后端 .NET 10、前端 Next.js 16 或文档门户）。",
+          "以开启 TreatWarningsAsErrors 严格模式编译代码库目标（后端 .NET 10、前端 React + Vite 或文档门户）。",
         cmdDev: "Dev 指令",
         cmdDevDesc:
-          "启动具备热重载的并发开发服务器（API 后端 dotnet watch 位于 :5001，Next.js Turbopack 位于 :3000，文档位于 :3002）。",
+          "启动具备热重载的并发开发服务器（API 后端 dotnet watch 位于 :5001，Vite 位于 :3000，文档位于 :3002）。",
         cmdStart: "Start 指令",
         cmdStartDesc: "在独立的容器优化模式下启动后端服务与前端应用程序的发布生产构建。",
         description: "SCRIPE 平台生态中关于 buildServers 的完整架构规格、参数参考与运维实战指南。",
@@ -328,7 +328,7 @@ export const zh = {
           "生成具备自动缓存失效机制与 DI 容器注入的 TanStack React Query 钩子（useQuery / useMutation）。",
         cmdNewPage: "NewPage 指令",
         cmdNewPageDesc:
-          "创建具备 PBAC 权限守卫、面包屑导航及响应式仪表盘容器布局的 Next.js 路由页面。",
+          "创建具备 PBAC 权限守卫、面包屑导航及响应式仪表盘容器布局的 React + Vite 路由页面。",
         cmdNewStorybook: "NewStorybook 指令",
         cmdNewStorybookDesc:
           "执行企业级指令 NewStorybook，提供类型安全参数校验、安全防护门禁及预运行（dry-run）模式支持。",
@@ -677,7 +677,7 @@ export const zh = {
       qualityCheck: {
         cmdAnalyze: "Analyze 指令",
         cmdAnalyzeDesc:
-          "运行 Webpack 及 Turbopack 打包分析器，直观展示前端 JavaScript 代码块体积与代码拆分点。",
+          "运行 Webpack 及 Vite 打包分析器，直观展示前端 JavaScript 代码块体积与代码拆分点。",
         cmdCheck: "Check 指令",
         cmdCheckDesc:
           "全能质量铁门：一次性执行代码检查、格式化、后端编译、前端构建、完整测试套件及 7 国语言审计。",
@@ -760,10 +760,10 @@ export const zh = {
           "将 IAutoRegisteredJob 软删除清理后台工作服务添加到现有模块中并自动绑定 DI。",
         cmdNewFeature: "NewFeature 指令",
         cmdNewFeatureDesc:
-          "生成完整垂直 CRUD 切片：包含 Entity 实体、Repository 仓储、AstraFlow CQRS 处理程序、Controller 控制器及 Next.js 视图。",
+          "生成完整垂直 CRUD 切片：包含 Entity 实体、Repository 仓储、AstraFlow CQRS 处理程序、Controller 控制器及 React + Vite 视图。",
         cmdNewModule: "NewModule 指令",
         cmdNewModuleDesc:
-          "生成完整整洁架构模块：包含 Domain、Application、Infrastructure、WebAPI 工程及 Next.js 前端子模块。",
+          "生成完整整洁架构模块：包含 Domain、Application、Infrastructure、WebAPI 工程及 React + Vite 前端子模块。",
         cmdRemoveBgService: "RemoveBgService 指令",
         cmdRemoveBgServiceDesc: "安全移除后台工作服务并从模块中解绑其依赖注入注册。",
         cmdRemoveFeature: "RemoveFeature 指令",

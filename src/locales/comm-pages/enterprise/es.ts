@@ -301,7 +301,7 @@ export const es = {
       description:
         "Alcance global incondicional con soporte profundamente integrado para 7 idiomas y renderizado de matriz impecable de derecha a izquierda (RTL).",
       frontendContent:
-        "El frontend de Next.js aprovecha un proveedor de traducción altamente optimizado y guiado por el contexto. Carga dinámicamente diccionarios JSON altamente compartimentados, asegurando el cambio de idioma con latencia cero sin incurrir en penalizaciones masivas en el tamaño del paquete.",
+        "El frontend de React + Vite aprovecha un proveedor de traducción altamente optimizado y guiado por el contexto. Carga dinámicamente diccionarios JSON altamente compartimentados, asegurando el cambio de idioma con latencia cero sin incurrir en penalizaciones masivas en el tamaño del paquete.",
       frontendTitle: "Traducciones de UI de Latencia Cero",
       intro:
         "El software empresarial global debe hablar el idioma de sus usuarios. SCRIPE ofrece una infraestructura de internacionalización incomparable que no se limita a intercambiar cadenas de texto: remodela fundamentalmente toda la arquitectura de la aplicación para soportar una verdadera localización semántica.",

@@ -17,7 +17,7 @@ export const ru = {
         "Бэкенд следует архитектуре конвейера запросов (pipeline), где каждый HTTP-запрос проходит через middleware, контроллеры, поведения (behaviors) SCRIPE mediator и, наконец, обработчик CQRS. Это обеспечивает согласованную валидацию, аудит и обработку ошибок.",
       frontendArchTitle: "Архитектура фронтенда",
       frontendArchIntro:
-        "Во фронтенде используется паттерн SOLID View/ViewModel, где Views (представления) — это чистый UI (без состояния и логики), а ViewModels содержат всю бизнес-логику. Паттерн коннектора отделяет маршрутизацию Next.js (Server Components) от логики приложения (Client Components).",
+        "Во фронтенде используется паттерн SOLID View/ViewModel, где Views (представления) — это чистый UI (без состояния и логики), а ViewModels содержат всю бизнес-логику. Паттерн коннектора отделяет маршрутизацию React + Vite (Server Components) от логики приложения (Client Components).",
       moduleBoundariesTitle: "Границы модулей",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const ru = {
     frontend: {
       title: "Архитектура фронтенда",
       description:
-        "Паттерн SOLID View/ViewModel, структура модулей и паттерн коннектора для интеграции с Next.js.",
+        "Паттерн SOLID View/ViewModel, структура модулей и паттерн коннектора для интеграции с React + Vite.",
       intro:
-        "Фронтенд SCRIPE построен на Next.js 16 (App Router) с соблюдением строгого паттерна SOLID View/ViewModel. Каждая страница состоит из чистой UI-компоненты View, которая делегирует всю логику хукам ViewModel. Такое разделение обеспечивает тестируемость, переиспользуемость и поддерживаемость.",
+        "Фронтенд SCRIPE построен на TanStack Router с соблюдением строгого паттерна SOLID View/ViewModel. Каждая страница состоит из чистой UI-компоненты View, которая делегирует всю логику хукам ViewModel. Такое разделение обеспечивает тестируемость, переиспользуемость и поддерживаемость.",
       solidPatternTitle: "Паттерн SOLID View/ViewModel",
       solidPatternIntro:
         "Паттерн SOLID гарантирует, что каждая часть UI имеет единую зону ответственности. Views (Представления) рендерят JSX, ViewModels управляют состоянием и логикой, а Components предоставляют переиспользуемые секции UI.",
@@ -68,9 +68,9 @@ export const ru = {
       moduleStructureTitle: "Файловая структура модуля",
       connectorPatternTitle: "Паттерн коннектора (Connector)",
       connectorPatternIntro:
-        "Паттерн коннектора отделяет страницы Next.js App Router (Server Components) от Views модулей (Client Components). Страницы в src/app/ — это тонкие коннекторы, которые импортируют и рендерят Views. Они обрабатывают только маршрутизацию, метаданные и параметры URL.",
+        "Определяйте маршруты через createFileRoute в src/routes. Импортируйте представления из src/shell или модуля. Плагин TanStack Router обновляет src/routeTree.gen.ts при запуске Vite и при сборке.",
       connectorWarning:
-        "НИКОГДА не помещайте бизнес-логику, запросы данных, формы или управление состоянием в файлы src/app/. Это Server Components, которые только связывают маршруты с Views модуля.",
+        "Бизнес-логика остаётся в модуле. После изменения маршрутов выполните pnpm build, затем pnpm typecheck и тесты соответствия маршрутов в Vitest.",
     },
     cqrs: {
       title: "Паттерн CQRS",
@@ -175,7 +175,7 @@ export const ru = {
       localizationIntro:
         "Для локализации используется кастомный LanguageProvider с сохранением в localStorage. Поддерживает 7 языков, автоматическое определение RTL/LTR и ключи перевода с точечной нотацией и интерполяцией.",
       noLocaleFoldersWarning:
-        "НЕ используйте папки [locale] в src/app/! Локализация обрабатывается через контекст LanguageProvider, а не через маршрутизацию на основе файлов. Никакого next-intl, next-i18next или URL-зависимого языка (/en/, /ru/).",
+        "НЕ используйте папки [locale] в src/routes/! Локализация обрабатывается через контекст LanguageProvider, а не через маршрутизацию на основе файлов. Никакого next-intl, next-i18next или URL-зависимого языка (/en/, /ru/).",
     },
     dataFlow: {
       title: "Поток данных (Data Flow)",

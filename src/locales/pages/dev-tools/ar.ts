@@ -163,7 +163,7 @@ export const ar = {
           "يزامن توثيق markdown وعقود OpenAPI مع نماذج عميل TypeScript ومخططات التحقق Zod.",
         cmdGraph: "أمر Graph",
         cmdGraphDesc:
-          "يولد رسما بيانيا مرئيا وتفاعليا لجميع تجميعات C# ووحدات Next.js الفرعية الأمامية بتنسيق Mermaid أو text أو JSON.",
+          "يولد رسما بيانيا مرئيا وتفاعليا لجميع تجميعات C# ووحدات React + Vite الفرعية الأمامية بتنسيق Mermaid أو text أو JSON.",
         cmdSearch: "أمر Search",
         cmdSearchDesc:
           "ينفذ بحثا دلاليا واعيا بـ AST عبر جميع الكيانات ومعالجات CQRS ونقاط النهاية دون ضوضاء من الملفات المولدة.",
@@ -197,10 +197,10 @@ export const ar = {
       buildServers: {
         cmdBuild: "أمر Build",
         cmdBuildDesc:
-          "يبني أهداف المشروع الشامل (الواجهة الخلفية .NET 10، الواجهة الأمامية Next.js 16، أو بوابة التوثيق) مع تفعيل معالجة التحذيرات كأخطاء.",
+          "يبني أهداف المشروع الشامل (الواجهة الخلفية .NET 10، الواجهة الأمامية React + Vite، أو بوابة التوثيق) مع تفعيل معالجة التحذيرات كأخطاء.",
         cmdDev: "أمر Dev",
         cmdDevDesc:
-          "يشغل خوادم التطوير المتزامنة مع التحديث الساخن (dotnet watch للواجهة الخلفية على 5001، وTurbopack لـ Next.js على 3000، والتوثيق على 3002).",
+          "يشغل خوادم التطوير المتزامنة مع التحديث الساخن (dotnet watch للواجهة الخلفية على 5001، وVite لـ React + Vite على 3000، والتوثيق على 3002).",
         cmdStart: "أمر Start",
         cmdStartDesc:
           "يشغل إصدارات الإنتاج لخدمات الواجهة الخلفية وتطبيقات الواجهة الأمامية في وضع مستقل ومحسن للحاويات.",
@@ -359,7 +359,7 @@ export const ar = {
           "ينشئ خطاف TanStack React Query (useQuery / useMutation) مع إبطال تلقائي للتخزين المؤقت وحقن التبعيات.",
         cmdNewPage: "أمر NewPage",
         cmdNewPageDesc:
-          "ينشئ صفحة مسار Next.js مع حراسة أذونات PBAC، وفتات الخبز، وتخطيط حاوية لوحة التحكم المستجيب.",
+          "ينشئ صفحة مسار React + Vite مع حراسة أذونات PBAC، وفتات الخبز، وتخطيط حاوية لوحة التحكم المستجيب.",
         cmdNewStorybook: "أمر NewStorybook",
         cmdNewStorybookDesc:
           "تنفيذ الأمر المؤسسي NewStorybook مع معاملات آمنة الأنواع، وحواجز أمان، ودعم المعاينة قبل التطبيق.",
@@ -739,7 +739,7 @@ export const ar = {
       qualityCheck: {
         cmdAnalyze: "أمر Analyze",
         cmdAnalyzeDesc:
-          "يشغل محللات حزم Webpack وTurbopack لتصور أحجام كتل JavaScript للواجهة الأمامية ونقاط التقسيم.",
+          "يشغل محللات حزم Webpack وVite لتصور أحجام كتل JavaScript للواجهة الأمامية ونقاط التقسيم.",
         cmdCheck: "أمر Check",
         cmdCheckDesc:
           "بوابة الجودة الشاملة: تنفذ فحص التنسيق، والبناء الخلفي والأمامي، ومجموعة الاختبارات، وتدقيق تطابق اللغات.",
@@ -832,10 +832,10 @@ export const ar = {
           "إضافة خدمة تنظيف خلفية IAutoRegisteredJob إلى وحدة نمطية موجودة وربطها بحاوية التبعيات.",
         cmdNewFeature: "أمر NewFeature",
         cmdNewFeatureDesc:
-          "ينشئ شريحة CRUD عمودية متكاملة: الكيان، والمستودع، ومعالجات AstraFlow CQRS، والمتحكم، وواجهة Next.js.",
+          "ينشئ شريحة CRUD عمودية متكاملة: الكيان، والمستودع، ومعالجات AstraFlow CQRS، والمتحكم، وواجهة React + Vite.",
         cmdNewModule: "أمر NewModule",
         cmdNewModuleDesc:
-          "يولد وحدة هندسة نظيفة كاملة: النطاق، والتطبيق، والبنية التحتية، وWebAPI، والوحدة الفرعية لـ Next.js.",
+          "يولد وحدة هندسة نظيفة كاملة: النطاق، والتطبيق، والبنية التحتية، وWebAPI، والوحدة الفرعية لـ React + Vite.",
         cmdRemoveBgService: "أمر RemoveBgService",
         cmdRemoveBgServiceDesc:
           "إزالة خدمة العمل في الخلفية بأمان وإلغاء تسجيلات حقن التبعية من الوحدة النمطية.",

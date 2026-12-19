@@ -62,8 +62,9 @@ const sections: DocSection[] = [
         titleKey: "getStarted.quickStart.frontendStep2Title",
         contentKey: "getStarted.quickStart.frontendStep2Content",
         code: `# .env.local
-NEXT_PUBLIC_API_URL=https://localhost:5035
-NEXT_PUBLIC_APP_NAME=SCRIPE`,
+VITE_APP_URL=http://localhost:3000
+VITE_API_URL=http://localhost:5035/api
+VITE_APP_NAME=SCRIPE`,
         codeLanguage: "bash",
         codeFilename: ".env.local",
       },

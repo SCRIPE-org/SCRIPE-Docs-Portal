@@ -270,8 +270,8 @@ const sections: DocSection[] = [
         filename: "CORS — Development Configuration",
         code: `// Development: Allow local dev origins with credentials
 policy.WithOrigins(
-    "http://localhost:3000",    // Next.js dev
-    "https://localhost:3000",   // Next.js secure dev
+    "http://localhost:3000",    // Vite dev
+    "https://localhost:3000",   // Vite secure dev
     "http://localhost:3001"
 )
 .AllowAnyMethod()

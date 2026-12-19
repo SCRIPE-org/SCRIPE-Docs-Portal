@@ -22,7 +22,7 @@ export const en = {
         "The menu generation pipeline inspects the RequiresTenantContext flag on each menu item. If the current user does not have an active EffectiveTenantId, the node is completely stripped from the menu tree before reaching the client.",
       layer2Title: "Layer 2: Client-Side Route Guards",
       layer2Intro:
-        "Next.js middleware and client page wrappers inspect useAppStore to verify an active tenant context before mounting. Unauthorized attempts redirect automatically to the workspace overview.",
+        "Node host middleware and client page wrappers inspect useAppStore to verify an active tenant context before mounting. Unauthorized attempts redirect automatically to the workspace overview.",
       layer3Title: "Layer 3: Backend Controller & Middleware Firewall",
       layer3Intro:
         "Controllers and CQRS handlers independently validate the tenant context, returning 401 Unauthorized or 403 Forbidden if the request does not provide a valid tenant context.",

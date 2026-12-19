@@ -27,7 +27,7 @@ export const zh = {
     masterModuleGen: {
       title: "大师进阶：端到端模块生成全流程",
       description:
-        "分步进阶大师课：在 15 分钟内构建具备 CQRS 处理程序、多数据库迁移及 Next.js MVVM 前端的生产就绪 Invoicing 模块。",
+        "分步进阶大师课：在 15 分钟内构建具备 CQRS 处理程序、多数据库迁移及 React + Vite MVVM 前端的生产就绪 Invoicing 模块。",
       intro:
         "在这一详尽的大师进阶课中，您将为 SCRIPE 体育运营平台构建完整的生产级 Invoicing 能力。遵循严苛的 DDD 与整洁架构规范，快速完成全栈落地。",
     },
@@ -62,7 +62,7 @@ export const zh = {
       viewModelTitle: "步骤 4：ViewModel Hook 与状态逻辑",
       viewTitle: "步骤 5：表现层视图与 UI 组件",
       diTitle: "步骤 6：依赖注入容器注册",
-      routeTitle: "步骤 7：App Router 页面绑定",
+      routeTitle: "步骤 7：TanStack Router 页面绑定",
       checklist: "在提交代码之前，确保所有文件均已类型化、通过严格代码检查且未引入循环依赖。",
       step1Title: "步骤 1：搭建目录结构脚手架",
       step1Desc:
@@ -77,9 +77,9 @@ export const zh = {
       step5Desc: "使用 @core/ui 设计系统组件构建视图，严格禁止直接使用原生 HTML 表单元素。",
       step6Title: "步骤 6：在 DI 容器中注册",
       step6Desc: "在模块的 di.ts 容器中使用惰性 getter 注册新服务和仓储。",
-      step7Title: "步骤 7：Next.js 路由页面集成",
+      step7Title: "步骤 7：React + Vite 路由页面集成",
       step7Desc:
-        "通过 Next.js App Router 在 src/app/(modules)/{route}/page.tsx 下公开功能并配置适当的元数据。",
+        "使用 createFileRoute 创建 src/routes/_modules/{route}.tsx 并注册访问策略。",
     },
     addBackendModule: {
       title: "后端整洁架构与 CQRS",

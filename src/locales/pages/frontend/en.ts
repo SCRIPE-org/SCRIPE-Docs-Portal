@@ -145,7 +145,7 @@ export const en = {
       placementTitle: "Component Placement Rules",
       architectureTitle: "Component Architecture",
       neverInApp:
-        "NEVER place business components in src/app/. Only routing connectors (page.tsx, layout.tsx) belong there. All UI components go in @core/ui/ (shared) or @modules/{name}/components/ (module-specific).",
+        "Keep reusable components in @core/ui or the owning module. Route files in src/routes connect views to URLs.",
     },
     realtime: {
       title: "Real-Time (SignalR)",

@@ -37,7 +37,7 @@ export const fr = {
         "Le pipeline de menu vérifie l'attribut RequiresTenantContext. Si l'utilisateur n'a pas de locataire actif, le lien est totalement purgé de l'arbre de navigation.",
       layer2Title: "Niveau 2: Gardiens de Routage Côté Client",
       layer2Intro:
-        "Le middleware Next.js et les wrappers de pages vérifient l'existence d'un contexte actif. Tout accès non autorisé redirige vers le tableau de bord.",
+        "Le middleware React + Vite et les wrappers de pages vérifient l'existence d'un contexte actif. Tout accès non autorisé redirige vers le tableau de bord.",
       layer3Title: "Niveau 3: Pare-feu Contrôleurs et Middleware Backend",
       layer3Intro:
         "Les contrôleurs et gestionnaires CQRS valident le contexte de manière indépendante, rejetant les requêtes non qualifiées avec un code 401 ou 403.",

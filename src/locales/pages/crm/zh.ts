@@ -13,7 +13,7 @@ export const zh = {
           "SCRIPE CRM 模块是专为体育组织、场馆运营方和职业俱乐部设计的核心商业运营引擎。它统筹端到端收入全生命周期：从多渠道线索沉淀与去重，到动态 1..N 阶段推进、高无障碍看板、2D 工作流图谱设计、多币种实时外汇评估，以及不可篡改的销售活动时间线追踪。",
         archTitle: "架构基石与系统边界",
         archIntro:
-          "基于 .NET 10 清洁架构、AstraFlow CQRS 和 Next.js 16 MVVM 构建，具备多数据库架构隔离（PostgreSQL 18、SQL Server、Oracle）。遵循 D5/B 核心不变式，模块间严禁物理外键，全部通过逻辑 GUID 与 PartyKernel、Identity 和 WorkManagement 协同交互。",
+          "基于 .NET 10 清洁架构、AstraFlow CQRS 和 React + Vite MVVM 构建，具备多数据库架构隔离（PostgreSQL 18、SQL Server、Oracle）。遵循 D5/B 核心不变式，模块间严禁物理外键，全部通过逻辑 GUID 与 PartyKernel、Identity 和 WorkManagement 协同交互。",
         featureAccounts: "企业客户 360",
         featureAccountsDesc:
           "全方位商业客户档案，映射至 PartyKernel 组织实体，汇总商机金额与联系人树。",
@@ -107,7 +107,7 @@ export const zh = {
         concurrencyIntro: "防止多销售代表并发协作时的数据覆盖，对未授权角色自动执行数值脱敏保护。",
         kanbanTitle: "高性能交互式看板架构",
         kanbanIntro:
-          "采用 Next.js 16 与 @core/ui/* 原语构建，符合 WCAG 2.1 AA 键盘无障碍规范，支持多币种列头汇总。",
+          "采用 React + Vite 与 @core/ui/* 原语构建，符合 WCAG 2.1 AA 键盘无障碍规范，支持多币种列头汇总。",
         apiTitle: "商机 REST 端点与生命周期指令",
         apiIntro: "提供阶段跃迁、成交/丢单关闭、历史重新开启以及看板分组查询接口。",
       },

@@ -17,7 +17,7 @@ export const de = {
         "Das Backend folgt einer Request-Pipeline-Architektur, bei der jede HTTP-Anfrage durch Middleware, Controller, SCRIPE mediator-Verhaltensweisen (Behaviors) und schließlich den CQRS-Handler fließt. Dies gewährleistet konsistente Validierung, Auditierung und Fehlerbehandlung.",
       frontendArchTitle: "Frontend-Architektur",
       frontendArchIntro:
-        "Das Frontend verwendet ein SOLID View/ViewModel-Muster, bei dem Views reine Benutzeroberflächen sind (kein State, keine Logik) und ViewModels die gesamte Geschäftslogik enthalten. Das Connector-Muster trennt das Next.js-Routing (Server Components) von der Anwendungslogik (Client Components).",
+        "Das Frontend verwendet ein SOLID View/ViewModel-Muster, bei dem Views reine Benutzeroberflächen sind (kein State, keine Logik) und ViewModels die gesamte Geschäftslogik enthalten. Das Connector-Muster trennt das React + Vite-Routing (Server Components) von der Anwendungslogik (Client Components).",
       moduleBoundariesTitle: "Modulgrenzen",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const de = {
     frontend: {
       title: "Frontend-Architektur",
       description:
-        "SOLID View/ViewModel-Muster, Modulstruktur und das Connector-Muster für die Next.js-Integration.",
+        "SOLID View/ViewModel-Muster, Modulstruktur und das Connector-Muster für die React + Vite-Integration.",
       intro:
-        "Das SCRIPE-Frontend basiert auf Next.js 16 (App Router) und folgt einem strengen SOLID View/ViewModel-Muster. Jede Seite besteht aus einer reinen UI-View, die die gesamte Logik an ViewModel-Hooks delegiert. Diese Trennung gewährleistet Testbarkeit, Wiederverwendbarkeit und Wartbarkeit.",
+        "Das SCRIPE-Frontend basiert auf TanStack Router und folgt einem strengen SOLID View/ViewModel-Muster. Jede Seite besteht aus einer reinen UI-View, die die gesamte Logik an ViewModel-Hooks delegiert. Diese Trennung gewährleistet Testbarkeit, Wiederverwendbarkeit und Wartbarkeit.",
       solidPatternTitle: "SOLID View/ViewModel-Muster",
       solidPatternIntro:
         "Das SOLID-Muster stellt sicher, dass jeder Teil der Benutzeroberfläche eine einzige Verantwortung hat. Views rendern JSX, ViewModels verwalten Zustand und Logik, und Components bieten wiederverwendbare UI-Abschnitte.",
@@ -68,9 +68,9 @@ export const de = {
       moduleStructureTitle: "Modul-Dateistruktur",
       connectorPatternTitle: "Connector-Muster",
       connectorPatternIntro:
-        "Das Connector-Muster trennt Next.js App Router-Seiten (Server Components) von Modul-Views (Client Components). Seiten in src/app/ sind dünne Konnektoren, die Modul-Views importieren und rendern. Sie verarbeiten nur Routing, Metadaten und URL-Parameter.",
+        "Definiere Routen mit createFileRoute in src/routes. Importiere Ansichten aus src/shell oder dem Fachmodul. Das TanStack-Router-Plugin aktualisiert src/routeTree.gen.ts beim Vite-Start und beim Build.",
       connectorWarning:
-        "Legen Sie NIEMALS Geschäftslogik, Datenabrufe, Formulare oder State-Management in Dateien unter src/app/ ab. Dies sind Server Components, die nur Routen mit Modul-Views verbinden.",
+        "Die Geschäftslogik bleibt im Modul. Führe nach Routenänderungen pnpm build vor pnpm typecheck und die Vitest-Tests zur Routenparität aus.",
     },
     cqrs: {
       title: "CQRS-Muster",
@@ -175,7 +175,7 @@ export const de = {
       localizationIntro:
         "Die Lokalisierung nutzt einen benutzerdefinierten LanguageProvider mit localStorage-Persistenz. Er unterstützt 7 Sprachen, automatische RTL/LTR-Erkennung und Dot-Notation-Übersetzungsschlüssel mit Interpolation.",
       noLocaleFoldersWarning:
-        "Verwenden Sie KEINE [locale]-Ordner in src/app/! Die Lokalisierung wird über den LanguageProvider-Context und nicht über dateibasiertes Routing abgewickelt. Kein next-intl, kein next-i18next, keine URL-basierte Sprache (/en/, /de/).",
+        "Verwenden Sie KEINE [locale]-Ordner in src/routes/! Die Lokalisierung wird über den LanguageProvider-Context und nicht über dateibasiertes Routing abgewickelt. Kein next-intl, kein next-i18next, keine URL-basierte Sprache (/en/, /de/).",
     },
     dataFlow: {
       title: "Datenfluss",

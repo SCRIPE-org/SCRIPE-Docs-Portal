@@ -145,7 +145,7 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       ["[target]", "frontend | backend", "frontend", "Target subsystem"],
-      ["--size", "boolean", "true", "Show bundle size table and Next.js route chunks"],
+      ["--size", "boolean", "true", "Show bundle size table and React + Vite route chunks"],
       ["--deps", "boolean", "false", "Show dependency count breakdown per module"],
     ],
   },

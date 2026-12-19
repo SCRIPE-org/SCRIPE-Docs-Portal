@@ -109,7 +109,7 @@ export const de = {
       a11yTitle: "Barrierefreiheit (Accessibility)",
       placementTitle: "Regeln zur Platzierung",
       architectureTitle: "Komponenten-Architektur",
-      neverInApp: "NIEMALS UI-Komponenten direkt in src/app/ ablegen.",
+      neverInApp: "Gemeinsame Komponenten gehören in @core/ui oder ins Fachmodul. src/routes verbindet Ansichten mit URLs.",
       formsDesc:
         "Barrierefreie, validierte Formularprimitive mit integrierter Fehlerbehandlung und Lokalisierung.",
       chartsDesc:

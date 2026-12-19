@@ -13,7 +13,7 @@ export const fr = {
           "Le module SCRIPE CRM est le moteur commercial central destiné aux organisations sportives, exploitants de sites et clubs professionnels. Il orchestre l'ensemble du cycle de revenus, de l'acquisition multicanale des prospects et la déduplication jusqu'à la progression dynamique en 1..N étapes, le Kanban accessible, la modélisation graphique 2D, l'évaluation multi-devises et le journal d'activités immuable.",
         archTitle: "Fondations Architecturales & Périmètres du Système",
         archIntro:
-          "Conçu selon la Clean Architecture .NET 10, AstraFlow CQRS et Next.js 16 MVVM avec isolation multi-DB (moteur PostgreSQL 18, SQL Server, Oracle). Conformément à l'invariante D5/B, aucun lien physique de clé étrangère n'existe entre modules ; les dépendances reposent sur des GUID logiques avec PartyKernel, Identity et WorkManagement.",
+          "Conçu selon la Clean Architecture .NET 10, AstraFlow CQRS et React + Vite MVVM avec isolation multi-DB (moteur PostgreSQL 18, SQL Server, Oracle). Conformément à l'invariante D5/B, aucun lien physique de clé étrangère n'existe entre modules ; les dépendances reposent sur des GUID logiques avec PartyKernel, Identity et WorkManagement.",
         featureAccounts: "Comptes Commerciaux 360",
         featureAccountsDesc:
           "Profils clients holistiques reliés aux organisations de PartyKernel avec cumul des valeurs d'opportunités et arborescence des contacts.",
@@ -124,7 +124,7 @@ export const fr = {
           "Évite les écrasements concurrents et masque les montants confidentiels aux profils non autorisés.",
         kanbanTitle: "Architecture du Tableau Kanban Interactif",
         kanbanIntro:
-          "Développé avec Next.js 16 et @core/ui/* avec accessibilité clavier intégrale selon WCAG 2.1 AA et totaux consolidés.",
+          "Développé avec React + Vite et @core/ui/* avec accessibilité clavier intégrale selon WCAG 2.1 AA et totaux consolidés.",
         apiTitle: "Points de Terminaison REST Opportunités",
         apiIntro:
           "Commandes de changement d'étape, clôtures gagnées/perdues, réouverture et requêtes groupées pour Kanban.",

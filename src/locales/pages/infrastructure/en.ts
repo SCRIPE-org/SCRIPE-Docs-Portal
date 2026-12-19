@@ -273,7 +273,7 @@ export const en = {
       description:
         "Massive productivity with 66 scaffolding templates, multi-database commands, and deep auto-wiring.",
       intro:
-        "The SCRIPE CLI is a production-quality node-based scaffolding tool strictly engineered for the SCRIPE modular monolith. It generates full-stack modules and CRUD features across the .NET backend and Next.js frontend, executing autonomous, surgical wiring connecting Solutions, Configurations, DI containers, Docker services, and permission constants.",
+        "The SCRIPE CLI is a production-quality node-based scaffolding tool strictly engineered for the SCRIPE modular monolith. It generates full-stack modules and CRUD features across the .NET backend and React + Vite frontend, executing autonomous, surgical wiring connecting Solutions, Configurations, DI containers, Docker services, and permission constants.",
       commandsTitle: "Core Scaffolding Commands",
       commandsIntro:
         "There are vast arrays of CLI commands. At the heart are two fundamental scaffolders that deeply integrate all baseline requirements.",
@@ -306,8 +306,8 @@ export const en = {
       wiringProgram: "Program.cs (Host registrations).",
       wiringSettings: "appsettings.json (Database scaling connection string integrations).",
       wiringDocker: "docker-compose.yml (Injects gateway microservices references).",
-      wiringPermissions: "permissions.ts (Next.js client-bound RBAC constant mapping arrays).",
-      wiringFrontendApp: "src/app/ (Next.js server-routing injection).",
+      wiringPermissions: "permissions.ts (React + Vite client-bound RBAC constant mapping arrays).",
+      wiringFrontendApp: "Register TanStack routes in src/routes/ and import shared layouts from src/shell/.",
       wiringFrontEnv: ".env variables mapping proxy configurations cleanly.",
       revertSafely:
         "Remove commands accurately reverse all mapped configurations without destructive breaking changes.",
@@ -419,7 +419,7 @@ export const en = {
         "Pre-configured Prometheus alert rules detect critical and warning conditions. Critical alerts fire immediately for high error rates, database outages, and extreme latency. Warning alerts track P95 degradation, auth anomalies, memory pressure, CPU spikes, and disk space. Alert rules are stored in infrastructure/monitoring/prometheus/alerts/ and auto-loaded by Prometheus.",
       monitoringStackTitle: "Docker Monitoring Stack",
       monitoringStackIntro:
-        "A pre-built Docker Compose file (infrastructure/monitoring/docker-compose.monitoring.yml) launches the complete monitoring stack: Prometheus v3.2.1, Grafana v11.5.2, Loki v3.4.2, and Jaeger v2.4.0. All datasources, dashboards, and alert rules are auto-provisioned via Grafana's provisioning system. Grafana runs on port 3001 to avoid conflicts with the Next.js dev server on 3000.",
+        "A pre-built Docker Compose file (infrastructure/monitoring/docker-compose.monitoring.yml) launches the complete monitoring stack: Prometheus v3.2.1, Grafana v11.5.2, Loki v3.4.2, and Jaeger v2.4.0. All datasources, dashboards, and alert rules are auto-provisioned via Grafana's provisioning system. Grafana runs on port 3001 to avoid conflicts with the Vite dev server on 3000.",
       configTitle: "Observability Configuration",
       productionWarning:
         "In production: set TraceSampleRatio to 0.1 (10% sampling) to reduce performance overhead, change the default Grafana password (admin/scripe-admin), restrict /metrics endpoint access via reverse proxy IP whitelist, never expose monitoring ports (9090, 3001, 16686) to the public internet, and configure Prometheus storage retention (default: 30 days, 10GB).",

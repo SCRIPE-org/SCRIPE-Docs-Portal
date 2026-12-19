@@ -14,7 +14,7 @@ export const es = {
       dbTitle: "Optimización de Entity Framework",
       description:
         "Métricas de rendimiento transparentes en el mundo real, estrategias de optimización y capacidades de escalado horizontal.",
-      frontendTitle: "Motor de Renderizado Next.js",
+      frontendTitle: "Motor de Renderizado React + Vite",
       intro:
         "SCRIPE no es solo escalable; es explosivamente rápida. Al utilizar las últimas mejoras de rendimiento de .NET 10 y el agresivo almacenamiento en caché distribuido, la plataforma maneja cargas concurrentes masivas con eficiencia a nivel de hardware.",
       scaleTitle: "Escala Horizontal Infinita",
@@ -115,7 +115,7 @@ export const es = {
         "Inyecte bases de datos Docker efímeras utilizando Testcontainers. Esto garantiza que las proyecciones LINQ de EF Core, los filtros de consulta globales y las migraciones físicas de bases de datos se ejecuten sin problemas contra motores SQL reales antes de que se autodestruyan.",
       ci3Title: "3. Telemetría de Integración Efímera",
       ci4Content:
-        "Active clústeres masivos de navegadores Playwright. Los trabajadores de Chromium (headless - sin interfaz gráfica) abusan implacablemente de la interfaz compilada de Next.js, interactuando agresivamente con cada componente de React para certificar de forma definitiva el viaje (journey) del usuario de extremo a extremo.",
+        "Active clústeres masivos de navegadores Playwright. Los trabajadores de Chromium (headless - sin interfaz gráfica) abusan implacablemente de la interfaz compilada de React + Vite, interactuando agresivamente con cada componente de React para certificar de forma definitiva el viaje (journey) del usuario de extremo a extremo.",
       ci4Title: "4. Automatización Cruzada entre Navegadores",
       ciContent:
         "Probar sin una automatización absoluta es una responsabilidad (liability). El repositorio incluido viene de forma nativa con una canalización masivamente paralelizada de GitHub Actions / GitLab CI. Esta levanta activamente una barricada en la rama `main`, rechazando físicamente cualquier código que viole los límites del dominio, falle las aserciones matemáticas o desencadene una regresión.",

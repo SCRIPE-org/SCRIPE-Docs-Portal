@@ -14,7 +14,7 @@ export const de = {
       dbTitle: "Entity Framework Optimierung",
       description:
         "Transparente, reale Leistungsmetriken, Optimierungsstrategien und Fähigkeiten zur horizontalen Skalierung.",
-      frontendTitle: "Next.js Rendering-Engine",
+      frontendTitle: "React + Vite Rendering-Engine",
       intro:
         "SCRIPE ist nicht nur skalierbar, es ist explosiv schnell. Durch die Nutzung der neuesten Leistungsverbesserungen von .NET 10 und aggressives verteiltes Caching bewältigt die Plattform massive gleichzeitige Lasten mit Effizienz auf Hardware-Niveau.",
       scaleTitle: "Unendliche horizontale Skalierung",
@@ -115,7 +115,7 @@ export const de = {
         "Injizieren Sie temporäre (ephemere) Docker-Datenbanken mithilfe von Testcontainers. Dies garantiert, dass EF Core LINQ-Projektionen, globale Abfragefilter und physische Datenbank-Migrationen fehlerfrei gegen echte SQL-Engines ausgeführt werden, bevor sie sich selbst zerstören.",
       ci3Title: "3. Ephemere Integrations-Telemetrie",
       ci4Content:
-        "Lösen Sie massive Playwright-Browser-Cluster aus. Headless-Chromium-Worker missbrauchen unerbittlich die kompilierte Next.js-Benutzeroberfläche und interagieren aggressiv mit jeder React-Komponente, um die End-to-End-Benutzerreise (User Journey) definitiv zu zertifizieren.",
+        "Lösen Sie massive Playwright-Browser-Cluster aus. Headless-Chromium-Worker missbrauchen unerbittlich die kompilierte React + Vite-Benutzeroberfläche und interagieren aggressiv mit jeder React-Komponente, um die End-to-End-Benutzerreise (User Journey) definitiv zu zertifizieren.",
       ci4Title: "4. Automatisierte Cross-Browser-Automatisierung",
       ciContent:
         "Testen ohne absolute Automatisierung ist ein Risiko. Das mitgelieferte Repository wird nativ mit einer massiv parallelisierten GitHub Actions / GitLab CI-Pipeline ausgeliefert. Sie verbarrikadiert aktiv den `main`-Branch und weist physisch jeden Code zurück, der Domänengrenzen verletzt, mathematische Assertions nicht besteht oder Regressionen auslöst.",

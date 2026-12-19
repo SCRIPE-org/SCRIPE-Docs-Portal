@@ -167,7 +167,7 @@ export const en = {
           "Synchronizes markdown documentation and OpenAPI contracts with TypeScript client models and Zod validation schemas.",
         cmdGraph: "Graph Command",
         cmdGraphDesc:
-          "Generates an interactive visual dependency graph of all C# assemblies and Next.js frontend submodules in Mermaid, text, or JSON format.",
+          "Generates an interactive visual dependency graph of all C# assemblies and React + Vite frontend submodules in Mermaid, text, or JSON format.",
         cmdSearch: "Search Command",
         cmdSearchDesc:
           "Performs an AST-aware semantic search across all entities, CQRS handlers, and endpoints without noise from generated files.",
@@ -202,15 +202,15 @@ export const en = {
       buildServers: {
         cmdBuild: "Build Command",
         cmdBuildDesc:
-          "Compiles monorepo targets (backend .NET 10, frontend Next.js 16, or docs portal) with TreatWarningsAsErrors enabled.",
+          "Compiles monorepo targets (backend .NET 10, frontend React + Vite, or docs portal) with TreatWarningsAsErrors enabled.",
         cmdDev: "Dev Command",
         cmdDevDesc:
-          "Launches concurrent development servers with hot-reload (dotnet watch for API on :5001, Next.js Turbopack on :3000, docs on :3002).",
+          "Launches concurrent development servers with hot-reload (dotnet watch for API on :5001, Vite on :3000, docs on :3002).",
         cmdStart: "Start Command",
         cmdStartDesc:
           "Boots release production builds of backend services and frontend applications in standalone container-optimized mode.",
         description:
-          "Compile .NET 10 backend, Next.js 16 frontend, Docs Portal, and Flutter mobile targets, and manage dev/production servers.",
+          "Compile .NET 10 backend, React + Vite frontend, Docs Portal, and Flutter mobile targets, and manage dev/production servers.",
         intro:
           "Deep architectural dive and developer guide for buildServers, detailing operational workflows, parameters, and verification gates.",
         termOutputBuildBe:
@@ -367,7 +367,7 @@ export const en = {
           "Scaffolds a TanStack React Query hook (useQuery / useMutation) with automatic cache invalidation and DI injection.",
         cmdNewPage: "NewPage Command",
         cmdNewPageDesc:
-          "Creates Next.js route page with PBAC permission guards, breadcrumbs, and responsive dashboard container layout.",
+          "Creates React + Vite route page with PBAC permission guards, breadcrumbs, and responsive dashboard container layout.",
         cmdNewStorybook: "NewStorybook Command",
         cmdNewStorybookDesc:
           "Executes platform operational workflow for NewStorybook with type-safe parameters, verification gates, and dry-run preview support.",
@@ -381,7 +381,7 @@ export const en = {
         cmdSyncApiDesc:
           "Regenerates TypeScript types, API client services, and Zod schemas directly from the backend OpenAPI endpoint.",
         description:
-          "Generate Next.js 16 MVVM hooks, @core/ui components, PBAC pages, Zod v4 schemas, Zustand v5 stores, Storybook stories, Playwright E2E specs, Flutter BLoCs/screens, and OpenAPI clients.",
+          "Generate React + Vite MVVM hooks, @core/ui components, PBAC pages, Zod v4 schemas, Zustand v5 stores, Storybook stories, Playwright E2E specs, Flutter BLoCs/screens, and OpenAPI clients.",
         edgeGenerate: "Generate Transition",
         edgeRender: "Render Transition",
         edgeValidate: "Validate Transition",
@@ -682,7 +682,7 @@ export const en = {
         cmdRestoreDesc:
           "Executes platform operational workflow for Restore with type-safe parameters, verification gates, and dry-run preview support.",
         description:
-          "Add, remove, audit, and inspect dependencies across NuGet (.NET 10) and pnpm (Next.js / CLI) packages.",
+          "Add, remove, audit, and inspect dependencies across NuGet (.NET 10) and pnpm (React + Vite / CLI) packages.",
         edgeCache: "Cache Transition",
         edgeRestoreBe: "RestoreBe Transition",
         edgeRestoreFe: "RestoreFe Transition",
@@ -753,7 +753,7 @@ export const en = {
       qualityCheck: {
         cmdAnalyze: "Analyze Command",
         cmdAnalyzeDesc:
-          "Runs Webpack and Turbopack bundle analyzers to visualize frontend JavaScript chunk sizes and split points.",
+          "Runs Vite bundle analyzers to visualize frontend JavaScript chunk sizes and split points.",
         cmdCheck: "Check Command",
         cmdCheckDesc:
           "The universal quality gate: executes linting, formatting, backend build, frontend build, test suite, and locale audit.",
@@ -847,10 +847,10 @@ export const en = {
           "Adds an IAutoRegisteredJob soft-delete cleanup background worker service to an existing module.",
         cmdNewFeature: "NewFeature Command",
         cmdNewFeatureDesc:
-          "Scaffolds a complete vertical CRUD slice: Entity, Repository, AstraFlow CQRS handlers, Controller, and Next.js View.",
+          "Scaffolds a complete vertical CRUD slice: Entity, Repository, AstraFlow CQRS handlers, Controller, and React + Vite View.",
         cmdNewModule: "NewModule Command",
         cmdNewModuleDesc:
-          "Generates a full Clean Architecture module: Domain, Application, Infrastructure, WebAPI, and Next.js submodule.",
+          "Generates a full Clean Architecture module: Domain, Application, Infrastructure, WebAPI, and React + Vite submodule.",
         cmdRemoveBgService: "RemoveBgService Command",
         cmdRemoveBgServiceDesc:
           "Safely removes the background worker service and unwires its DI registrations from the module.",
@@ -864,7 +864,7 @@ export const en = {
         cmdScaffoldFullDesc:
           "Scaffolds a comprehensive enterprise module with entities, seeders, background jobs, webhooks, and tests.",
         description:
-          "Scaffold complete 3-project Clean Architecture backend modules and 5-layer Next.js MVVM sub-modules with deterministic DI and Undo Journal tracking.",
+          "Scaffold complete 3-project Clean Architecture backend modules and 5-layer React + Vite MVVM sub-modules with deterministic DI and Undo Journal tracking.",
         edgeDdd: "Ddd Transition",
         edgeMvvm: "Mvvm Transition",
         edgeWire: "Wire Transition",

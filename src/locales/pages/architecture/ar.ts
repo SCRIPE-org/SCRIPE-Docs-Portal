@@ -17,7 +17,7 @@ export const ar = {
         "تتبع الواجهة الخلفية بنية مسار الطلبات حيث يتدفق كل طلب HTTP عبر البرمجيات الوسيطة (Middleware)، وحدات التحكم (Controllers)، سلوكيات SCRIPE mediator، وأخيراً معالج CQRS. يضمن هذا التحقق المتسق والتدقيق والتعامل مع الأخطاء.",
       frontendArchTitle: "بنية الواجهة الأمامية",
       frontendArchIntro:
-        "تستخدم الواجهة الأمامية نمط (View/ViewModel) المتوافق مع مبادئ SOLID حيث تكون المشاهد (Views) مجرد واجهة مستخدم نقية (بدون حالة أو منطق) وتحتوي ViewModels على جميع منطق الأعمال. يفصل نمط الموصل (Connector) توجيه Next.js (مكونات الخادم) عن منطق التطبيق (مكونات العميل).",
+        "يبني Vite تطبيق React، ويربط TanStack Router كل عنوان بواجهة الوحدة المناسبة. تتولى خطافات ViewModel إدارة الحالة وسلوك الواجهة.",
       moduleBoundariesTitle: "حدود الوحدات",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const ar = {
     frontend: {
       title: "بنية الواجهة الأمامية",
       description:
-        "نمط View/ViewModel متوافق مع مبادئ SOLID، هيكل الوحدة، ونمط الموصل لتكامل Next.js.",
+        "نمط View/ViewModel متوافق مع مبادئ SOLID، هيكل الوحدة، ونمط الموصل لتكامل React + Vite.",
       intro:
-        "تم بناء واجهة SCRIPE الأمامية باستخدام Next.js 16 باتباع نمط View/ViewModel الصارم والمتوافق مع مبادئ SOLID. تتكون كل صفحة من واجهة مستخدم نقية (View) تفوض جميع المنطق إلى خطافات (Hooks) الـ ViewModel. يضمن هذا الفصل قابلية الاختبار، وإعادة الاستخدام، وقابلية الصيانة.",
+        "تم بناء واجهة SCRIPE الأمامية باستخدام React + Vite باتباع نمط View/ViewModel الصارم والمتوافق مع مبادئ SOLID. تتكون كل صفحة من واجهة مستخدم نقية (View) تفوض جميع المنطق إلى خطافات (Hooks) الـ ViewModel. يضمن هذا الفصل قابلية الاختبار، وإعادة الاستخدام، وقابلية الصيانة.",
       solidPatternTitle: "نمط View/ViewModel المتوافق مع مبادئ SOLID",
       solidPatternIntro:
         "يضمن نمط SOLID أن يكون لكل جزء من واجهة المستخدم مسؤولية واحدة. تقوم الـ Views بتصيير (Render) أكواد JSX، وتدير الـ ViewModels الحالة والمنطق، بينما توفر المكونات (Components) أقسام واجهة مستخدم قابلة لإعادة الاستخدام.",
@@ -68,9 +68,9 @@ export const ar = {
       moduleStructureTitle: "هيكل ملف الوحدة",
       connectorPatternTitle: "نمط الموصل (Connector)",
       connectorPatternIntro:
-        "يفصل نمط الموصل صفحات موجه تطبيق Next.js (مكونات الخادم) عن Views الوحدة (مكونات العميل). الصفحات في src/app/ عبارة عن موصلات نحيفة تقوم باستيراد وتصيير الـ Views الخاصة بالوحدة. وهي تتعامل فقط مع التوجيه، والبيانات الوصفية، ومعلمات URL.",
+        "عرّف كل مسار باستخدام createFileRoute في src/routes. يمكن للمسار استيراد واجهة موجودة من src/shell أو من وحدة الميزة. تحدّث إضافة TanStack Router ملف src/routeTree.gen.ts تلقائيًا عند تشغيل خادم Vite أو بناء التطبيق.",
       connectorWarning:
-        "لا تضع أبداً منطق الأعمال، أو جلب البيانات، أو النماذج، أو إدارة الحالة في ملفات src/app/. هذه مكونات خادم تقوم فقط بربط المسارات بـ Views الوحدة.",
+        "احتفظ بمنطق العمل داخل الوحدة المسؤولة. بعد تعديل المسارات شغّل pnpm build ثم pnpm typecheck واختبارات تطابق المسارات في Vitest.",
     },
     cqrs: {
       title: "نمط CQRS",
@@ -174,7 +174,7 @@ export const ar = {
       localizationIntro:
         "تستخدم الترجمة LanguageProvider مخصصاً مع حفظ التفضيلات في localStorage بالإضافة إلى نظام ترجمة على مستوى الوحدات. المفاتيح المشتركة (~1,156) موجودة في core/locales/. المفاتيح الخاصة بكل وحدة تُحمّل كسولاً عبر useModuleLocales().",
       noLocaleFoldersWarning:
-        "لا تستخدم مجلدات [locale] في src/app/! يتم التعامل مع الترجمة عبر سياق LanguageProvider، وليس توجيه الملفات.",
+        "لا تستخدم مجلدات [locale] في src/routes/! يتم التعامل مع الترجمة عبر سياق LanguageProvider، وليس توجيه الملفات.",
     },
     dataFlow: {
       title: "تدفق البيانات",

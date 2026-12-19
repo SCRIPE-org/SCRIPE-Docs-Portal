@@ -253,7 +253,7 @@ export const zh = {
       commandsTitle: "核心工程构建命令",
       commandsIntro: "构建模块与业务的核心。 ",
       newModuleTitle: "新建模块结构: new-module",
-      newModuleIntro: "建立起符合 DDD 标准的 3 层后端项目以及统一规则的 Next.js 结构。",
+      newModuleIntro: "建立起符合 DDD 标准的 3 层后端项目以及统一规则的 React + Vite 结构。",
       newFeatureTitle: "新建特征流: new-feature",
       newFeatureIntro:
         "根据实体属性 DSL (领域特定语言) 产生共 26 个贯穿后端 CQRS 和前端 React 的源文件。",
@@ -277,7 +277,7 @@ export const zh = {
       wiringSettings: "appsettings.json (环境连接信息扩展)。",
       wiringDocker: "docker-compose.yml (微服务服务注册)。",
       wiringPermissions: "permissions.ts (React 侧常量映射)。",
-      wiringFrontendApp: "src/app/ (服务端页面挂载)。",
+      wiringFrontendApp: "在 src/routes/ 中注册 TanStack 路由，从 src/shell/ 导入共享布局。",
       wiringFrontEnv: "Proxy 等前端环境修改。",
       revertSafely: "无损消除上述挂载而不破坏系统自身。",
       dbSyncTitle: "数据库与 API 交互体系",

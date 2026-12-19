@@ -65,8 +65,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "typescript",
     filename: "useDashboardRealtime.ts",
-    code: `"use client";
-import { useEffect, useCallback } from "react";
+    code: `import { useEffect, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSignalR } from "@core/hooks/useSignalR";
 import { HUB_EVENTS, HUB_METHODS } from "@core/common/constants/signalr";
@@ -301,7 +300,6 @@ export const systemContainer = {
     language: "typescript",
     filename: "ViewModel Pattern — useAuditViewModel.ts",
     code:
-      `"use client";\n` +
       `import { systemContainer } from "` +
       `@modules/system/di";\n` +
       `import { useQuery } from "@tanstack/react-query";\n\n` +

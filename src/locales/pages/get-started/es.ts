@@ -102,7 +102,7 @@ export const es = {
       frontendStep2Content:
         "Crea un archivo .env.local con la URL de la API y el nombre de la app.",
       frontendStep3Title: "Iniciar Servidor de Desarrollo",
-      frontendStep3Content: "Inicia el servidor de desarrollo de Next.js en http://localhost:3000.",
+      frontendStep3Content: "Inicia el servidor de desarrollo de React + Vite en http://localhost:3000.",
       defaultCredentialsTitle: "Credenciales por Defecto",
       credentialsWarning:
         "¡Cambia estas contraseñas inmediatamente en producción! Las credenciales predeterminadas se generan mediante la migración de la base de datos y solo deben usarse para desarrollo local.",
@@ -118,7 +118,7 @@ export const es = {
       cliDevAllCmd:
         "scripe dev all — Iniciar ambos servidores simultáneamente con salida etiquetada y apertura automática del navegador.",
       cliDevFrontendCmd:
-        "scripe dev frontend — Iniciar el servidor de desarrollo de Next.js con detección automática de puertos y lanzamiento del navegador.",
+        "scripe dev frontend — Iniciar el servidor de desarrollo de React + Vite con detección automática de puertos y lanzamiento del navegador.",
       cliDevBackendCmd: "scripe dev backend — Iniciar el backend .NET en modo de desarrollo.",
       cliDevNoBrowser:
         "Agregue --no-browser a cualquier comando dev para evitar la apertura automática del navegador (útil para entornos CI/headless).",
@@ -137,7 +137,7 @@ export const es = {
       productionIntro:
         "Para el despliegue en producción, utilice el comando scripe start que ejecuta servidores en modo release/producción con rendimiento optimizado.",
       prodStartAllCmd:
-        "scripe start all — Iniciar backend (modo Release) y frontend (next start) simultáneamente. Abre automáticamente el navegador.",
+        "scripe start all — Iniciar backend (modo Release) y frontend (pnpm start) simultáneamente. Abre automáticamente el navegador.",
       prodStartPublishedCmd:
         "scripe start all --published — Ejecutar desde DLL pre-compilada para el inicio más rápido. Requiere scripe build backend primero.",
       prodStartFrontendCmd:

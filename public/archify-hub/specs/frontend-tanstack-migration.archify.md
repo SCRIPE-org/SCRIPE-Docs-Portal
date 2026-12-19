@@ -1,82 +1,56 @@
-# Can SCRIPE switch to Vite and TanStack Router? {#scripe-frontend-tanstack}
+# How does the SCRIPE operations frontend run? {#scripe-frontend-tanstack}
 
-**Keep the Next.js app serving traffic.** The separate React build covers the route inventory. The standalone host passed local checks. Local tenant testing found a failed response after a successful save. Deployment through a real proxy still needs verification.
+**React renders the operations app in the browser.** Vite builds its assets and TanStack Router connects URLs to SCRIPE views. The Node host serves documents and first-party session requests.
 
-- Both builds use React 19.3.1. SCRIPE retains Tailwind 4.3.5 and its own Nexus components.
-- The page inventory includes 234 paths. Two development pages must return 404 in production.
-- The Node host serves five identity handlers and request-specific HTML.
+- Start SCRIPE-Frontend on port 3000 with `scripe dev frontend`.
+- The separate Next.js documentation portal uses 3002.
+- Start the local ASP.NET Core API on 5035 for authenticated workflows.
 
-@answer scope="SCRIPE · Next c649da7a4 · API run 86519f14a plus local changes · reviewed source eedbabd58 · 19 December 2026"
+@answer scope="SCRIPE · Operations frontend · React 19 · Vite 8 · TanStack Router · December 2026"
 @meta locale=en
 
-## What happens on a protected deep link? {#journey}
+## Who handles a protected link? {#journey}
 
-@sequence id=session-path title="A returning user opens a protected page"
+@sequence id=session-path title="Opening a protected page after a reload"
 | actor browser | Browser | frontend |
-| actor host | Document server | backend |
+| actor host | Node host | backend |
 | actor client | SCRIPE providers | frontend |
 | actor api | Identity and module APIs | backend |
-| browser | host | Request page with language and shell cookies |
+| browser | host | Request a document with language and shell cookies |
 | host | browser | Return nonce-bound HTML or redirect to login | return |
-| browser | client | Match URL and mount the existing providers |
+| browser | client | Match the URL and render the view |
 | client | host | Request session refresh when needed |
 | host | api | Relay the session operation from the server |
-| api | host | Return session result | return |
-| host | client | Return result and cookie headers | return |
+| api | host | Return the session result | return |
+| host | client | Return the result and rotate the protected cookie | return |
 | client | api | Request data under tenant and permission checks |
 
-## Which behaviors travel with the app? {#contracts}
+## Where does a change belong? {#ownership}
 
-| Area | Baseline | Separate build |
+| Change | Edit | Verify |
 | --- | --- | --- |
-| Navigation | App Router and nested layouts | TanStack file routes wrap the SCRIPE views in 14 layouts |
-| Access | 19 public, 20 shell, 195 menu entries | Reuse the route manifest, client guard and API checks |
-| First paint | Cookies and a synchronous theme script | Server fills language, direction, font, shell and nonce before React |
-| Translations | EN and AR module registry | Same dictionaries and merge order, with instant language switching |
-| Session | Establish, refresh, logout, bind, consume | Route these five paths to Node and the remaining APIs to .NET |
-| Security | Preview framing and per-request CSP | Keep normal pages unframeable and allow same-origin previews only |
+| New page | Define createFileRoute in src/routes/_modules/ and register the route policy | Run pnpm build, then pnpm typecheck and the Vitest route parity tests |
+| Navigation | Use SCRIPE routing adapters and TanStack Router | Test direct entry, back, reload and workspace switching |
+| Data | Keep the ViewModel, repository and service in the owning submodule | Exercise allowed and denied requests against the API |
+| Translation | Update the module dictionaries and registry | Check English and Arabic key parity, language switching and RTL |
+| Session | Keep establish, refresh, logout and both SSO binding endpoints on the Node host | Check cookie rotation and rejection of invalid origins |
 
-## How much code ships? {#payload}
+TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/shell` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds.
 
-| Gzip totals | Next.js static chunks | Vite assets |
-| --- | --- | --- |
-| JavaScript | 5,718,389 bytes | 4,741,641 bytes |
-| CSS | 66,225 bytes | 64,396 bytes |
+Login, password recovery, account setup and signup load the authentication dictionaries in English and Arabic. The workspace loads its full translation registry with the shell. Test language switching across both shells.
 
-The first production comparison saved 976,748 compressed JavaScript bytes across all chunks. These totals include lazy routes. The login screen alone requested 2,122,296 compressed JavaScript bytes in Chromium.
+## How is the build served? {#host}
 
-## What did the standalone host prove? {#host}
+Run `scripe build frontend` and deploy dist and build-server together. Run `node build-server/host.mjs` behind a trusted TLS reverse proxy. Route other API calls and WebSocket upgrades to ASP.NET Core. Use `VITE_*` settings for public browser values only. Keep credentials on the server with the five session handlers in `server/session/`.
 
-| Check | Observed result |
-| --- | --- |
-| Anonymous entry | 18 documents, 214 redirects and two disabled pages |
-| Language | 24,171 keys per language. Both mobile journeys retained direction after reload |
-| Request policy | Fresh nonce on reload and expected framing policy across all 234 paths |
-| Main script | 7,932,981 raw bytes, 2,123,059 gzip and 1,835,176 Brotli. Both decoded copies matched |
-| Test identity service | Three signed requests, refresh cookie rotation, logout and SSO binding passed against a local fixture |
+The host fills in the document language, direction, shell, hub and CSP nonce before React starts. Cache immutable assets by name and keep session responses private. An assets-only deployment omits the identity endpoints.
 
-The local fixture cannot establish live MFA, tenant permissions or OAuth behavior. Keep the previous application available until the same users can finish their work in both builds.
+## What remains to verify before release? {#decision}
 
-## What happened with the real development API? {#integration}
-
-The test used a disposable SQL Server database and the Vite integration preview. A temporary backend copy adjusted EF output handling for identity tables with triggers. The original backend stayed unchanged.
-
-| Workflow | English and Arabic observations |
-| --- | --- |
-| Sign-in | A login remount cleared a fresh session. After the fix the platform account reached the hub, switched language and opened roles. |
-| Account policies | The platform account had 44 menu entries and a tenant account had 100. A separate tenant required MFA enrollment. |
-| Lead creation | The API returned 403 in both languages. The database contained one new synthetic lead per language. Retrying could duplicate records. |
-| Payments | Both platform Stripe dashboard visits reported server errors. The underlying dependency needs verification. |
-
-Keep tenant protection enabled. Resolve the CRM failure after commit and prove replay safety before switching. The separate audit distinguishes the browser build from source edits received during testing.
-
-## What must happen before approval? {#decision}
-
-- [ ] Reconcile new source changes and rerun route and language checks.
-- [ ] Exercise sign-in, SSO, MFA, refresh, logout and tenant switching against a real test environment.
-- [ ] Compare data entry, navigation, permissions, previews and real-time updates for representative roles in both languages.
-- [ ] Verify the deployment host serves request-specific HTML, session handlers and API upgrades. A static upload cannot do this alone.
-- [ ] Rehearse switching traffic back to the existing app with its own assets and session cookies.
-- [ ] Obtain an explicit migration decision before changing the original frontend.
-
+- [ ] Confirm tenant origins and client IP attribution through the actual reverse proxy.
+- [ ] Exercise sign-in, MFA, SSO, refresh and logout in both languages.
+- [ ] Test the adaptive hub and the protected /hub/legacy fallback.
+- [ ] Confirm that a rejected CRM response cannot duplicate a saved lead on retry.
+- [ ] Verify payment provider behavior in a configured test environment.
+- [ ] Rehearse rollback with matching assets and session cookies.
 

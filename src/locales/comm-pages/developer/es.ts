@@ -16,7 +16,7 @@ export const es = {
       intro:
         "SCRIPE no es simplemente un framework de aplicaciones; es un multiplicador de desarrolladores a escala industrial. Nuestra CLI multiplataforma personalizada elimina el código repetitivo (boilerplate) de forma permanente. Al conectar instantáneamente dependencias complejas de múltiples capas, sus ingenieros pasan inmediatamente de la tediosa configuración inicial a la entrega agresiva de características del dominio.",
       scaffoldContent:
-        "Elimine la degradación arquitectónica desde su origen. La CLI de SCRIPE ejecuta de forma determinista operaciones complejas de generación de estructura (scaffolding) full-stack, compilando todo, desde agregados aislados de Entity Framework hasta tiendas Zustand de Next.js meticulosamente tipadas, en absoluta conformidad física con las primitivas de diseño de la Arquitectura Limpia.",
+        "Elimine la degradación arquitectónica desde su origen. La CLI de SCRIPE ejecuta de forma determinista operaciones complejas de generación de estructura (scaffolding) full-stack, compilando todo, desde agregados aislados de Entity Framework hasta tiendas Zustand de React + Vite meticulosamente tipadas, en absoluta conformidad física con las primitivas de diseño de la Arquitectura Limpia.",
       scaffoldTitle: "El Motor de Scaffolding Determinista",
       title: "Herramientas Deterministas Supercargadas",
       descMod:
@@ -49,7 +49,7 @@ export const es = {
         "Esquema Zod, integración con TanStack Query, Vista, orquestador ViewModel, registro DI.",
       layerRoute: "Enrutamiento Conectivo",
       layerRouteFiles: "1 Punto de Entrada",
-      layerRouteIncs: "Diseño (Layout) del App Router de Next.js y conector dinámico de datos.",
+      layerRouteIncs: "Diseño (Layout) del TanStack Router de React + Vite y conector dinámico de datos.",
       itemConfig: "Control granular mediante esquemas rigurosos de scripe.config.json.",
       itemArch:
         "Fuerza matemáticamente la Arquitectura Limpia, eliminando físicamente la desviación del desarrollador.",
@@ -103,7 +103,7 @@ export const es = {
       kbTitle: "Base de Conocimientos Extensa",
       live: "Clases con Instructor en Vivo",
       liveDesc:
-        "Participe en talleres arquitectónicos prácticos y en vivo dirigidos por ingenieros senior de .NET y Next.js.",
+        "Participe en talleres arquitectónicos prácticos y en vivo dirigidos por ingenieros senior de .NET y React + Vite.",
       onSite: "Incubación Presencial (On-Site)",
       onSiteDesc:
         "Enviamos a nuestros ingenieros expertos a su sede para sprints dedicados de aceleración durante una semana.",
@@ -146,7 +146,7 @@ export const es = {
         "Ejecute el script de inicialización propietario de SCRIPE. Esto proporciona automáticamente certificados de desarrollo local, ejecuta las migraciones iniciales de EF Core y siembra (seeds) al inquilino raíz SuperAdmin.",
       step2Title: "2. Arranque Automatizado (Bootstrapping)",
       step3Content:
-        "Inicie la API del backend y el frontend de Next.js simultáneamente utilizando la topología de Docker Compose proporcionada o los perfiles de inicio de su IDE nativo.",
+        "Inicie la API del backend y el frontend de React + Vite simultáneamente utilizando la topología de Docker Compose proporcionada o los perfiles de inicio de su IDE nativo.",
       step3Title: "3. Lanzamiento de Servicios Concurrentes",
       step4Content:
         "Autentíquese contra la interfaz Swagger UI o la colección Postman utilizando las credenciales de SuperAdmin generadas para adquirir su primer JWT.",
@@ -309,7 +309,7 @@ export const es = {
       lstNetI1: "Puerto 443 (HTTPS) — Requerido para todos los despliegues de producción",
       lstNetI2: "Puerto 80 (HTTP) — Redirigir a HTTPS únicamente",
       lstNetI3: "Puerto 5000/5001 — Backend Kestrel (detrás del proxy inverso)",
-      lstNetI4: "Puerto 3000 — Frontend Next.js (detrás del proxy inverso)",
+      lstNetI4: "Puerto 3000 — Frontend React + Vite (detrás del proxy inverso)",
       lstNetI5: "Puerto 6379 — Redis (solo red interna)",
       lstNetI6: "Puerto 1433/5432/1521 — Base de datos (solo red interna)",
       lstNetI7: "Soporte WebSocket — Requerido para las funciones en tiempo real de SignalR",

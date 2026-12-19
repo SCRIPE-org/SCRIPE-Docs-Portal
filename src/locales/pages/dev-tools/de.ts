@@ -173,7 +173,7 @@ export const de = {
           "Synchronisiert Markdown-Dokumentation und OpenAPI-Verträge mit TypeScript-Client-Modellen und Zod-Validierungsschemata.",
         cmdGraph: "Graph-Befehl",
         cmdGraphDesc:
-          "Generiert einen interaktiven visuellen Abhängigkeitsgraphen aller C#-Assemblys und Next.js-Frontend-Submodule im Mermaid-, Text- oder JSON-Format.",
+          "Generiert einen interaktiven visuellen Abhängigkeitsgraphen aller C#-Assemblys und React + Vite-Frontend-Submodule im Mermaid-, Text- oder JSON-Format.",
         cmdSearch: "Search-Befehl",
         cmdSearchDesc:
           "Führt eine AST-bewusste semantische Suche über alle Entitäten, CQRS-Handler und Endpunkte ohne Rauschen aus generierten Dateien durch.",
@@ -208,10 +208,10 @@ export const de = {
       buildServers: {
         cmdBuild: "Build-Befehl",
         cmdBuildDesc:
-          "Kompiliert Monorepo-Ziele (Backend .NET 10, Frontend Next.js 16 oder Docs-Portal) mit aktivierter 'TreatWarningsAsErrors'-Option.",
+          "Kompiliert Monorepo-Ziele (Backend .NET 10, Frontend React + Vite oder Docs-Portal) mit aktivierter 'TreatWarningsAsErrors'-Option.",
         cmdDev: "Dev-Befehl",
         cmdDevDesc:
-          "Startet gleichzeitige Entwicklungsserver mit Hot-Reload (dotnet watch für API auf :5001, Next.js Turbopack auf :3000, Docs auf :3002).",
+          "Startet gleichzeitige Entwicklungsserver mit Hot-Reload (dotnet watch für API auf :5001, Vite auf :3000, Docs auf :3002).",
         cmdStart: "Start-Befehl",
         cmdStartDesc:
           "Startet Release-Produktions-Builds von Backend-Diensten und Frontend-Anwendungen im Container-optimierten Standalone-Modus.",
@@ -373,7 +373,7 @@ export const de = {
           "Erstellt einen TanStack React Query-Hook (useQuery / useMutation) mit automatischer Cache-Invalidierung und DI-Injektion.",
         cmdNewPage: "NewPage-Befehl",
         cmdNewPageDesc:
-          "Erstellt eine Next.js-Routenseite mit PBAC-Berechtigungsprüfungen, Breadcrumbs und responsivem Dashboard-Layout.",
+          "Erstellt eine React + Vite-Routenseite mit PBAC-Berechtigungsprüfungen, Breadcrumbs und responsivem Dashboard-Layout.",
         cmdNewStorybook: "NewStorybook-Befehl",
         cmdNewStorybookDesc:
           "Führt den Enterprise-Befehl NewStorybook mit typsicheren Parametern, Sicherheits-Gates und Dry-Run-Vorschau aus.",
@@ -759,7 +759,7 @@ export const de = {
       qualityCheck: {
         cmdAnalyze: "Analyze-Befehl",
         cmdAnalyzeDesc:
-          "Führt Webpack- und Turbopack-Bundle-Analyzer aus, um JavaScript-Chunk-Größen und Split-Points zu visualisieren.",
+          "Führt Webpack- und Vite-Bundle-Analyzer aus, um JavaScript-Chunk-Größen und Split-Points zu visualisieren.",
         cmdCheck: "Check-Befehl",
         cmdCheckDesc:
           "Das universelle Qualitätstor: Führt Linting, Formatierung, Backend-Build, Frontend-Build, Tests und Locale-Audit aus.",
@@ -853,10 +853,10 @@ export const de = {
           "Fügt einen IAutoRegisteredJob Soft-Delete-Bereinigungshintergrunddienst zu einem Modul hinzu.",
         cmdNewFeature: "NewFeature-Befehl",
         cmdNewFeatureDesc:
-          "Erstellt einen vollständigen vertikalen CRUD-Slice: Entity, Repository, AstraFlow CQRS-Handler, Controller und Next.js-View.",
+          "Erstellt einen vollständigen vertikalen CRUD-Slice: Entity, Repository, AstraFlow CQRS-Handler, Controller und React + Vite-View.",
         cmdNewModule: "NewModule-Befehl",
         cmdNewModuleDesc:
-          "Generiert ein vollständiges Clean Architecture-Modul: Domain, Application, Infrastructure, WebAPI und Next.js-Submodul.",
+          "Generiert ein vollständiges Clean Architecture-Modul: Domain, Application, Infrastructure, WebAPI und React + Vite-Submodul.",
         cmdRemoveBgService: "RemoveBgService-Befehl",
         cmdRemoveBgServiceDesc:
           "Entfernt den Hintergrunddienst sicher und deregistriert seine DI-Bindungen aus dem Modul.",

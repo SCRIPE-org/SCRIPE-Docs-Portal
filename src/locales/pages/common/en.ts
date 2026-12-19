@@ -279,7 +279,7 @@ export const en = {
         moduleCatalog: { title: "Module Catalog", desc: "All available platform modules" },
         technologyStack: {
           title: "Technology Stack",
-          desc: ".NET 10, Next.js 16, multi-DB",
+          desc: ".NET 10, React + Vite, multi-DB",
         },
         deploymentModes: {
           title: "Deployment Modes",

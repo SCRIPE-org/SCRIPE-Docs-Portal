@@ -149,7 +149,7 @@ export const es = {
       complianceTitle: "Construido para el Cumplimiento",
       dashboard: "Panel Visual (Dashboard)",
       dashboardDesc:
-        "Profundice instantáneamente en gigabytes de datos de auditoría utilizando nuestros paneles de informes de alto rendimiento creados con Vue/Next.js.",
+        "Profundice instantáneamente en gigabytes de datos de auditoría utilizando nuestros paneles de informes de alto rendimiento creados con React + Vite.",
       description:
         "Una canalización de auditoría de grado forense que captura peticiones HTTP, instantáneas de entidades y operaciones de seguridad sin pérdida de datos.",
       exportContent:

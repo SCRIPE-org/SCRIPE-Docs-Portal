@@ -27,16 +27,16 @@ export const en = {
     masterModuleGen: {
       title: "Master Class: End-to-End Module Generation",
       description:
-        "Step-by-step masterclass: Building a production-ready Invoicing module with CQRS handlers, multi-DB migrations, and Next.js MVVM frontend in 15 minutes.",
+        "Step-by-step masterclass: Building a production-ready Invoicing module with CQRS handlers, multi-DB migrations, and React + Vite MVVM frontend in 15 minutes.",
       intro:
-        "In this comprehensive masterclass, you will build a complete, production-grade Invoicing capability for the SCRIPE sports operations platform. Following strict DDD and Clean Architecture guidelines, you will scaffold the backend project stack, add domain entities, configure multi-database migrations, wire AstraFlow domain events, implement Next.js MVVM submodules, and pass the universal verification gate.",
+        "In this comprehensive masterclass, you will build a complete, production-grade Invoicing capability for the SCRIPE sports operations platform. Following strict DDD and Clean Architecture guidelines, you will scaffold the backend project stack, add domain entities, configure multi-database migrations, wire AstraFlow domain events, implement React + Vite MVVM submodules, and pass the universal verification gate.",
     },
     qualityGate: {
       title: "Master Class: Universal 5-Stage Verification Gate",
       description:
         "Zero-defect engineering: Enforcing the ironclad verification battery spanning lint, format, backend compilation, frontend build, and 7-language parity.",
       intro:
-        "In SCRIPE's enterprise delivery lifecycle, no pull request may merge without passing the Universal Verification Gate. In this tutorial, you will walk through the 5 stages of the gate: linting with Oxlint, Prettier formatting checks, .NET 9 compilation with zero warnings, Next.js 15 Turbopack builds, and deep 7-language localization parity auditing.",
+        "In SCRIPE's enterprise delivery lifecycle, no pull request may merge without passing the Universal Verification Gate. In this tutorial, you will walk through the 5 stages of the gate: linting with Oxlint, Prettier formatting checks, .NET 9 compilation with zero warnings, Vite builds, and deep 7-language localization parity auditing.",
     },
     studioSchemaCanvas: {
       title: "Master Class: Visual Relational Modeling on Studio Canvas",
@@ -62,7 +62,7 @@ export const en = {
       viewModelTitle: "Step 4: ViewModel Hook & State Logic",
       viewTitle: "Step 5: Presentation View & UI Components",
       diTitle: "Step 6: Dependency Injection Container Registration",
-      routeTitle: "Step 7: App Router Page Binding",
+      routeTitle: "Step 7: TanStack Router Page Binding",
       checklist:
         "Ensure all files are typed, strict linting passes, and zero circular dependencies are introduced before committing.",
       step1Title: "Step 1: Scaffolding Directory Structure",
@@ -83,9 +83,9 @@ export const en = {
       step6Title: "Step 6: Registering in the DI Container",
       step6Desc:
         "Wire the new service and repository into the module di.ts container with lazy getters.",
-      step7Title: "Step 7: Next.js Route Page Integration",
+      step7Title: "Step 7: React + Vite Route Page Integration",
       step7Desc:
-        "Expose the feature via Next.js App Router under src/app/(modules)/{route}/page.tsx with appropriate metadata.",
+        "Add src/routes/_modules/{route}.tsx with createFileRoute and register the route policy.",
     },
     addBackendModule: {
       title: "Backend Clean Architecture & CQRS",

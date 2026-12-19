@@ -91,7 +91,7 @@ export const zh = {
       frontendStep2Title: "配置环境",
       frontendStep2Content: "创建一个包含 API URL 和应用名称的 .env.local 文件。",
       frontendStep3Title: "启动开发服务器",
-      frontendStep3Content: "在 http://localhost:3000 启动 Next.js 开发服务器。",
+      frontendStep3Content: "在 http://localhost:3000 启动 React + Vite 开发服务器。",
       defaultCredentialsTitle: "默认凭据",
       credentialsWarning:
         "请在生产环境中立即更改这些密码！默认凭据由数据库迁移种子数据生成，仅应用于本地开发。",
@@ -105,7 +105,7 @@ export const zh = {
         "不必手动启动后端和前端服务器，使用 SCRIPE CLI 可获得优化的开发体验。CLI 自动处理端口解析、浏览器启动和并发服务器管理。",
       cliDevAllCmd: "scripe dev all — 同时启动两个服务器，带标记的输出和自动打开浏览器。",
       cliDevFrontendCmd:
-        "scripe dev frontend — 启动 Next.js 开发服务器，自动检测端口并打开浏览器。",
+        "scripe dev frontend — 启动 React + Vite 开发服务器，自动检测端口并打开浏览器。",
       cliDevBackendCmd: "scripe dev backend — 以开发模式启动 .NET 后端。",
       cliDevNoBrowser:
         "在任何 dev 命令中添加 --no-browser 标志以防止自动打开浏览器（适用于 CI/无头环境）。",
@@ -123,7 +123,7 @@ export const zh = {
       productionIntro:
         "对于生产部署，使用 scripe start 命令以发布/生产模式运行服务器，获得优化的性能。",
       prodStartAllCmd:
-        "scripe start all — 同时启动后端（Release 模式）和前端（next start）。自动打开浏览器。",
+        "scripe start all — 同时启动后端（Release 模式）和前端（pnpm start）。自动打开浏览器。",
       prodStartPublishedCmd:
         "scripe start all --published — 从预编译的 DLL 运行以获得最快启动速度。需要先运行 scripe build backend。",
       prodStartFrontendCmd: "scripe start frontend — 仅启动生产前端服务器。",

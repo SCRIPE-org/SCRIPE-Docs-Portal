@@ -37,7 +37,7 @@ export const es = {
         "La canalización del menú inspecciona el indicador RequiresTenantContext. Si el usuario no tiene un inquilino activo, el nodo se elimina del árbol antes de enviarlo al cliente.",
       layer2Title: "Capa 2: Guardas de Enrutamiento en Cliente",
       layer2Intro:
-        "El middleware de Next.js y los contenedores de página verifican el contexto de inquilino activo. Los intentos no autorizados redirigen al panel general.",
+        "El middleware de React + Vite y los contenedores de página verifican el contexto de inquilino activo. Los intentos no autorizados redirigen al panel general.",
       layer3Title: "Capa 3: Firewall de Controladores y Middleware Backend",
       layer3Intro:
         "Los controladores y gestores CQRS validan de forma independiente el contexto, respondiendo con 401 o 403 ante solicitudes sin inquilino válido.",

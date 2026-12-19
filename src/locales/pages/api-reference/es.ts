@@ -75,11 +75,11 @@ export const es = {
       ssoHandoffDesc:
         "[AllowAnonymous] Canje atómico único de ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256}) por tokens o estado 2FA/espacio.",
       relayEstablishDesc:
-        "Micro-relay HMAC-SHA256 en Next.js BFF (X-Scripe-Session-Relay-*) para establecer sesión y emitir __Host-scripe_refresh_token.",
+        "Micro-relay HMAC-SHA256 en Node.js BFF (X-Scripe-Session-Relay-*) para establecer sesión y emitir __Host-scripe_refresh_token.",
       relayRefreshDesc:
-        "Micro-relay HMAC Next.js BFF para rotar __Host-scripe_refresh_token en dominios propios verificados.",
+        "Micro-relay HMAC Node.js BFF para rotar __Host-scripe_refresh_token en dominios propios verificados.",
       relayLogoutDesc:
-        "Micro-relay Next.js BFF que reenvía logoutScope ('app' o 'central') y limpia __Host-scripe_refresh_token.",
+        "Micro-relay Node.js BFF que reenvía logoutScope ('app' o 'central') y limpia __Host-scripe_refresh_token.",
       getExternalLoginsDesc:
         "Listar conexiones de proveedores externos de SSO e identidad vinculadas a esta cuenta.",
       linkExternalLoginDesc:

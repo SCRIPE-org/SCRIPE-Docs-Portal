@@ -274,8 +274,8 @@ export const ar = {
       wiringProgram: "الحقن في ملف Program.cs.",
       wiringSettings: "ربط سلاسل الاتصال بـ appsettings.json.",
       wiringDocker: "ربط الخدمة بـ docker-compose.yml.",
-      wiringPermissions: "تحديد الـ constants وصلاحيات الـ Next.js.",
-      wiringFrontendApp: "إنشاء الروابط في توجيهات الواجهة.",
+      wiringPermissions: "تحديد الـ constants وصلاحيات الـ React + Vite.",
+      wiringFrontendApp: "سجّل مسارات TanStack في src/routes/ واستورد التخطيطات المشتركة من src/shell/.",
       wiringFrontEnv: "تحديث متغيرات البيئة.",
       revertSafely: "الأوامر العكسية تمنع ترك أي مخلفات برمجية.",
       dbSyncTitle: "تزامن الـ Database و الـ API",
@@ -377,7 +377,7 @@ export const ar = {
         "قواعد تنبيه Prometheus مُعدة مسبقًا تكتشف الحالات الحرجة والتحذيرية. التنبيهات الحرجة تنطلق فورًا عند معدلات خطأ عالية وانقطاع قاعدة البيانات وتأخر شديد. تُخزن قواعد التنبيه في infrastructure/monitoring/prometheus/alerts/ ويتم تحميلها تلقائيًا.",
       monitoringStackTitle: "مكدس المراقبة عبر Docker",
       monitoringStackIntro:
-        "ملف Docker Compose مُسبق البناء (infrastructure/monitoring/docker-compose.monitoring.yml) يُشغل مكدس المراقبة الكامل: Prometheus v3.2.1 وGrafana v11.5.2 وLoki v3.4.2 وJaeger v2.4.0. جميع مصادر البيانات ولوحات المعلومات وقواعد التنبيه مُوزعة تلقائيًا. Grafana يعمل على المنفذ 3001 لتجنب التعارض مع خادم Next.js.",
+        "ملف Docker Compose مُسبق البناء (infrastructure/monitoring/docker-compose.monitoring.yml) يُشغل مكدس المراقبة الكامل: Prometheus v3.2.1 وGrafana v11.5.2 وLoki v3.4.2 وJaeger v2.4.0. جميع مصادر البيانات ولوحات المعلومات وقواعد التنبيه مُوزعة تلقائيًا. Grafana يعمل على المنفذ 3001 لتجنب التعارض مع خادم React + Vite.",
       configTitle: "تكوين المراقبة",
       productionWarning:
         "في الإنتاج: اضبط TraceSampleRatio على 0.1 (أخذ عينات 10%) لتقليل الحمل، غيّر كلمة مرور Grafana الافتراضية (admin/scripe-admin)، قيّد الوصول إلى /metrics عبر قائمة IP المسموح بها، لا تعرض منافذ المراقبة (9090، 3001، 16686) للإنترنت العام، وكوّن استبقاء تخزين Prometheus (افتراضي: 30 يومًا، 10GB).",

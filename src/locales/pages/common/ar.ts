@@ -279,7 +279,7 @@ export const ar = {
         moduleCatalog: { title: "دليل الوحدات", desc: "جميع وحدات المنصة المتاحة" },
         technologyStack: {
           title: "حزمة التقنيات",
-          desc: ".NET 10 وNext.js 16 وقواعد بيانات متعددة",
+          desc: ".NET 10 وReact + Vite وقواعد بيانات متعددة",
         },
         deploymentModes: {
           title: "أنماط النشر",

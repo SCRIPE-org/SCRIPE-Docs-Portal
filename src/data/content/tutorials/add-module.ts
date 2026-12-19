@@ -285,8 +285,7 @@ export const container: InventoryContainer = new Proxy({} as InventoryContainer,
     type: "code",
     language: "typescript",
     filename: "products/src/presentation/viewmodels/useProductListViewModel.ts — Orchestrator",
-    code: `'use client';
-import { useCrudViewModel } from '@core/crud';
+    code: `import { useCrudViewModel } from '@core/crud';
 import { container } from '../../../../di';
 
 /**
@@ -328,8 +327,7 @@ export function useProductListViewModel() {
     type: "code",
     language: "tsx",
     filename: "products/src/presentation/views/ProductListView.tsx — Pure UI (~20 lines)",
-    code: `'use client';
-import { GenericCrudView } from '@core/crud';
+    code: `import { GenericCrudView } from '@core/crud';
 import { useProductListViewModel } from '../viewmodels/useProductListViewModel';
 
 /**
@@ -360,18 +358,13 @@ export function ProductListView() {
   {
     type: "code",
     language: "tsx",
-    filename: "src/app/(modules)/inventory/page.tsx — Server Connector",
-    code:
-      `import { Metadata } from 'next';\n` +
-      `import { ProductListView } from '` +
-      `@modules/inventory';\n\n` +
-      `export const metadata: Metadata = {\n` +
-      `  title: 'Inventory | SCRIPE',\n` +
-      `  description: 'Manage products and inventory',\n` +
-      `};\n\n` +
-      `export default function InventoryPage() {\n` +
-      `  return <ProductListView />;\n` +
-      `}`,
+    filename: "src/routes/_modules/inventory.tsx",
+    code: `import { createFileRoute } from '@tanstack/react-router';
+import { ProductListView } from '@modules/inventory';
+
+export const Route = createFileRoute('/_modules/inventory')({
+  component: ProductListView,
+});`,
   },
   {
     type: "info",

@@ -149,7 +149,7 @@ export const fr = {
       complianceTitle: "Conçu pour la Conformité",
       dashboard: "Tableau de Bord Visuel",
       dashboardDesc:
-        "Explorez instantanément des gigaoctets de données d'audit à l'aide de nos tableaux de bord de reporting Vue/Next.js hautes performances.",
+        "Explorez instantanément des gigaoctets de données d'audit à l'aide de nos tableaux de bord de reporting React + Vite hautes performances.",
       description:
         "Un pipeline d'audit de qualité légale capturant les requêtes HTTP, les instantanés d'entités et les opérations de sécurité sans aucune perte de données.",
       exportContent:

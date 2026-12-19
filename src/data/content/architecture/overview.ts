@@ -16,7 +16,7 @@ const sections: DocSection[] = [
     nodes: [
       {
         id: "presentation",
-        label: "Presentation Layer — Next.js Views + ViewModels",
+        label: "Presentation Layer — React + Vite Views + ViewModels",
         type: "primary",
       },
       {
@@ -48,7 +48,7 @@ const sections: DocSection[] = [
       [
         "Presentation",
         "UI rendering, user interaction, routing",
-        "Next.js 16, React, Shadcn/ui",
+        "Vite, React, Shadcn/ui",
         "→ Application only",
       ],
       [
@@ -114,7 +114,7 @@ const sections: DocSection[] = [
     title: "Frontend SOLID Architecture",
     direction: "horizontal",
     nodes: [
-      { id: "page", label: "page.tsx (Connector)", type: "default" },
+      { id: "page", label: "createFileRoute (src/routes)", type: "default" },
       { id: "view", label: "View (Pure UI)", type: "primary" },
       { id: "vm", label: "ViewModel (Logic)", type: "success" },
       { id: "repo", label: "Repository", type: "warning" },

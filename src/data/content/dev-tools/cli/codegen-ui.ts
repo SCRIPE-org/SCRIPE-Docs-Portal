@@ -67,7 +67,7 @@ const sections: DocSection[] = [
       },
       {
         tabId: "page",
-        label: "Next.js Route Page",
+        label: "React + Vite Route Page",
         command: 'scripe new-page invoices/manage --permission "Billing.Invoices.Manage"',
         outputKey: "devTools.cli.codeUi.termOutputPage",
       },
@@ -162,14 +162,14 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      ["<route>", "string (required)", "-", "Next.js App Router path (e.g. billing/invoices/[id])"],
+      ["<route>", "string (required)", "-", "TanStack Router path (e.g. billing/invoices/[id])"],
       [
         "--permission <perm>",
         "string",
         "-",
         "PBAC permission constant to bind in PAGE_PERMISSIONS",
       ],
-      ["--dry-run", "boolean", "false", "Preview page.tsx file"],
+      ["--dry-run", "boolean", "false", "Preview the TanStack route file"],
     ],
   },
   {

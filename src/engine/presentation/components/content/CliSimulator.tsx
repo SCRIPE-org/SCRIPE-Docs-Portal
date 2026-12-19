@@ -10,7 +10,7 @@ interface CliSimulatorProps {
 }
 
 // The commands and their transcripts below simulate REAL third-party tool
-// output (dotnet, pnpm, Next.js) exactly as that tooling actually prints it —
+// output (dotnet, pnpm, React + Vite) exactly as that tooling actually prints it —
 // like a code sample, this transcript is not run through t(): a translated
 // "MSBuild version 17.12.0 for .NET" would misrepresent what the real CLI
 // prints. Everything wrapped AROUND the transcript (labels, placeholder,
@@ -47,14 +47,14 @@ const mockOutputs: Record<string, string[]> = {
     "      Application started. Press Ctrl+C to shut down.",
   ],
   "scripe dev frontend": [
-    "⚡ Starting Next.js Dev Server...",
-    "▲ Next.js 16.2.9 (Turbopack) compiler running...",
+    "⚡ Starting Vite Dev Server...",
+    "▲ Vite compiler running...",
     "✓ Compiled successfully in 1.4s (http://localhost:3000)",
   ],
   "scripe build all": [
     "⚡ Building clean backend + frontend assets...",
     "[dotnet] restore and build complete. (0 errors)",
-    "[pnpm] next production static build compiled successfully in 41s.",
+    "[pnpm] built the Vite client and Node host.",
     "📦 All builds succeeded.",
   ],
   "scripe build backend": [
@@ -67,11 +67,11 @@ const mockOutputs: Record<string, string[]> = {
     "✨ Build succeeded with 0 warnings or errors.",
   ],
   "scripe build frontend": [
-    "⚡ Triggering Next.js production bundler...",
-    "▲ Next.js 16.2.9 (Turbopack)",
+    "⚡ Triggering Vite production bundler...",
+    "▲ Vite",
     "✓ Compiled successfully in 34.5s",
     "Running TypeScript... finished in 28.2s.",
-    "Generating static HTML layout pages... done.",
+    "Bundling build-server/host.mjs... done.",
   ],
   "scripe db update --all": [
     "🔍 Detecting migration differences across modules...",
@@ -89,7 +89,7 @@ const mockOutputs: Record<string, string[]> = {
     "⚡ Running full pre-push pipeline validation gate...",
     "🔍 CSharpier + oxfmt formatting check: Pass.",
     "🔍 oxlint + Roslynator static lints: Pass.",
-    "🔍 Dotnet + Next.js compilation: Pass.",
+    "🔍 Dotnet + React + Vite compilation: Pass.",
     "🔍 Backend & Frontend test suites: All passed (0 failures).",
     "🔍 Locale parity + EF Core db diff: Pass.",
     "🎉 Validation succeeded! Ready to commit/push.",

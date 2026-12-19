@@ -74,11 +74,11 @@ export const en = {
       ssoHandoffDesc:
         "[AllowAnonymous] Atomically redeem a single-use ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256}) into session tokens or 2FA/workspace continuation state.",
       relayEstablishDesc:
-        "First-party Next.js BFF micro-relay redeeming handoff/login with HMAC-SHA256 X-Scripe-Session-Relay-* headers and setting __Host-scripe_refresh_token.",
+        "First-party Node.js BFF micro-relay redeeming handoff/login with HMAC-SHA256 X-Scripe-Session-Relay-* headers and setting __Host-scripe_refresh_token.",
       relayRefreshDesc:
-        "First-party Next.js BFF micro-relay rotating __Host-scripe_refresh_token on verified custom domains over HMAC-signed API call.",
+        "First-party Node.js BFF micro-relay rotating __Host-scripe_refresh_token on verified custom domains over HMAC-signed API call.",
       relayLogoutDesc:
-        "First-party Next.js BFF micro-relay forwarding logoutScope ('app' default or 'central') and clearing __Host-scripe_refresh_token.",
+        "First-party Node.js BFF micro-relay forwarding logoutScope ('app' default or 'central') and clearing __Host-scripe_refresh_token.",
       getExternalLoginsDesc:
         "List external SSO and social identity provider connections linked to this account.",
       linkExternalLoginDesc:

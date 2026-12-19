@@ -401,7 +401,7 @@ export function ArchifyHubView({
       },
       {
         pillar: "frontend",
-        label: "Frontend (Next.js 16 MVVM)",
+        label: "Frontend (React + Vite MVVM)",
         items: filteredItems.filter((i) => i.pillar === "frontend"),
       },
     ];

@@ -18,7 +18,7 @@ const sections: DocSection[] = [
     filename: "SCRIPE Architecture Layers",
     code: `┌─────────────────────────────────────────────────────────────┐
 │                     Presentation Layer                       │
-│  Next.js 16 App Router · React · TanStack Query · Zustand  │
+│  TanStack Router · React · TanStack Query · Zustand  │
 ├─────────────────────────────────────────────────────────────┤
 │                     API Gateway Layer                        │
 │  18 REST Controllers · 400+ Endpoints · Swagger/OpenAPI    │

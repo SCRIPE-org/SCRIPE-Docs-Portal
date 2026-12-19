@@ -13,7 +13,7 @@ export const en = {
           "The SCRIPE CRM module is the central commercial operating engine designed for sports organizations, venue operators, and enterprise clubs. It orchestrates end-to-end revenue lifecycles from multi-channel prospect intake, deduplication, and party verification to dynamic 1..N opportunity pipeline progression, optimistic Kanban deal velocity, 2D workflow graph design, administrative pipeline governance, multi-currency FX valuation, and append-only sales interaction timeline tracking.",
         archTitle: "Architectural Foundations & System Boundaries",
         archIntro:
-          "Built on Clean Architecture .NET 10, AstraFlow CQRS, Next.js 16 MVVM, and multi-DB schema isolation (PostgreSQL 18 runtime engine, SQL Server, Oracle). In accordance with Platform Invariant D5/B, the CRM module maintains zero physical cross-module foreign keys, utilizing logical GUID contracts with PartyKernel (Party identities), Identity (Users/Tenants), and WorkManagement (Follow-up Tasks).",
+          "Built on Clean Architecture .NET 10, AstraFlow CQRS, React + Vite MVVM, and multi-DB schema isolation (PostgreSQL 18 runtime engine, SQL Server, Oracle). In accordance with Platform Invariant D5/B, the CRM module maintains zero physical cross-module foreign keys, utilizing logical GUID contracts with PartyKernel (Party identities), Identity (Users/Tenants), and WorkManagement (Follow-up Tasks).",
         featureAccounts: "Commercial Accounts 360",
         featureAccountsDesc:
           "Holistic 360-degree commercial customer profiles referencing PartyKernel Organization entities with aggregate pipeline value, deal counts, and contact trees.",
@@ -124,7 +124,7 @@ export const en = {
           "Eliminates lost updates across concurrent sales representatives using 16-byte RowVersion concurrency tokens. For sales reps lacking financial read privileges, monetary figures are masked as null with maskedFieldKeys indicators, rendered on UI as secure dot sequences.",
         kanbanTitle: "High-Velocity Interactive Kanban Board Architecture",
         kanbanIntro:
-          "Designed with Next.js 16 and @core/ui/* design system primitives. Features full WCAG 2.1 AA keyboard navigation (Space/Enter pick, arrow key traversal), optimistic UI stage movement, multi-currency header rollups, and instant rollback on server validation failure.",
+          "Designed with React + Vite and @core/ui/* design system primitives. Features full WCAG 2.1 AA keyboard navigation (Space/Enter pick, arrow key traversal), optimistic UI stage movement, multi-currency header rollups, and instant rollback on server validation failure.",
         apiTitle: "Opportunities REST Endpoints & Lifecycle Commands",
         apiIntro:
           "Comprehensive API surface covering stage advance, close-won/close-lost outcomes, deterministic reopen, Kanban grouped queries, and FLS projection.",

@@ -17,7 +17,7 @@ export const fr = {
         "Le backend suit une architecture de pipeline de requêtes où chaque requête HTTP passe par des middlewares, des contrôleurs, des comportements (behaviors) SCRIPE mediator, puis le gestionnaire CQRS. Cela garantit une validation, un audit et une gestion des erreurs cohérents.",
       frontendArchTitle: "Architecture du Frontend",
       frontendArchIntro:
-        "Le frontend utilise un modèle Vue/ViewModel SOLID où les Vues sont de la pure UI (sans état, sans logique) et les ViewModels contiennent toute la logique métier. Le modèle connecteur sépare le routage Next.js (Server Components) de la logique applicative (Client Components).",
+        "Le frontend utilise un modèle Vue/ViewModel SOLID où les Vues sont de la pure UI (sans état, sans logique) et les ViewModels contiennent toute la logique métier. Le modèle connecteur sépare le routage React + Vite (Server Components) de la logique applicative (Client Components).",
       moduleBoundariesTitle: "Limites des Modules",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const fr = {
     frontend: {
       title: "Architecture du Frontend",
       description:
-        "Modèle Vue/ViewModel SOLID, structure des modules et modèle connecteur pour l'intégration de Next.js.",
+        "Modèle Vue/ViewModel SOLID, structure des modules et modèle connecteur pour l'intégration de React + Vite.",
       intro:
-        "Le frontend de SCRIPE est construit avec Next.js 16 (App Router) en suivant un modèle strict Vue/ViewModel SOLID. Chaque page est composée d'une Vue (UI pure) qui délègue toute la logique aux hooks du ViewModel. Cette séparation garantit la testabilité, la réutilisation et la maintenabilité.",
+        "Le frontend de SCRIPE est construit avec TanStack Router en suivant un modèle strict Vue/ViewModel SOLID. Chaque page est composée d'une Vue (UI pure) qui délègue toute la logique aux hooks du ViewModel. Cette séparation garantit la testabilité, la réutilisation et la maintenabilité.",
       solidPatternTitle: "Modèle Vue/ViewModel SOLID",
       solidPatternIntro:
         "Le modèle SOLID garantit que chaque composant de l'interface utilisateur a une responsabilité unique. Les Vues rendent le JSX, les ViewModels gèrent l'état et la logique, et les Composants fournissent des sections d'interface utilisateur réutilisables.",
@@ -68,9 +68,9 @@ export const fr = {
       moduleStructureTitle: "Structure de Fichiers du Module",
       connectorPatternTitle: "Modèle Connecteur",
       connectorPatternIntro:
-        "Le modèle connecteur sépare les pages du routeur d'application Next.js (Server Components) des Vues du module (Client Components). Les pages dans src/app/ sont de simples connecteurs qui importent et affichent les Vues du module. Elles ne gèrent que le routage, les métadonnées et les paramètres d'URL.",
+        "Définissez les routes avec createFileRoute dans src/routes. Importez les vues de src/shell ou du module. Le plugin TanStack Router actualise src/routeTree.gen.ts au démarrage de Vite et à la compilation.",
       connectorWarning:
-        "Ne placez JAMAIS de logique métier, de requêtes de données, de formulaires ou de gestion d'état dans les fichiers src/app/. Ce sont des Server Components qui connectent uniquement les routes aux Vues du module.",
+        "Gardez la logique métier dans le module. Après toute modification des routes, exécutez pnpm build avant pnpm typecheck puis les tests de parité des routes avec Vitest.",
     },
     cqrs: {
       title: "Modèle CQRS",
@@ -175,7 +175,7 @@ export const fr = {
       localizationIntro:
         "La localisation utilise un LanguageProvider personnalisé avec persistance dans le localStorage. Il prend en charge 7 langues, la détection automatique RTL/LTR et les clés de traduction à notation pointée avec interpolation.",
       noLocaleFoldersWarning:
-        "N'utilisez PAS de dossiers [locale] dans src/app/ ! La localisation est gérée via le contexte LanguageProvider, et non par le routage basé sur des fichiers. Pas de next-intl, pas de next-i18next, pas de langues basées sur l'URL (/en/, /fr/).",
+        "N'utilisez PAS de dossiers [locale] dans src/routes/ ! La localisation est gérée via le contexte LanguageProvider, et non par le routage basé sur des fichiers. Pas de next-intl, pas de next-i18next, pas de langues basées sur l'URL (/en/, /fr/).",
     },
     dataFlow: {
       title: "Flux de Données",

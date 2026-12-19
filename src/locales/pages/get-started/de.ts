@@ -102,7 +102,7 @@ export const de = {
       frontendStep2Content:
         "Erstellen Sie eine .env.local-Datei mit der API-URL und dem App-Namen.",
       frontendStep3Title: "Dev-Server starten",
-      frontendStep3Content: "Starten Sie den Next.js-Entwicklungsserver auf http://localhost:3000.",
+      frontendStep3Content: "Starten Sie den React + Vite-Entwicklungsserver auf http://localhost:3000.",
       defaultCredentialsTitle: "Standard-Zugangsdaten",
       credentialsWarning:
         "Ändern Sie diese Passwörter in der Produktion sofort! Die Standard-Zugangsdaten werden durch die Datenbankmigration erstellt und sollten nur für die lokale Entwicklung verwendet werden.",
@@ -118,7 +118,7 @@ export const de = {
       cliDevAllCmd:
         "scripe dev all — Beide Server gleichzeitig starten mit beschrifteter Ausgabe und automatischem Browser-Start.",
       cliDevFrontendCmd:
-        "scripe dev frontend — Next.js-Entwicklungsserver mit automatischer Port-Erkennung und Browser-Start.",
+        "scripe dev frontend — React + Vite-Entwicklungsserver mit automatischer Port-Erkennung und Browser-Start.",
       cliDevBackendCmd: "scripe dev backend — .NET-Backend im Entwicklungsmodus starten.",
       cliDevNoBrowser:
         "--no-browser zu jedem Dev-Befehl hinzufügen, um den automatischen Browser-Start zu verhindern (nützlich für CI/Headless-Umgebungen).",
@@ -137,7 +137,7 @@ export const de = {
       productionIntro:
         "Für das Produktions-Deployment verwenden Sie den Befehl scripe start, der Server im Release-/Produktionsmodus mit optimierter Leistung ausführt.",
       prodStartAllCmd:
-        "scripe start all — Backend (Release-Modus) und Frontend (next start) gleichzeitig starten. Öffnet automatisch den Browser.",
+        "scripe start all — Backend (Release-Modus) und Frontend (pnpm start) gleichzeitig starten. Öffnet automatisch den Browser.",
       prodStartPublishedCmd:
         "scripe start all --published — Aus vorkompilierter DLL für den schnellsten Start ausführen. Erfordert zuerst scripe build backend.",
       prodStartFrontendCmd: "scripe start frontend — Nur den Produktions-Frontend-Server starten.",

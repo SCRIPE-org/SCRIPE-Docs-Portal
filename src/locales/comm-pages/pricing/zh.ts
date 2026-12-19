@@ -127,7 +127,7 @@ export const zh = {
       tblCompR10C3: "无限制",
       tblCompR10C4: "无限制",
       tblCompR10C5: "无限制",
-      lstSourceI1: "后端 (.NET 10) 和前端 (Next.js 16) 的完整源代码",
+      lstSourceI1: "后端 (.NET 10) 和前端 (React + Vite) 的完整源代码",
       lstSourceI2: "无代码混淆，无仅编译的底层库",
       lstSourceI3: "完整的 Git 历史记录以了解设计决策",
       lstSourceI4: "可自由修改、扩展并定制一切",
@@ -205,7 +205,7 @@ export const zh = {
       tiersTitle: "技术支持层级",
       title: "企业 SLA 与支持服务",
       upgradeContent:
-        "向 .NET 或 Next.js 的新主版本过渡可能存在风险。Professional 和 Enterprise 层级包括专属的技术审查时间，以确保您的主版本升级得到完美执行，且不会造成停机 (Downtime)。",
+        "向 .NET 或 React + Vite 的新主版本过渡可能存在风险。Professional 和 Enterprise 层级包括专属的技术审查时间，以确保您的主版本升级得到完美执行，且不会造成停机 (Downtime)。",
       upgradeTip: "请确保您的组织选择了与其部署的操作关键性 (Operational criticality) 匹配的层级。",
       upgradeTitle: "主版本迁移协助",
       tblTiersHeader1: "特性",
@@ -399,7 +399,7 @@ export const zh = {
     },
     faq: {
       q1: "什么是 SCRIPE？",
-      a1: "SCRIPE 是一套构建在 .NET 10 和 Next.js 15 之上的企业级模块化 ERP 平台。它提供了一个生产就绪的基础，包含整洁架构 (Clean Architecture)、多租户支持、基于角色的访问控制 (RBAC)、实时通信能力以及一个不断增长的业务模块目录——所有这些都来自单一的代码库，且同时支持单体、网关和微服务部署模式。",
+      a1: "SCRIPE 是一套构建在 .NET 10 和 React + Vite 之上的企业级模块化 ERP 平台。它提供了一个生产就绪的基础，包含整洁架构 (Clean Architecture)、多租户支持、基于角色的访问控制 (RBAC)、实时通信能力以及一个不断增长的业务模块目录——所有这些都来自单一的代码库，且同时支持单体、网关和微服务部署模式。",
       q2: "SCRIPE 是为谁设计的？",
       a2: "SCRIPE 专为那些需要在不牺牲架构质量的前提下快速发布企业应用程序的开发团队和组织而设计。无论您是寻求可扩展基础的初创公司，是交付客户项目的软件外包公司，还是对遗留系统进行现代化的企业，SCRIPE 都可以消除数月的基础样板代码编写工作，使您能将精力集中在业务逻辑上。",
       q3: "SCRIPE 与其他 ERP 平台有何不同？",
@@ -411,7 +411,7 @@ export const zh = {
       aHowLongSetup:
         "您可以在不到 15 分钟内在本地运行 SCRIPE。克隆代码库，配置您的数据库连接（SQL Server、Oracle、PostgreSQL 或 SQLite），运行迁移，然后启动开发服务器。scripe-cli 工具通过在几秒钟内生成新模块、实体和样板代码来进一步加速开发。大多数团队在第一天就能投入生产开发。",
       q4: "SCRIPE 使用什么技术栈？",
-      a4: "后端构建在 ASP.NET Core (.NET 10) 之上，搭配 Entity Framework Core、SCRIPE mediator (用于 CQRS) 和 FluentValidation。前端使用 Next.js 15，结合 TypeScript、TanStack Query、Zustand 以及基于 Radix UI 构建的定制设计系统。实时功能由 SignalR WebSockets 提供支持，平台支持使用 Docker 容器化进行部署。",
+      a4: "后端构建在 ASP.NET Core (.NET 10) 之上，搭配 Entity Framework Core、SCRIPE mediator (用于 CQRS) 和 FluentValidation。前端使用 React + Vite，结合 TypeScript、TanStack Query、Zustand 以及基于 Radix UI 构建的定制设计系统。实时功能由 SignalR WebSockets 提供支持，平台支持使用 Docker 容器化进行部署。",
       q5: "SCRIPE 能从单体架构扩展到微服务吗？",
       a5: "是的——这是核心设计原则。SCRIPE 使用严格的模块边界，没有跨模块的直接导入。每个模块都遵循整洁架构，拥有自己的领域层、数据层和表现层。为了简单起见，您可以从单体架构开始，随时转移到网关拓扑以分离前端/后端，并最终将各个模块提取到独立的微服务中——这一切都无需重构您的代码。",
       q6: "支持哪些数据库？",
@@ -445,7 +445,7 @@ export const zh = {
         "SCRIPE 包含一个内置的基于 JWT 的身份验证系统，支持双重身份验证 (2FA)、会话管理和可配置的密码策略。该架构设计可通过标准 ASP.NET Core 身份验证中间件集成外部身份提供商 (OAuth2、OIDC、SAML)。企业客户还可以将系统与 Active Directory、Azure AD 或 Okta 集成以实现单点登录 (SSO)。",
       qUpdateFrequency: "SCRIPE 多久更新一次？",
       aUpdateFrequency:
-        "SCRIPE 遵循定期的发布节奏：每 2-4 周发布一次次要更新，主要版本的发布则与 .NET 和 Next.js 的版本周期保持一致。每个版本都包含详细的更新日志、迁移指南和向后兼容性说明。安全补丁会根据需要发布，通常在漏洞披露后的 48 小时内完成。企业级客户能提前访问候选版本 (Release candidates)。",
+        "SCRIPE 遵循定期的发布节奏：每 2-4 周发布一次次要更新，主要版本的发布则与 .NET 和 React + Vite 的版本周期保持一致。每个版本都包含详细的更新日志、迁移指南和向后兼容性说明。安全补丁会根据需要发布，通常在漏洞披露后的 48 小时内完成。企业级客户能提前访问候选版本 (Release candidates)。",
       qBreakingChanges: "SCRIPE 如何处理破坏性变更 (Breaking changes)？",
       aBreakingChanges:
         "得益于 SCRIPE 坚持开闭原则 (Open/Closed) ——新功能通过扩展而非修改来添加，从而将破坏性变更降至最低。当破坏性变更是不可避免的（例如重大框架升级），我们会提供清晰的说明、逐步迁移指南、并在可能的情况下提供自动化迁移脚本，并设有至少一个主要版本周期的弃用期 (Deprecation period)。企业客户可获得专门的迁移协助。",

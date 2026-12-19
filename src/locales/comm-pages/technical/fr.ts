@@ -14,7 +14,7 @@ export const fr = {
       dbTitle: "Optimisation d'Entity Framework",
       description:
         "Des métriques de performances réelles et transparentes, des stratégies d'optimisation et des capacités de mise à l'échelle horizontale.",
-      frontendTitle: "Moteur de Rendu Next.js",
+      frontendTitle: "Moteur de Rendu React + Vite",
       intro:
         "SCRIPE n'est pas seulement évolutif ; il est explosivement rapide. En utilisant les dernières améliorations de performances de .NET 10 et une mise en cache distribuée agressive, la plateforme gère des charges simultanées massives avec une efficacité de niveau matériel.",
       scaleTitle: "Échelle Horizontale Infinie",
@@ -115,7 +115,7 @@ export const fr = {
         "Injectez des bases de données Docker éphémères à l'aide de Testcontainers. Cela garantit que les projections LINQ d'EF Core, les filtres de requête globaux et les migrations physiques de base de données s'exécutent de manière irréprochable sur de véritables moteurs SQL avant de s'autodétruire.",
       ci3Title: "3. Télémétrie d'Intégration Éphémère",
       ci4Content:
-        "Déclenchez des clusters massifs de navigateurs Playwright. Des travailleurs Chromium (sans interface / headless) s'attaquent sans relche à l'interface utilisateur Next.js compilée, interagissant agressivement avec chaque composant React pour certifier définitivement le parcours utilisateur (user journey) de bout en bout.",
+        "Déclenchez des clusters massifs de navigateurs Playwright. Des travailleurs Chromium (sans interface / headless) s'attaquent sans relche à l'interface utilisateur React + Vite compilée, interagissant agressivement avec chaque composant React pour certifier définitivement le parcours utilisateur (user journey) de bout en bout.",
       ci4Title: "4. Automatisation Cross-Browser Automatisée",
       ciContent:
         "Tester sans automatisation absolue est une responsabilité (liability). Le dépôt inclus est livré nativement avec un pipeline GitHub Actions / GitLab CI massivement parallélisé. Il barricade activement la branche `main`, rejetant physiquement tout code qui viole les limites du domaine, échoue aux assertions mathématiques ou déclenche une régression.",

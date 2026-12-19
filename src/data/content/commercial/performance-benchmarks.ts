@@ -79,11 +79,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Metric", "Target", "Strategy"],
     rows: [
-      ["LCP", "< 2.5s", "Server Components, streaming SSR"],
+      ["LCP", "< 2.5s", "Route splitting and compressed assets"],
       ["FID", "< 100ms", "Code splitting, lazy module loading"],
       ["CLS", "< 0.1", "Fixed dimensions, font preloading"],
       ["Bundle size (initial)", "< 100 KB", "Tree shaking, dynamic imports"],
-      ["Build time", "< 15s", "Turbopack, incremental builds"],
+      ["Build time", "< 15s", "Vite, incremental builds"],
       ["Route navigation", "< 200ms", "Prefetching, client-side caching"],
     ],
   },

@@ -171,7 +171,7 @@ export const es = {
           "Sincroniza la documentación markdown y contratos OpenAPI con modelos cliente TypeScript y esquemas Zod.",
         cmdGraph: "Comando Graph",
         cmdGraphDesc:
-          "Genera un grafo visual interactivo de dependencias de todos los ensamblados C# y submódulos frontend Next.js en formato Mermaid, texto o JSON.",
+          "Genera un grafo visual interactivo de dependencias de todos los ensamblados C# y submódulos frontend React + Vite en formato Mermaid, texto o JSON.",
         cmdSearch: "Comando Search",
         cmdSearchDesc:
           "Realiza una búsqueda semántica basada en AST en todas las entidades, manejadores CQRS y endpoints sin ruido de archivos generados.",
@@ -206,10 +206,10 @@ export const es = {
       buildServers: {
         cmdBuild: "Comando Build",
         cmdBuildDesc:
-          "Compila objetivos del monorepo (backend .NET 10, frontend Next.js 16 o portal de documentación) con TreatWarningsAsErrors activado.",
+          "Compila objetivos del monorepo (backend .NET 10, frontend React + Vite o portal de documentación) con TreatWarningsAsErrors activado.",
         cmdDev: "Comando Dev",
         cmdDevDesc:
-          "Inicia servidores de desarrollo concurrentes con recarga en caliente (dotnet watch en :5001, Next.js Turbopack en :3000, docs en :3002).",
+          "Inicia servidores de desarrollo concurrentes con recarga en caliente (dotnet watch en :5001, Vite en :3000, docs en :3002).",
         cmdStart: "Comando Start",
         cmdStartDesc:
           "Inicia compilaciones de producción de servicios backend y aplicaciones frontend en modo independiente optimizado para contenedores.",
@@ -371,7 +371,7 @@ export const es = {
           "Genera un hook TanStack React Query (useQuery / useMutation) con invalidación automática de caché e inyección DI.",
         cmdNewPage: "Comando NewPage",
         cmdNewPageDesc:
-          "Crea una página de ruta Next.js con protección de permisos PBAC, migas de pan y diseño de contenedor adaptable.",
+          "Crea una página de ruta React + Vite con protección de permisos PBAC, migas de pan y diseño de contenedor adaptable.",
         cmdNewStorybook: "Comando NewStorybook",
         cmdNewStorybookDesc:
           "Ejecuta el comando empresarial NewStorybook con parámetros de tipos seguros, puertas de seguridad y vista previa.",
@@ -757,7 +757,7 @@ export const es = {
       qualityCheck: {
         cmdAnalyze: "Comando Analyze",
         cmdAnalyzeDesc:
-          "Ejecuta analizadores de paquetes de Webpack y Turbopack para visualizar tamaños de fragmentos de JavaScript.",
+          "Ejecuta analizadores de paquetes de Webpack y Vite para visualizar tamaños de fragmentos de JavaScript.",
         cmdCheck: "Comando Check",
         cmdCheckDesc:
           "La puerta de calidad universal: ejecuta linting, formateo, compilación backend, frontend, suite de pruebas y auditoría de locales.",
@@ -851,10 +851,10 @@ export const es = {
           "Agrega un servicio en segundo plano IAutoRegisteredJob de limpieza de eliminación suave a un módulo existente.",
         cmdNewFeature: "Comando NewFeature",
         cmdNewFeatureDesc:
-          "Genera un slice CRUD vertical completo: Entidad, Repositorio, manejadores AstraFlow CQRS, Controlador y Vista Next.js.",
+          "Genera un slice CRUD vertical completo: Entidad, Repositorio, manejadores AstraFlow CQRS, Controlador y Vista React + Vite.",
         cmdNewModule: "Comando NewModule",
         cmdNewModuleDesc:
-          "Genera un módulo completo de Arquitectura Limpia: Dominio, Aplicación, Infraestructura, WebAPI y submódulo Next.js.",
+          "Genera un módulo completo de Arquitectura Limpia: Dominio, Aplicación, Infraestructura, WebAPI y submódulo React + Vite.",
         cmdRemoveBgService: "Comando RemoveBgService",
         cmdRemoveBgServiceDesc:
           "Elimina de forma segura el servicio en segundo plano y desvincula sus registros DI del módulo.",

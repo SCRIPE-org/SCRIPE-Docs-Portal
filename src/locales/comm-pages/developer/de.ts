@@ -16,7 +16,7 @@ export const de = {
       intro:
         "SCRIPE ist nicht nur ein Anwendungs-Framework, es ist ein Entwickler-Multiplikator im industriellen Maßstab. Unsere maßgeschneiderte, plattformübergreifende CLI schafft Boilerplate dauerhaft ab. Durch die sofortige Verknüpfung komplexer mehrschichtiger Abhängigkeiten können Ihre Ingenieure sofort von lästiger Vorarbeit zur aggressiven Bereitstellung von Domain-Features übergehen.",
       scaffoldContent:
-        "Beseitigen Sie architektonischen Verfall an der Quelle. Die SCRIPE-CLI führt deterministisch komplexe Full-Stack-Scaffolding-Operationen durch – vom Kompilieren isolierter Entity Framework-Aggregate bis hin zu akribisch typisierten Next.js Zustand-Stores – in absoluter physischer Übereinstimmung mit strengen Clean-Architecture-Designprinzipien.",
+        "Beseitigen Sie architektonischen Verfall an der Quelle. Die SCRIPE-CLI führt deterministisch komplexe Full-Stack-Scaffolding-Operationen durch – vom Kompilieren isolierter Entity Framework-Aggregate bis hin zu akribisch typisierten React + Vite Zustand-Stores – in absoluter physischer Übereinstimmung mit strengen Clean-Architecture-Designprinzipien.",
       scaffoldTitle: "Die deterministische Scaffolding-Engine",
       title: "Hochleistungsfähiges deterministisches Tooling",
       descMod: "Erstellen Sie sofort einen gesamten End-to-End Bounded Context.",
@@ -45,7 +45,7 @@ export const de = {
         "Zod-Schema, TanStack Query-Integration, View, ViewModel-Orchestrator, DI-Registry.",
       layerRoute: "Verbindendes Routing",
       layerRouteFiles: "1 Einstiegspunkt",
-      layerRouteIncs: "Next.js App Router-Layout und dynamischer Datenkonnektor.",
+      layerRouteIncs: "TanStack Router-Layout und dynamischer Datenkonnektor.",
       itemConfig: "Granulare Kontrolle über strenge scripe.config.json-Schemata.",
       itemArch:
         "Erzwingt mathematisch Clean Architecture und eliminiert physisch architektonischen Drift.",
@@ -99,7 +99,7 @@ export const de = {
       kbTitle: "Umfangreiche Knowledge Base",
       live: "Live-Instructor-Pfade",
       liveDesc:
-        "Nehmen Sie an praktischen Live-Architekturworkshops teil, die von Senior .NET- und Next.js-Ingenieuren geleitet werden.",
+        "Nehmen Sie an praktischen Live-Architekturworkshops teil, die von Senior .NET- und React + Vite-Ingenieuren geleitet werden.",
       onSite: "Vor-Ort-Inkubation",
       onSiteDesc:
         "Fliegen Sie unsere erfahrenen Ingenieure für dedizierte, einwöchige Sprint-Beschleunigungen zu Ihrem Hauptsitz.",
@@ -142,7 +142,7 @@ export const de = {
         "Führen Sie das proprietäre SCRIPE-Initialisierungsskript aus. Dies stellt automatisch lokale Entwicklungszertifikate bereit, führt anfängliche EF Core-Migrationen aus und generiert den Root-SuperAdmin-Mandanten.",
       step2Title: "2. Automatisiertes Bootstrapping",
       step3Content:
-        "Starten Sie die Backend-API und das Next.js-Frontend gleichzeitig mit der bereitgestellten Docker Compose-Topologie oder nativen IDE-Startprofilen.",
+        "Starten Sie die Backend-API und das React + Vite-Frontend gleichzeitig mit der bereitgestellten Docker Compose-Topologie oder nativen IDE-Startprofilen.",
       step3Title: "3. Gleichzeitiger Service-Start",
       step4Content:
         "Authentifizieren Sie sich gegen die Swagger UI oder die Postman-Collection mit den generierten SuperAdmin-Anmeldeinformationen, um Ihr erstes JWT zu erwerben.",
@@ -305,7 +305,7 @@ export const de = {
       lstNetI1: "Port 443 (HTTPS) — Erforderlich für alle Produktions-Deployments",
       lstNetI2: "Port 80 (HTTP) — Umleitung (Redirect) nur auf HTTPS",
       lstNetI3: "Port 5000/5001 — Kestrel Backend (hinter Reverse Proxy)",
-      lstNetI4: "Port 3000 — Next.js Frontend (hinter Reverse Proxy)",
+      lstNetI4: "Port 3000 — React + Vite Frontend (hinter Reverse Proxy)",
       lstNetI5: "Port 6379 — Redis (nur im internen Netzwerk)",
       lstNetI6: "Port 1433/5432/1521 — Datenbank (nur im internen Netzwerk)",
       lstNetI7: "WebSocket-Unterstützung — Erforderlich für SignalR Echtzeitfunktionen",

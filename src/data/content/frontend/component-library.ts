@@ -280,9 +280,9 @@ colors: {
         "AdminCard, TenantBadge, RolePicker",
       ],
       [
-        "src/app/{route}/",
-        "Route-specific tiny client fragments only",
-        "DarkModeToggle (extracted for SSR)",
+        "src/routes/_modules/{route}.tsx",
+        "Route definitions and view imports",
+        "createFileRoute",
       ],
     ],
   },

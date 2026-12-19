@@ -27,7 +27,7 @@ export const fr = {
     masterModuleGen: {
       title: "Master Class : Génération de Modules de Bout en Bout",
       description:
-        "Master class étape par étape : création d'un module de facturation prêt pour la production avec gestionnaires CQRS, migrations multi-BD et frontend Next.js MVVM.",
+        "Master class étape par étape : création d'un module de facturation prêt pour la production avec gestionnaires CQRS, migrations multi-BD et frontend React + Vite MVVM.",
       intro:
         "Dans cette master class complète, vous construirez une capacité de facturation complète pour la plateforme SCRIPE en suivant les directives strictes de DDD et Clean Architecture.",
     },
@@ -62,7 +62,7 @@ export const fr = {
       viewModelTitle: "Étape 4 : Hook ViewModel et logique d'état",
       viewTitle: "Étape 5 : Vue de présentation et composants d'interface",
       diTitle: "Étape 6 : Enregistrement dans le conteneur d'injection de dépendances",
-      routeTitle: "Étape 7 : Liaison de page dans App Router",
+      routeTitle: "Étape 7 : Liaison de page dans TanStack Router",
       checklist:
         "Assurez-vous que tous les fichiers sont typés, valident le linter strict et ne créent aucune dépendance circulaire avant de valider.",
       step1Title: "Étape 1 : Génération de l'arborescence des dossiers",
@@ -83,9 +83,9 @@ export const fr = {
       step6Title: "Étape 6 : Enregistrement dans le conteneur DI",
       step6Desc:
         "Raccordez le nouveau service et dépôt dans le conteneur di.ts du module avec des accesseurs différés.",
-      step7Title: "Étape 7 : Intégration de la page de routage Next.js",
+      step7Title: "Étape 7 : Intégration de la page de routage React + Vite",
       step7Desc:
-        "Exposez la fonctionnalité via Next.js App Router sous src/app/(modules)/{route}/page.tsx avec les métadonnées requises.",
+        "Créez src/routes/_modules/{route}.tsx avec createFileRoute et enregistrez la politique d’accès.",
     },
     addBackendModule: {
       title: "Clean Architecture Backend & CQRS",
