@@ -70,7 +70,7 @@ export const ar = {
       connectorPatternIntro:
         "عرّف كل مسار باستخدام createFileRoute في src/routes. يمكن للمسار استيراد واجهة موجودة من src/shell أو من وحدة الميزة. تحدّث إضافة TanStack Router ملف src/routeTree.gen.ts تلقائيًا عند تشغيل خادم Vite أو بناء التطبيق.",
       connectorWarning:
-        "احتفظ بمنطق العمل داخل الوحدة المسؤولة. بعد تعديل المسارات شغّل pnpm build ثم pnpm typecheck واختبارات تطابق المسارات في Vitest.",
+        "احتفظ بمنطق العمل داخل الوحدة المسؤولة. أودع ملفات المسارات فقط في Git، فهو يتجاهل الشجرة المُولّدة. يعيد كل من pnpm typecheck وpnpm test توليدها تلقائيًا. لتوليدها فقط شغّل pnpm routes:generate.",
     },
     cqrs: {
       title: "نمط CQRS",

@@ -67,7 +67,7 @@ export const zh = {
       connectorPatternIntro:
         "在 src/routes 中使用 createFileRoute 定义路由。从 src/shell 或功能模块导入视图。TanStack Router 插件会在 Vite 开发和构建时自动更新 src/routeTree.gen.ts。",
       connectorWarning:
-        "业务逻辑应保留在所属模块中。修改路由后，先运行 pnpm build，再运行 pnpm typecheck 和 Vitest 路由一致性测试。",
+        "业务逻辑应保留在所属模块中。提交路由源文件即可，Git 会忽略生成的路由树。pnpm typecheck 和 pnpm test 均会自动重新生成路由树。若只需生成路由树，请运行 pnpm routes:generate。",
     },
     cqrs: {
       title: "CQRS 模式",
