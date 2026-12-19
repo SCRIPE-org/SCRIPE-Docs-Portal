@@ -29,19 +29,23 @@
 
 | Change | Edit | Verify |
 | --- | --- | --- |
-| New page | Define createFileRoute in src/routes/_modules/ and register the route policy | Run pnpm build, then pnpm typecheck and the Vitest route parity tests |
+| New page | Define createFileRoute in src/routes/_modules/ and register the route policy | Run pnpm typecheck and pnpm test --run src/shell/__tests__/RouteParity.test.ts |
 | Navigation | Use SCRIPE routing adapters and TanStack Router | Test direct entry, back, reload and workspace switching |
 | Data | Keep the ViewModel, repository and service in the owning submodule | Exercise allowed and denied requests against the API |
 | Translation | Update the module dictionaries and registry | Check English and Arabic key parity, language switching and RTL |
 | Session | Keep establish, refresh, logout and both SSO binding endpoints on the Node host | Check cookie rotation and rejection of invalid origins |
 
-TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/shell` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds.
+TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/shell` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds. The getRouter function in `src/router.tsx` uses that tree when `src/main.tsx` starts the app.
+
+Commit the route definitions. Git ignores the generated tree. Both `pnpm typecheck` and `pnpm test` regenerate it automatically. Run `pnpm routes:generate` to generate it without starting Vite.
 
 Login, password recovery, account setup and signup load the authentication dictionaries in English and Arabic. The workspace loads its full translation registry with the shell. Test language switching across both shells.
 
 ## How is the build served? {#host}
 
-Run `scripe build frontend` and deploy dist and build-server together. Run `node build-server/host.mjs` behind a trusted TLS reverse proxy. Route other API calls and WebSocket upgrades to ASP.NET Core. Use `VITE_*` settings for public browser values only. Keep credentials on the server with the five session handlers in `server/session/`.
+Run `scripe build frontend` and deploy dist and build-server together. Run `node build-server/host.mjs` behind a trusted TLS reverse proxy. Route other API calls and WebSocket upgrades to ASP.NET Core.
+
+Use `VITE_*` settings for public browser values only. Keep credentials on the server with the five session handlers in `server/session/`.
 
 The host fills in the document language, direction, shell, hub and CSP nonce before React starts. Cache immutable assets by name and keep session responses private. An assets-only deployment omits the identity endpoints.
 
