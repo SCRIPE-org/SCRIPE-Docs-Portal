@@ -79,7 +79,7 @@ export const zh = {
       step6Desc: "在模块的 di.ts 容器中使用惰性 getter 注册新服务和仓储。",
       step7Title: "步骤 7：React + Vite 路由页面集成",
       step7Desc:
-        "通过 TanStack Router 在 src/app/(modules)/{route}/page.tsx 下公开功能并配置适当的元数据。",
+        "使用 createFileRoute 创建 src/routes/_modules/{route}.tsx 并注册访问策略。",
     },
     addBackendModule: {
       title: "后端整洁架构与 CQRS",

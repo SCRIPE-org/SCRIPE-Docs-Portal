@@ -84,7 +84,7 @@ export const ar = {
         "اربط الخدمة والمستودع الجديدين في حاوية di.ts الخاصة بالوحدة باستخدام دوال الجلب البطيء.",
       step7Title: "الخطوة 7: تكامل صفحة مسار React + Vite",
       step7Desc:
-        "أضف ملف src/app/(modules)/{route}/page.tsx وسجّل سياسة الوصول ثم شغّل pnpm routes وpnpm routes:check.",
+        "أضف ملف src/routes/_modules/{route}.tsx باستخدام createFileRoute وسجّل سياسة الوصول إلى المسار.",
     },
     addBackendModule: {
       title: "المعمارية النظيفة للواجهة الخلفية ونمط CQRS",

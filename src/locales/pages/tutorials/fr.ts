@@ -85,7 +85,7 @@ export const fr = {
         "Raccordez le nouveau service et dépôt dans le conteneur di.ts du module avec des accesseurs différés.",
       step7Title: "Étape 7 : Intégration de la page de routage React + Vite",
       step7Desc:
-        "Exposez la fonctionnalité via TanStack Router sous src/app/(modules)/{route}/page.tsx avec les métadonnées requises.",
+        "Créez src/routes/_modules/{route}.tsx avec createFileRoute et enregistrez la politique d’accès.",
     },
     addBackendModule: {
       title: "Clean Architecture Backend & CQRS",

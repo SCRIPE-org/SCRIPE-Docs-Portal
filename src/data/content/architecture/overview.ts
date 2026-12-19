@@ -114,7 +114,7 @@ const sections: DocSection[] = [
     title: "Frontend SOLID Architecture",
     direction: "horizontal",
     nodes: [
-      { id: "page", label: "page.tsx (Connector)", type: "default" },
+      { id: "page", label: "createFileRoute (src/routes)", type: "default" },
       { id: "view", label: "View (Pure UI)", type: "primary" },
       { id: "vm", label: "ViewModel (Logic)", type: "success" },
       { id: "repo", label: "Repository", type: "warning" },

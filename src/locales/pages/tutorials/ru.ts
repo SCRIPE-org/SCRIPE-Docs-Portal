@@ -85,7 +85,7 @@ export const ru = {
         "Подключите новый сервис и репозиторий в di.ts контейнере модуля с отложенными геттерами.",
       step7Title: "Шаг 7: Интеграция страницы маршрута React + Vite",
       step7Desc:
-        "Предоставьте доступ к функциональности через TanStack Router в src/app/(modules)/{route}/page.tsx с метаданными.",
+        "Создайте src/routes/_modules/{route}.tsx с помощью createFileRoute и зарегистрируйте правило доступа.",
     },
     addBackendModule: {
       title: "Чистая архитектура бэкенда и CQRS",

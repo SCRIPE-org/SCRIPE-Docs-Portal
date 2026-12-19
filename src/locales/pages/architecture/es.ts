@@ -68,9 +68,9 @@ export const es = {
       moduleStructureTitle: "Estructura de Archivos del Módulo",
       connectorPatternTitle: "Patrón Conector",
       connectorPatternIntro:
-        "El patrón conector separa las páginas del TanStack Router de React + Vite (Server Components) de las Vistas del módulo (Client Components). Las páginas en src/app/ son conectores delgados que importan y renderizan las Vistas del módulo. Solo manejan enrutamiento, metadatos y parámetros de URL.",
+        "Define las rutas con createFileRoute en src/routes. Importa las vistas desde src/app o desde el módulo. El complemento TanStack Router actualiza src/routeTree.gen.ts al iniciar Vite y durante la compilación.",
       connectorWarning:
-        "NUNCA pongas lógica de negocio, peticiones de datos, formularios o gestión de estado en los archivos de src/app/. Estos son Server Components que solo conectan las rutas a las Vistas del módulo.",
+        "Mantén la lógica de negocio en el módulo. Tras cambiar las rutas ejecuta pnpm build antes de pnpm typecheck y las pruebas de paridad de rutas con Vitest.",
     },
     cqrs: {
       title: "Patrón CQRS",
@@ -175,7 +175,7 @@ export const es = {
       localizationIntro:
         "La localización usa un LanguageProvider personalizado con persistencia en localStorage. Soporta 7 idiomas, detección automática de RTL/LTR y claves de traducción con notación de puntos (dot-notation) e interpolación.",
       noLocaleFoldersWarning:
-        "¡NO uses carpetas [locale] en src/app/! La localización se maneja mediante el contexto de LanguageProvider, no a través de enrutamiento basado en archivos. Ni next-intl, ni next-i18next, ni URLs basadas en idioma (/en/, /es/).",
+        "¡NO uses carpetas [locale] en src/routes/! La localización se maneja mediante el contexto de LanguageProvider, no a través de enrutamiento basado en archivos. Ni next-intl, ni next-i18next, ni URLs basadas en idioma (/en/, /es/).",
     },
     dataFlow: {
       title: "Flujo de Datos",

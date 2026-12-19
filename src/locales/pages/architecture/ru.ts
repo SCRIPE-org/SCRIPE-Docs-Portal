@@ -68,9 +68,9 @@ export const ru = {
       moduleStructureTitle: "Файловая структура модуля",
       connectorPatternTitle: "Паттерн коннектора (Connector)",
       connectorPatternIntro:
-        "Паттерн коннектора отделяет страницы TanStack Router (Server Components) от Views модулей (Client Components). Страницы в src/app/ — это тонкие коннекторы, которые импортируют и рендерят Views. Они обрабатывают только маршрутизацию, метаданные и параметры URL.",
+        "Определяйте маршруты через createFileRoute в src/routes. Импортируйте представления из src/app или модуля. Плагин TanStack Router обновляет src/routeTree.gen.ts при запуске Vite и при сборке.",
       connectorWarning:
-        "НИКОГДА не помещайте бизнес-логику, запросы данных, формы или управление состоянием в файлы src/app/. Это Server Components, которые только связывают маршруты с Views модуля.",
+        "Бизнес-логика остаётся в модуле. После изменения маршрутов выполните pnpm build, затем pnpm typecheck и тесты соответствия маршрутов в Vitest.",
     },
     cqrs: {
       title: "Паттерн CQRS",
@@ -175,7 +175,7 @@ export const ru = {
       localizationIntro:
         "Для локализации используется кастомный LanguageProvider с сохранением в localStorage. Поддерживает 7 языков, автоматическое определение RTL/LTR и ключи перевода с точечной нотацией и интерполяцией.",
       noLocaleFoldersWarning:
-        "НЕ используйте папки [locale] в src/app/! Локализация обрабатывается через контекст LanguageProvider, а не через маршрутизацию на основе файлов. Никакого next-intl, next-i18next или URL-зависимого языка (/en/, /ru/).",
+        "НЕ используйте папки [locale] в src/routes/! Локализация обрабатывается через контекст LanguageProvider, а не через маршрутизацию на основе файлов. Никакого next-intl, next-i18next или URL-зависимого языка (/en/, /ru/).",
     },
     dataFlow: {
       title: "Поток данных (Data Flow)",

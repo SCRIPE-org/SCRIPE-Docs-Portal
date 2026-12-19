@@ -68,9 +68,9 @@ export const de = {
       moduleStructureTitle: "Modul-Dateistruktur",
       connectorPatternTitle: "Connector-Muster",
       connectorPatternIntro:
-        "Das Connector-Muster trennt TanStack Router-Seiten (Server Components) von Modul-Views (Client Components). Seiten in src/app/ sind dünne Konnektoren, die Modul-Views importieren und rendern. Sie verarbeiten nur Routing, Metadaten und URL-Parameter.",
+        "Definiere Routen mit createFileRoute in src/routes. Importiere Ansichten aus src/app oder dem Fachmodul. Das TanStack-Router-Plugin aktualisiert src/routeTree.gen.ts beim Vite-Start und beim Build.",
       connectorWarning:
-        "Legen Sie NIEMALS Geschäftslogik, Datenabrufe, Formulare oder State-Management in Dateien unter src/app/ ab. Dies sind Server Components, die nur Routen mit Modul-Views verbinden.",
+        "Die Geschäftslogik bleibt im Modul. Führe nach Routenänderungen pnpm build vor pnpm typecheck und die Vitest-Tests zur Routenparität aus.",
     },
     cqrs: {
       title: "CQRS-Muster",
@@ -175,7 +175,7 @@ export const de = {
       localizationIntro:
         "Die Lokalisierung nutzt einen benutzerdefinierten LanguageProvider mit localStorage-Persistenz. Er unterstützt 7 Sprachen, automatische RTL/LTR-Erkennung und Dot-Notation-Übersetzungsschlüssel mit Interpolation.",
       noLocaleFoldersWarning:
-        "Verwenden Sie KEINE [locale]-Ordner in src/app/! Die Lokalisierung wird über den LanguageProvider-Context und nicht über dateibasiertes Routing abgewickelt. Kein next-intl, kein next-i18next, keine URL-basierte Sprache (/en/, /de/).",
+        "Verwenden Sie KEINE [locale]-Ordner in src/routes/! Die Lokalisierung wird über den LanguageProvider-Context und nicht über dateibasiertes Routing abgewickelt. Kein next-intl, kein next-i18next, keine URL-basierte Sprache (/en/, /de/).",
     },
     dataFlow: {
       title: "Datenfluss",

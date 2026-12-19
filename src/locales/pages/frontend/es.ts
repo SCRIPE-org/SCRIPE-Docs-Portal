@@ -131,7 +131,7 @@ export const es = {
       placementTitle: "Reglas de Ubicación de Componentes",
       architectureTitle: "Arquitectura de Componentes",
       neverInApp:
-        "Evitar estrictamente situar componentes compartidos o lógica en el subdirectorio de enrutamiento React + Vite (app).",
+        "Guarda los componentes compartidos en @core/ui o en su módulo. src/routes vincula las vistas con las URL.",
       formsDesc:
         "Elementos de formulario accesibles y validados con gestión nativa de errores e internacionalización.",
       chartsDesc: "Componentes visuales eficientes y adaptables a temas para paneles operativos.",

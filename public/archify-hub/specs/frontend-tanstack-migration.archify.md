@@ -18,7 +18,7 @@
 | actor api | Identity and module APIs | backend |
 | browser | host | Request a document with language and shell cookies |
 | host | browser | Return nonce-bound HTML or redirect to login | return |
-| browser | client | Match the URL and mount the page connector |
+| browser | client | Match the URL and render the view |
 | client | host | Request session refresh when needed |
 | host | api | Relay the session operation from the server |
 | api | host | Return the session result | return |
@@ -29,11 +29,13 @@
 
 | Change | Edit | Verify |
 | --- | --- | --- |
-| New page | Add a connector in src/app and register its route policy | Run pnpm routes and pnpm routes:check in SCRIPE-Frontend |
+| New page | Define createFileRoute in src/routes/_modules/ and register the route policy | Run pnpm build, then pnpm typecheck and the Vitest route parity tests |
 | Navigation | Use SCRIPE routing adapters and TanStack Router | Test direct entry, back, reload and workspace switching |
 | Data | Keep the ViewModel, repository and service in the owning submodule | Exercise allowed and denied requests against the API |
 | Translation | Update the module dictionaries and registry | Check English and Arabic key parity, language switching and RTL |
 | Session | Keep establish, refresh, logout and both SSO binding endpoints on the Node host | Check cookie rotation and rejection of invalid origins |
+
+TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/app` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds.
 
 ## How is the build served? {#host}
 

@@ -109,7 +109,7 @@ export const zh = {
       a11yTitle: "无障碍访问 (A11y)",
       placementTitle: "组件的绝对安放规则",
       architectureTitle: "组件的复用设计",
-      neverInApp: "永远不得在 src/app/ (React + Vite 路由核心) 内存放独立的业务逻辑或提取的组件代码。",
+      neverInApp: "共享组件应放在 @core/ui 或所属模块中。src/routes 中的文件将视图与 URL 关联起来。",
       formsDesc: "符合无障碍标准的表单原子组件，开箱自带完善的错误状态感知与多语言能力。",
       chartsDesc:
         "高帧率、自适应深浅色主题的数据可视化套件，专为运营监控大屏与日聚合报表量身定制。",

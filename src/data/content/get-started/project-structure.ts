@@ -74,10 +74,11 @@ const sections: DocSection[] = [
     filename: "SCRIPE-Frontend/ Structure",
     code: `SCRIPE-Frontend/
 ├── src/
-│   ├── app/                            # TanStack Router (connectors only)
-│   │   ├── (auth)/                     # Auth pages (login, register)
-│   │   ├── (modules)/                  # Module pages (admin, docs, etc.)
-│   │   └── layout.tsx                  # Root layout with providers
+│   ├── routes/                         # Native TanStack routes
+│   │   ├── __root.tsx                  # Root route
+│   │   └── _modules/                   # Operational routes
+│   ├── routeTree.gen.ts                # Managed by the Vite plugin
+│   ├── app/                            # Existing views, layouts and providers
 │   │
 │   ├── core/                           # Shared infrastructure
 │   │   ├── ui/                         # Shadcn components (Button, Input, etc.)

@@ -360,18 +360,13 @@ export function ProductListView() {
   {
     type: "code",
     language: "tsx",
-    filename: "src/app/(modules)/inventory/page.tsx — Route connector",
-    code:
-      `import { Metadata } from 'next';\n` +
-      `import { ProductListView } from '` +
-      `@modules/inventory';\n\n` +
-      `export const metadata: Metadata = {\n` +
-      `  title: 'Inventory | SCRIPE',\n` +
-      `  description: 'Manage products and inventory',\n` +
-      `};\n\n` +
-      `export default function InventoryPage() {\n` +
-      `  return <ProductListView />;\n` +
-      `}`,
+    filename: "src/routes/_modules/inventory.tsx",
+    code: `import { createFileRoute } from '@tanstack/react-router';
+import { ProductListView } from '@modules/inventory';
+
+export const Route = createFileRoute('/_modules/inventory')({
+  component: ProductListView,
+});`,
   },
   {
     type: "info",

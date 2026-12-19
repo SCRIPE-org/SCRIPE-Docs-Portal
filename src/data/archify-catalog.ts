@@ -170,7 +170,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     repoName: "SCRIPE-org/SCRIPE-Frontend",
     repoCommit: "development",
     highlights: [
-      "Generate TanStack route wrappers from SCRIPE page connectors.",
+      "Author routes with createFileRoute in src/routes and let Vite update the typed tree.",
       "Check bilingual routing and session behavior before release.",
       "Trace the standalone Node host, signed session requests and bilingual first paint.",
       "Review the evidence required before switching production traffic.",
@@ -178,7 +178,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     keySources: [
       "src/main.tsx",
       "server/host.ts",
-      "build-tools/generate-routes.mjs",
+      "src/routes/__root.tsx",
       "src/proxy.ts",
       "src/core/config/app-route-manifest.ts",
       "src/core/locales/module-registry.ts",

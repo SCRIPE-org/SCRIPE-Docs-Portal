@@ -68,9 +68,9 @@ export const fr = {
       moduleStructureTitle: "Structure de Fichiers du Module",
       connectorPatternTitle: "Modèle Connecteur",
       connectorPatternIntro:
-        "Le modèle connecteur sépare les pages du routeur d'application React + Vite (Server Components) des Vues du module (Client Components). Les pages dans src/app/ sont de simples connecteurs qui importent et affichent les Vues du module. Elles ne gèrent que le routage, les métadonnées et les paramètres d'URL.",
+        "Définissez les routes avec createFileRoute dans src/routes. Importez les vues de src/app ou du module. Le plugin TanStack Router actualise src/routeTree.gen.ts au démarrage de Vite et à la compilation.",
       connectorWarning:
-        "Ne placez JAMAIS de logique métier, de requêtes de données, de formulaires ou de gestion d'état dans les fichiers src/app/. Ce sont des Server Components qui connectent uniquement les routes aux Vues du module.",
+        "Gardez la logique métier dans le module. Après toute modification des routes, exécutez pnpm build avant pnpm typecheck puis les tests de parité des routes avec Vitest.",
     },
     cqrs: {
       title: "Modèle CQRS",
@@ -175,7 +175,7 @@ export const fr = {
       localizationIntro:
         "La localisation utilise un LanguageProvider personnalisé avec persistance dans le localStorage. Il prend en charge 7 langues, la détection automatique RTL/LTR et les clés de traduction à notation pointée avec interpolation.",
       noLocaleFoldersWarning:
-        "N'utilisez PAS de dossiers [locale] dans src/app/ ! La localisation est gérée via le contexte LanguageProvider, et non par le routage basé sur des fichiers. Pas de next-intl, pas de next-i18next, pas de langues basées sur l'URL (/en/, /fr/).",
+        "N'utilisez PAS de dossiers [locale] dans src/routes/ ! La localisation est gérée via le contexte LanguageProvider, et non par le routage basé sur des fichiers. Pas de next-intl, pas de next-i18next, pas de langues basées sur l'URL (/en/, /fr/).",
     },
     dataFlow: {
       title: "Flux de Données",

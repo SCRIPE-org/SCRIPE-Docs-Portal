@@ -170,20 +170,14 @@ export function UserManagementView() {
     type: "tabs",
     tabs: [
       {
-        label: "page.tsx (Route connector)",
+        label: "src/routes/_modules/admin/user-management.tsx",
         language: "typescript",
-        code:
-          `// src/app/(modules)/admin/user-management/page.tsx\n` +
-          `import { Metadata } from 'next';\n` +
-          `import { UserManagementView } from '` +
-          `@modules/admin/user-management';\n\n` +
-          `export const metadata: Metadata = {\n` +
-          `  title: 'User Management | SCRIPE',\n` +
-          `};\n\n` +
-          `export default function Page() {\n` +
-          `  return <UserManagementView />;\n` +
-          `}\n` +
-          `// Generate the route wrapper with pnpm routes.`,
+        code: `import { createFileRoute } from '@tanstack/react-router';
+import { UserManagementView } from '@modules/admin/user-management';
+
+export const Route = createFileRoute('/_modules/admin/user-management')({
+  component: UserManagementView,
+});`,
       },
       {
         label: "View.tsx (Client Component)",

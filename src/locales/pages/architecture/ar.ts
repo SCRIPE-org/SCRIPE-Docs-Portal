@@ -68,9 +68,9 @@ export const ar = {
       moduleStructureTitle: "هيكل ملف الوحدة",
       connectorPatternTitle: "نمط الموصل (Connector)",
       connectorPatternIntro:
-        "عدّل ملف الصفحة في src/app ثم شغّل pnpm routes لتوليد ملفات التوجيه في src/routes وتحقق منها باستخدام pnpm routes:check. يقرأ المولّد البيانات الوصفية ومعاملات المسار. احتفظ بواجهات الوحدات في src/modules.",
+        "عرّف كل مسار باستخدام createFileRoute في src/routes. يمكن للمسار استيراد واجهة موجودة من src/app أو من وحدة الميزة. تحدّث إضافة TanStack Router ملف src/routeTree.gen.ts تلقائيًا عند تشغيل خادم Vite أو بناء التطبيق.",
       connectorWarning:
-        "احتفظ بمنطق الأعمال والوصول إلى البيانات وحالة النماذج خارج ملفات ربط الصفحات. تضيع التعديلات اليدوية على ملفات التوجيه عند إعادة توليدها.",
+        "احتفظ بمنطق العمل داخل الوحدة المسؤولة. بعد تعديل المسارات شغّل pnpm build ثم pnpm typecheck واختبارات تطابق المسارات في Vitest.",
     },
     cqrs: {
       title: "نمط CQRS",
@@ -174,7 +174,7 @@ export const ar = {
       localizationIntro:
         "تستخدم الترجمة LanguageProvider مخصصاً مع حفظ التفضيلات في localStorage بالإضافة إلى نظام ترجمة على مستوى الوحدات. المفاتيح المشتركة (~1,156) موجودة في core/locales/. المفاتيح الخاصة بكل وحدة تُحمّل كسولاً عبر useModuleLocales().",
       noLocaleFoldersWarning:
-        "لا تستخدم مجلدات [locale] في src/app/! يتم التعامل مع الترجمة عبر سياق LanguageProvider، وليس توجيه الملفات.",
+        "لا تستخدم مجلدات [locale] في src/routes/! يتم التعامل مع الترجمة عبر سياق LanguageProvider، وليس توجيه الملفات.",
     },
     dataFlow: {
       title: "تدفق البيانات",

@@ -85,7 +85,7 @@ export const de = {
         "Verdrahten Sie den neuen Dienst und das Repository im di.ts-Container des Moduls mit Lazy Gettern.",
       step7Title: "Schritt 7: React + Vite Route-Seitenintegration",
       step7Desc:
-        "Stellen Sie das Feature über den TanStack Router unter src/app/(modules)/{route}/page.tsx mit Metadaten bereit.",
+        "Erstelle src/routes/_modules/{route}.tsx mit createFileRoute und registriere die Zugriffsregel.",
     },
     addBackendModule: {
       title: "Backend Clean Architecture & CQRS",

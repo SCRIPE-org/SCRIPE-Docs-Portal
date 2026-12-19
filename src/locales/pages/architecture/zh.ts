@@ -65,9 +65,9 @@ export const zh = {
       moduleStructureTitle: "模块文件结构",
       connectorPatternTitle: "连接器模式 (Connector Pattern)",
       connectorPatternIntro:
-        "连接器模式将 TanStack Router 页面（服务端组件）与模块视图（客户端组件）分离。src/app/ 中的页面是轻量级连接器，用于导入和渲染模块视图。它们仅处理路由、元数据和 URL 参数。",
+        "在 src/routes 中使用 createFileRoute 定义路由。从 src/app 或功能模块导入视图。TanStack Router 插件会在 Vite 开发和构建时自动更新 src/routeTree.gen.ts。",
       connectorWarning:
-        "永远不要在 src/app/ 文件中放入业务逻辑、数据获取、表单或状态管理。这些是服务端组件，仅负责将路由连接到模块视图。",
+        "业务逻辑应保留在所属模块中。修改路由后，先运行 pnpm build，再运行 pnpm typecheck 和 Vitest 路由一致性测试。",
     },
     cqrs: {
       title: "CQRS 模式",
@@ -166,7 +166,7 @@ export const zh = {
       localizationIntro:
         "本地化使用自定义的 LanguageProvider 并带有 localStorage 持久化。它支持 7 种语言、RTL/LTR 自动检测以及带有插值的点表示法 (dot-notation) 翻译键。",
       noLocaleFoldersWarning:
-        "请勿在 src/app/ 中使用 [locale] 文件夹！本地化是通过 LanguageProvider 上下文处理的，而不是基于文件的路由。没有 next-intl，没有 next-i18next，也没有基于 URL 的语言（例如 /en/, /zh/）。",
+        "请勿在 src/routes/ 中使用 [locale] 文件夹！本地化是通过 LanguageProvider 上下文处理的，而不是基于文件的路由。没有 next-intl，没有 next-i18next，也没有基于 URL 的语言（例如 /en/, /zh/）。",
     },
     dataFlow: {
       title: "数据流",

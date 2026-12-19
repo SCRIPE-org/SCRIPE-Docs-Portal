@@ -169,7 +169,7 @@ const sections: DocSection[] = [
         "-",
         "PBAC permission constant to bind in PAGE_PERMISSIONS",
       ],
-      ["--dry-run", "boolean", "false", "Preview page.tsx file"],
+      ["--dry-run", "boolean", "false", "Preview the TanStack route file"],
     ],
   },
   {

@@ -68,9 +68,9 @@ export const en = {
       moduleStructureTitle: "Module File Structure",
       connectorPatternTitle: "Connector Pattern",
       connectorPatternIntro:
-        "Edit the page connector in src/app. Run pnpm routes to generate wrappers in src/routes, then pnpm routes:check. The generator reads metadata and parameters. Keep module views in src/modules.",
+        "Define each route with createFileRoute in src/routes. A route can import a view from src/app or its feature module. The TanStack Router plugin updates src/routeTree.gen.ts automatically during Vite development and builds.",
       connectorWarning:
-        "Keep business logic, data access and form state out of page connectors. Generated route changes are overwritten on regeneration.",
+        "Keep business logic in the owning module. After changing routes, run pnpm build before pnpm typecheck and run the Vitest route parity tests.",
     },
     cqrs: {
       title: "CQRS Pattern",
@@ -174,7 +174,7 @@ export const en = {
       localizationIntro:
         "Localization uses a custom LanguageProvider with localStorage persistence plus a module-scoped locale system. Shared keys (~1,156) live in core/locales/. Module-specific keys are co-located in each module's locales/ directory and loaded lazily via useModuleLocales().",
       noLocaleFoldersWarning:
-        "Do NOT use [locale] folders in src/app/! Localization is handled via LanguageProvider context, not file-based routing. No next-intl, no next-i18next, no URL-based language (/en/, /ar/).",
+        "Do NOT use [locale] folders in src/routes/! Localization is handled via LanguageProvider context, not file-based routing. No next-intl, no next-i18next, no URL-based language (/en/, /ar/).",
     },
     dataFlow: {
       title: "Data Flow",

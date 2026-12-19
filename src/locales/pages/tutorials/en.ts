@@ -85,7 +85,7 @@ export const en = {
         "Wire the new service and repository into the module di.ts container with lazy getters.",
       step7Title: "Step 7: React + Vite Route Page Integration",
       step7Desc:
-        "Add src/app/(modules)/{route}/page.tsx and register the route policy. Run pnpm routes and pnpm routes:check.",
+        "Add src/routes/_modules/{route}.tsx with createFileRoute and register the route policy.",
     },
     addBackendModule: {
       title: "Backend Clean Architecture & CQRS",
