@@ -168,9 +168,10 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     htmlUrl: "/archify-hub/frontend-tanstack-migration.html",
     specUrl: "/archify-hub/specs/frontend-tanstack-migration.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Frontend",
-    repoCommit: "e2b08191b",
+    repoCommit: "eedbabd58",
     highlights: [
       "Map 234 URLs and 14 layouts to the original route manifest.",
+      "Review bilingual API testing and the CRM save that persisted despite HTTP 403.",
       "Trace the standalone Node host, signed session requests and bilingual first paint.",
       "Review the evidence required before switching production traffic.",
     ],

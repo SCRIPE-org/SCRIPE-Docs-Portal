@@ -1,12 +1,12 @@
 # Can SCRIPE switch to Vite and TanStack Router? {#scripe-frontend-tanstack}
 
-**Keep the Next.js app serving traffic.** The separate React build covers the route inventory. The standalone host passed local checks. Live tenant sessions and deployment through a real proxy still need verification.
+**Keep the Next.js app serving traffic.** The separate React build covers the route inventory. The standalone host passed local checks. Local tenant testing found a failed response after a successful save. Deployment through a real proxy still needs verification.
 
 - Both builds use React 19.3.1. SCRIPE retains Tailwind 4.3.5 and its own Nexus components.
 - The page inventory includes 234 paths. Two development pages must return 404 in production.
 - The Node host serves five identity handlers and request-specific HTML.
 
-@answer scope="SCRIPE · Next c649da7a4 · candidate e2b08191b plus reviewed shell changes · local evaluation · 18 December 2026"
+@answer scope="SCRIPE · Next c649da7a4 · API run 86519f14a plus local changes · reviewed source eedbabd58 · 19 December 2026"
 @meta locale=en
 
 ## What happens on a protected deep link? {#journey}
@@ -57,6 +57,19 @@ The first production comparison saved 976,748 compressed JavaScript bytes across
 
 The local fixture cannot establish live MFA, tenant permissions or OAuth behavior. Keep the previous application available until the same users can finish their work in both builds.
 
+## What happened with the real development API? {#integration}
+
+The test used a disposable SQL Server database and the Vite integration preview. A temporary backend copy adjusted EF output handling for identity tables with triggers. The original backend stayed unchanged.
+
+| Workflow | English and Arabic observations |
+| --- | --- |
+| Sign-in | A login remount cleared a fresh session. After the fix the platform account reached the hub, switched language and opened roles. |
+| Account policies | The platform account had 44 menu entries and a tenant account had 100. A separate tenant required MFA enrollment. |
+| Lead creation | The API returned 403 in both languages. The database contained one new synthetic lead per language. Retrying could duplicate records. |
+| Payments | Both platform Stripe dashboard visits reported server errors. The underlying dependency needs verification. |
+
+Keep tenant protection enabled. Resolve the CRM failure after commit and prove replay safety before switching. The separate audit distinguishes the browser build from source edits received during testing.
+
 ## What must happen before approval? {#decision}
 
 - [ ] Reconcile new source changes and rerun route and language checks.
@@ -65,4 +78,5 @@ The local fixture cannot establish live MFA, tenant permissions or OAuth behavio
 - [ ] Verify the deployment host serves request-specific HTML, session handlers and API upgrades. A static upload cannot do this alone.
 - [ ] Rehearse switching traffic back to the existing app with its own assets and session cookies.
 - [ ] Obtain an explicit migration decision before changing the original frontend.
+
 
