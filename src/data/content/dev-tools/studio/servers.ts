@@ -71,7 +71,7 @@ const sections: DocSection[] = [
         "Process Card: Frontend Portal",
         "Click Restart / Stop",
         "Port 3000 (Running)",
-        "Controls Next.js Turbopack development server with React Fast Refresh",
+        "Controls Vite development server with React Fast Refresh",
       ],
       [
         "Process Card: Docs Portal",
@@ -122,7 +122,7 @@ const sections: DocSection[] = [
         contentKey: "devTools.studio.servers.description",
         code: "scripe dev frontend",
         codeLanguage: "bash",
-        codeFilename: "Step 2: Start Frontend with Turbopack",
+        codeFilename: "Step 2: Start Frontend with Vite",
       },
       {
         titleKey: "devTools.studio.servers.title",

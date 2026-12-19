@@ -10,7 +10,7 @@ import React from "react";
  */
 export const MARQUEE_ITEMS = [
   ".NET 10",
-  "Next.js 16",
+  "React + Vite",
   "Multi-Tenant",
   "CQRS",
   "Clean Architecture",

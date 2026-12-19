@@ -96,7 +96,7 @@ const sections: DocSection[] = [
       "Browser redirects to the external IdP (Azure AD, Google, Okta, etc.) with redirect_uri pinned to central https://api.scripe.org/api/v1/auth/oidc/callback (or /api/v1/auth/saml/acs/{providerId})",
       "IdP returns authorization code / SAML assertion centrally to api.scripe.org; backend exchanges code server-side using the stored code_verifier and validates tenant status + HybridMfaPolicy",
       "Backend mints a 120s single-use SHA-256 ExternalAuthHandoffTicket (auth:ext-handoff:{sha256}) and 302-redirects to https://auth.scripe.org/sso/continue (workspace picker / 2FA) or verified {ReturnOrigin}/sso/callback?code=&state=",
-      "Destination callback calls POST /api/v1/auth/sso/handoff (or Next.js /api/auth/session/establish HMAC micro-relay on verified custom domains) to atomically claim auth:ext-handoff-used:{sha256}",
+      "Destination callback calls POST /api/v1/auth/sso/handoff (or Node.js /api/auth/session/establish HMAC micro-relay on verified custom domains) to atomically claim auth:ext-handoff-used:{sha256}",
       "Custom domains receive a first-party __Host-scripe_refresh_token (HttpOnly, Secure, SameSite=Lax) cookie, while platform origins use {CookiePrefix}_refresh_token + memory JWT",
       "Frontend keeps bearer tokens in memory (useAppStore), validates tab principal scope via BroadcastChannel + ActivePrincipal, and routes cleanly while preserving scr.oidc.session across app-scoped logouts",
     ],
@@ -126,7 +126,7 @@ const sections: DocSection[] = [
       ],
       [
         "/api/auth/session/{establish,refresh,logout}",
-        "First-party Next.js BFF HMAC micro-relay for custom domains",
+        "First-party Node.js BFF HMAC micro-relay for custom domains",
         "Enforces Sec-Fetch-Site/Origin + HMAC-SHA256 (30s skew, 60s atomic nonce, X-Scripe-Session-Relay-Client-Ip rate-limit partitioning, X-Scripe-Relay-Refresh-MaxAge: 0 staySignedIn=false parity); issues __Host-scripe_refresh_token",
       ],
       [

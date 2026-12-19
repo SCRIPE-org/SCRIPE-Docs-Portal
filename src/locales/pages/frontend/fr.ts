@@ -133,7 +133,7 @@ export const fr = {
       placementTitle: "Règles de Placement des Composants",
       architectureTitle: "Architecture des Composants",
       neverInApp:
-        "Règle stricte de Next.js App Router : NE PLACEZ JAMAIS de composants purement visuels ou de logique à l'intérieur de l'arborescence des dossiers src/app/.",
+        "Règle stricte de TanStack Router : NE PLACEZ JAMAIS de composants purement visuels ou de logique à l'intérieur de l'arborescence des dossiers src/app/.",
       formsDesc:
         "Primitives de formulaires validées et accessibles avec états d'erreur et internationalisation intégrés.",
       chartsDesc:

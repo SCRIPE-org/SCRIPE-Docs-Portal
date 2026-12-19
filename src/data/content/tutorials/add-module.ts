@@ -360,7 +360,7 @@ export function ProductListView() {
   {
     type: "code",
     language: "tsx",
-    filename: "src/app/(modules)/inventory/page.tsx — Server Connector",
+    filename: "src/app/(modules)/inventory/page.tsx — Route connector",
     code:
       `import { Metadata } from 'next';\n` +
       `import { ProductListView } from '` +

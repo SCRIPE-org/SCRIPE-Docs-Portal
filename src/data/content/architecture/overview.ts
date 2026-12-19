@@ -16,7 +16,7 @@ const sections: DocSection[] = [
     nodes: [
       {
         id: "presentation",
-        label: "Presentation Layer — Next.js Views + ViewModels",
+        label: "Presentation Layer — React + Vite Views + ViewModels",
         type: "primary",
       },
       {
@@ -48,7 +48,7 @@ const sections: DocSection[] = [
       [
         "Presentation",
         "UI rendering, user interaction, routing",
-        "Next.js 16, React, Shadcn/ui",
+        "Vite, React, Shadcn/ui",
         "→ Application only",
       ],
       [

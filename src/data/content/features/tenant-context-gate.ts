@@ -32,7 +32,7 @@ const sections: DocSection[] = [
       { id: "request", label: "User Requests Route (e.g., /tenant-plans)", type: "default" },
       {
         id: "navGate",
-        label: "Next.js Sidebar / Navigation checks RequiresTenantContext flag",
+        label: "React + Vite Sidebar / Navigation checks RequiresTenantContext flag",
         type: "info",
       },
       {

@@ -300,7 +300,7 @@ export const de = {
       description:
         "Kompromisslose globale Reichweite mit tief integriertem Support für 7 Sprachen und makellosem Right-to-Left (RTL) Matrix-Rendering.",
       frontendContent:
-        "Das Next.js-Frontend nutzt einen hochoptimierten, kontextgesteuerten Übersetzungs-Provider. Er lädt hochgradig partitionierte JSON-Wörterbücher dynamisch und gewährleistet so latenzfreie Sprachwechsel ohne massive Einbußen bei der Bundle-Größe.",
+        "Das React + Vite-Frontend nutzt einen hochoptimierten, kontextgesteuerten Übersetzungs-Provider. Er lädt hochgradig partitionierte JSON-Wörterbücher dynamisch und gewährleistet so latenzfreie Sprachwechsel ohne massive Einbußen bei der Bundle-Größe.",
       frontendTitle: "Latenzfreie UI-Übersetzungen",
       intro:
         "Globale Enterprise-Software muss die Sprache ihrer Benutzer sprechen. SCRIPE liefert eine beispiellose Internationalisierungsinfrastruktur, die nicht nur Text-Strings austauscht – sie formt die gesamte Anwendungsarchitektur grundlegend um, um eine echte semantische Lokalisierung zu unterstützen.",

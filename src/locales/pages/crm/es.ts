@@ -13,7 +13,7 @@ export const es = {
           "El módulo SCRIPE CRM es el motor comercial central diseñado para entidades deportivas, operadores de recintos y clubes profesionales. Orquesta el ciclo de ingresos completo, desde la captación multicanal y deduplicación hasta la progresión dinámica en 1..N etapas, Kanban accesible, modelado de flujo 2D, valoración multidivisa y registro de actividades inmutable.",
         archTitle: "Fundamentos de Arquitectura y Límites del Sistema",
         archIntro:
-          "Construido bajo Clean Architecture .NET 10, AstraFlow CQRS y Next.js 16 MVVM con aislamiento multibase de datos (PostgreSQL 18, SQL Server, Oracle). Cumpliendo la invariante D5/B, no existen claves foráneas físicas entre módulos; las dependencias utilizan GUIDs lógicos con PartyKernel, Identity y WorkManagement.",
+          "Construido bajo Clean Architecture .NET 10, AstraFlow CQRS y React + Vite MVVM con aislamiento multibase de datos (PostgreSQL 18, SQL Server, Oracle). Cumpliendo la invariante D5/B, no existen claves foráneas físicas entre módulos; las dependencias utilizan GUIDs lógicos con PartyKernel, Identity y WorkManagement.",
         featureAccounts: "Cuentas Comerciales 360",
         featureAccountsDesc:
           "Perfiles integrales vinculados a organizaciones de PartyKernel con valor agregado del pipeline y jerarquías de contactos.",
@@ -124,7 +124,7 @@ export const es = {
           "Evita pérdidas de datos por concurrencia y oculta importes financieros a usuarios sin privilegios.",
         kanbanTitle: "Arquitectura del Tablero Kanban Interactivo",
         kanbanIntro:
-          "Desarrollado con Next.js 16 y @core/ui/* con accesibilidad por teclado WCAG 2.1 AA y totales en cabecera.",
+          "Desarrollado con React + Vite y @core/ui/* con accesibilidad por teclado WCAG 2.1 AA y totales en cabecera.",
         apiTitle: "Puntos Finales REST de Oportunidades",
         apiIntro:
           "Comandos de avance de etapa, cierres ganados/perdidos, reapertura y consultas agrupadas para Kanban.",

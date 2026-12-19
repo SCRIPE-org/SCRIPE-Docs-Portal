@@ -13,7 +13,7 @@ export const de = {
           "Das SCRIPE CRM-Modul ist die zentrale kommerzielle Betriebsengine für Sportorganisationen, Sportstättenbetreiber und Proficlubs. Es steuert den gesamten Vertriebszyklus von der mehrkanaligen Lead-Erfassung über die dynamische 1..N-Phasen-Progression, WCAG-konformes Kanban, 2D-Workflow-Modellierung bis hin zur revisionssicheren Aktivitätschronik.",
         archTitle: "Architekturfundamente & Systemgrenzen",
         archIntro:
-          "Basiert auf Clean Architecture .NET 10, AstraFlow CQRS und Next.js 16 MVVM mit Multi-DB-Isolation (PostgreSQL 18, SQL Server, Oracle). Gemäß Invariante D5/B existieren keine physischen Fremdschlüssel zwischen Modulen; die Kopplung erfolgt über logische GUIDs mit PartyKernel, Identity und WorkManagement.",
+          "Basiert auf Clean Architecture .NET 10, AstraFlow CQRS und React + Vite MVVM mit Multi-DB-Isolation (PostgreSQL 18, SQL Server, Oracle). Gemäß Invariante D5/B existieren keine physischen Fremdschlüssel zwischen Modulen; die Kopplung erfolgt über logische GUIDs mit PartyKernel, Identity und WorkManagement.",
         featureAccounts: "Kommerzielle Accounts 360",
         featureAccountsDesc:
           "Ganzheitliche Kundenprofile mit Anbindung an PartyKernel-Organisationen, aggregiertem Pipeline-Wert und Kontakthierarchien.",
@@ -123,7 +123,7 @@ export const de = {
           "Verhindert Überschreibungsverluste und schützt vertrauliche Finanzdaten vor unbefugten Blicken.",
         kanbanTitle: "Interaktive Kanban-Board-Architektur",
         kanbanIntro:
-          "Entwickelt mit Next.js 16 und @core/ui/* mit Tastaturnavigation nach WCAG 2.1 AA und Währungssummen.",
+          "Entwickelt mit React + Vite und @core/ui/* mit Tastaturnavigation nach WCAG 2.1 AA und Währungssummen.",
         apiTitle: "Opportunities REST-Endpunkte & Befehle",
         apiIntro: "Phasenwechsel, Abschlüsse, Wiedereröffnung und aggregierte Kanban-Abfragen.",
       },

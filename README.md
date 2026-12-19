@@ -1,5 +1,9 @@
 # SCRIPE-Docs-Portal
 
+This documentation portal still runs Next.js on port 3002. SCRIPE-Frontend on port 3000 uses React 19, Vite, TanStack Router and Tailwind 4. The comparison copy uses port 3001. Keep Next.js imports in this portal separate from operational frontend examples.
+
+For operational pages, edit the connector in src/app and run pnpm routes followed by pnpm routes:check in SCRIPE-Frontend. Deploy dist and build-server together. The Node host serves first-party session endpoints and per-request HTML. See [the current frontend guide](public/archify-hub/specs/frontend-tanstack-migration.archify.md). Older diagrams are revision-specific snapshots.
+
 [![CI](https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/actions/workflows/ci.yml)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-111827.svg)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4.6-black?logo=next.js)](https://nextjs.org/)

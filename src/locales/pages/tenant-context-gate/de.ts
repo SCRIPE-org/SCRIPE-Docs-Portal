@@ -37,7 +37,7 @@ export const de = {
         "Die Menügenerierung prüft das Flag RequiresTenantContext jedes Eintrags. Besitzt der Benutzer keinen aktiven Mandantenkontext, wird der Knoten vor der Auslieferung an den Client vollständig entfernt.",
       layer2Title: "Schicht 2: Clientseitige Routen-Wächter (Route Guards)",
       layer2Intro:
-        "Next.js-Middleware und Seiten-Wrapper prüfen den Store auf einen aktiven Mandantenkontext. Unberechtigte Aufrufe leiten automatisch auf die Workspace-Übersicht um.",
+        "React + Vite-Middleware und Seiten-Wrapper prüfen den Store auf einen aktiven Mandantenkontext. Unberechtigte Aufrufe leiten automatisch auf die Workspace-Übersicht um.",
       layer3Title: "Schicht 3: Backend-Controller & Middleware-Firewall",
       layer3Intro:
         "Controller und CQRS-Handler validieren den Mandantenkontext unabhängig und verwerfen Anfragen ohne gültigen Kontext mit 401 oder 403.",

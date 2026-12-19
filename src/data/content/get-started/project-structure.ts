@@ -18,7 +18,7 @@ const sections: DocSection[] = [
     filename: "SCRIPE/ (Root Monorepo)",
     code: `SCRIPE/
 ├── SCRIPE-Backend/          # .NET 10 Backend (Git Submodule)
-├── SCRIPE-Frontend/         # Next.js 16 Frontend (Git Submodule)
+├── SCRIPE-Frontend/         # React + Vite Frontend (Git Submodule)
 ├── tools/scripe-cli/        # CLI scaffolding tool
 ├── docs/                    # Technical documentation (67 files)
 ├── docs-commercial/         # Commercial documentation (25 files)
@@ -74,7 +74,7 @@ const sections: DocSection[] = [
     filename: "SCRIPE-Frontend/ Structure",
     code: `SCRIPE-Frontend/
 ├── src/
-│   ├── app/                            # Next.js App Router (connectors only)
+│   ├── app/                            # TanStack Router (connectors only)
 │   │   ├── (auth)/                     # Auth pages (login, register)
 │   │   ├── (modules)/                  # Module pages (admin, docs, etc.)
 │   │   └── layout.tsx                  # Root layout with providers

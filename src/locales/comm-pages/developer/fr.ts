@@ -16,7 +16,7 @@ export const fr = {
       intro:
         "SCRIPE n'est pas seulement un framework d'application ; c'est un multiplicateur de développeurs à l'échelle industrielle. Notre CLI sur mesure et multiplateforme abolit définitivement le code passe-partout (boilerplate). En connectant instantanément des dépendances complexes à plusieurs couches, vos ingénieurs passent immédiatement de la plomberie fastidieuse à la livraison agressive de fonctionnalités métier.",
       scaffoldContent:
-        "Éliminez la dégradation architecturale à la source. La CLI SCRIPE exécute de manière déterministe des opérations de scaffolding full-stack complexes—compilant tout, des agrégats Entity Framework isolés aux magasins Next.js Zustand méticuleusement typés—en conformité physique absolue avec les primitives de conception strictes de la Clean Architecture.",
+        "Éliminez la dégradation architecturale à la source. La CLI SCRIPE exécute de manière déterministe des opérations de scaffolding full-stack complexes—compilant tout, des agrégats Entity Framework isolés aux magasins React + Vite Zustand méticuleusement typés—en conformité physique absolue avec les primitives de conception strictes de la Clean Architecture.",
       scaffoldTitle: "Le Moteur de Scaffolding Déterministe",
       title: "Outils Déterministes Survitaminés",
       descMod:
@@ -48,7 +48,7 @@ export const fr = {
         "Schéma Zod, intégration TanStack Query, Vue, orchestrateur ViewModel, registre DI.",
       layerRoute: "Routage Connectif",
       layerRouteFiles: "1 Point d'Entrée",
-      layerRouteIncs: "Layout App Router Next.js et connecteur de données dynamique.",
+      layerRouteIncs: "Layout TanStack Router React + Vite et connecteur de données dynamique.",
       itemConfig: "Contrôle granulaire via des schémas scripe.config.json rigoureux.",
       itemArch:
         "Impose mathématiquement la Clean Architecture, éliminant physiquement la dérive des développeurs.",
@@ -102,7 +102,7 @@ export const fr = {
       kbTitle: "Vaste Base de Connaissances",
       live: "Parcours avec Instructeur en Direct",
       liveDesc:
-        "Participez à des ateliers architecturaux pratiques et en direct animés par des ingénieurs seniors .NET et Next.js.",
+        "Participez à des ateliers architecturaux pratiques et en direct animés par des ingénieurs seniors .NET et React + Vite.",
       onSite: "Incubation sur Site",
       onSiteDesc:
         "Faites venir nos ingénieurs experts à votre siège pour des accélérations de sprint dédiées d'une semaine.",
@@ -145,7 +145,7 @@ export const fr = {
         "Exécutez le script d'initialisation propriétaire de SCRIPE. Cela provisionne automatiquement les certificats de développement locaux, exécute les migrations EF Core initiales, et initialise le locataire racine SuperAdmin.",
       step2Title: "2. Amorçage Automatisé (Bootstrapping)",
       step3Content:
-        "Lancez l'API backend et le frontend Next.js simultanément à l'aide de la topologie Docker Compose fournie ou des profils de lancement de l'IDE natif.",
+        "Lancez l'API backend et le frontend React + Vite simultanément à l'aide de la topologie Docker Compose fournie ou des profils de lancement de l'IDE natif.",
       step3Title: "3. Lancement Simultané des Services",
       step4Content:
         "Authentifiez-vous via l'interface Swagger ou la collection Postman en utilisant les informations d'identification SuperAdmin générées pour acquérir votre premier JWT.",
@@ -308,7 +308,7 @@ export const fr = {
       lstNetI1: "Port 443 (HTTPS) — Requis pour tous les déploiements en production",
       lstNetI2: "Port 80 (HTTP) — Redirection vers HTTPS uniquement",
       lstNetI3: "Port 5000/5001 — Backend Kestrel (derrière proxy inverse)",
-      lstNetI4: "Port 3000 — Frontend Next.js (derrière proxy inverse)",
+      lstNetI4: "Port 3000 — Frontend React + Vite (derrière proxy inverse)",
       lstNetI5: "Port 6379 — Redis (réseau interne uniquement)",
       lstNetI6: "Port 1433/5432/1521 — Base de données (réseau interne uniquement)",
       lstNetI7: "Prise en charge WebSocket — Requise pour les fonctionnalités temps réel SignalR",

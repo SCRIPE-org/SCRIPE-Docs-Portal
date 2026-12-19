@@ -100,7 +100,7 @@ export const ru = {
       frontendStep2Title: "Настройка окружения",
       frontendStep2Content: "Создайте файл .env.local с URL-адресом API и именем приложения.",
       frontendStep3Title: "Запуск Dev-сервера",
-      frontendStep3Content: "Запустите сервер разработки Next.js на http://localhost:3000.",
+      frontendStep3Content: "Запустите сервер разработки React + Vite на http://localhost:3000.",
       defaultCredentialsTitle: "Учетные данные по умолчанию",
       credentialsWarning:
         "Немедленно измените эти пароли в продакшене! Учетные данные по умолчанию добавляются при миграции базы данных и должны использоваться только для локальной разработки.",
@@ -116,7 +116,7 @@ export const ru = {
       cliDevAllCmd:
         "scripe dev all — Запустить оба сервера одновременно с маркированным выводом и автоматическим открытием браузера.",
       cliDevFrontendCmd:
-        "scripe dev frontend — Запустить сервер разработки Next.js с автоматическим определением порта и открытием браузера.",
+        "scripe dev frontend — Запустить сервер разработки React + Vite с автоматическим определением порта и открытием браузера.",
       cliDevBackendCmd: "scripe dev backend — Запустить бэкенд .NET в режиме разработки.",
       cliDevNoBrowser:
         "Добавьте --no-browser к любой команде dev, чтобы предотвратить автоматическое открытие браузера (полезно для CI/headless-сред).",
@@ -135,7 +135,7 @@ export const ru = {
       productionIntro:
         "Для продакшн-развертывания используйте команду scripe start, которая запускает серверы в режиме release/production с оптимизированной производительностью.",
       prodStartAllCmd:
-        "scripe start all — Запустить бэкенд (режим Release) и фронтенд (next start) одновременно. Автоматически открывает браузер.",
+        "scripe start all — Запустить бэкенд (режим Release) и фронтенд (pnpm start) одновременно. Автоматически открывает браузер.",
       prodStartPublishedCmd:
         "scripe start all --published — Запустить из предварительно скомпилированного DLL для самого быстрого старта. Требуется предварительный scripe build backend.",
       prodStartFrontendCmd: "scripe start frontend — Запустить только продакшн фронтенд-сервер.",

@@ -98,9 +98,9 @@ export const en = {
       frontendStep1Content:
         "Install all npm dependencies using pnpm for faster, disk-efficient installation.",
       frontendStep2Title: "Configure Environment",
-      frontendStep2Content: "Create a .env.local file with the API URL and app name.",
+      frontendStep2Content: "Use .env.local for public URLs. Keep credentials and relay secrets outside VITE_ and NEXT_PUBLIC_ variables.",
       frontendStep3Title: "Start Dev Server",
-      frontendStep3Content: "Start the Next.js development server on http://localhost:3000.",
+      frontendStep3Content: "Run Vite on http://localhost:3000. The comparison app uses port 3001 and the separate documentation portal uses 3002.",
       defaultCredentialsTitle: "Default Credentials",
       credentialsWarning:
         "Change these passwords immediately in production! The default credentials are seeded by the database migration and should only be used for local development.",
@@ -116,7 +116,7 @@ export const en = {
       cliDevAllCmd:
         "scripe dev all — Start both backend and frontend servers concurrently with labeled output and auto-open browser.",
       cliDevFrontendCmd:
-        "scripe dev frontend — Start the Next.js dev server with auto-detected port and browser launch.",
+        "scripe dev frontend — Start the Vite dev server with auto-detected port and browser launch.",
       cliDevBackendCmd: "scripe dev backend — Start the .NET backend in development mode.",
       cliDevNoBrowser:
         "Add --no-browser flag to any dev command to prevent auto-opening the browser (useful for CI/headless environments).",
@@ -135,7 +135,7 @@ export const en = {
       productionIntro:
         "For production deployment, use the scripe start command which runs servers in release/production mode with optimized performance.",
       prodStartAllCmd:
-        "scripe start all — Start backend (Release mode) and frontend (next start) concurrently. Auto-opens browser.",
+        "scripe start all — Start backend (Release mode) and frontend (pnpm start) concurrently. Auto-opens browser.",
       prodStartPublishedCmd:
         "scripe start all --published — Run from pre-compiled DLL for fastest startup. Requires scripe build backend first.",
       prodStartFrontendCmd: "scripe start frontend — Start only the production frontend server.",

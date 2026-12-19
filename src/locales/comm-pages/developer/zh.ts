@@ -15,7 +15,7 @@ export const zh = {
       intro:
         "SCRIPE 不仅仅是一个应用程序框架；它是一个工业级的开发者倍增器。我们定制的跨平台 CLI 彻底废除了样板代码。通过瞬间连接复杂的多层依赖关系，您的工程师将立即从繁琐的基础搭建转向积极的领域业务功能交付。",
       scaffoldContent:
-        "从源头消除架构衰退。SCRIPE CLI 确定性地执行复杂的全栈脚手架操作——从隔离的 Entity Framework 聚合到类型极其严格的 Next.js Zustand 状态库，所有内容的编译都在物理上绝对符合严格的整洁架构设计原语。",
+        "从源头消除架构衰退。SCRIPE CLI 确定性地执行复杂的全栈脚手架操作——从隔离的 Entity Framework 聚合到类型极其严格的 React + Vite Zustand 状态库，所有内容的编译都在物理上绝对符合严格的整洁架构设计原语。",
       scaffoldTitle: "确定性脚手架引擎",
       title: "强大的确定性工具",
       descMod: "瞬间搭建完整的端到端限界上下文 (Bounded Context)。",
@@ -41,7 +41,7 @@ export const zh = {
       layerFrontIncs: "Zod Schema，TanStack Query 集成，视图 (View)，ViewModel 编排器，DI 注册表。",
       layerRoute: "连接路由",
       layerRouteFiles: "1 个入口点",
-      layerRouteIncs: "Next.js App Router 布局和动态数据连接器。",
+      layerRouteIncs: "TanStack Router 布局和动态数据连接器。",
       itemConfig: "通过严格的 scripe.config.json 架构进行细粒度控制。",
       itemArch: "在数学上强制执行整洁架构，从物理上消除开发人员的偏离。",
       itemHbs: "66 个独立的 Handlebars 文件规定了精确的语法布局。",
@@ -87,7 +87,7 @@ export const zh = {
         "探索数以千计的分类知识库文章，涵盖了从配置分布式缓存失效到使用 Testcontainers 编写复杂的集成测试的方方面面。",
       kbTitle: "广泛的知识库",
       live: "讲师指导的实时培训",
-      liveDesc: "参加由高级 .NET 和 Next.js 工程师带领的现场、实践性质的架构研讨会。",
+      liveDesc: "参加由高级 .NET 和 React + Vite 工程师带领的现场、实践性质的架构研讨会。",
       onSite: "现场孵化 (On-Site)",
       onSiteDesc: "派我们的专家工程师飞往您的总部，进行为期一周的专门冲刺加速。",
       onb1Content:
@@ -125,7 +125,7 @@ export const zh = {
         "执行专有的 SCRIPE 初始化脚本。这会自动配置本地开发证书、执行初始的 EF Core 迁移并生成根超级管理员 (SuperAdmin) 租户。",
       step2Title: "2. 自动化引导启动",
       step3Content:
-        "使用提供的 Docker Compose 拓扑或原生的 IDE 启动配置文件，并发启动后端 API 和 Next.js 前端。",
+        "使用提供的 Docker Compose 拓扑或原生的 IDE 启动配置文件，并发启动后端 API 和 React + Vite 前端。",
       step3Title: "3. 并发服务启动",
       step4Content:
         "使用生成的超级管理员凭据向 Swagger UI 或 Postman 集合进行身份验证，以获取您的第一个 JWT。",
@@ -287,7 +287,7 @@ export const zh = {
       lstNetI1: "端口 443 (HTTPS) — 所有的生产环境部署都必须启用",
       lstNetI2: "端口 80 (HTTP) — 仅用于重定向到 HTTPS",
       lstNetI3: "端口 5000/5001 — Kestrel 后端 (位于反向代理之后)",
-      lstNetI4: "端口 3000 — Next.js 前端 (位于反向代理之后)",
+      lstNetI4: "端口 3000 — React + Vite 前端 (位于反向代理之后)",
       lstNetI5: "端口 6379 — Redis (仅限内部网络)",
       lstNetI6: "端口 1433/5432/1521 — 数据库 (仅限内部网络)",
       lstNetI7: "WebSocket 支持 — 对于 SignalR 实时功能是必须的",

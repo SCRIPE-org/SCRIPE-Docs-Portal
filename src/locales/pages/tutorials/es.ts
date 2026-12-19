@@ -27,7 +27,7 @@ export const es = {
     masterModuleGen: {
       title: "Clase Maestra: Generación de Módulos de Extremo a Extremo",
       description:
-        "Clase maestra paso a paso: Creación de un módulo de facturación listo para producción con manejadores CQRS, migraciones multi-BD y frontend Next.js MVVM.",
+        "Clase maestra paso a paso: Creación de un módulo de facturación listo para producción con manejadores CQRS, migraciones multi-BD y frontend React + Vite MVVM.",
       intro:
         "En esta clase maestra completa, creará una funcionalidad de facturación completa para la plataforma SCRIPE siguiendo estrictas directrices de DDD y Arquitectura Limpia.",
     },
@@ -62,7 +62,7 @@ export const es = {
       viewModelTitle: "Paso 4: Gancho ViewModel y lógica de estado",
       viewTitle: "Paso 5: Vista de presentación y componentes de interfaz",
       diTitle: "Paso 6: Registro en el contenedor de inyección de dependencias",
-      routeTitle: "Paso 7: Vinculación de página en App Router",
+      routeTitle: "Paso 7: Vinculación de página en TanStack Router",
       checklist:
         "Asegúrese de que todos los archivos tengan tipos, pasen linter estricto y no tengan dependencias circulares antes de confirmar.",
       step1Title: "Paso 1: Creación de estructura de directorios",
@@ -83,9 +83,9 @@ export const es = {
       step6Title: "Paso 6: Registro en el contenedor DI",
       step6Desc:
         "Conecte el nuevo servicio y repositorio en el contenedor di.ts del módulo con getters diferidos.",
-      step7Title: "Paso 7: Integración de página de ruta en Next.js",
+      step7Title: "Paso 7: Integración de página de ruta en React + Vite",
       step7Desc:
-        "Exponga la funcionalidad a través de Next.js App Router bajo src/app/(modules)/{route}/page.tsx con los metadatos adecuados.",
+        "Exponga la funcionalidad a través de TanStack Router bajo src/app/(modules)/{route}/page.tsx con los metadatos adecuados.",
     },
     addBackendModule: {
       title: "Clean Architecture en Backend y CQRS",

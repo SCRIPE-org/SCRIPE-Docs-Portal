@@ -66,11 +66,11 @@ export const zh = {
       ssoHandoffDesc:
         "[AllowAnonymous] 原子核销单次 ExternalAuthHandoffTicket（auth:ext-handoff-used:{sha256}）并返回会话令牌或 2FA/工作区选择状态",
       relayEstablishDesc:
-        "Next.js BFF 自定义域名一方微中继，通过 HMAC-SHA256（X-Scripe-Session-Relay-*）兑换握手并写入 __Host-scripe_refresh_token",
+        "Node.js BFF 自定义域名一方微中继，通过 HMAC-SHA256（X-Scripe-Session-Relay-*）兑换握手并写入 __Host-scripe_refresh_token",
       relayRefreshDesc:
-        "Next.js BFF 一方微中继，经 HMAC 签名调用轮换自定义域名的 __Host-scripe_refresh_token",
+        "Node.js BFF 一方微中继，经 HMAC 签名调用轮换自定义域名的 __Host-scripe_refresh_token",
       relayLogoutDesc:
-        "Next.js BFF 一方微中继，转发 logoutScope（'app' 或 'central'）并清除本域 __Host-scripe_refresh_token",
+        "Node.js BFF 一方微中继，转发 logoutScope（'app' 或 'central'）并清除本域 __Host-scripe_refresh_token",
       getExternalLoginsDesc: "调阅与当前管理员账户已关联绑定的外部企业级 SSO 与第三方社交身份源",
       linkExternalLoginDesc:
         "发起受 Sudo 保护的联邦 OIDC/SAML 绑定（直接调用 /external-logins/link 返回 410 Gone）",

@@ -130,7 +130,7 @@ export const es = {
       tblCompR10C3: "Ilimitados",
       tblCompR10C4: "Ilimitados",
       tblCompR10C5: "Ilimitados",
-      lstSourceI1: "Código fuente completo para el backend (.NET 10) y el frontend (Next.js 16)",
+      lstSourceI1: "Código fuente completo para el backend (.NET 10) y el frontend (React + Vite)",
       lstSourceI2: "Sin ofuscación, sin bibliotecas solo compiladas",
       lstSourceI3: "Historial completo de Git para comprender las decisiones de diseño",
       lstSourceI4: "Libertad para modificar, extender y personalizar todo",
@@ -225,7 +225,7 @@ export const es = {
       tiersTitle: "Niveles de Soporte Técnico",
       title: "SLA Empresariales y Soporte",
       upgradeContent:
-        "La transición a nuevas versiones principales de .NET o Next.js puede ser riesgosa. Los niveles Professional y Enterprise incluyen horas dedicadas de revisión técnica para garantizar que las actualizaciones de su versión principal se ejecuten sin problemas y sin tiempo de inactividad.",
+        "La transición a nuevas versiones principales de .NET o React + Vite puede ser riesgosa. Los niveles Professional y Enterprise incluyen horas dedicadas de revisión técnica para garantizar que las actualizaciones de su versión principal se ejecuten sin problemas y sin tiempo de inactividad.",
       upgradeTip:
         "Asegúrese de que su organización seleccione un nivel que coincida con la criticidad operativa de su despliegue.",
       upgradeTitle: "Asistencia para Migración a Versión Principal",
@@ -427,7 +427,7 @@ export const es = {
     },
     faq: {
       q1: "¿Qué es SCRIPE?",
-      a1: "SCRIPE es una plataforma ERP modular de grado empresarial construida con .NET 10 y Next.js 15. Proporciona una base lista para producción con Arquitectura Limpia, multitenencia, control de acceso basado en roles, capacidades en tiempo real y un catálogo creciente de módulos comerciales, todo desde una única base de código que admite implementaciones de monolito, puerta de enlace (gateway) y microservicios.",
+      a1: "SCRIPE es una plataforma ERP modular de grado empresarial construida con .NET 10 y React + Vite. Proporciona una base lista para producción con Arquitectura Limpia, multitenencia, control de acceso basado en roles, capacidades en tiempo real y un catálogo creciente de módulos comerciales, todo desde una única base de código que admite implementaciones de monolito, puerta de enlace (gateway) y microservicios.",
       q2: "¿Para quién está diseñado SCRIPE?",
       a2: "SCRIPE está diseñado para equipos de desarrollo y organizaciones que necesitan lanzar aplicaciones empresariales rápidamente sin sacrificar la calidad arquitectónica. Ya sea que sea una startup que busca una base escalable, una empresa de software (software house) que entrega proyectos a clientes o una empresa que moderniza sistemas heredados, SCRIPE elimina meses de código repetitivo fundacional (boilerplate) para que pueda concentrarse en la lógica de negocio.",
       q3: "¿En qué se diferencia SCRIPE de otras plataformas ERP?",
@@ -439,7 +439,7 @@ export const es = {
       aHowLongSetup:
         "Puede tener SCRIPE funcionando localmente en menos de 15 minutos. Clone el repositorio, configure su conexión a la base de datos (SQL Server, Oracle, PostgreSQL o SQLite), ejecute las migraciones e inicie el servidor de desarrollo. La herramienta scripe-cli acelera aún más el desarrollo mediante la generación (scaffolding) de nuevos módulos, entidades y código repetitivo en segundos. La mayoría de los equipos son productivos durante el primer día.",
       q4: "¿Qué stack tecnológico utiliza SCRIPE?",
-      a4: "El backend está construido con ASP.NET Core (.NET 10) con Entity Framework Core, SCRIPE mediator (CQRS) y FluentValidation. El frontend utiliza Next.js 15 con TypeScript, TanStack Query, Zustand y un sistema de diseño personalizado construido sobre Radix UI. Las características en tiempo real están impulsadas por SignalR WebSockets, y la plataforma admite la contenedorización con Docker para el despliegue.",
+      a4: "El backend está construido con ASP.NET Core (.NET 10) con Entity Framework Core, SCRIPE mediator (CQRS) y FluentValidation. El frontend utiliza React + Vite con TypeScript, TanStack Query, Zustand y un sistema de diseño personalizado construido sobre Radix UI. Las características en tiempo real están impulsadas por SignalR WebSockets, y la plataforma admite la contenedorización con Docker para el despliegue.",
       q5: "¿Puede SCRIPE escalar de monolito a microservicios?",
       a5: "Sí, este es un principio de diseño central. SCRIPE utiliza límites estrictos de módulos sin importaciones entre módulos. Cada módulo sigue la Arquitectura Limpia con sus propias capas de dominio, datos y presentación. Puede comenzar como un monolito por simplicidad, pasar a una topología de puerta de enlace (gateway) para separar el frontend del backend y, eventualmente, extraer módulos individuales en microservicios independientes, todo sin refactorizar su código.",
       q6: "¿Qué bases de datos son compatibles?",
@@ -474,7 +474,7 @@ export const es = {
         "SCRIPE incluye un sistema de autenticación basado en JWT integrado con soporte para autenticación de dos factores (2FA), gestión de sesiones y políticas de contraseñas configurables. La arquitectura está diseñada para integrarse con proveedores de identidad externos (OAuth2, OIDC, SAML) a través de middleware de autenticación estándar de ASP.NET Core. Los clientes Enterprise también pueden integrarse con Active Directory, Azure AD u Okta para el inicio de sesión único (SSO).",
       qUpdateFrequency: "¿Con qué frecuencia se actualiza SCRIPE?",
       aUpdateFrequency:
-        "SCRIPE sigue una cadencia de lanzamiento regular con actualizaciones menores cada 2 a 4 semanas y versiones mayores alineadas con los ciclos de versiones de .NET y Next.js. Cada versión incluye registros de cambios detallados (changelogs), guías de migración y notas de retrocompatibilidad. Los parches de seguridad se publican según sea necesario, normalmente en un plazo de 48 horas tras la divulgación de la vulnerabilidad. Los clientes de Enterprise reciben acceso anticipado a los candidatos de lanzamiento (release candidates).",
+        "SCRIPE sigue una cadencia de lanzamiento regular con actualizaciones menores cada 2 a 4 semanas y versiones mayores alineadas con los ciclos de versiones de .NET y React + Vite. Cada versión incluye registros de cambios detallados (changelogs), guías de migración y notas de retrocompatibilidad. Los parches de seguridad se publican según sea necesario, normalmente en un plazo de 48 horas tras la divulgación de la vulnerabilidad. Los clientes de Enterprise reciben acceso anticipado a los candidatos de lanzamiento (release candidates).",
       qBreakingChanges: "¿Cómo maneja SCRIPE los cambios importantes (breaking changes)?",
       aBreakingChanges:
         "Los cambios importantes se minimizan mediante la adherencia de SCRIPE al principio Abierto/Cerrado (Open/Closed): las nuevas características se agregan mediante extensión, no mediante modificación. Cuando los cambios importantes son inevitables (como en las actualizaciones principales de frameworks), se documentan claramente con guías de migración paso a paso, scripts de migración automatizados cuando sea posible y un período de obsolescencia (deprecation) de al menos un ciclo de versión principal. Los clientes Enterprise reciben asistencia dedicada para la migración.",

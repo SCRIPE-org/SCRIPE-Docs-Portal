@@ -230,21 +230,21 @@ const sections: DocSection[] = [
         method: "POST",
         path: "/api/auth/session/establish",
         descriptionKey:
-          "Next.js BFF custom-domain HMAC micro-relay setting first-party __Host-scripe_refresh_token",
+          "Node.js BFF custom-domain HMAC micro-relay setting first-party __Host-scripe_refresh_token",
         auth: "Same-Origin + HMAC-SHA256 Relay",
       },
       {
         method: "POST",
         path: "/api/auth/session/refresh",
         descriptionKey:
-          "Next.js BFF custom-domain HMAC micro-relay rotating __Host-scripe_refresh_token",
+          "Node.js BFF custom-domain HMAC micro-relay rotating __Host-scripe_refresh_token",
         auth: "__Host-scripe_refresh_token + HMAC Relay",
       },
       {
         method: "POST",
         path: "/api/auth/session/logout",
         descriptionKey:
-          "Next.js BFF custom-domain HMAC micro-relay forwarding logoutScope ('app' | 'central') and clearing local cookie",
+          "Node.js BFF custom-domain HMAC micro-relay forwarding logoutScope ('app' | 'central') and clearing local cookie",
         auth: "__Host-scripe_refresh_token + HMAC Relay",
       },
       {

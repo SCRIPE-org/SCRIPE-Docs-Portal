@@ -64,11 +64,11 @@ export const ar = {
       ssoHandoffDesc:
         "[AllowAnonymous] استرداد تذكرة ExternalAuthHandoffTicket أحادية الاستخدام ذرياً للحصول على رموز الجلسة أو حالة 2FA واختيار مساحة العمل.",
       relayEstablishDesc:
-        "مرحل Next.js BFF للنطاق المخصص (HMAC-SHA256 X-Scripe-Session-Relay-*) لتأسيس الجلسة وتعيين __Host-scripe_refresh_token.",
+        "مرحل Node.js BFF للنطاق المخصص (HMAC-SHA256 X-Scripe-Session-Relay-*) لتأسيس الجلسة وتعيين __Host-scripe_refresh_token.",
       relayRefreshDesc:
-        "مرحل Next.js BFF لتدوير __Host-scripe_refresh_token على النطاقات المخصصة عبر طلب موقع بـ HMAC.",
+        "مرحل Node.js BFF لتدوير __Host-scripe_refresh_token على النطاقات المخصصة عبر طلب موقع بـ HMAC.",
       relayLogoutDesc:
-        "مرحل Next.js BFF لتمرير logoutScope ('app' افتراضياً أو 'central') ومسح __Host-scripe_refresh_token.",
+        "مرحل Node.js BFF لتمرير logoutScope ('app' افتراضياً أو 'central') ومسح __Host-scripe_refresh_token.",
       getExternalLoginsDesc:
         "سرد وسائل الدخول الموحد SSO ومزودي الهوية الخارجية المرتبطة بهذا الحساب.",
       linkExternalLoginDesc:

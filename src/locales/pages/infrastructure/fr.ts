@@ -308,7 +308,7 @@ export const fr = {
       wiringSettings: "Extension des chaînes de connexion dans appsettings.json.",
       wiringDocker: "Création des alias DNS réseau dans docker-compose.yml.",
       wiringPermissions: "Création des constantes React d'autorisations (permissions.ts).",
-      wiringFrontendApp: "Ancrage des routes Server-Routing dans Next.js.",
+      wiringFrontendApp: "Ancrage des routes Server-Routing dans React + Vite.",
       wiringFrontEnv: "Mise à jour des mandataires proxy d'environnement.",
       revertSafely:
         "L'annulation d'une création récure parfaitement les cblages de manière indolore.",

@@ -283,7 +283,7 @@ export const de = {
       wiringProgram: "Registrierung in der Program.cs.",
       wiringSettings: "Datenbank-Verbindungen in der appsettings.json.",
       wiringDocker: "Microservice-Verweise im docker-compose.",
-      wiringPermissions: "TypeScript Konstanten-Mapping für Next.js.",
+      wiringPermissions: "TypeScript Konstanten-Mapping für React + Vite.",
       wiringFrontendApp: "Server-Routing Registrierung.",
       wiringFrontEnv: "Proxy-Umgebungsvariablen.",
       revertSafely: "Sauberes Entfernen aller Einträge ohne Breaking Changes.",

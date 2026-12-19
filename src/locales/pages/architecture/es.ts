@@ -17,7 +17,7 @@ export const es = {
         "El backend sigue una arquitectura de pipeline de solicitudes donde cada solicitud HTTP fluye a través de middlewares, controladores, comportamientos (behaviors) de SCRIPE mediator y, finalmente, el manejador CQRS. Esto garantiza validación, auditoría y manejo de errores consistentes.",
       frontendArchTitle: "Arquitectura del Frontend",
       frontendArchIntro:
-        "El frontend utiliza un patrón SOLID View/ViewModel donde las Vistas son UI pura (sin estado ni lógica) y los ViewModels contienen toda la lógica de negocio. El patrón conector separa el enrutamiento de Next.js (Server Components) de la lógica de la aplicación (Client Components).",
+        "El frontend utiliza un patrón SOLID View/ViewModel donde las Vistas son UI pura (sin estado ni lógica) y los ViewModels contienen toda la lógica de negocio. El patrón conector separa el enrutamiento de React + Vite (Server Components) de la lógica de la aplicación (Client Components).",
       moduleBoundariesTitle: "Límites de los Módulos",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const es = {
     frontend: {
       title: "Arquitectura del Frontend",
       description:
-        "Patrón SOLID View/ViewModel, estructura de módulos y el patrón conector para la integración con Next.js.",
+        "Patrón SOLID View/ViewModel, estructura de módulos y el patrón conector para la integración con React + Vite.",
       intro:
-        "El frontend de SCRIPE está construido con Next.js 16 (App Router) siguiendo un estricto patrón SOLID View/ViewModel. Cada página está compuesta por una Vista (View) de UI pura que delega toda la lógica a los hooks del ViewModel. Esta separación garantiza la testeabilidad, reutilización y mantenibilidad.",
+        "El frontend de SCRIPE está construido con TanStack Router siguiendo un estricto patrón SOLID View/ViewModel. Cada página está compuesta por una Vista (View) de UI pura que delega toda la lógica a los hooks del ViewModel. Esta separación garantiza la testeabilidad, reutilización y mantenibilidad.",
       solidPatternTitle: "Patrón SOLID View/ViewModel",
       solidPatternIntro:
         "El patrón SOLID asegura que cada pieza de la UI tenga una sola responsabilidad. Las Vistas renderizan JSX, los ViewModels administman el estado y la lógica, y los Componentes proporcionan secciones de UI reutilizables.",
@@ -68,7 +68,7 @@ export const es = {
       moduleStructureTitle: "Estructura de Archivos del Módulo",
       connectorPatternTitle: "Patrón Conector",
       connectorPatternIntro:
-        "El patrón conector separa las páginas del App Router de Next.js (Server Components) de las Vistas del módulo (Client Components). Las páginas en src/app/ son conectores delgados que importan y renderizan las Vistas del módulo. Solo manejan enrutamiento, metadatos y parámetros de URL.",
+        "El patrón conector separa las páginas del TanStack Router de React + Vite (Server Components) de las Vistas del módulo (Client Components). Las páginas en src/app/ son conectores delgados que importan y renderizan las Vistas del módulo. Solo manejan enrutamiento, metadatos y parámetros de URL.",
       connectorWarning:
         "NUNCA pongas lógica de negocio, peticiones de datos, formularios o gestión de estado en los archivos de src/app/. Estos son Server Components que solo conectan las rutas a las Vistas del módulo.",
     },

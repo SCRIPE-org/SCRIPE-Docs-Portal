@@ -29,7 +29,7 @@ const sections: DocSection[] = [
       },
       {
         tabId: "build-fe",
-        label: "Frontend Turbopack",
+        label: "Frontend Vite",
         command: "scripe build frontend",
         outputKey: "devTools.cli.buildServers.termOutputBuildFe",
       },

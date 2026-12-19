@@ -137,7 +137,7 @@ const sections: DocSection[] = [
         "--frontend-only",
         "boolean",
         "false",
-        "Generate only Next.js frontend sub-module directory structure and DI registration",
+        "Generate only React + Vite frontend sub-module directory structure and DI registration",
       ],
       [
         "--entity <name>",

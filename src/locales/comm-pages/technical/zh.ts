@@ -13,7 +13,7 @@ export const zh = {
       cachingTitle: "多层攻击性缓存",
       dbTitle: "Entity Framework 优化",
       description: "透明的真实世界性能指标、优化策略和横向扩展能力。",
-      frontendTitle: "Next.js 渲染引擎",
+      frontendTitle: "React + Vite 渲染引擎",
       intro:
         "SCRIPE 不仅仅是可扩展的；它的速度更是爆炸性的。通过利用 .NET 10 的最新性能改进和激进的分布式缓存，该平台能以硬件级别的效率处理庞大的并发负载。",
       scaleTitle: "无限水平扩展",
@@ -106,7 +106,7 @@ export const zh = {
         "使用 Testcontainers 注入临时的 Docker 数据库。这保证了 EF Core 的 LINQ 投影、全局查询过滤器和物理数据库迁移在自我销毁之前，都能在真实的 SQL 引擎上完美执行。",
       ci3Title: "3. 临时集成遥测",
       ci4Content:
-        "触发海量的 Playwright 浏览器集群。无头 (Headless) Chromium 工作进程无情地蹂躏编译好的 Next.js UI，积极地与每个 React 组件进行交互，以最终验证端到端的用户旅程。",
+        "触发海量的 Playwright 浏览器集群。无头 (Headless) Chromium 工作进程无情地蹂躏编译好的 React + Vite UI，积极地与每个 React 组件进行交互，以最终验证端到端的用户旅程。",
       ci4Title: "4. 自动化的跨浏览器测试",
       ciContent:
         "没有绝对自动化的测试就是一种债务。附带的代码库原生附带了一个大规模并行的 GitHub Actions / GitLab CI 管道。它会在 `main` 分支上积极设卡，在物理上拒绝任何违反领域边界、数学断言失败或触发功能回退 (regression) 的代码。",

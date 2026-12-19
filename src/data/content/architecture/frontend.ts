@@ -170,7 +170,7 @@ export function UserManagementView() {
     type: "tabs",
     tabs: [
       {
-        label: "page.tsx (Server Connector)",
+        label: "page.tsx (Route connector)",
         language: "typescript",
         code:
           `// src/app/(modules)/admin/user-management/page.tsx\n` +
@@ -183,7 +183,7 @@ export function UserManagementView() {
           `export default function Page() {\n` +
           `  return <UserManagementView />;\n` +
           `}\n` +
-          `// That's it. Server component. No logic. Just connects.`,
+          `// Generate the route wrapper with pnpm routes.`,
       },
       {
         label: "View.tsx (Client Component)",

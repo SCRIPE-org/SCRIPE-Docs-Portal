@@ -125,11 +125,11 @@ scripe dev
 │   │   └── Presentation/    # Controllers, middleware
 │   └── appsettings.json     # Configuration
 │
-├── SCRIPE-Frontend/         # Next.js 16 frontend
+├── SCRIPE-Frontend/         # React + Vite frontend
 │   ├── src/
 │   │   ├── core/            # Shared UI, providers, stores
 │   │   ├── modules/         # Feature modules
-│   │   └── app/             # Next.js routing
+│   │   └── app/             # React + Vite routing
 │   └── package.json
 │
 └── tools/scripe-cli/        # CLI scaffolding tool`,

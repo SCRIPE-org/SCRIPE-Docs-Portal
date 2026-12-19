@@ -14,7 +14,7 @@ export const en = {
       dbTitle: "Entity Framework Optimization",
       description:
         "Transparent, real-world performance metrics, optimization strategies, and horizontal scaling capabilities.",
-      frontendTitle: "Next.js Rendering Engine",
+      frontendTitle: "React + Vite Rendering Engine",
       intro:
         "SCRIPE isn't just scalable; it is explosively fast. By utilizing .NET 10's latest performance improvements and aggressive distributed caching, the platform handles massive concurrent loads with hardware-level efficiency.",
       scaleTitle: "Infinite Horizontal Scale",
@@ -115,7 +115,7 @@ export const en = {
         "Inject ephemeral Docker databases using Testcontainers. This guarantees that EF Core LINQ projections, global query filters, and physical database migrations execute flawlessly against real SQL engines before they self-destruct.",
       ci3Title: "3. Ephemeral Integration Telemetry",
       ci4Content:
-        "Trigger massive Playwright browser clusters. Headless Chromium workers relentlessly abuse the compiled Next.js UI, aggressively interacting with every React component to definitively certify the end-to-end user journey.",
+        "Trigger massive Playwright browser clusters. Headless Chromium workers relentlessly abuse the compiled React + Vite UI, aggressively interacting with every React component to definitively certify the end-to-end user journey.",
       ci4Title: "4. Automated Cross-Browser Automation",
       ciContent:
         "Testing without absolute automation is a liability. The included repository natively ships with a massively parallelized GitHub Actions / GitLab CI pipeline. It actively barricades the `main` branch, physically rejecting any code that violates domain boundaries, fails mathematical assertions, or triggers regression.",

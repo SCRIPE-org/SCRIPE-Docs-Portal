@@ -169,7 +169,7 @@ export const ru = {
           "Синхронизирует документацию Markdown и контракты OpenAPI с моделями клиентов TypeScript и схемами Zod.",
         cmdGraph: "Команда Graph",
         cmdGraphDesc:
-          "Создает интерактивный визуальный граф зависимостей всех сборок C# и субмодулей Next.js в формате Mermaid, текста или JSON.",
+          "Создает интерактивный визуальный граф зависимостей всех сборок C# и субмодулей React + Vite в формате Mermaid, текста или JSON.",
         cmdSearch: "Команда Search",
         cmdSearchDesc:
           "Выполняет семантический поиск с учетом AST по всем сущностям, обработчикам CQRS и эндпоинтам без шума сгенерированных файлов.",
@@ -204,10 +204,10 @@ export const ru = {
       buildServers: {
         cmdBuild: "Команда Build",
         cmdBuildDesc:
-          "Компилирует цели монорепозитория (бэкенд .NET 10, фронтенд Next.js 16 или портал документации) с TreatWarningsAsErrors.",
+          "Компилирует цели монорепозитория (бэкенд .NET 10, фронтенд React + Vite или портал документации) с TreatWarningsAsErrors.",
         cmdDev: "Команда Dev",
         cmdDevDesc:
-          "Запускает параллельные серверы разработки с горячей перезагрузкой (dotnet watch для API на :5001, Next.js Turbopack на :3000, docs на :3002).",
+          "Запускает параллельные серверы разработки с горячей перезагрузкой (dotnet watch для API на :5001, Vite на :3000, docs на :3002).",
         cmdStart: "Команда Start",
         cmdStartDesc:
           "Запускает релизные продакшен-сборки служб бэкенда и приложений фронтенда в автономном режиме, оптимизированном для контейнеров.",
@@ -369,7 +369,7 @@ export const ru = {
           "Создает хук TanStack React Query (useQuery / useMutation) с автоматической инвалидацией кэша и внедрением зависимостей.",
         cmdNewPage: "Команда NewPage",
         cmdNewPageDesc:
-          "Создает страницу маршрута Next.js с защитой разрешений PBAC, хлебными крошками и адаптивным макетом панели.",
+          "Создает страницу маршрута React + Vite с защитой разрешений PBAC, хлебными крошками и адаптивным макетом панели.",
         cmdNewStorybook: "Команда NewStorybook",
         cmdNewStorybookDesc:
           "Выполняет корпоративную команду NewStorybook с типобезопасными параметрами, проверками безопасности и режимом симуляции.",
@@ -755,7 +755,7 @@ export const ru = {
       qualityCheck: {
         cmdAnalyze: "Команда Analyze",
         cmdAnalyzeDesc:
-          "Запускает анализаторы пакетов Webpack и Turbopack для визуализации размеров чанков JavaScript фронтенда.",
+          "Запускает анализаторы пакетов Webpack и Vite для визуализации размеров чанков JavaScript фронтенда.",
         cmdCheck: "Команда Check",
         cmdCheckDesc:
           "Универсальный шлюз качества: выполняет линтинг, форматирование, сборку бэкенда и фронтенда, тесты и аудит локалей.",
@@ -849,10 +849,10 @@ export const ru = {
           "Добавляет фоновую службу очистки IAutoRegisteredJob в существующий модуль.",
         cmdNewFeature: "Команда NewFeature",
         cmdNewFeatureDesc:
-          "Создает полный вертикальный срез CRUD: сущность, репозиторий, обработчики AstraFlow CQRS, контроллер и представление Next.js.",
+          "Создает полный вертикальный срез CRUD: сущность, репозиторий, обработчики AstraFlow CQRS, контроллер и представление React + Vite.",
         cmdNewModule: "Команда NewModule",
         cmdNewModuleDesc:
-          "Генерирует полный модуль Чистой Архитектуры: Domain, Application, Infrastructure, WebAPI и субмодуль Next.js.",
+          "Генерирует полный модуль Чистой Архитектуры: Domain, Application, Infrastructure, WebAPI и субмодуль React + Vite.",
         cmdRemoveBgService: "Команда RemoveBgService",
         cmdRemoveBgServiceDesc:
           "Безопасно удаляет фоновую службу и отменяет ее регистрации внедрения зависимостей в модуле.",

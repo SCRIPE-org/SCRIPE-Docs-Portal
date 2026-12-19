@@ -10,14 +10,14 @@ export const en = {
       description:
         "Clean Architecture layers, backend pipeline, frontend SOLID flow, and module boundary rules.",
       intro:
-        "SCRIPE follows a strict Clean Architecture with four layers: Presentation, Application, Domain, and Infrastructure. The dependency rule ensures inner layers never depend on outer layers. This architecture is applied consistently across both backend (.NET) and frontend (Next.js).",
+        "SCRIPE follows a strict Clean Architecture with four layers: Presentation, Application, Domain, and Infrastructure. The dependency rule ensures inner layers never depend on outer layers. This architecture is applied consistently across both backend (.NET) and frontend (React + Vite).",
       layersTitle: "Clean Architecture Layers",
       backendArchTitle: "Backend Architecture",
       backendArchIntro:
         "The backend follows a request pipeline architecture where every HTTP request flows through middleware, controllers, SCRIPE mediator behaviors, and finally the CQRS handler. This ensures consistent validation, auditing, and error handling.",
       frontendArchTitle: "Frontend Architecture",
       frontendArchIntro:
-        "The frontend uses a SOLID View/ViewModel pattern where Views are pure UI (no state, no logic) and ViewModels contain all business logic. The connector pattern separates Next.js routing (Server Components) from application logic (Client Components).",
+        "Vite builds the React client. TanStack Router connects each URL to a SCRIPE module view. Views delegate state and behavior to ViewModel hooks.",
       moduleBoundariesTitle: "Module Boundaries",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -52,9 +52,9 @@ export const en = {
     frontend: {
       title: "Frontend Architecture",
       description:
-        "SOLID View/ViewModel pattern, module structure, and the connector pattern for Next.js integration.",
+        "SOLID View/ViewModel pattern, module structure, and the connector pattern for React + Vite integration.",
       intro:
-        "The SCRIPE frontend is built with Next.js 16 (App Router) following a strict SOLID View/ViewModel pattern. Every page is composed of a pure UI View that delegates all logic to ViewModel hooks. This separation ensures testability, reusability, and maintainability.",
+        "The SCRIPE frontend is built with TanStack Router following a strict SOLID View/ViewModel pattern. Every page is composed of a pure UI View that delegates all logic to ViewModel hooks. This separation ensures testability, reusability, and maintainability.",
       solidPatternTitle: "SOLID View/ViewModel Pattern",
       solidPatternIntro:
         "The SOLID pattern ensures each piece of the UI has a single responsibility. Views render JSX, ViewModels manage state and logic, and Components provide reusable UI sections.",
@@ -68,9 +68,9 @@ export const en = {
       moduleStructureTitle: "Module File Structure",
       connectorPatternTitle: "Connector Pattern",
       connectorPatternIntro:
-        "The connector pattern separates Next.js App Router pages (Server Components) from module Views (Client Components). Pages in src/app/ are thin connectors that import and render module Views. They handle routing, metadata, and URL params only.",
+        "Edit the page connector in src/app. Run pnpm routes to generate wrappers in src/routes, then pnpm routes:check. The generator reads metadata and parameters. Keep module views in src/modules.",
       connectorWarning:
-        "NEVER put business logic, data fetching, forms, or state management in src/app/ files. These are Server Components that only connect routes to module Views.",
+        "Keep business logic, data access and form state out of page connectors. Generated route changes are overwritten on regeneration.",
     },
     cqrs: {
       title: "CQRS Pattern",

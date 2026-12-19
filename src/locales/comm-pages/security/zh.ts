@@ -132,7 +132,7 @@ export const zh = {
         "SCRIPE 提供了实现 ISO 27001、SOC 2、HIPAA 和 GDPR 合规性的统包方案。凭借不可变的事件捕获、有保证的归因和严格的隔离，审计人员可以立即验证您租户数据的完整性。",
       complianceTitle: "为合规而生",
       dashboard: "可视化仪表板",
-      dashboardDesc: "使用我们基于 Vue/Next.js 的高性能报告仪表板，立即深入分析数 GB 的审计数据。",
+      dashboardDesc: "使用我们基于 React + Vite 的高性能报告仪表板，立即深入分析数 GB 的审计数据。",
       description: "法证级审计管道，零数据丢失地捕获 HTTP 请求、实体快照和安全操作。",
       exportContent:
         "将海量审计数据集直接导出为加密的 CSV 或 Excel 格式，或者安全地将其流式传输到您现有的 SIEM 解决方案（如 Splunk 或 Datadog）。",

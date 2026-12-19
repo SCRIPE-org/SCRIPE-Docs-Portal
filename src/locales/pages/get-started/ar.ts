@@ -94,9 +94,9 @@ export const ar = {
       frontendStep1Content:
         "ثبّت جميع تبعيات npm باستخدام pnpm لعملية تثبيت أسرع وأكثر كفاءة للمساحة.",
       frontendStep2Title: "تكوين البيئة",
-      frontendStep2Content: "أنشئ ملف .env.local يحتوي على رابط API واسم التطبيق.",
+      frontendStep2Content: "استخدم ‎.env.local لعناوين الخدمة العامة فقط. لا تضع بيانات الاعتماد أو أسرار ترحيل الجلسة في متغيرات VITE_ أو NEXT_PUBLIC_.",
       frontendStep3Title: "تشغيل خادم التطوير",
-      frontendStep3Content: "قم بتشغيل خادم التطوير لـ Next.js على http://localhost:3000.",
+      frontendStep3Content: "شغّل Vite على http://localhost:3000. تستخدم نسخة المقارنة المنفذ 3001 وتعمل بوابة التوثيق المستقلة على 3002.",
       defaultCredentialsTitle: "بيانات الاعتماد الافتراضية",
       credentialsWarning:
         "قم بتغيير هذه الكلمات المرورية فوراً في بيئة الإنتاج! يتم زرع بيانات الاعتماد الافتراضية عبر ترحيل قاعدة البيانات ويجب استخدامها فقط للتطوير المحلي.",
@@ -111,7 +111,7 @@ export const ar = {
       cliDevAllCmd:
         "scripe dev all — تشغيل خوادم الواجهة الخلفية والأمامية معاً بإخراج مُعنوَن وفتح تلقائي للمتصفح.",
       cliDevFrontendCmd:
-        "scripe dev frontend — تشغيل خادم تطوير Next.js مع اكتشاف تلقائي للمنفذ وفتح المتصفح.",
+        "scripe dev frontend — تشغيل خادم تطوير React + Vite مع اكتشاف تلقائي للمنفذ وفتح المتصفح.",
       cliDevBackendCmd: "scripe dev backend — تشغيل الواجهة الخلفية .NET في وضع التطوير.",
       cliDevNoBrowser: "أضف --no-browser إلى أي أمر لمنع فتح المتصفح تلقائياً (مفيد لبيئات CI).",
       studioTitle: "استوديو SCRIPE",
@@ -129,7 +129,7 @@ export const ar = {
       productionIntro:
         "للنشر الإنتاجي، استخدم أمر scripe start الذي يشغل الخوادم في وضع الإصدار/الإنتاج مع أداء محسّن.",
       prodStartAllCmd:
-        "scripe start all — تشغيل الواجهة الخلفية (وضع Release) والأمامية (next start) معاً. يفتح المتصفح تلقائياً.",
+        "scripe start all — تشغيل الواجهة الخلفية (وضع Release) والأمامية (pnpm start) معاً. يفتح المتصفح تلقائياً.",
       prodStartPublishedCmd:
         "scripe start all --published — التشغيل من ملف DLL مُجمَّع مسبقاً لأسرع بدء تشغيل. يتطلب scripe build backend أولاً.",
       prodStartFrontendCmd: "scripe start frontend — تشغيل خادم الواجهة الأمامية الإنتاجي فقط.",

@@ -149,7 +149,7 @@ export const de = {
       complianceTitle: "Gebaut für Compliance",
       dashboard: "Visuelles Dashboard",
       dashboardDesc:
-        "Analysieren Sie Gigabytes an Audit-Daten in Echtzeit mit unseren hochleistungsfähigen Vue/Next.js-Reporting-Dashboards.",
+        "Analysieren Sie Gigabytes an Audit-Daten in Echtzeit mit unseren hochleistungsfähigen React + Vite-Reporting-Dashboards.",
       description:
         "Eine Audit-Pipeline auf forensischem Niveau, die HTTP-Anfragen, Entitäts-Snapshots und Sicherheitsoperationen ohne Datenverlust erfasst.",
       exportContent:

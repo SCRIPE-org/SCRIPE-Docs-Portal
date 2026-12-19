@@ -71,7 +71,7 @@ export const es = {
       description:
         "La función t(), el manejador RTL, los diccionarios y cómo internacionalizar un módulo.",
       intro:
-        "Solución de alto rendimiento de React Context que previene el parpadeo en la pantalla durante las recargas de Next.js.",
+        "Solución de alto rendimiento de React Context que previene el parpadeo en la pantalla durante las recargas de React + Vite.",
       architectureTitle: "Arquitectura",
       dictionaryTitle: "Estructura de Diccionarios",
       tFunctionTitle: "Uso de la Función t()",
@@ -131,7 +131,7 @@ export const es = {
       placementTitle: "Reglas de Ubicación de Componentes",
       architectureTitle: "Arquitectura de Componentes",
       neverInApp:
-        "Evitar estrictamente situar componentes compartidos o lógica en el subdirectorio de enrutamiento Next.js (app).",
+        "Evitar estrictamente situar componentes compartidos o lógica en el subdirectorio de enrutamiento React + Vite (app).",
       formsDesc:
         "Elementos de formulario accesibles y validados con gestión nativa de errores e internacionalización.",
       chartsDesc: "Componentes visuales eficientes y adaptables a temas para paneles operativos.",

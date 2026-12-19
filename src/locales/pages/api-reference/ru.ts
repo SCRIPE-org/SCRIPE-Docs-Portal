@@ -71,11 +71,11 @@ export const ru = {
       ssoHandoffDesc:
         "[AllowAnonymous] Атомарное однократное погашение ExternalAuthHandoffTicket (auth:ext-handoff-used:{sha256}) в токены или 2FA/выбор области.",
       relayEstablishDesc:
-        "First-party Next.js BFF HMAC micro-relay (X-Scripe-Session-Relay-*) для создания сессии и записи __Host-scripe_refresh_token.",
+        "First-party Node.js BFF HMAC micro-relay (X-Scripe-Session-Relay-*) для создания сессии и записи __Host-scripe_refresh_token.",
       relayRefreshDesc:
-        "First-party Next.js BFF HMAC micro-relay для ротации __Host-scripe_refresh_token на кастомных доменах.",
+        "First-party Node.js BFF HMAC micro-relay для ротации __Host-scripe_refresh_token на кастомных доменах.",
       relayLogoutDesc:
-        "First-party Next.js BFF micro-relay для передачи logoutScope ('app' или 'central') и очистки __Host-scripe_refresh_token.",
+        "First-party Node.js BFF micro-relay для передачи logoutScope ('app' или 'central') и очистки __Host-scripe_refresh_token.",
       getExternalLoginsDesc:
         "Список внешних провайдеров SSO и сервисов аутентификации, привязанных к учетной записи.",
       linkExternalLoginDesc:

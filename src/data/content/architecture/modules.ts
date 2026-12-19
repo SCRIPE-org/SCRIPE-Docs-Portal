@@ -148,7 +148,7 @@ const sections: DocSection[] = [
         titleKey: "architecture.modules.pattern1Title",
         contentKey: "architecture.modules.pattern1Content",
         code: `// In HR module — link to Vendor details via URL
-import Link from 'next/link';
+import Link from '@core/routing/link';
 
 <Link href={\`/vendor/\${employee.assignedVendorId}\`}>
   View Assigned Vendor

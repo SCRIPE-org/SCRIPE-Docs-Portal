@@ -27,7 +27,7 @@ export const de = {
     masterModuleGen: {
       title: "Meisterklasse: End-to-End Modul-Generierung",
       description:
-        "Schritt-für-Schritt-Meisterklasse: Erstellung eines produktionsreifen Invoicing-Moduls mit CQRS-Handlern, Multi-DB-Migrationen und Next.js-MVVM-Frontend.",
+        "Schritt-für-Schritt-Meisterklasse: Erstellung eines produktionsreifen Invoicing-Moduls mit CQRS-Handlern, Multi-DB-Migrationen und React + Vite-MVVM-Frontend.",
       intro:
         "In dieser umfassenden Meisterklasse erstellen Sie eine vollständige Invoicing-Funktion für die SCRIPE-Plattform unter Einhaltung strenger DDD- und Clean Architecture-Richtlinien.",
     },
@@ -62,7 +62,7 @@ export const de = {
       viewModelTitle: "Schritt 4: ViewModel-Hook & Zustandslogik",
       viewTitle: "Schritt 5: Präsentationsansicht & UI-Komponenten",
       diTitle: "Schritt 6: DI-Container-Registrierung",
-      routeTitle: "Schritt 7: App Router-Seitenbindung",
+      routeTitle: "Schritt 7: TanStack Router-Seitenbindung",
       checklist:
         "Stellen Sie sicher, dass alle Dateien typisiert sind, strenge Lints bestehen und keine zirkulären Abhängigkeiten vor dem Commit eingeführt werden.",
       step1Title: "Schritt 1: Gerüstbau der Verzeichnisstruktur",
@@ -83,9 +83,9 @@ export const de = {
       step6Title: "Schritt 6: Registrierung im DI-Container",
       step6Desc:
         "Verdrahten Sie den neuen Dienst und das Repository im di.ts-Container des Moduls mit Lazy Gettern.",
-      step7Title: "Schritt 7: Next.js Route-Seitenintegration",
+      step7Title: "Schritt 7: React + Vite Route-Seitenintegration",
       step7Desc:
-        "Stellen Sie das Feature über den Next.js App Router unter src/app/(modules)/{route}/page.tsx mit Metadaten bereit.",
+        "Stellen Sie das Feature über den TanStack Router unter src/app/(modules)/{route}/page.tsx mit Metadaten bereit.",
     },
     addBackendModule: {
       title: "Backend Clean Architecture & CQRS",

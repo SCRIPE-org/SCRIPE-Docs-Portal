@@ -16,7 +16,7 @@ export const en = {
       intro:
         "SCRIPE isn't merely an application framework; it is an industrial-scale developer multiplier. Our custom-built, cross-platform CLI abolishes boilerplate permanently. By instantaneously wiring up complex multi-layer dependencies, your engineers immediately pivot from tedious plumbing into aggressive domain feature delivery.",
       scaffoldContent:
-        "Eliminate architectural decay at the source. The SCRIPE CLI deterministically executes intricate full-stack scaffolding operations—compiling everything from isolated Entity Framework aggregates to meticulously typed Next.js Zustand stores—in absolute physical conformance to strict Clean Architecture design primitives.",
+        "Eliminate architectural decay at the source. The SCRIPE CLI deterministically executes intricate full-stack scaffolding operations—compiling everything from isolated Entity Framework aggregates to meticulously typed React + Vite Zustand stores—in absolute physical conformance to strict Clean Architecture design primitives.",
       scaffoldTitle: "The Deterministic Scaffolding Engine",
       title: "Supercharged Deterministic Tooling",
       descMod: "Scaffold an entire end-to-end Bounded Context instantaneously.",
@@ -44,7 +44,7 @@ export const en = {
         "Zod Schema, TanStack Query integration, View, ViewModel orchestrator, DI Registry.",
       layerRoute: "Connective Routing",
       layerRouteFiles: "1 Entrypoint",
-      layerRouteIncs: "Next.js App Router layout and dynamic data connector.",
+      layerRouteIncs: "TanStack Router layout and dynamic data connector.",
       itemConfig: "Granular control via rigorous scripe.config.json schemas.",
       itemArch:
         "Mathematically enforces Clean Architecture, physically eliminating developer drift.",
@@ -96,7 +96,7 @@ export const en = {
       kbTitle: "Extensive Knowledge Base",
       live: "Live Instructor Tracks",
       liveDesc:
-        "Engage in live, hands-on architectural workshops led by senior .NET and Next.js engineers.",
+        "Engage in live, hands-on architectural workshops led by senior .NET and React + Vite engineers.",
       onSite: "On-Site Incubation",
       onSiteDesc:
         "Fly our expert engineers to your headquarters for dedicated, week-long sprint accelerations.",
@@ -139,7 +139,7 @@ export const en = {
         "Execute the proprietary SCRIPE initialization script. This automatically provisions local development certificates, executes initial EF Core migrations, and seeds the root SuperAdmin tenant.",
       step2Title: "2. Automated Bootstrapping",
       step3Content:
-        "Launch the backend API and Next.js frontend concurrently using the provided Docker Compose topology or native IDE launch profiles.",
+        "Launch the backend API and React + Vite frontend concurrently using the provided Docker Compose topology or native IDE launch profiles.",
       step3Title: "3. Concurrent Service Launch",
       step4Content:
         "Authenticate against the Swagger UI or Postman collection using the generated SuperAdmin credentials to acquire your first JWT.",
@@ -302,7 +302,7 @@ export const en = {
       lstNetI1: "Port 443 (HTTPS) — Required for all production deployments",
       lstNetI2: "Port 80 (HTTP) — Redirect to HTTPS only",
       lstNetI3: "Port 5000/5001 — Kestrel backend (behind reverse proxy)",
-      lstNetI4: "Port 3000 — Next.js frontend (behind reverse proxy)",
+      lstNetI4: "Port 3000 — React + Vite frontend (behind reverse proxy)",
       lstNetI5: "Port 6379 — Redis (internal network only)",
       lstNetI6: "Port 1433/5432/1521 — Database (internal network only)",
       lstNetI7: "WebSocket support — Required for SignalR real-time features",

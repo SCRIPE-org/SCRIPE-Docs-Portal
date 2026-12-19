@@ -83,7 +83,7 @@ const sections: DocSection[] = [
         "Service Status Pill: Web",
         "Hover / Toggle",
         "Port 3000 (Healthy)",
-        "Shows Next.js dev server status; provides port collision detection",
+        "Shows Vite dev server status; provides port collision detection",
       ],
       [
         "Recent Activity Stream",
