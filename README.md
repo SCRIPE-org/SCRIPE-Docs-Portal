@@ -1,8 +1,8 @@
 # SCRIPE-Docs-Portal
 
-This documentation portal still runs Next.js on port 3002. SCRIPE-Frontend on port 3000 uses React 19, Vite, TanStack Router and Tailwind 4. The comparison copy uses port 3001. Keep Next.js imports in this portal separate from operational frontend examples.
+This documentation portal still runs Next.js on port 3002. SCRIPE-Frontend on port 3000 uses React 19, Vite, TanStack Router and Tailwind 4. Keep Next.js imports in this portal separate from operational frontend examples.
 
-In SCRIPE-Frontend, author TanStack routes with `createFileRoute` in `src/routes/_modules/`. Existing components in `src/app` supply views. The Vite plugin updates `src/routeTree.gen.ts` during development and builds. After changing a route, run `pnpm build`, `pnpm typecheck` and `pnpm exec vitest run src/app/__tests__/RouteParity.test.ts`. Deploy dist and build-server together. The Node host serves first-party session endpoints and per-request HTML. See [the current frontend guide](public/archify-hub/specs/frontend-tanstack-migration.archify.md). Older diagrams are revision-specific snapshots.
+In SCRIPE-Frontend, author TanStack routes with `createFileRoute` in `src/routes/_modules/`. Existing components in `src/shell` supply views. The Vite plugin updates `src/routeTree.gen.ts` during development and builds. After changing a route, run `pnpm build`, `pnpm typecheck` and `pnpm exec vitest run src/shell/__tests__/RouteParity.test.ts`. Deploy dist and build-server together. Use public `VITE_*` settings for browser configuration. Keep private relay keys on the Node host. It serves per-request HTML and the five handlers in `server/session/`. See [the current frontend guide](public/archify-hub/specs/frontend-tanstack-migration.archify.md). Older diagrams are revision-specific snapshots.
 
 [![CI](https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/actions/workflows/ci.yml/badge.svg)](https://github.com/SCRIPE-org/SCRIPE-Docs-Portal/actions/workflows/ci.yml)
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-111827.svg)](./LICENSE)

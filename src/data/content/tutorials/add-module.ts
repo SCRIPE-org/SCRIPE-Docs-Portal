@@ -285,8 +285,7 @@ export const container: InventoryContainer = new Proxy({} as InventoryContainer,
     type: "code",
     language: "typescript",
     filename: "products/src/presentation/viewmodels/useProductListViewModel.ts — Orchestrator",
-    code: `'use client';
-import { useCrudViewModel } from '@core/crud';
+    code: `import { useCrudViewModel } from '@core/crud';
 import { container } from '../../../../di';
 
 /**
@@ -328,8 +327,7 @@ export function useProductListViewModel() {
     type: "code",
     language: "tsx",
     filename: "products/src/presentation/views/ProductListView.tsx — Pure UI (~20 lines)",
-    code: `'use client';
-import { GenericCrudView } from '@core/crud';
+    code: `import { GenericCrudView } from '@core/crud';
 import { useProductListViewModel } from '../viewmodels/useProductListViewModel';
 
 /**

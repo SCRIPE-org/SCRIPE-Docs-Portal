@@ -71,9 +71,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "typescript",
     filename: "UserManagementView.tsx — Pure UI View",
-    code: `'use client';
-
-/**
+    code: `/**
  * Presentation UI component rendering the user management view.
  * Arranges layout boundaries and accessibility targets (WCAG, tab index) using the core design library (@core/ui/*). Coordinates text fields, submit indicators, and validation warning messages.
  */
@@ -180,11 +178,9 @@ export const Route = createFileRoute('/_modules/admin/user-management')({
 });`,
       },
       {
-        label: "View.tsx (Client Component)",
+        label: "View.tsx (React component)",
         language: "typescript",
         code: `// src/modules/admin/user-management/src/presentation/views/UserManagementView.tsx
-'use client';
-
 /**
  * Presentation UI component rendering the user management view.
  * Arranges layout boundaries and accessibility targets (WCAG, tab index) using the core design library (@core/ui/*). Coordinates text fields, submit indicators, and validation warning messages.

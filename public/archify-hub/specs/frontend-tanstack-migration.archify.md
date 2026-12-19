@@ -3,7 +3,7 @@
 **React renders the operations app in the browser.** Vite builds its assets and TanStack Router connects URLs to SCRIPE views. The Node host serves documents and first-party session requests.
 
 - Start SCRIPE-Frontend on port 3000 with `scripe dev frontend`.
-- The comparison copy uses 3001. The separate Next.js documentation portal uses 3002.
+- The separate Next.js documentation portal uses 3002.
 - Start the local ASP.NET Core API on 5035 for authenticated workflows.
 
 @answer scope="SCRIPE · Operations frontend · React 19 · Vite 8 · TanStack Router · December 2026"
@@ -35,11 +35,13 @@
 | Translation | Update the module dictionaries and registry | Check English and Arabic key parity, language switching and RTL |
 | Session | Keep establish, refresh, logout and both SSO binding endpoints on the Node host | Check cookie rotation and rejection of invalid origins |
 
-TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/app` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds.
+TanStack Router uses the files in `src/routes` as its route definitions. A route can import an existing view from `src/shell` or a feature module. The Vite plugin updates `src/routeTree.gen.ts` during development and builds.
+
+Login, password recovery, account setup and signup load the authentication dictionaries in English and Arabic. The workspace loads its full translation registry with the shell. Test language switching across both shells.
 
 ## How is the build served? {#host}
 
-Run `scripe build frontend` and deploy dist and build-server together. Run `node build-server/host.mjs` behind a trusted TLS reverse proxy. Route other API calls and WebSocket upgrades to ASP.NET Core. Keep relay credentials outside public build variables.
+Run `scripe build frontend` and deploy dist and build-server together. Run `node build-server/host.mjs` behind a trusted TLS reverse proxy. Route other API calls and WebSocket upgrades to ASP.NET Core. Use `VITE_*` settings for public browser values only. Keep credentials on the server with the five session handlers in `server/session/`.
 
 The host fills in the document language, direction, shell, hub and CSP nonce before React starts. Cache immutable assets by name and keep session responses private. An assets-only deployment omits the identity endpoints.
 

@@ -68,7 +68,7 @@ export const de = {
       moduleStructureTitle: "Modul-Dateistruktur",
       connectorPatternTitle: "Connector-Muster",
       connectorPatternIntro:
-        "Definiere Routen mit createFileRoute in src/routes. Importiere Ansichten aus src/app oder dem Fachmodul. Das TanStack-Router-Plugin aktualisiert src/routeTree.gen.ts beim Vite-Start und beim Build.",
+        "Definiere Routen mit createFileRoute in src/routes. Importiere Ansichten aus src/shell oder dem Fachmodul. Das TanStack-Router-Plugin aktualisiert src/routeTree.gen.ts beim Vite-Start und beim Build.",
       connectorWarning:
         "Die Geschäftslogik bleibt im Modul. Führe nach Routenänderungen pnpm build vor pnpm typecheck und die Vitest-Tests zur Routenparität aus.",
     },

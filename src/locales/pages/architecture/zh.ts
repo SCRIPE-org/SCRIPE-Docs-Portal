@@ -65,7 +65,7 @@ export const zh = {
       moduleStructureTitle: "模块文件结构",
       connectorPatternTitle: "连接器模式 (Connector Pattern)",
       connectorPatternIntro:
-        "在 src/routes 中使用 createFileRoute 定义路由。从 src/app 或功能模块导入视图。TanStack Router 插件会在 Vite 开发和构建时自动更新 src/routeTree.gen.ts。",
+        "在 src/routes 中使用 createFileRoute 定义路由。从 src/shell 或功能模块导入视图。TanStack Router 插件会在 Vite 开发和构建时自动更新 src/routeTree.gen.ts。",
       connectorWarning:
         "业务逻辑应保留在所属模块中。修改路由后，先运行 pnpm build，再运行 pnpm typecheck 和 Vitest 路由一致性测试。",
     },

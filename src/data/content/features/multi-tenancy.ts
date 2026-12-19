@@ -773,7 +773,8 @@ if (tenant.ParentTenantId.HasValue)
     language: "typescript",
     filename: "useTenantResolution.ts (Client Domain Sniffer)",
     code: `const hostname = window.location.hostname;
-const isPlatform = hostname === "localhost" || hostname === process.env.NEXT_PUBLIC_APP_URL;
+const platformUrl = import.meta.env.VITE_APP_URL;
+const isPlatform = hostname === "localhost" || Boolean(platformUrl && hostname === new URL(platformUrl).hostname);
 
 if (isPlatform) {
   loadPlatformBranding();

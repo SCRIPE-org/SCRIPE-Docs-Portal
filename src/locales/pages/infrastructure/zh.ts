@@ -277,7 +277,7 @@ export const zh = {
       wiringSettings: "appsettings.json (环境连接信息扩展)。",
       wiringDocker: "docker-compose.yml (微服务服务注册)。",
       wiringPermissions: "permissions.ts (React 侧常量映射)。",
-      wiringFrontendApp: "src/app/ (服务端页面挂载)。",
+      wiringFrontendApp: "在 src/routes/ 中注册 TanStack 路由，从 src/shell/ 导入共享布局。",
       wiringFrontEnv: "Proxy 等前端环境修改。",
       revertSafely: "无损消除上述挂载而不破坏系统自身。",
       dbSyncTitle: "数据库与 API 交互体系",

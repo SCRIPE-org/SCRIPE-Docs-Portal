@@ -68,7 +68,7 @@ export const ru = {
       moduleStructureTitle: "Файловая структура модуля",
       connectorPatternTitle: "Паттерн коннектора (Connector)",
       connectorPatternIntro:
-        "Определяйте маршруты через createFileRoute в src/routes. Импортируйте представления из src/app или модуля. Плагин TanStack Router обновляет src/routeTree.gen.ts при запуске Vite и при сборке.",
+        "Определяйте маршруты через createFileRoute в src/routes. Импортируйте представления из src/shell или модуля. Плагин TanStack Router обновляет src/routeTree.gen.ts при запуске Vite и при сборке.",
       connectorWarning:
         "Бизнес-логика остаётся в модуле. После изменения маршрутов выполните pnpm build, затем pnpm typecheck и тесты соответствия маршрутов в Vitest.",
     },

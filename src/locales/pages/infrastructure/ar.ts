@@ -275,7 +275,7 @@ export const ar = {
       wiringSettings: "ربط سلاسل الاتصال بـ appsettings.json.",
       wiringDocker: "ربط الخدمة بـ docker-compose.yml.",
       wiringPermissions: "تحديد الـ constants وصلاحيات الـ React + Vite.",
-      wiringFrontendApp: "إنشاء الروابط في توجيهات الواجهة.",
+      wiringFrontendApp: "سجّل مسارات TanStack في src/routes/ واستورد التخطيطات المشتركة من src/shell/.",
       wiringFrontEnv: "تحديث متغيرات البيئة.",
       revertSafely: "الأوامر العكسية تمنع ترك أي مخلفات برمجية.",
       dbSyncTitle: "تزامن الـ Database و الـ API",

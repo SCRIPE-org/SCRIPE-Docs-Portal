@@ -94,7 +94,7 @@ export const ar = {
       frontendStep1Content:
         "ثبّت جميع تبعيات npm باستخدام pnpm لعملية تثبيت أسرع وأكثر كفاءة للمساحة.",
       frontendStep2Title: "تكوين البيئة",
-      frontendStep2Content: "استخدم ‎.env.local لعناوين الخدمة العامة فقط. لا تضع بيانات الاعتماد أو أسرار ترحيل الجلسة في متغيرات VITE_ أو NEXT_PUBLIC_.",
+      frontendStep2Content: "استخدم ‎.env.local لعناوين الخدمة العامة فقط. لا تضع بيانات الاعتماد أو أسرار ترحيل الجلسة في متغيرات VITE_*.",
       frontendStep3Title: "تشغيل خادم التطوير",
       frontendStep3Content: "شغّل Vite على http://localhost:3000. تستخدم نسخة المقارنة المنفذ 3001 وتعمل بوابة التوثيق المستقلة على 3002.",
       defaultCredentialsTitle: "بيانات الاعتماد الافتراضية",
