@@ -192,9 +192,9 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     badge: "SCRIPE-786 · P03/P06/P07/P08 · GH-75",
     title: "Merged Platform Modernization SSOT: Skeletons, Adaptive Shell, S05 & Containment",
     subtitle:
-      "BE #239–#241, #245, #247 · FE #217–#223, #234, #235, #238 · React 19.3.1, Vite 8.4.4, TanStack Router 1.171.0 & 403/410 Containment",
+      "BE #239–#241, #245, #247 · FE #217–#223, #234, #235, #238–#240 · DT #72 · React 19.3.1, Vite 8.4.4, TanStack Router 1.171.0",
     description:
-      "Code-grounded Single Source of Truth covering SCRIPE's merged modernization slices on development: P03 Candidate A skeletons (FE #220, FE-045 = 0), P07 ShellSwitchHost, AdaptiveShellLayout, standalone /hub, and FE #234 responsive touch floors (SCRIPE-822..824, 828), P06 five-host S05 Record Experience and SCRIPE-1112 registry sync (FE #223, FE #238; FE #240 follow-up open), P08 five-scope settings, merged BE #241 governed auth branding parity, and FE #235 neutral Auth Shell (SCRIPE-826/827/1113), plus BE #245 branding firewall and BE #247 410 Gone retirements (SCRIPE-825/832; FE #239 and 3 BE-832 follow-ups open) on the Vite 8 / TanStack Router frontend (GH-75).",
+      "Code-grounded Single Source of Truth covering SCRIPE's merged modernization slices on development: P03 Candidate A skeletons (FE #220, FE-045 = 0), P07 ShellSwitchHost, AdaptiveShellLayout, standalone /hub, and FE #234 responsive touch floors with <=1180px narrow DOM focus order (SCRIPE-822..824, 828), P06 five-host S05 Record Experience and SCRIPE-1112 registry sync (FE #223, FE #238, FE #240), P08 five-scope settings, merged BE #241 governed auth branding parity, and FE #235 neutral Auth Shell with https-only external or app-rooted legal URLs (SCRIPE-826/827/1113), plus BE #245 branding firewall, BE #247 410 Gone retirements, FE #239 route-lifecycle gates, and DT #72 102 arch-check rules (SCRIPE-825/832/786; follow-ups queued for retired-route SPA recovery, 3 BE-247 defects, and live Playwright QA) on the Vite 8 / TanStack Router frontend (GH-75).",
     htmlUrl: "/archify-hub/platform-modernization-ssot.html",
     specUrl: "/archify-hub/specs/platform-modernization-ssot.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Docs-Portal",
@@ -206,9 +206,9 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     featured: true,
     highlights: [
       "Ships P03 Candidate A skeletons (FE #220, FE-045 = 0) and P07 ShellSwitchHost / Adaptive Shell / standalone /hub hardened by FE #234 44x44px touch floors",
-      "Delivers all five S05 Record Experience hosts (side_sheet, split_view, dialog, expanded_row, full_page) under Amendment A and opts in identity.users, crm.leads, and venue.receivables (FE #238; FE #240 open)",
-      "Unifies governed auth branding parity (merged BE #241 at 02133a737) with FE #235 neutral Auth Shell and atomic RowVersion settings PATCH (BE #239/#240)",
-      "Enforces 403 non-branding settings firewall and 410 Gone deferred menu / retired theme and preset APIs (BE #245, BE #247; 3 BE-832 follow-ups and FE #239 open)",
+      "Delivers all five S05 Record Experience hosts (side_sheet, split_view, dialog, expanded_row, full_page) under Amendment A and wires identity.users, crm.leads, and venue.receivables (FE #238 + FE #240 merged)",
+      "Unifies governed auth branding parity (merged BE #241 at 02133a737) with FE #235 neutral Auth Shell (https-only / app-rooted legal URLs) and atomic RowVersion settings PATCH (BE #239/#240)",
+      "Enforces 403 non-branding settings firewall, 410 Gone APIs, route-lifecycle gates, and 102 arch-check rules (BE #245/#247, FE #239, DT #72; follow-ups queued for retired SPA recovery & 3 BE-247 defects)",
     ],
     keySources: [
       "SCRIPE-Frontend/src/core/crud/components/generic-crud-view.tsx",

@@ -4,8 +4,8 @@ SCRIPE ships canonical skeletons, an isolated Adaptive Shell and Hub, the five-h
 
 - **P03 Skeletons (`SCRIPE-813`)**: `FE #220` (`747a97db0`) ships Candidate A (`@radix-ui/react-slot`, `LoadingRegion`, `QueryUiStateFrame`, 10 composites) with zero full-page spinners (`FE-045 = 0`).[](source:p03_skeletons)
 - **P07 Shell & Hub (`SCRIPE-822..824`, `828`)**: `FE #217/#219/#221/#222` isolate Nexus behind `ShellSwitchHost` and ship standalone `/hub`, hardened by `FE #234` (`cdd1ae8ff`).[](source:p07_hub)
-- **P06 Record Experience (`SCRIPE-820`, `1112`)**: `FE #223` (`80c4d2055`) ships five hosts under Amendment A; `FE #238` (`7ad5704a7`) wires `identity.users`, `crm.leads`, and `venue.receivables` (`FE #240` open).[](source:p06_record)
-- **P08 Auth & Governance (`SCRIPE-825..827`, `832`, `1113`)**: `BE #239/#240/#241/#245/#247` and `FE #235` lock settings, branding parity, `410 Gone` retirements, and the neutral Auth Shell.[](source:p08_branding)
+- **P06 Record Experience (`SCRIPE-820`, `1112`)**: `FE #223` (`80c4d2055`) ships five hosts under Amendment A; `FE #238` (`7ad5704a7`) and `FE #240` (`ab6c1effe`) wire three live registries.[](source:p06_record)
+- **P08 Auth & Governance (`SCRIPE-825..827`, `832`, `1113`)**: `BE #239/#240/#241/#245/#247`, `FE #235`, `FE #239` (`372e6ac10`), and `DT #72` (`029120fd6`) lock branding, `410` APIs, and `102` CLI rules.[](source:p08_branding)
 
 @answer scope="SCRIPE-786 · P03/P06/P07/P08 · GH-75"
 @meta locale=en style=editorial quality_profile=showcase
@@ -62,22 +62,23 @@ During the earlier Next.js phase, `FE #218` (`ac54785f2`) scoped Tailwind v4's `
 | `P07` (`SCRIPE-822..824`) | `FE #217/#219/#221/#222` | `ShellSwitchHost`, `Adaptive`, `/hub` {good:Merged} |
 | `P07` (`SCRIPE-828`) | `FE #234` (`cdd1ae8ff`) | `14` files (touch floors & focus) {good:Merged} |
 | `P06` (`SCRIPE-820`) | `FE #223` (`80c4d2055`) | `15` files (`5` hosts, Amendment A) {good:Merged} |
-| `P06` (`SCRIPE-1112`) | `FE #238` (`7ad5704a7`), `FE #240` | `3` live registries; `2` fixes open {caution:Merged + Follow-up} |
+| `P06` (`SCRIPE-1112`) | `FE #238` (`7ad5704a7`), `FE #240` (`ab6c1effe`) | `3` live registries + footer/routing {good:Merged} |
 | `P08` (`SCRIPE-826/827`) | `BE #239/#240/#241` (`02133a737`) | `5` scopes + branding parity {good:Merged} |
 | `P08` (`SCRIPE-1113`) | `FE #235` (`73f35ee27`) | `29` files (neutral Auth Shell) {good:Merged} |
 | `P08` (`SCRIPE-825`) | `BE #245` (`5d483a4fe`) | `11` files (`403` firewall, `410` menus) {good:Merged} |
-| `P10` (`SCRIPE-832`) | `BE #247` (`fd872975e`), `FE #239` | `410` APIs; `3` BE defects + FE CI open {caution:Follow-up Open} |
+| `P10` (`SCRIPE-832`) | `BE #247` (`fd872975e`), `FE #239` (`372e6ac10`) | `410` APIs + route gates; follow-ups open {caution:Merged + Follow-up} |
+| `DT` (`SCRIPE-786`) | `DT #72` (`029120fd6`) | `102` `arch-check` rules + Vite 8 parity {good:Merged} |
 
 ## How do P03 skeletons and FE #234 responsive fixes harden usability? {#p03-and-p07-hardening}
 
 Candidate A builds directly on `@radix-ui/react-slot`, semantic CSS shimmer tokens, and `html[data-reduced-motion='true']`, avoiding heavy third-party bundles or duplicate `aria-live` chatter. `FE #220` wires those primitives across `GenericCrudView`, Kanban, Calendar, CardGrid, SplitPane, SSO callbacks, and Suspense fallbacks while suppressing fabricated `"0"` counters.[](source:p03_skeletons)
 
-On top of `SCRIPE-822..824`, `FE #234` (`cdd1ae8ff`) aligns `WorkspaceHubView` DOM order with visual layout (`filters -> favorites -> title -> grid`) to fix backward `Tab` jumps. It also enforces `44x44px` touch floors up to `1180px` and coarse pointers across Hub, `AdaptiveTopbar`, portalled `RecordActionMenu` items, and recovery buttons.[](source:fe_828_resp)
+On top of `SCRIPE-822..824`, `FE #234` (`cdd1ae8ff`) switches `WorkspaceHubView` DOM order on `<=1180px` (`isNarrowHub`: `filters -> favorites -> title -> grid`) while keeping desktop order (`favorites -> title + filters -> grid`) above `1180px`. It also enforces `44x44px` touch floors up to `1180px` and coarse pointers across Hub, `AdaptiveTopbar`, portalled `RecordActionMenu` items, and recovery buttons.[](source:fe_828_resp)
 
 | Layer / Finding | Key Files Shipped | Contract Enforced |
 | --- | --- | --- |
 | `<Skeleton>` + `<LoadingRegion>` | `generic-crud-view.tsx`, `10` composites | Zero fake `"0"` counters {good:FE-045 = 0} |
-| `HB-01..04, 06` (`SCRIPE-828`) | `WorkspaceHubView.tsx`, `HubTopbar.tsx` | DOM focus order + `320px` fit {good:Merged} |
+| `HB-01..04, 06` (`SCRIPE-828`) | `WorkspaceHubView.tsx`, `HubTopbar.tsx` | `<=1180px` focus order + `320px` fit {good:Merged} |
 | `SH-01..03` (`SCRIPE-828`) | `AdaptiveTopbar.tsx`, `adaptive-shell.module.css` | Banner-offset drawer + `44px` floor {good:Merged} |
 | `RE-01..02` (`SCRIPE-828`) | `RecordActionMenu.tsx`, `record-experience.module.css` | Portalled menu + recovery CTAs `44px` {good:Merged} |
 
@@ -87,7 +88,7 @@ On top of `SCRIPE-822..824`, `FE #234` (`cdd1ae8ff`) aligns `WorkspaceHubView` D
 
 Under Binding Amendment A (`S05-DEC-01..06`), `RecordActionMenu` allows **one** semantic `View details` action (`Eye`) and **one** `Edit` action (`Pencil`). Presentation-mode switchers stay banned from row and record menus and live strictly inside display preferences.[](source:p06_record)
 
-`FE #238` (`7ad5704a7`) opts in `identity.users`, `crm.leads`, and `venue.receivables`, adds `activeScopeKeyRef` stale-response fencing, surfaces `409` save errors, and wires `Reset to adaptive` plus dirty-form dialogs. Follow-up `FE #240` (`9115f80c1`, open) restores the `View` inspector `More`/`Edit` footer (`GqXug`) and default `full_page` router handoff (`GqXui`).[](source:fe_1112_sync)
+`FE #238` (`7ad5704a7`) opts in `identity.users`, `crm.leads`, and `venue.receivables`, adds `activeScopeKeyRef` stale-response fencing, surfaces `409` save errors, and wires `Reset to adaptive` plus dirty-form dialogs. Merged follow-up `FE #240` (`ab6c1effe`) restores the `View` inspector `More`/`Edit` footer (`GqXug`) and default `full_page` router handoff (`GqXui`).[](source:fe_1112_sync)
 
 @workflow id=s05-resolver-flow title="V07.1 S05 Four-Tier Presentation Resolver and Amendment A Gate"
 | lane lane_resolve | 1. 4-Tier Preference Resolver |
@@ -115,9 +116,9 @@ Under Binding Amendment A (`S05-DEC-01..06`), `RecordActionMenu` allows **one** 
 
 `BE #239` (`da4127251`) and `BE #240` (`b98f20729`) separate five settings scopes with `_currentUser.IsImpersonating` `403` guards and atomic `RowVersion` insert-race protection (`409`). Merged `BE #241` (`02133a737`) unifies `/resolve` and `/branding` through `GovernedAuthBrandingProjector`, keeping `DraftBrandingJson = null`.[](source:p08_branding)
 
-`FE #235` (`73f35ee27`) maps `BE #241` branding fields into `TenantBrandingProvider`, converges `LoginView` onto one neutral `SplitRightLayout` (`data-auth-shell="neutral"`), separates transient tenant errors from `TenantNotFoundView`, and enforces `http:`/`https:` legal URLs. Meanwhile, `BE #245` (`5d483a4fe`) rejects non-branding fields on `PUT /api/v1/customization/settings` (`403`) and turns deferred menu mutation endpoints into `410 Gone`.[](source:be_825_firewall)
+`FE #235` (`73f35ee27`) maps `BE #241` branding fields into `TenantBrandingProvider`, converges `LoginView` onto one neutral `SplitRightLayout` (`data-auth-shell="neutral"`), separates transient tenant errors from `TenantNotFoundView`, and enforces `https:`-only external or app-rooted `/path` legal URLs. Meanwhile, `BE #245` (`5d483a4fe`) rejects non-branding fields on `PUT /api/v1/customization/settings` (`403`) and turns deferred menu mutation endpoints into `410 Gone`.[](source:be_825_firewall)
 
-`BE #247` (`fd872975e`, merged) aligns `WorkManagement.Enabled` and `Hrms.Enabled` menu gates, soft-retires the legacy `/media` placeholder without touching `MediasController`, and returns `410 Gone` on retired theme and dashboard-preset APIs. Three verified `BE #247` follow-up defects (tenantless admin `Marketplace.Enabled`, reparenting custom menu children, and slug preservation) move to a new branch alongside open `FE #239`.[](source:be_832_menus)
+`BE #247` (`fd872975e`, merged) aligns `WorkManagement.Enabled` and `Hrms.Enabled` menu gates, soft-retires the legacy `/media` placeholder without touching `MediasController`, and returns `410 Gone` on retired theme and dashboard-preset APIs. `FE #239` (`372e6ac10`, merged) ships route-lifecycle gates; follow-ups handle retired-route SPA recovery (`PRRT_kwDOREZNvM7GrF0v`) and three `BE #247` defects.[](source:be_832_menus)
 
 @sequence id=p08-settings-branding-seq title="Governed Branding, Atomic Settings PATCH, and 403/410 Containment"
 | actor seq_ui | Vite 8 Web Client | frontend |
@@ -155,13 +156,13 @@ Separating merged baselines from active follow-up PRs keeps `SCRIPE-Docs-Portal`
 | tree_shipped | Merged on development | tree_root |
 | tree_p03 | P03: FE #220 Candidate A Skeletons (SCRIPE-813) | tree_shipped |
 | tree_p07 | P07: FE #217/#219/#221/#222/#234 Shell, /hub & Responsive | tree_shipped |
-| tree_p06 | P06: FE #223 & FE #238 S05 Record Experience (820, 1112) | tree_shipped |
+| tree_p06 | P06: FE #223, FE #238 & FE #240 S05 Record Experience | tree_shipped |
 | tree_p08_done | P08: BE #239/#240/#241 & FE #235 Settings + Auth Shell | tree_shipped |
-| tree_contain | Containment: BE #245 (825) & BE #247 (832) + GH-75 Vite 8 | tree_shipped |
+| tree_contain | Containment: BE #245/#247, FE #239 & DT #72 (GH-75) | tree_shipped |
 | tree_active | Open Follow-Ups or Next Implementation Slices | tree_root |
-| tree_fe_240 | FE #240: GqXug Footer & GqXui full_page (SCRIPE-1112) | tree_active |
-| tree_832_open | FE #239 CI Rework + BE-832 Follow-Up (3 defects) | tree_active |
-| tree_next_wave | SCRIPE-816..818 Tokens, 821 S06 Modes, BE-825-S1 & QA | tree_active |
+| tree_832_open | SCRIPE-832 Follow-Ups (Retired SPA + 3 BE-247 Defects) | tree_active |
+| tree_qa_gate | Live Unmocked Playwright QA (828, 1112, 1113, 829, 830) | tree_active |
+| tree_next_wave | SCRIPE-816..818 Tokens, 821 S06 Modes & BE-825-S1 | tree_active |
 
 @facts id=ssot-invariants
 | Runtime Baseline | `SCRIPE-Frontend` runs React `19.3.1`, Vite `8.4.4`, TanStack Router `1.171.0`, and Tailwind CSS `4.3.5` (`GH-75`). |
@@ -174,4 +175,4 @@ Separating merged baselines from active follow-up PRs keeps `SCRIPE-Docs-Portal`
 - [ ] Verify `public/archify-hub/platform-modernization-ssot.html` passes `check-render-output.mjs` with `0` errors and `0` warnings.
 - [ ] Verify `.delivery.json` byte length and SHA-256 match committed LF Git blobs for both `.html` and `.archify.md`.
 - [ ] Register `platform-modernization-ssot` in `src/data/archify-catalog.ts` (`fullstack: 42`, `total: 96`) with repo-prefixed `keySources` and integrity tests.
-- [ ] Refresh `FE #240`, `FE #239`, and `BE-832` follow-up entries once merged and post-merge live Playwright QA completes.
+- [ ] Refresh `SCRIPE-832` follow-ups once `fix/SCRIPE-832-retired-route-spa-recovery`, `BE-832` follow-up PR, and live Playwright QA complete.
