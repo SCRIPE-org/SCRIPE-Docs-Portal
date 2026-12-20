@@ -290,7 +290,7 @@ export const de = {
       intro: "Schnittstellen für die Kommunikation nach außen und In-App-Benachrichtigungen.",
       webhooksTitle: "Webhooks",
       webhooksIntro:
-        "Webhooks senden HTTP POST-Anfragen mit signierten Payloads, wenn Systemereignisse eintreten.",
+        "SCRIPE sendet signierte HTTP-POST-Anfragen an abonnierte Endpunkte. Verwenden Sie für Kundenkonten die folgenden Ereignisnamen. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "Listet alle Webhooks des aktuellen Mandanten auf.",
       createWebhookDesc: "Erstellt einen neuen Webhook.",
       updateWebhookDesc: "Aktualisiert Webhook-Daten.",

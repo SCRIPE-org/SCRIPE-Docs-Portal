@@ -106,7 +106,7 @@ export const en = {
         "A massively resilient, asynchronous, event-driven Webhook dispatcher enabling secure, instantaneous data synchronization with immense external APIs.",
       eventsTitle: "Globally Broadcast Supported Events",
       intro:
-        "Modern enterprise systems must communicate. Instead of forcing clients to aggressively poll your REST API, SCRIPE includes a native, massively efficient outbound Webhook dispatcher. Push critical domain events instantly to any external system securely over HTTPS.",
+        "SCRIPE sends signed HTTP POST requests to subscribed endpoints. Use the exact event names below for customer accounts. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       logsTitle: "Forensic Dispatch Auditing",
       managementTitle: "Dynamic Subscription Management",
       retryContent:

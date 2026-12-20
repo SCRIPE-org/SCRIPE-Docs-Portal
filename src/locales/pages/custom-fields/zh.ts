@@ -628,14 +628,13 @@ export const zh = {
 
           whichTitle: "该用 Entity Reference 还是 User Reference",
           whichIntro:
-            "引用类值类型一共有两种，机制上几乎完全相同。区别完全在于各自被允许指向什么，也因此决定了你需要配置多少内容。只要答案是“一个会登录的人”，就选 User Reference；其他所有情况都选 Entity Reference。",
+            "引用客户账户时选择 User Reference。引用管理员等其他受支持的记录时选择 Entity Reference。",
           thAspect: "方面",
           thEntityRef: "Entity Reference",
           thUserRef: "User Reference",
           aspTargets: "可以指向什么",
           entTargets: "平台当前能够识别、且你被允许查看的任意一种记录。",
-          usrTargets:
-            "恰好一种记录：用户账号。其他任何东西都绝不会被接受，这份名单由平台固定，而不是由配置决定。",
+          usrTargets: "客户账户 (identity.customer-account)",
           aspConfig: "需要配置什么",
           entConfig:
             "可以在定义上选配一个目标实体类型。不固定是一个真实且长期受支持的选择，而不是一个未完成的状态。",
@@ -644,11 +643,11 @@ export const zh = {
           aspPicker: "填写的人会看到什么",
           entPicker:
             "在已固定的字段上，是针对该记录类型的一个可搜索列表。在未固定的字段上，是两个控件：先选记录类型，再选记录本身。",
-          usrPicker: "一个针对用户账号的可搜索列表。绝不会出现类型控件。",
+          usrPicker: "可搜索当前租户的客户账户列表。",
           aspUse: "适合在以下情况使用",
           entUse:
             "答案是一条业务记录——员工、人员、场馆——或者同一字段下不同记录合理地指向不同种类的对象。",
-          usrUse: "答案是一个账号：指派给谁、由谁审核、客户经理是谁、由谁批准。",
+          usrUse: "用于指定确认预订的客户。",
           aspStorage: "答案如何存储",
           entStorage: "记录类型，加上该记录自身的标识。两者始终一起存储。",
           usrStorage:
@@ -706,9 +705,8 @@ export const zh = {
             "每一个新答案都必须指向该类型的记录。任何其他类型的答案都会被拒绝，提示信息会同时说明期望的类型和实际收到的类型。",
           pickerPinned: "一个控件：记录本身。完全没有类型控件。",
           stateUserRef: "一个 User Reference 字段",
-          meansUserRef:
-            "由平台决定，永久等同于已固定为用户账号。试图把它固定为其他任何类型，会在定义阶段就被拒绝，而不必等到保存阶段。",
-          pickerUserRef: "一个控件：用户账号。绝不会出现类型控件。",
+          meansUserRef: "客户账户 (identity.customer-account)",
+          pickerUserRef: "可搜索当前租户的客户账户列表。",
           pinRepoint:
             "这项设置之后可以更改，即便字段已经持有答案也不例外，这是刻意如此——如果拒绝更改，就意味着一个固定错了目标的字段永远无法被纠正，除非先破坏真实数据。实际发生的情况值得说清楚，因为两方面都很重要：所有已存储的答案会被完全保持原样，并且依然能正确读回，因为每条答案自己就携带着它自己的记录类型。而下一次保存一条答案仍是旧类型的记录时会被拒绝，直到有人重新选择那个答案为止。",
           pinRepointDetail:
@@ -729,8 +727,8 @@ export const zh = {
           ownerStaff: "员工管理模块",
           showsStaff:
             "此人的姓名，下方附带职位名称作为区分依据。这里刻意选用职位而不是邮箱地址：选择器需要能把两个同名的人区分开，但并不需要为此显示他们的联系方式。",
-          typeUser: "用户",
-          keyUser: "identity.user",
+          typeUser: "客户账户",
+          keyUser: "identity.customer-account",
           ownerUser: "身份认证模块",
           showsUser:
             "账号持有人的姓名，下方附带用户名。当前登录已被锁定的账号会显示为未激活，但仍可被选择。",
@@ -1096,7 +1094,7 @@ export const zh = {
             "自由文本过滤条件具体匹配哪些列，由拥有该记录的模块自行决定，并且没有其他额外的过滤条件——没有“仅显示启用中”，也没有按分组过滤。",
           limNoAdminTarget: "User Reference 依然拒绝管理员，即便 Entity Reference 已不再如此",
           limNoAdminTargetDetail:
-            "无论是通过定义表单，还是通过绕过表单的请求，都不行。按最初的设计，User Reference 唯一允许的目标只有一个：identity.user——管理员自己的记录是完全不同的一种行，无论请求经过哪个模块，把 User Reference 字段指向一条管理员记录都会被拒绝。自从后来的一次发布为管理员添加了专属的查找服务以来，Entity Reference 已经可以把管理员作为目标；这项限制只属于 User Reference 一方。",
+            "无论是通过定义表单，还是通过绕过表单的请求，都不行。按最初的设计，User Reference 唯一允许的目标只有一个：identity.customer-account——管理员自己的记录是完全不同的一种行，无论请求经过哪个模块，把 User Reference 字段指向一条管理员记录都会被拒绝。自从后来的一次发布为管理员添加了专属的查找服务以来，Entity Reference 已经可以把管理员作为目标；这项限制只属于 User Reference 一方。",
 
           nextTitle: "接下来去哪里看",
           nextIntro: "这些查找背后的概念，在「引用字段」页面中讲解。",

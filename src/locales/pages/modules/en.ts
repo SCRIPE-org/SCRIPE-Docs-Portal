@@ -1837,7 +1837,7 @@ export const en = {
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin creates a polymorphic link between an external identity (any OAuth / OIDC / SAML provider) and an Admin or User. AdminId and UserId are mutually exclusive — an external login linked to an Admin cannot authenticate a User. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
+        "ExternalLogin links a provider identity to one account. Exactly one of AdminId and CustomerAccountId is set. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },
@@ -1960,7 +1960,7 @@ export const en = {
         "UserSubscription records link an end-user to a TenantPlan. This is Tier 2 of SCRIPE's B2B2C model — the tenant manages plans, users subscribe to those plans. UserSubscriptions are intentionally immutable after creation: there is no 'edit' action. To change a plan, the admin cancels the existing subscription and creates a new one (Cancel + Replace flow). This preserves a clean audit trail and aligns with Stripe Connect billing semantics.",
       entityTitle: "UserSubscription Entity",
       entityIntro:
-        "Each UserSubscription represents one user's current or historical subscription to a TenantPlan. The UserId is a plain Guid (no navigation property) to preserve module boundary isolation — Entitlements never imports Identity entities directly.",
+        "UserSubscription links a CustomerAccount to a TenantPlan. The commercial field UserId stores Identity.CustomerAccount.Id as a Guid without a cross-module foreign key.",
       statusTitle: "Status Lifecycle",
       statusIntro:
         "UserSubscription statuses follow the user's payment and trial journey. The Cancel + Replace pattern means Cancelled subscriptions are terminal — a new subscription record is always created for plan changes.",

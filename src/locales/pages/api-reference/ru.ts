@@ -309,7 +309,7 @@ export const ru = {
       intro: "Асинхронные коммуникации с внешним миром через фоновые задачи (Hangfire).",
       webhooksTitle: "Событийные Webhooks",
       webhooksIntro:
-        "При наступлении системных событий (создание пользователя и т.д.) SCRIPE отправляет HTTP POST-запрос с JSON (payload) и подписью HMAC внешнему подписчику.",
+        "SCRIPE отправляет подписанные HTTP POST-запросы на адреса подписчиков. Для учётных записей клиентов используйте следующие имена событий. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "Список webhook-подписок тенанта.",
       createWebhookDesc: "Создание подписки с генерацией HMAC-секрета.",
       updateWebhookDesc: "Обновление URL или статуса webhook.",

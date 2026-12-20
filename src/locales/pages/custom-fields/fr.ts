@@ -12,7 +12,7 @@
  *   error codes (VALIDATION_REQUIRED, AUTH_FORBIDDEN, ...), the literal name
  *   of a value type when it is being used as a type identifier (Text, Select,
  *   EntityReference, File, Image, RichText, ...), entity-type registry keys
- *   (hrms.staff-member, party.person, identity.user, media.file), JSON/wire
+ *   (hrms.staff-member, party.person, identity.customer-account, media.file), JSON/wire
  *   shapes ({ "html": "..." }, { entityTypeKey, entityId }), and quoted
  *   example inputs that a reader is meant to reproduce character for
  *   character (a malformed email, a phone number, a hex colour, "about 40").
@@ -696,15 +696,14 @@ export const fr = {
 
           whichTitle: "Entity Reference ou User Reference",
           whichIntro:
-            "Il existe deux types de valeur de référence, et ils sont mécaniquement presque identiques. La différence porte entièrement sur ce que chacun est autorisé à cibler, et donc sur ce que vous devez configurer. Choisissez User Reference chaque fois que la réponse est « une personne qui se connecte » ; choisissez Entity Reference pour tout le reste.",
+            "Choisissez User Reference pour un compte client et Entity Reference pour les autres types pris en charge, y compris les administrateurs.",
           thAspect: "Aspect",
           thEntityRef: "Entity Reference",
           thUserRef: "User Reference",
           aspTargets: "Vers quoi il peut pointer",
           entTargets:
             "Tout type d'enregistrement que la plateforme peut actuellement résoudre et que vous êtes autorisé à consulter.",
-          usrTargets:
-            "Exactement un type d'enregistrement : un compte utilisateur. Rien d'autre n'est jamais accepté, et cette liste est fixée par la plateforme plutôt que par la configuration.",
+          usrTargets: "Compte client (identity.customer-account)",
           aspConfig: "Ce que vous configurez",
           entConfig:
             "Facultativement, un Target Entity Type sur la définition. Le laisser non épinglé est un choix réel et durablement pris en charge, pas un choix inachevé.",
@@ -713,13 +712,11 @@ export const fr = {
           aspPicker: "Ce que voit la personne qui le remplit",
           entPicker:
             "Sur un champ épinglé, une seule liste consultable de ce type d'enregistrement. Sur un champ non épinglé, deux contrôles : d'abord le type d'enregistrement, puis l'enregistrement.",
-          usrPicker:
-            "Une seule liste consultable de comptes utilisateurs. Il n'y a jamais de contrôle de type.",
+          usrPicker: "Une liste consultable des comptes clients de l’organisation actuelle.",
           aspUse: "À utiliser quand",
           entUse:
             "La réponse est un enregistrement métier — un membre du personnel, une personne, une installation — ou lorsque différents enregistrements sous le même champ pointent légitimement vers différents types de choses.",
-          usrUse:
-            "La réponse est un compte : assigné à, révisé par, gestionnaire de compte, approuvé par.",
+          usrUse: "Ce champ permet d’identifier le client qui a approuvé une réservation.",
           aspStorage: "Comment la réponse est stockée",
           entStorage:
             "Le type d'enregistrement, plus l'identité propre de cet enregistrement. Les deux, toujours ensemble.",
@@ -778,10 +775,8 @@ export const fr = {
             "Chaque nouvelle réponse doit pointer vers un enregistrement de ce type unique. Une réponse de tout autre type est refusée avec un message nommant à la fois ce qui était attendu et ce qui est arrivé.",
           pickerPinned: "Un seul contrôle : l'enregistrement. Il n'y a aucun contrôle de type.",
           stateUserRef: "Un champ User Reference",
-          meansUserRef:
-            "Équivalent en permanence à un épinglage sur les comptes utilisateurs, décidé par la plateforme. Une tentative de l'épingler sur autre chose est refusée dès la définition, pas seulement à l'enregistrement.",
-          pickerUserRef:
-            "Un seul contrôle : le compte utilisateur. Il n'y a jamais de contrôle de type.",
+          meansUserRef: "Compte client (identity.customer-account)",
+          pickerUserRef: "Une liste consultable des comptes clients de l’organisation actuelle.",
           pinRepoint:
             "Le paramètre peut être modifié plus tard, y compris sur un champ qui contient déjà des réponses, et c'est délibéré : refuser cela signifierait qu'un champ mal épinglé ne pourrait jamais être corrigé sans d'abord détruire des données réelles. Ce qui se passe alors mérite d'être énoncé précisément, car les deux volets comptent : chaque réponse déjà stockée est laissée totalement intacte et continue de se relire correctement, car chaque réponse porte son propre type d'enregistrement. Le prochain enregistrement d'une fiche dont la réponse est de l'ancien type est refusé, jusqu'à ce que quelqu'un choisisse à nouveau cette réponse.",
           pinRepointDetail:
@@ -802,8 +797,8 @@ export const fr = {
           ownerStaff: "Le module de gestion du personnel",
           showsStaff:
             "Le nom de la personne, avec son intitulé de poste en dessous comme élément de distinction. Délibérément l'intitulé de poste plutôt qu'une adresse e-mail : un sélecteur doit permettre de distinguer deux personnes homonymes, sans avoir besoin de leurs coordonnées pour cela.",
-          typeUser: "User",
-          keyUser: "identity.user",
+          typeUser: "Compte client",
+          keyUser: "identity.customer-account",
           ownerUser: "Le module d'identité",
           showsUser:
             "Le nom du titulaire du compte, avec le nom d'utilisateur en dessous. Un compte dont la connexion est actuellement verrouillée s'affiche comme inactif mais reste sélectionnable.",
@@ -1183,7 +1178,7 @@ export const fr = {
           limNoAdminTarget:
             "User Reference refuse toujours un administrateur, même si Entity Reference ne le fait plus",
           limNoAdminTargetDetail:
-            "Ni depuis le formulaire de définition, ni depuis une requête qui le contourne. La cible autorisée de User Reference est exactement une seule chose, identity.user, par conception d'origine — l'enregistrement propre d'un administrateur est un type de ligne différent, et pointer un champ User Reference vers l'un d'eux est refusé quel que soit le module par lequel la requête est passée. Entity Reference propose les administrateurs comme cible depuis qu'une version ultérieure leur a ajouté un fournisseur de recherche ; cette limite est propre à User Reference seul.",
+            "Ni depuis le formulaire de définition, ni depuis une requête qui le contourne. La cible autorisée de User Reference est exactement une seule chose, identity.customer-account, par conception d'origine — l'enregistrement propre d'un administrateur est un type de ligne différent, et pointer un champ User Reference vers l'un d'eux est refusé quel que soit le module par lequel la requête est passée. Entity Reference propose les administrateurs comme cible depuis qu'une version ultérieure leur a ajouté un fournisseur de recherche ; cette limite est propre à User Reference seul.",
 
           nextTitle: "Où aller ensuite",
           nextIntro:

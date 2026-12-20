@@ -304,9 +304,8 @@ export const zh = {
     userManagement: {
       title: "用户管理",
       description: "完整的管理员/用户生命周期管理、批量操作、身份模拟和保护规则。",
-      adminVsUserTitle: "Admin 与 User 区分",
-      adminVsUserIntro:
-        "管理员 (Admin) 登录后台管理平台，而普通用户 (User) 仅限于自助服务和客户端应用。",
+      adminVsUserTitle: "管理员与客户账户",
+      adminVsUserIntro: "Admin 管理平台或租户。CustomerAccount 仅属于一个租户，可使用自助服务。",
       crudTitle: "CRUD 端点",
       accountOpsTitle: "账号状态操作",
       roleMgmtTitle: "角色管理端点",

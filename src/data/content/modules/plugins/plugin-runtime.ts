@@ -92,7 +92,7 @@ const sections: DocSection[] = [
       [
         "EventType",
         "string",
-        'Platform event type to listen for (e.g. "user.created", "tenant.updated")',
+        'Platform event type to listen for (e.g. "customer_account.created", "tenant.updated")',
       ],
       ["CallbackUrl", "string", "HTTPS URL that receives HTTP POST payloads when the event fires"],
       [

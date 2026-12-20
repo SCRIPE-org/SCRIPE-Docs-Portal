@@ -107,7 +107,7 @@ export const es = {
         "Un despachador de Webhooks asíncrono, basado en eventos y enormemente resistente, que permite la sincronización segura e instantánea de datos con inmensas APIs externas.",
       eventsTitle: "Eventos Compatibles Emitidos Globalmente",
       intro:
-        "Los sistemas empresariales modernos deben comunicarse. En lugar de obligar a los clientes a consultar (hacer polling) agresivamente su API REST, SCRIPE incluye un despachador de Webhooks saliente, nativo y enormemente eficiente. Empuje eventos críticos del dominio al instante y de forma segura a cualquier sistema externo a través de HTTPS.",
+        "SCRIPE envía solicitudes HTTP POST firmadas a los destinos suscritos. Usa estos nombres de evento para las cuentas de cliente. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       logsTitle: "Auditoría de Despacho Forense",
       managementTitle: "Gestión Dinámica de Suscripciones",
       retryContent:

@@ -2378,7 +2378,7 @@ export const zh = {
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "身份认证会话与令牌管理 — ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin creates a polymorphic link between an external identity (any OAuth / OIDC / SAML provider) and an Admin or User. AdminId and UserId are mutually exclusive — an external login linked to an Admin cannot authenticate a User. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
+        "ExternalLogin 将外部身份关联到一个账户。AdminId 与 CustomerAccountId 只能设置其中一个。 内置提供商的 IdentityProviderId 为 null。自定义 OIDC 或 SAML 配置使用该字段标识提供商。",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },

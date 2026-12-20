@@ -10,7 +10,7 @@
  * Translation conventions used throughout this file:
  *
  * - Identifiers stay in Latin script and untranslated: entity-type registry
- *   keys such as hrms.staff-member, party.person, identity.user, media.file;
+ *   keys such as hrms.staff-member, party.person, identity.customer-account, media.file;
  *   machine error codes such as VALIDATION_REQUIRED, AUTH_FORBIDDEN,
  *   ENTITY_INVALID_ID; JSON/wire-shape property names such as entityTypeKey
  *   and entityId; and quoted literal example inputs that test an exact string
@@ -697,15 +697,14 @@ export const de = {
 
           whichTitle: "Entity Reference oder User Reference",
           whichIntro:
-            'Es gibt zwei Referenz-Werttypen, und sie sind mechanisch fast identisch. Der Unterschied liegt vollständig darin, worauf jeder zeigen darf, und damit darin, wie viel Sie konfigurieren müssen. Wählen Sie User Reference, wenn die Antwort "eine Person, die sich anmeldet" lautet; wählen Sie Entity Reference für alles andere.',
+            "Wählen Sie User Reference für ein Kundenkonto und Entity Reference für andere unterstützte Datensätze einschließlich Administratoren.",
           thAspect: "Aspekt",
           thEntityRef: "Entity Reference",
           thUserRef: "User Reference",
           aspTargets: "Worauf es zeigen darf",
           entTargets:
             "Jede Art von Datensatz, für die die Plattform derzeit zuständig sein kann und die Sie ansehen dürfen.",
-          usrTargets:
-            "Genau eine Art von Datensatz: ein Benutzerkonto. Nichts anderes wird jemals angenommen, und diese Liste ist von der Plattform festgelegt, nicht durch Konfiguration.",
+          usrTargets: "Kundenkonto (identity.customer-account)",
           aspConfig: "Was Sie konfigurieren",
           entConfig:
             "Optional einen Target Entity Type auf der Definition. Ihn nicht festzulegen ist eine echte und dauerhaft unterstützte Wahl, keine unfertige.",
@@ -714,13 +713,11 @@ export const de = {
           aspPicker: "Was die ausfüllende Person sieht",
           entPicker:
             "Bei einem festgelegten Feld eine durchsuchbare Liste dieser Art von Datensatz. Bei einem nicht festgelegten Feld zwei Elemente: zuerst die Art des Datensatzes, dann der Datensatz.",
-          usrPicker:
-            "Eine durchsuchbare Liste von Benutzerkonten. Es gibt nie ein Element zur Typwahl.",
+          usrPicker: "Eine durchsuchbare Liste der Kundenkonten des aktuellen Mandanten.",
           aspUse: "Greifen Sie darauf zurück, wenn",
           entUse:
             "Die Antwort ein Geschäftsdatensatz ist — ein Mitglied des Personals, eine Person, eine Anlage — oder wenn verschiedene Datensätze unter demselben Feld rechtmäßig auf unterschiedliche Arten von Dingen zeigen.",
-          usrUse:
-            "Die Antwort ein Konto ist: assigned to, reviewed by, account manager, approved by.",
+          usrUse: "Damit lässt sich der Kunde angeben, der eine Buchung bestätigt hat.",
           aspStorage: "Wie die Antwort gespeichert wird",
           entStorage:
             "Die Art des Datensatzes, plus die eigene Identität dieses Datensatzes. Beides, immer zusammen.",
@@ -780,9 +777,8 @@ export const de = {
             "Jede neue Antwort muss auf einen Datensatz genau dieser einen Art zeigen. Eine Antwort einer anderen Art wird zurückgewiesen, mit einer Meldung, die sowohl das Erwartete als auch das Angekommene nennt.",
           pickerPinned: "Ein Element: der Datensatz. Es gibt überhaupt kein Typ-Element.",
           stateUserRef: "Ein User-Reference-Feld",
-          meansUserRef:
-            "Dauerhaft gleichbedeutend damit, auf Benutzerkonten festgelegt zu sein, entschieden von der Plattform. Ein Versuch, es auf etwas anderes festzulegen, wird bereits bei der Definition zurückgewiesen, nicht erst beim Speichern.",
-          pickerUserRef: "Ein Element: das Benutzerkonto. Es gibt nie ein Typ-Element.",
+          meansUserRef: "Kundenkonto (identity.customer-account)",
+          pickerUserRef: "Eine durchsuchbare Liste der Kundenkonten des aktuellen Mandanten.",
           pinRepoint:
             "Die Einstellung lässt sich später ändern, auch bei einem Feld, das bereits Antworten enthält, und das ist beabsichtigt — eine Ablehnung würde bedeuten, dass ein falsch festgelegtes Feld nie korrigiert werden könnte, ohne zuerst echte Daten zu zerstören. Was dabei geschieht, lohnt sich, genau festzuhalten, denn beide Hälften zählen: Jede bereits gespeicherte Antwort wird vollständig in Ruhe gelassen und liest sich weiterhin korrekt zurück, weil jede Antwort ihre eigene Art von Datensatz mitträgt. Der nächste Speichervorgang eines Datensatzes, dessen Antwort noch von der alten Art ist, wird zurückgewiesen, bis jemand diese Antwort erneut wählt.",
           pinRepointDetail:
@@ -803,8 +799,8 @@ export const de = {
           ownerStaff: "Dem Modul für die Personalverwaltung",
           showsStaff:
             "Den Namen der Person, mit ihrer Berufsbezeichnung darunter als Unterscheidungsmerkmal. Bewusst die Berufsbezeichnung statt einer E-Mail-Adresse: Eine Auswahlkomponente muss zwei Personen mit demselben Namen auseinanderhalten können und braucht dafür nicht deren Kontaktdaten.",
-          typeUser: "User",
-          keyUser: "identity.user",
+          typeUser: "Kundenkonto",
+          keyUser: "identity.customer-account",
           ownerUser: "Dem Identitätsmodul",
           showsUser:
             "Den Namen des Kontoinhabers, mit dem Benutzernamen darunter. Ein Konto, dessen Anmeldung derzeit gesperrt ist, wird als inaktiv angezeigt, bleibt aber auswählbar.",
@@ -1182,7 +1178,7 @@ export const de = {
           limNoAdminTarget:
             "User Reference weist einen Administrator weiterhin zurück, obwohl Entity Reference das nicht mehr tut",
           limNoAdminTargetDetail:
-            "Weder vom Definitionsformular noch von einer Anfrage, die es umgeht. Das zulässige Ziel von User Reference ist von Anfang an genau eine Sache, identity.user — der eigene Datensatz eines Administrators ist eine andere Art von Zeile, und ein User-Reference-Feld darauf zeigen zu lassen wird zurückgewiesen, unabhängig davon, über welches Modul die Anfrage kam. Entity Reference bietet Administratoren als Ziel an, seit ein späteres Release einen Lookup-Provider für sie hinzugefügt hat; diese Grenze gilt allein für User Reference.",
+            "Weder vom Definitionsformular noch von einer Anfrage, die es umgeht. Das zulässige Ziel von User Reference ist von Anfang an genau eine Sache, identity.customer-account — der eigene Datensatz eines Administrators ist eine andere Art von Zeile, und ein User-Reference-Feld darauf zeigen zu lassen wird zurückgewiesen, unabhängig davon, über welches Modul die Anfrage kam. Entity Reference bietet Administratoren als Ziel an, seit ein späteres Release einen Lookup-Provider für sie hinzugefügt hat; diese Grenze gilt allein für User Reference.",
 
           nextTitle: "Wie es weitergeht",
           nextIntro: "Die Konzepte hinter diesen Lookups stehen auf der Seite Referenzfelder.",

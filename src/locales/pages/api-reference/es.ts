@@ -358,7 +358,7 @@ export const es = {
         "No se interviene con la carga de la API, estas operaciones se meten a túneles asíncronos respaldados por colas de eventos (Hangfire).",
       webhooksTitle: "Suscripciones (Webhooks)",
       webhooksIntro:
-        "Tiras un evento, SCRIPE tira un POST JSON con la información en bruto con firma HMAC al servidor de tu cliente para actualizar sus inventarios automáticos fuera de SCRIPE.",
+        "SCRIPE envía solicitudes HTTP POST firmadas a los destinos suscritos. Usa estos nombres de evento para las cuentas de cliente. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "Paginador estándar.",
       createWebhookDesc:
         "Crear suscripción de Webhook que emite el HASH Seed originario de seguridad.",

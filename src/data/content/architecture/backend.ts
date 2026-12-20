@@ -107,7 +107,7 @@ app.Run();`,
       ["IEmailService", "SmtpEmailService", "Scoped", "CoreInfrastructure"],
       ["IBlobStorageService", "LocalBlobStorage / AzureBlobStorage", "Singleton", "BlobStorage"],
       ["IAdminRepository", "AdminRepository", "Scoped", "IdentityModule"],
-      ["IUserRepository", "UserRepository", "Scoped", "IdentityModule"],
+      ["ICustomerAccountRepository", "CustomerAccountRepository", "Scoped", "IdentityModule"],
       ["IRoleRepository", "RoleRepository", "Scoped", "IdentityModule"],
       ["ITenantRepository", "TenantRepository", "Scoped", "IdentityModule"],
       ["IMenuRepository", "MenuRepository", "Scoped", "IdentityModule"],
@@ -150,7 +150,7 @@ app.Run();`,
 
         // 2. Repository registrations
         services.AddScoped<IAdminRepository, AdminRepository>();
-        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<ICustomerAccountRepository, CustomerAccountRepository>();
         services.AddScoped<IRoleRepository, RoleRepository>();
 
         // 3. Module-specific services
@@ -177,7 +177,12 @@ app.Run();`,
     rows: [
       ["AuthController", "/api/v1/auth", "Login, Refresh, Logout, Verify2FA", "Partial"],
       ["AdminController", "/api/v1/admin", "CRUD + Block + Impersonate", "Yes"],
-      ["CustomerAccountsController", "/api/v1/customer-accounts", "Profile, status and bulk operations", "Yes"],
+      [
+        "CustomerAccountsController",
+        "/api/v1/customer-accounts",
+        "Profile, status and bulk operations",
+        "Yes",
+      ],
       ["RoleController", "/api/v1/roles", "CRUD + Assign Permissions", "Yes"],
       ["TenantController", "/api/v1/tenants", "CRUD + Settings + Logo", "Yes"],
       ["PermissionController", "/api/v1/permissions", "List + Categories + Assign", "Yes"],

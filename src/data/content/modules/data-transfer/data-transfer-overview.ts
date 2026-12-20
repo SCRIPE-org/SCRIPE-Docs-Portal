@@ -128,14 +128,14 @@ Content-Type: multipart/form-data (entityKey, multiSheet, file)`,
         contentKey: "modules.dataTransfer.overview.stepDryRunDesc",
         codeLanguage: "csharp",
         codeFilename:
-          "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/DataExchange/UserDataExchangeProvider.cs",
+          "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/DataExchange/CustomerAccountDataExchangeProvider.cs",
         code: `// Domain modules implement IEntityDataExchangeProvider without coupling to DataTransfer
-public sealed partial class UserDataExchangeProvider(
+public sealed partial class CustomerAccountDataExchangeProvider(
     IdentityDbContext db,
     IPasswordHasher passwordHasher, ...
 ) : IEntityDataExchangeProvider
 {
-    public string EntityKey => "identity.user";
+    public string EntityKey => "identity.customer-account";
 }`,
       },
       {
@@ -205,7 +205,7 @@ public sealed partial class UserDataExchangeProvider(
         "Standalone Identity entity (relatedMultiSheetEntityKeys: []); QuotaResourceTypes.Admin",
       ],
       [
-        "identity.user",
+        "identity.customer-account",
         "Identity",
         "-",
         "Standalone Identity entity (relatedMultiSheetEntityKeys: []); 3 onboarding modes (StagedPendingInvite default)",

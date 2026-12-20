@@ -347,9 +347,9 @@ export const en = {
       title: "User Management",
       description:
         "Complete admin/user lifecycle with 27 endpoints, bulk operations, impersonation, and protected admin rules.",
-      adminVsUserTitle: "Admin vs User Model",
+      adminVsUserTitle: "Administrator and customer accounts",
       adminVsUserIntro:
-        "SCRIPE separates admins and users as distinct entities. Admins manage the platform and have full RBAC with assigned roles. Users are end-users of the tenant's application with limited, self-service capabilities.",
+        "An Admin manages the platform or a tenant. A CustomerAccount belongs to one tenant and has self-service access.",
       crudTitle: "AdminsController  CRUD Endpoints",
       accountOpsTitle: "Account Operations",
       roleMgmtTitle: "Role Management Endpoints",

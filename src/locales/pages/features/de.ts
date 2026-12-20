@@ -314,8 +314,9 @@ export const de = {
       title: "Benutzerverwaltung",
       description:
         "Vollständiger Admin/User-Lebenszyklus, Bulk-Operationen und geschützte Admin-Regeln.",
-      adminVsUserTitle: "Admin vs User Modell",
-      adminVsUserIntro: "Trennung zwischen Plattform-Administratoren und Endbenutzern.",
+      adminVsUserTitle: "Administratoren und Kundenkonten",
+      adminVsUserIntro:
+        "Ein Admin verwaltet die Plattform oder einen Mandanten. Ein CustomerAccount gehört zu einem Mandanten und hat Zugriff auf den Selfservice.",
       crudTitle: "AdminsController CRUD-Endpunkte",
       accountOpsTitle: "Konto-Operationen",
       roleMgmtTitle: "Rollen-Verwaltungs-Endpunkte",

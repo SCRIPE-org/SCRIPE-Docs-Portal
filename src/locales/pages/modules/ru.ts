@@ -2675,7 +2675,7 @@ export const ru = {
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "Сессии Аутентификации и Управление Токенами — ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin creates a polymorphic link between an external identity (any OAuth / OIDC / SAML provider) and an Admin or User. AdminId and UserId are mutually exclusive — an external login linked to an Admin cannot authenticate a User. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
+        "ExternalLogin связывает внешнюю идентификацию с одной учётной записью. Заполняется только одно из полей AdminId и CustomerAccountId. Для встроенных провайдеров IdentityProviderId имеет значение null. Для настроенных провайдеров OIDC и SAML поле содержит идентификатор провайдера.",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },

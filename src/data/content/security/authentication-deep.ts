@@ -196,9 +196,14 @@ const sections: DocSection[] = [
         'Unique token ID (Guid "N") for CSRF binding & Redis revocation denylist',
         "JwtService",
       ],
-      ["nameidentifier (sub)", "Principal ID (AdminId or UserId Guid)", "JwtService"],
+      ["nameidentifier (sub)", "Principal ID (AdminId or CustomerAccountId Guid)", "JwtService"],
       ["name", "Username", "JwtService"],
-      ["admin", '"true" for Admin, "false" for End User', "JwtService"],
+      ["principal_type", "Required account family, admin or customer_account", "JwtService"],
+      [
+        "admin",
+        '"true" for admin and "false" for customer_account. Tokens missing the family or carrying a conflicting flag are rejected.',
+        "JwtService",
+      ],
       [
         "tenantId / hierarchy_path",
         "Owning tenant context and materialized hierarchy",

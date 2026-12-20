@@ -343,9 +343,9 @@ export const fr = {
       title: "Gestion des Utilisateurs",
       description:
         "Cycle de vie complet des administrateurs/utilisateurs, opérations en lot, usurpation d'identité et règles de protection.",
-      adminVsUserTitle: "Modèle Admin vs Utilisateur",
+      adminVsUserTitle: "Administrateurs et comptes clients",
       adminVsUserIntro:
-        "SCRIPE sépare les administrateurs du panneau système des utilisateurs finaux de l'application.",
+        "Un Admin gère la plateforme ou une organisation. Chaque CustomerAccount appartient à une seule organisation et donne accès au libre-service.",
       crudTitle: "Endpoints CRUD des Administrateurs",
       accountOpsTitle: "Opérations sur les Comptes",
       roleMgmtTitle: "Gestion des Rôles",

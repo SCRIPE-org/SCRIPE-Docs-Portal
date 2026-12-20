@@ -15,9 +15,12 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event", "Trigger", "Payload"],
     rows: [
-      ["user.created", "New user registration", "User details, tenant, role"],
-      ["user.updated", "User profile change", "Changed fields, before/after"],
-      ["user.deleted", "User soft-deleted", "User ID, tenant, timestamp"],
+      ["customer_account.created", "Customer account registered", "Event-specific payload"],
+      ["customer_account.updated", "Customer account profile updated", "Event-specific payload"],
+      ["customer_account.deleted", "Customer account soft-deleted", "Event-specific payload"],
+      ["customer_account.blocked", "Customer account blocked", "Event-specific payload"],
+      ["customer_account.unblocked", "Customer account unblocked", "Event-specific payload"],
+      ["customer_account.invited", "Customer account invitation", "Event-specific payload"],
       ["tenant.created", "New tenant provisioned", "Tenant settings, parent"],
       ["tenant.deactivated", "Tenant suspended", "Tenant ID, reason, timestamp"],
       ["role.permissions.changed", "Permission assignment", "Role, added/removed permissions"],
@@ -45,7 +48,7 @@ X-Webhook-Id: evt_abc123
 X-Webhook-Timestamp: 2026-02-20T12:00:00Z
 
 {
-  "event": "user.created",
+  "event": "customer_account.created",
   "timestamp": "2026-02-20T12:00:00Z",
   "tenantId": "tenant_123",
   "data": { ... }

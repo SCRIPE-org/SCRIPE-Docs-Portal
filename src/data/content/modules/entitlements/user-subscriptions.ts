@@ -16,7 +16,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Description"],
     rows: [
-      ["UserId", "Guid", "The subscribing user (Identity.User.Id — no FK nav prop)"],
+      [
+        "UserId",
+        "Guid",
+        "Identity.CustomerAccount.Id, stored as a logical reference without an EF navigation property",
+      ],
       ["TenantPlanId", "Guid", "The TenantPlan being subscribed to"],
       ["TenantId", "Guid", "Tenant owning this subscription"],
       ["Status", "UserSubscriptionStatus", "Active | Trialing | Cancelled | Expired | PastDue"],
@@ -24,7 +28,7 @@ const sections: DocSection[] = [
       ["ExpiresAt", "DateTime?", "When the subscription expires (null = Lifetime plan)"],
       ["TrialEndsAt", "DateTime?", "When the trial period expires. Null if no trial."],
       ["IsAutoRenew", "bool", "Whether to automatically renew this subscription on expiry"],
-      ["CancelledAt", "DateTime?", "When the user explicitly cancelled the subscription"],
+      ["CancelledAt", "DateTime?", "When the customer explicitly cancelled the subscription"],
       [
         "TenantPlanVersionNumber",
         "int?",
@@ -78,9 +82,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Status", "Description", "Terminal?"],
     rows: [
-      ["Free", "User is on a free plan with no billing", "No"],
-      ["Trial", "User is in a trial period (expires at TrialEndsAt)", "No"],
-      ["Active", "User has a paid, active subscription", "No"],
+      ["Free", "The customer is on a free plan with no billing", "No"],
+      ["Trial", "The customer is in a trial period (expires at TrialEndsAt)", "No"],
+      ["Active", "The customer has a paid, active subscription", "No"],
       ["PastDue", "Payment has failed, grace period in progress", "No"],
       ["Cancelled", "Subscription was manually cancelled", "Yes"],
       ["Expired", "Subscription period ended without renewal", "Yes"],
@@ -99,13 +103,9 @@ const sections: DocSection[] = [
     type: "code",
     language: "csharp",
     filename: "UserFeatureCheckerService.cs",
-    code: `// Resolve features for a user
-var features = await _userFeatureChecker.GetFeaturesAsync(userId);
-// Returns key/value dict from the user's active TenantPlanFeature records
-
-// Check a specific feature
-bool hasApiAccess = features.ContainsKey("apiAccess") && features["apiAccess"] == "true";
-int maxProjects = int.Parse(features.GetValueOrDefault("maxProjects", "-1"));`,
+    code: `// Resolve a feature for the subscribing customer account in its tenant.
+var value = await _userFeatureChecker.GetFeatureValueAsync(
+    customerAccountId, tenantId, featureKey, ct);`,
   },
 
   // ─── Reconciliation Job ───────────────────────────────────────
@@ -145,7 +145,7 @@ int maxProjects = int.Parse(features.GetValueOrDefault("maxProjects", "-1"));`,
     contentKey: "modules.userSubscriptions.immutableIntro",
   },
 
-  // ─── Self-Service /me ─────────────────────────────────────────
+  // ─── Self-Service /current ─────────────────────────────────────────
   {
     type: "heading",
     level: 2,
@@ -156,18 +156,20 @@ int maxProjects = int.Parse(features.GetValueOrDefault("maxProjects", "-1"));`,
   {
     type: "code",
     language: "http",
-    code: `GET /api/v1/user-subscriptions/me
-Authorization: Bearer <user-jwt>
+    code: `GET /api/v1/user-subscriptions/current
+Authorization: Bearer <customer-account-access-token>
 
-// Response
+// 200 OK (selected fields). No active subscription returns 204 No Content.
 {
   "id": "encrypted-id",
-  "planId": "encrypted-id",
+  "userId": "encrypted-customer-account-id",
+  "tenantId": "encrypted-tenant-id",
+  "tenantPlanId": "encrypted-plan-id",
   "planName": "Pro",
   "status": "Active",
-  "startDate": "2026-04-01T00:00:00Z",
-  "endDate": "2026-05-01T00:00:00Z",
-  "autoRenew": true
+  "startedAt": "2026-04-01T00:00:00Z",
+  "expiresAt": "2026-05-01T00:00:00Z",
+  "isAutoRenew": true
 }`,
   },
 
@@ -246,9 +248,9 @@ Authorization: Bearer <user-jwt>
       },
       {
         method: "GET",
-        path: "/api/v1/user-subscriptions/me",
+        path: "/api/v1/user-subscriptions/current",
         descriptionKey: "modules.userSubscriptions.ep.me",
-        auth: "JWT (User)",
+        auth: "JWT (customer_account)",
         permission: "",
       },
     ],
