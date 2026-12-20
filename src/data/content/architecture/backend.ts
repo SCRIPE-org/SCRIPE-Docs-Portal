@@ -177,7 +177,7 @@ app.Run();`,
     rows: [
       ["AuthController", "/api/v1/auth", "Login, Refresh, Logout, Verify2FA", "Partial"],
       ["AdminController", "/api/v1/admin", "CRUD + Block + Impersonate", "Yes"],
-      ["UserController", "/api/v1/users", "CRUD + Profile + Avatar", "Yes"],
+      ["CustomerAccountsController", "/api/v1/customer-accounts", "Profile, status and bulk operations", "Yes"],
       ["RoleController", "/api/v1/roles", "CRUD + Assign Permissions", "Yes"],
       ["TenantController", "/api/v1/tenants", "CRUD + Settings + Logo", "Yes"],
       ["PermissionController", "/api/v1/permissions", "List + Categories + Assign", "Yes"],

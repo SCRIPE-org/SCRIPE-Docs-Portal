@@ -16,7 +16,7 @@ export const zh = {
         "系统使用短期访问令牌（默认 30 分钟，由 Jwt:ExpiryMinutes 与 SessionPolicyDto 控制）及单次轮换刷新令牌，并受 AbsoluteExpiresAt 绝对上限约束（标准 24 小时、StaySignedIn >=30 天、代管模拟 8 小时）。",
       dualAuthTitle: "双重身份验证系统 (管理员与用户)",
       dualAuthIntro:
-        "管理端和用户端拥有隔离的验证管道：AdminAuthController 和 UserAuthController，签发不同的权限声明。",
+        "CustomerAccountAuthController 处理客户注册和登录，AdminAuthController 处理运营人员登录。两类账户分别使用独立的令牌刷新端点。",
       adminEntityTitle: "管理员实体 (安全特性)",
       adminEntityIntro: "Admin 实体具有多个关键安全字段，控制着帐户的行为与保护机制。",
       twoFactorTitle: "双因素身份验证 (2FA)",
@@ -27,7 +27,7 @@ export const zh = {
         "每个租户可通过 TenantSettings 独立配置密码要求（最小长度、大写、数字、特殊字符及过期时间）。",
       endpointsTitle: "身份验证 API 端点",
       endpointsAdminTitle: "管理端 Auth 端点",
-      endpointsUserTitle: "用户端 Auth 端点",
+      endpointsUserTitle: "客户账户身份验证 API",
       rateLimitingTitle: "限流 (Rate Limiting)",
       rateLimitingIntro: "身份验证端点受到多重速率限制策略的保护，可防止暴力破解和滥用。",
       lockoutWarning: "连续 5 次登录失败后，帐户将被锁定 15 分钟。管理员可以手动解除锁定。",

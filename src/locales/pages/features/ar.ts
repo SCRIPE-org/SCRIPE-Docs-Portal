@@ -30,7 +30,7 @@ export const ar = {
         "يستخدم النظام رموز وصول قصيرة العمر (30 دقيقة افتراضياً عبر Jwt:ExpiryMinutes وبما يتوافق مع SessionPolicyDto) مع رموز تحديث محددة بسقف AbsoluteExpiresAt (24 ساعة قياسياً، >=30 يوماً عند البقاء متصلاً، و8 ساعات لانتحال الشخصية) وتُدوَّر عند كل استخدام.",
       dualAuthTitle: "المصادقة المزدوجة (المستخدم والمستخدم)",
       dualAuthIntro:
-        "تمتلك SCRIPE مسارين منفصلين للمصادقة: مسار الإدارة يصدر JWT بصلاحيات الإدارة، ومسار المستخدم يصدر JWT بصلاحيات تخص المستخدم النهائي.",
+        "يتولى CustomerAccountAuthController تسجيل العملاء ودخولهم، ويتولى AdminAuthController دخول المسؤولين. لكل نوع حساب مسار منفصل لتجديد الرمز.",
       adminEntityTitle: "كيان المستخدم (ميزات الأمان)",
       adminEntityIntro: "يمتلك كيان المستخدم عدة حقول حاسمة للأمان تتحكم في سلوك الحساب وحمايته.",
       twoFactorTitle: "المصادقة الثنائية (العميقة)",
@@ -40,7 +40,7 @@ export const ar = {
       passwordPolicyIntro: "متطلبات كلمة المرور قابلة للتكوين لكل وحدة عبر TenantSettings.",
       endpointsTitle: "نقاط نهاية واجهة برمجة تطبيقات المصادقة",
       endpointsAdminTitle: "نقاط نهاية مصادقة المشرفين",
-      endpointsUserTitle: "نقاط نهاية مصادقة المستخدم",
+      endpointsUserTitle: "واجهة مصادقة حسابات العملاء",
       rateLimitingTitle: "تقييد معدل الطلبات (Rate Limiting)",
       rateLimitingIntro:
         "محمية بسياسات متعددة لتقييد المعدل لمنع الهجمات العنيفة (Brute-force) وسوء الاستخدام.",

@@ -30,7 +30,7 @@ export const en = {
         "The system uses short-lived access tokens (30 minutes default via Jwt:ExpiryMinutes, reconciled with SessionPolicyDto) paired with rolling refresh tokens capped by AbsoluteExpiresAt (24 hours standard, >= 30 days StaySignedIn, 8 hours impersonation). Refresh tokens rotate on every use.",
       dualAuthTitle: "Dual Authentication (Admin & User)",
       dualAuthIntro:
-        "SCRIPE has two separate authentication pipelines. Admin auth (AdminAuthController) issues JWTs with admin-specific claims (TenantId, IsSuperAdmin, Roles). User auth (UserAuthController) issues JWTs with user-specific claims (NationalId, Gender, Country). Each has its own login, register, and token refresh endpoints.",
+        "CustomerAccountAuthController handles customer sign-in and registration. AdminAuthController handles operational access. The two account types use separate refresh endpoints.",
       adminEntityTitle: "Admin Entity (Security Features)",
       adminEntityIntro:
         "The Admin entity has several security-critical fields that control account behavior and protection.",
@@ -42,7 +42,7 @@ export const en = {
         "Password requirements are configurable per-tenant via TenantSettings. Each tenant can set minimum length, uppercase requirements, numbers, special characters, and expiry duration. The PasswordLastChanged field on the Admin entity is checked against the tenant's PasswordExpiryDays to enforce password rotation.",
       endpointsTitle: "Authentication API Endpoints",
       endpointsAdminTitle: "Admin Auth Endpoints",
-      endpointsUserTitle: "User Auth Endpoints",
+      endpointsUserTitle: "Customer account authentication API",
       rateLimitingTitle: "Rate Limiting",
       rateLimitingIntro:
         "Authentication endpoints are protected by multiple rate limiting policies to prevent brute-force attacks and abuse.",

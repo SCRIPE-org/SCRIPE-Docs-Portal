@@ -12,7 +12,7 @@ export const ar = {
       baseInfoTitle: "المعلومات الأساسية",
       authEndpointsTitle: "نقاط نهاية المصادقة",
       adminEndpointsTitle: "نقاط نهاية إدارة المستخدمين",
-      userEndpointsTitle: "نقاط نهاية إدارة المستخدمين",
+      userEndpointsTitle: "إدارة حسابات العملاء",
       roleEndpointsTitle: "نقاط نهاية الأدوار والصلاحيات",
       tenantEndpointsTitle: "نقاط نهاية إدارة الوحدات",
       otherEndpointsTitle: "نقاط نهاية أخرى",
@@ -84,7 +84,7 @@ export const ar = {
         "إتمام تدوير كلمة المرور الإلزامي (mcp=true) وإرجاع TokenResponse محدّث.",
     },
     userAuthApi: {
-      title: "واجهة مصادقة المستخدمين",
+      title: "واجهة مصادقة حسابات العملاء",
       description: "التسجيل، وتأكيد الهوية، الدخول الخارجي، واستعادة الحسابات.",
       intro: "نظام الخدمة الذاتية لتسجيل ودخول المستخدمين النهائيين عبر وسائل متعددة.",
       configTitle: "التكوين الأساسي",
@@ -122,7 +122,7 @@ export const ar = {
         "إتمام تغيير كلمة المرور الإلزامي (mcp=true) للمستخدم وإعادة إصدار الرموز.",
       summaryTitle: "ملخص الـ API",
       diffNote:
-        "واجهة مصادقة المستخدمين (/api/v1/auth/user/*) معزولة تماماً عن واجهة المسؤولين (/api/v1/auth/admin/*) مع تدوير ملفات تعريف الارتباط HttpOnly وفق BrandingSettings.",
+        "تستخدم حسابات العملاء /api/v1/auth/customer-account/* ويستخدم المسؤولون /api/v1/auth/admin/*. يجب أن يتضمن رمز وصول العميل principal_type=customer_account. سجّل الدخول مجددًا إذا غابت هذه السمة.",
       loginProviderDesc: "بدء مسار مصادقة SSO أو OAuth2 عبر مزود هوية خارجي.",
       sendEmailVerificationDesc: "إرسال رمز تحقق إلكتروني إلى البريد الأساسي المسجل للمستخدم.",
       sendPhoneVerificationDesc:

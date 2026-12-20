@@ -14,7 +14,7 @@ export const fr = {
       baseInfoTitle: "Renseignements de Base",
       authEndpointsTitle: "Endpoints d'Authentification",
       adminEndpointsTitle: "Endpoints de Gestion des Administrateurs",
-      userEndpointsTitle: "Endpoints de Gestion des Utilisateurs",
+      userEndpointsTitle: "Gestion des comptes clients",
       roleEndpointsTitle: "Endpoints des Rôles et Permissions",
       tenantEndpointsTitle: "Endpoints de Gestion des Locataires",
       otherEndpointsTitle: "Autres Endpoints Périphériques",
@@ -100,7 +100,7 @@ export const fr = {
         "Finaliser la rotation obligatoire du mot de passe (mcp=true) et réémettre TokenResponse.",
     },
     userAuthApi: {
-      title: "API d'Authentification des Utilisateurs (Clients)",
+      title: "API d’authentification des comptes clients",
       description:
         "Processus de libre-service (Self-Service) : inscription externe, SSO OAuth, activation de téléphone, et réinitialisations de clés.",
       intro:
@@ -148,7 +148,7 @@ export const fr = {
         "Finaliser le changement obligatoire de mot de passe (mcp=true) et réémettre TokenResponse.",
       summaryTitle: "Résumé des Interfaces de Sécurité",
       diffNote:
-        "L'API utilisateur (/api/v1/auth/user/*) est isolée de l'API administrateur (/api/v1/auth/admin/*) ; toutes deux émettent TokenResponse avec cookies HttpOnly BrandingSettings sans jetons interchangeables.",
+        "Les comptes clients utilisent /api/v1/auth/customer-account/* et les administrateurs /api/v1/auth/admin/*. Les jetons clients exigent principal_type=customer_account. Si cet attribut manque, reconnectez-vous.",
       loginProviderDesc:
         "Initier le parcours d'authentification SSO ou OAuth2 avec un fournisseur externe.",
       sendEmailVerificationDesc:

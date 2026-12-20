@@ -12,7 +12,7 @@ export const de = {
       baseInfoTitle: "Basis-Informationen",
       authEndpointsTitle: "Authentifizierungs-Endpunkte",
       adminEndpointsTitle: "Admin-Verwaltungs-Endpunkte",
-      userEndpointsTitle: "Benutzer-Verwaltungs-Endpunkte",
+      userEndpointsTitle: "Kundenkonten verwalten",
       roleEndpointsTitle: "Rollen- & Berechtigungs-Endpunkte",
       tenantEndpointsTitle: "Mandanten-Verwaltungs-Endpunkte",
       otherEndpointsTitle: "Weitere Endpunkte",
@@ -84,7 +84,7 @@ export const de = {
         "Erzwungene Passwortrotation (mcp=true) abschließen und rotierte TokenResponse zurückgeben.",
     },
     userAuthApi: {
-      title: "User Authentifizierungs-API",
+      title: "API für die Anmeldung mit Kundenkonto",
       description: "User-Registrierung, Verifizierung, OAuth und Passwort-Resets.",
       intro: "API für Endbenutzer (Self-Service) zur Anmeldung und Kontoverwaltung.",
       configTitle: "Basis-Konfiguration",
@@ -124,7 +124,7 @@ export const de = {
         "Erzwungenen Passwortwechsel (mcp=true) abschließen und TokenResponse neu ausstellen.",
       summaryTitle: "Zusammenfassung der Endpunkte",
       diffNote:
-        "Die User-Auth API (/api/v1/auth/user/*) ist strikt von der Admin-Auth API (/api/v1/auth/admin/*) getrennt.",
+        "Kundenkonten verwenden /api/v1/auth/customer-account/* und Administratoren /api/v1/auth/admin/*. Zugriffstoken für Kunden erfordern principal_type=customer_account. Melden Sie sich erneut an, falls diese Angabe fehlt.",
       loginProviderDesc:
         "SSO- oder OAuth2-Anmeldevorgang über externen Identitätsanbieter starten.",
       sendEmailVerificationDesc:

@@ -16,8 +16,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Setting", "Value", "Description"],
     rows: [
-      ["Base URL", "/api/v1/auth/user", "All regular user (client) auth endpoints base path"],
-      ["Profile Base URL", "/api/v1/Users", "User profile management endpoints"],
+      ["Base URL", "/api/v1/auth/customer-account", "Customer account authentication"],
+      ["Profile Base URL", "/api/v1/customer-accounts", "Customer account profile and management"],
       [
         "Auth Required",
         "Partial",
@@ -44,7 +44,7 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/user/register",
+        path: "/api/v1/auth/customer-account/register",
         descriptionKey: "apiReference.userAuthApi.registerDesc",
         auth: "None",
       },
@@ -56,7 +56,7 @@ const sections: DocSection[] = [
       {
         label: "Registration Request",
         language: "json",
-        filename: "POST /api/v1/auth/user/register — Request Body",
+        filename: "POST /api/v1/auth/customer-account/register — Request Body",
         code: `{
   "username": "alicejohnson",
   "password": "SecureP@ssword1!",
@@ -95,13 +95,13 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/user/login",
+        path: "/api/v1/auth/customer-account/login",
         descriptionKey: "apiReference.userAuthApi.loginDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/login/{provider}",
+        path: "/api/v1/auth/customer-account/login/{provider}",
         descriptionKey: "apiReference.userAuthApi.loginProviderDesc",
         auth: "None",
       },
@@ -113,7 +113,7 @@ const sections: DocSection[] = [
       {
         label: "Password Login",
         language: "json",
-        filename: "POST /api/v1/auth/user/login — Request",
+        filename: "POST /api/v1/auth/customer-account/login — Request",
         code: `{
   "username": "alicejohnson", // Can be email or username
   "password": "SecureP@ssword1!",
@@ -123,7 +123,7 @@ const sections: DocSection[] = [
       {
         label: "OAuth Login (Google/etc.)",
         language: "json",
-        filename: "POST /api/v1/auth/user/login/google — Request",
+        filename: "POST /api/v1/auth/customer-account/login/google — Request",
         code: `{
   "token": "oauth-provider-id-token-here...",
   "deviceInfo": "Mozilla/5.0 Chrome/120.0.0"
@@ -159,25 +159,37 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/user/verify-email",
+        path: "/api/v1/auth/customer-account/verify-email",
         descriptionKey: "apiReference.userAuthApi.verifyEmailDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/verify-phone",
+        path: "/api/v1/auth/customer-account/verify-phone",
         descriptionKey: "apiReference.userAuthApi.verifyPhoneDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/send-email-verification",
+        path: "/api/v1/auth/customer-account/send-email-verification",
         descriptionKey: "apiReference.userAuthApi.sendEmailVerificationDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/send-phone-verification",
+        path: "/api/v1/auth/customer-account/resend-email-verification",
+        descriptionKey: "apiReference.userAuthApi.sendEmailVerificationDesc",
+        auth: "None",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/auth/customer-account/send-phone-verification",
+        descriptionKey: "apiReference.userAuthApi.sendPhoneVerificationDesc",
+        auth: "None",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/auth/customer-account/resend-phone-verification",
         descriptionKey: "apiReference.userAuthApi.sendPhoneVerificationDesc",
         auth: "None",
       },
@@ -189,7 +201,7 @@ const sections: DocSection[] = [
       {
         label: "Verify Email",
         language: "json",
-        filename: "POST /api/v1/auth/user/verify-email — Request & Response",
+        filename: "POST /api/v1/auth/customer-account/verify-email — Request & Response",
         code: `// Request Body
 {
   "email": "alice@example.com",
@@ -204,7 +216,7 @@ const sections: DocSection[] = [
       {
         label: "Send Email OTP",
         language: "json",
-        filename: "POST /api/v1/auth/user/send-email-verification — Request & Response",
+        filename: "POST /api/v1/auth/customer-account/send-email-verification — Request & Response",
         code: `// Request Body
 {
   "email": "alice@example.com"
@@ -219,7 +231,7 @@ const sections: DocSection[] = [
       {
         label: "Verify Phone",
         language: "json",
-        filename: "POST /api/v1/auth/user/verify-phone — Request & Response",
+        filename: "POST /api/v1/auth/customer-account/verify-phone — Request & Response",
         code: `// Request Body
 {
   "phoneNumber": "+1234567890",
@@ -246,13 +258,13 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/user/request-password-reset",
+        path: "/api/v1/auth/customer-account/request-password-reset",
         descriptionKey: "apiReference.userAuthApi.forgotPasswordDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/reset-password",
+        path: "/api/v1/auth/customer-account/reset-password",
         descriptionKey: "apiReference.userAuthApi.resetPasswordDesc",
         auth: "None",
       },
@@ -264,7 +276,7 @@ const sections: DocSection[] = [
       {
         label: "Request Reset OTP",
         language: "json",
-        filename: "POST /api/v1/auth/user/request-password-reset — Request & Response",
+        filename: "POST /api/v1/auth/customer-account/request-password-reset — Request & Response",
         code: `// Request
 {
   "email": "alice@example.com"
@@ -279,7 +291,7 @@ const sections: DocSection[] = [
       {
         label: "Reset Password with OTP",
         language: "json",
-        filename: "POST /api/v1/auth/user/reset-password — Request",
+        filename: "POST /api/v1/auth/customer-account/reset-password — Request",
         code: `// Request
 {
   "email": "alice@example.com",
@@ -302,31 +314,31 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/user/password-policy",
+        path: "/api/v1/auth/customer-account/password-policy",
         descriptionKey: "apiReference.userAuthApi.passwordPolicyDesc",
         auth: "None ([AllowAnonymous])",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/refresh",
+        path: "/api/v1/auth/customer-account/refresh",
         descriptionKey: "apiReference.userAuthApi.refreshDesc",
         auth: "None (uses refresh token)",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/logout",
+        path: "/api/v1/auth/customer-account/logout",
         descriptionKey: "apiReference.userAuthApi.logoutDesc",
         auth: "None ([AllowAnonymous], revokes token & cookies)",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/change-password",
+        path: "/api/v1/auth/customer-account/change-password",
         descriptionKey: "apiReference.userAuthApi.changePasswordDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/force-change-password",
+        path: "/api/v1/auth/customer-account/force-change-password",
         descriptionKey: "apiReference.userAuthApi.forceChangePasswordDesc",
         auth: "Bearer Token",
       },
@@ -345,25 +357,25 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/user/2fa/enable",
+        path: "/api/v1/auth/customer-account/2fa/enable",
         descriptionKey: "apiReference.userAuthApi.tfaEnableDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/2fa/confirm",
+        path: "/api/v1/auth/customer-account/2fa/confirm",
         descriptionKey: "apiReference.userAuthApi.tfaConfirmDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/2fa/verify",
+        path: "/api/v1/auth/customer-account/2fa/verify",
         descriptionKey: "apiReference.userAuthApi.tfaVerifyDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/2fa/disable",
+        path: "/api/v1/auth/customer-account/2fa/disable",
         descriptionKey: "apiReference.userAuthApi.tfaDisableDesc",
         auth: "Bearer Token",
       },
@@ -433,20 +445,20 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/user/external-logins",
+        path: "/api/v1/auth/customer-account/external-logins",
         descriptionKey: "apiReference.userAuthApi.getExternalLoginsDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/user/external-logins/link",
+        path: "/api/v1/auth/customer-account/external-logins/link",
         descriptionKey:
-          "Removed direct link endpoint (returns 410 Gone; sign in with provider to link)",
-        auth: "Removed (410 Gone)",
+          "Direct linking is disabled (410 Gone)",
+        auth: "Bearer (410 Gone)",
       },
       {
         method: "DELETE",
-        path: "/api/v1/auth/user/external-logins/{externalLoginId}",
+        path: "/api/v1/auth/customer-account/external-logins/{externalLoginId}",
         descriptionKey: "apiReference.userAuthApi.unlinkExternalLoginDesc",
         auth: "Bearer Token",
       },
@@ -465,7 +477,7 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/Users/me",
+        path: "/api/v1/customer-accounts/current",
         descriptionKey: "apiReference.userAuthApi.meDesc",
         auth: "Bearer Token",
       },
@@ -474,19 +486,25 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "json",
-    filename: "GET /api/v1/Users/me — Response",
+    filename: "GET /api/v1/customer-accounts/current — Response",
     code: `{
-  "id": "user-uuid-12345",
+  "id": "U2FsdGVkX1+...",
   "username": "alicejohnson",
-  "email": "alice@example.com",
   "firstName": "Alice",
   "lastName": "Johnson",
+  "middleName": null,
+  "email": "alice@example.com",
+  "isEmailVerified": true,
   "phoneNumber": "+1234567890",
-  "avatarUrl": "/uploads/avatars/user1.png",
+  "isPhoneVerified": false,
+  "birthDate": null,
+  "gender": null,
+  "imageUrl": null,
+  "country": null,
+  "government": null,
+  "city": null,
   "isActive": true,
-  "tenantId": "f8e7d6c5-b4a3-2190-fedc-ba0987654321",
-  "emailVerified": true,
-  "phoneVerified": false,
+  "lastLoginAt": null,
   "createdAt": "2026-06-25T14:20:00Z"
 }`,
   },
@@ -502,28 +520,30 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Endpoint", "Method", "Auth", "Rate Limit"],
     rows: [
-      ["/api/v1/auth/user/register", "POST", "None", "global"],
-      ["/api/v1/auth/user/login", "POST", "None", "auth"],
-      ["/api/v1/auth/user/login/{provider}", "POST", "None", "auth"],
-      ["/api/v1/auth/user/verify-email", "POST", "None", "otp"],
-      ["/api/v1/auth/user/verify-phone", "POST", "None", "otp"],
-      ["/api/v1/auth/user/send-email-verification", "POST", "None", "otp"],
-      ["/api/v1/auth/user/send-phone-verification", "POST", "None", "otp"],
-      ["/api/v1/auth/user/password-policy", "GET", "None ([AllowAnonymous])", "global"],
-      ["/api/v1/auth/user/request-password-reset", "POST", "None", "password-reset"],
-      ["/api/v1/auth/user/reset-password", "POST", "None", "password-reset"],
-      ["/api/v1/auth/user/refresh", "POST", "None", "token-refresh"],
-      ["/api/v1/auth/user/logout", "POST", "None ([AllowAnonymous])", "token-refresh"],
-      ["/api/v1/auth/user/change-password", "POST", "Bearer", "mutation-api"],
-      ["/api/v1/auth/user/force-change-password", "POST", "Bearer", "per-user"],
-      ["/api/v1/auth/user/2fa/enable", "POST", "Bearer", "global"],
-      ["/api/v1/auth/user/2fa/confirm", "POST", "Bearer", "global"],
-      ["/api/v1/auth/user/2fa/verify", "POST", "None", "auth"],
-      ["/api/v1/auth/user/2fa/disable", "POST", "Bearer", "global"],
-      ["/api/v1/auth/user/external-logins", "GET", "Bearer", "global"],
-      ["/api/v1/auth/user/external-logins/link", "POST", "Removed (410 Gone)", "global"],
-      ["/api/v1/auth/user/external-logins/{externalLoginId}", "DELETE", "Bearer", "global"],
-      ["/api/v1/Users/me", "GET", "Bearer", "global"],
+      ["/api/v1/auth/customer-account/register", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/login", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/login/{provider}", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/verify-email", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/verify-phone", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/send-email-verification", "POST", "None", "password-reset"],
+      ["/api/v1/auth/customer-account/resend-email-verification", "POST", "None", "password-reset"],
+      ["/api/v1/auth/customer-account/send-phone-verification", "POST", "None", "phone-otp-send"],
+      ["/api/v1/auth/customer-account/resend-phone-verification", "POST", "None", "phone-otp-send"],
+      ["/api/v1/auth/customer-account/password-policy", "GET", "None ([AllowAnonymous])", "read-api"],
+      ["/api/v1/auth/customer-account/request-password-reset", "POST", "None", "password-reset"],
+      ["/api/v1/auth/customer-account/reset-password", "POST", "None", "password-reset"],
+      ["/api/v1/auth/customer-account/refresh", "POST", "None", "token-refresh"],
+      ["/api/v1/auth/customer-account/logout", "POST", "None ([AllowAnonymous])", "token-refresh"],
+      ["/api/v1/auth/customer-account/change-password", "POST", "Bearer", "mutation-api"],
+      ["/api/v1/auth/customer-account/force-change-password", "POST", "Bearer", "per-user"],
+      ["/api/v1/auth/customer-account/2fa/enable", "POST", "Bearer", "Login"],
+      ["/api/v1/auth/customer-account/2fa/confirm", "POST", "Bearer", "Login"],
+      ["/api/v1/auth/customer-account/2fa/verify", "POST", "None", "Login"],
+      ["/api/v1/auth/customer-account/2fa/disable", "POST", "Bearer", "Login"],
+      ["/api/v1/auth/customer-account/external-logins", "GET", "Bearer", "read-api"],
+      ["/api/v1/auth/customer-account/external-logins/link", "POST", "Bearer (410 Gone)", "global"],
+      ["/api/v1/auth/customer-account/external-logins/{externalLoginId}", "DELETE", "Bearer", "mutation-api"],
+      ["/api/v1/customer-accounts/current", "GET", "Bearer", "per-user"],
     ],
   },
   {
