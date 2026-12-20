@@ -33,7 +33,10 @@ const sections: DocSection[] = [
   },
   {
     type: "table",
-    headers: ["devTools.studio.documentation.thControl", "devTools.studio.documentation.thBehavior"],
+    headers: [
+      "devTools.studio.documentation.thControl",
+      "devTools.studio.documentation.thBehavior",
+    ],
     rows: [
       ["devTools.studio.documentation.tOverview", "devTools.studio.documentation.tOverviewD"],
       ["devTools.studio.documentation.tHealth", "devTools.studio.documentation.tHealthD"],
@@ -57,9 +60,17 @@ const sections: DocSection[] = [
     ],
     rows: [
       ["GET", "/api/docs/tree, /file, /stats, /search", "devTools.studio.documentation.aRead"],
-      ["GET", "/api/docs/coverage, /stale, /health, /health-detail, /languages", "devTools.studio.documentation.aAudit"],
+      [
+        "GET",
+        "/api/docs/coverage, /stale, /health, /health-detail, /languages",
+        "devTools.studio.documentation.aAudit",
+      ],
       ["POST", "/api/docs/reconcile, /ingest", "devTools.studio.documentation.aSync"],
-      ["POST", "/api/actions/docs-* (sync, validate, export, new, clean, coverage, diff, list, ci)", "devTools.studio.documentation.aActions"],
+      [
+        "POST",
+        "/api/actions/docs-* (sync, validate, export, new, clean, coverage, diff, list, ci)",
+        "devTools.studio.documentation.aActions",
+      ],
     ],
   },
   {

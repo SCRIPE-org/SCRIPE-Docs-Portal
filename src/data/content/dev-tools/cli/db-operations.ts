@@ -107,7 +107,12 @@ const sections: DocSection[] = [
     rows: [
       ["-m, --module <name>", "string", "-", "Execute seeders for a specific module only"],
       ["--dev", "boolean", "false", "Include DevSeeder fixtures (test accounts, sample invoices)"],
-      ["--verify-idempotent", "boolean", "false", "Run seeders twice consecutively to prove 2x idempotency"],
+      [
+        "--verify-idempotent",
+        "boolean",
+        "false",
+        "Run seeders twice consecutively to prove 2x idempotency",
+      ],
       ["--dry-run", "boolean", "false", "Preview seeders that would run without inserting rows"],
       [
         "-e, --env <environment>",
@@ -207,9 +212,24 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      ["status", "subcommand", "-", "Inspect unprocessed Outbox/Inbox queue depth and schema topology"],
-      ["replay [--id <guid>]", "subcommand", "-", "Reset dead-letter messages for automatic redelivery"],
-      ["purge --older-than <days> --confirm", "subcommand (DESTRUCTIVE)", "30", "Purge processed Outbox/Inbox records past retention"],
+      [
+        "status",
+        "subcommand",
+        "-",
+        "Inspect unprocessed Outbox/Inbox queue depth and schema topology",
+      ],
+      [
+        "replay [--id <guid>]",
+        "subcommand",
+        "-",
+        "Reset dead-letter messages for automatic redelivery",
+      ],
+      [
+        "purge --older-than <days> --confirm",
+        "subcommand (DESTRUCTIVE)",
+        "30",
+        "Purge processed Outbox/Inbox records past retention",
+      ],
     ],
   },
   {

@@ -4,10 +4,10 @@
 
 ## 1. Supported Versions
 
-| Version / Branch | Supported | Status |
-|---|---|---|
-| `development` (`Next.js 16.4.6` / `React 19.3.1`) | Yes | Active security maintenance |
-| Older unmaintained branches | No | Not supported |
+| Version / Branch                                  | Supported | Status                      |
+| ------------------------------------------------- | --------- | --------------------------- |
+| `development` (`Next.js 16.4.6` / `React 19.3.1`) | Yes       | Active security maintenance |
+| Older unmaintained branches                       | No        | Not supported               |
 
 ---
 
@@ -27,12 +27,12 @@ If you discover a security vulnerability, flaw, or confidential data leakage in 
 
 ### Response Timeline (CVSS-Driven)
 
-| Milestone | SLA |
-|---|---|
-| Initial acknowledgment | Within **24 hours** |
-| Triage & reproducibility assessment | Within **72 hours** |
-| Critical (`CVSS >= 9.0`) patch target | Within **7 business days** |
-| High (`CVSS 7.0–8.9`) patch target | Within **14 business days** |
+| Milestone                             | SLA                         |
+| ------------------------------------- | --------------------------- |
+| Initial acknowledgment                | Within **24 hours**         |
+| Triage & reproducibility assessment   | Within **72 hours**         |
+| Critical (`CVSS >= 9.0`) patch target | Within **7 business days**  |
+| High (`CVSS 7.0–8.9`) patch target    | Within **14 business days** |
 
 ---
 

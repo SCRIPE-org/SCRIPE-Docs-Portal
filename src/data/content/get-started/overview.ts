@@ -154,7 +154,12 @@ var isGateway = moduleName.Equals("Gateway", StringComparison.OrdinalIgnoreCase)
       ["Caching", "IMemoryCache + Redis", "—", "L1/L2 cache layers"],
       ["Real-time", "SignalR", "10", "WebSocket hubs for live data"],
       ["Background Jobs", "Hangfire", "1.8+", "Recurring and fire-and-forget jobs"],
-      ["Frontend", "React + Vite + TanStack Router", "19 / 8 / 1", "Browser rendering and a Node.js document host"],
+      [
+        "Frontend",
+        "React + Vite + TanStack Router",
+        "19 / 8 / 1",
+        "Browser rendering and a Node.js document host",
+      ],
       ["UI Library", "Shadcn/ui + Radix", "—", "Accessible component primitives"],
       ["State Management", "TanStack Query + Zustand", "v5 / v5", "Server state + client state"],
       ["Styling", "Tailwind CSS + CSS Modules", "4", "Utility-first with scoped styles"],

@@ -190,8 +190,18 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      ["--quick", "boolean", "false", "Run @scripe/codegen BlueprintV1 validation and golden checks without slow builds"],
-      ["catalog discover | diff | sync", "subcommand", "-", "Reconcile code-defined permissions, roles, features, editions, workspaces, and menus against DB"],
+      [
+        "--quick",
+        "boolean",
+        "false",
+        "Run @scripe/codegen BlueprintV1 validation and golden checks without slow builds",
+      ],
+      [
+        "catalog discover | diff | sync",
+        "subcommand",
+        "-",
+        "Reconcile code-defined permissions, roles, features, editions, workspaces, and menus against DB",
+      ],
     ],
   },
   {
