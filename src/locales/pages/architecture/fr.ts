@@ -579,5 +579,23 @@ export const fr = {
       keyInsightTip:
         "Enseignement clé : Zéro import direct entre Identity et Entitlements pour une évolutivité et des tests indépendants parfaits.",
     },
+    modernization: {
+      title: "Socle de modernisation de la plateforme",
+      description:
+        "Tranches fusionnées P03/P06/P07/P08/P10, pare-feux de confinement, suivis ouverts et socle React 19 + Vite 8 + TanStack Router.",
+      intro:
+        "Cette page suit les socles fusionnés de SCRIPE sur development entre le confinement backend .NET 10 et le frontend opérationnel React 19, Vite 8 et TanStack Router (GH-75).",
+      runtimeTitle: "Socle d'exécution du frontend opérationnel (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend s'appuie sur Vite 8 et TanStack Router tandis que SCRIPE-Docs-Portal reste un moteur documentaire Next.js 16 isolé sur le port 3002.",
+      mergedTitle: "Tranches de modernisation fusionnées sur development",
+      mergedIntro:
+        "Chaque tranche repose derrière une frontière additive qui garde Legacy Nexus (src/core/ui/layout/nexus/*) intact pour un retour arrière immédiat.",
+      openTitle: "Suivis actifs (non fusionnés)",
+      openIntro:
+        "Les corrections post-fusion restent suivies explicitement dans des PRs ou branches dédiées jusqu'à validation CI et Playwright en direct.",
+      archifyNote:
+        "Explorez les diagrammes interactifs, références GitHub épinglées et la séquence 403/410 sur /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
+    },
   },
 };

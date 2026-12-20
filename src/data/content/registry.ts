@@ -84,6 +84,7 @@ import "./architecture/cqrs-pipeline";
 import "./architecture/dependency-injection";
 import "./architecture/module-collaboration";
 import "./architecture/cross-module-collaboration";
+import "./architecture/modernization";
 
 // Features
 import "./features/authentication";

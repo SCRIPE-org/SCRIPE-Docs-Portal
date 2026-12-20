@@ -614,5 +614,23 @@ export const es = {
       keyInsightTip:
         "Principio clave: Ni Identity importa Entitlements, ni Entitlements importa Identity. La independencia garantiza despliegues y pruebas aisladas.",
     },
+    modernization: {
+      title: "Línea base de modernización de la plataforma",
+      description:
+        "Entregas fusionadas P03/P06/P07/P08/P10, cortafuegos de contención, seguimientos abiertos y la base React 19 + Vite 8 + TanStack Router.",
+      intro:
+        "Esta página rastrea las líneas base fusionadas de SCRIPE en development entre la contención backend .NET 10 y el frontend operativo con React 19, Vite 8 y TanStack Router (GH-75).",
+      runtimeTitle: "Base de ejecución del frontend operativo (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend compila con Vite 8 y TanStack Router mientras SCRIPE-Docs-Portal permanece como motor aislado Next.js 16 en el puerto 3002.",
+      mergedTitle: "Entregas de modernización fusionadas en development",
+      mergedIntro:
+        "Cada entrega se ubica tras un límite aditivo para preservar Legacy Nexus (src/core/ui/layout/nexus/*) sin cambios y con reversión inmediata.",
+      openTitle: "Seguimientos activos (aún no fusionados)",
+      openIntro:
+        "Los hallazgos posteriores a la fusión se siguen explícitamente en PRs o ramas hasta completar CI y QA real con Playwright.",
+      archifyNote:
+        "Explora los diagramas interactivos, citas fijas de GitHub y la secuencia 403/410 en /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
+    },
   },
 };

@@ -577,5 +577,23 @@ export const ru = {
       keyInsightTip:
         "Ключевой вывод: Identity не импортирует Entitlements, а Entitlements не импортирует Identity. Это исключает циклические ссылки.",
     },
+    modernization: {
+      title: "Базовый уровень модернизации платформы",
+      description:
+        "Влитые срезы P03/P06/P07/P08/P10, защитные барьеры, открытые доработки и стек React 19 + Vite 8 + TanStack Router.",
+      intro:
+        "Эта страница фиксирует влитые базовые срезы модернизации SCRIPE в development для backend на .NET 10 и операционного frontend на React 19, Vite 8 и TanStack Router (GH-75).",
+      runtimeTitle: "Базовый стек операционного frontend (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend собирается через Vite 8 и TanStack Router, а SCRIPE-Docs-Portal остаётся изолированным порталом документации на Next.js 16 (порт 3002).",
+      mergedTitle: "Влитые срезы модернизации в development",
+      mergedIntro:
+        "Каждый срез добавляется за аддитивной границей, оставляя Legacy Nexus (src/core/ui/layout/nexus/*) нетронутым для мгновенного отката.",
+      openTitle: "Активные доработки (ещё не влиты)",
+      openIntro:
+        "Найденные после слияния замечания отслеживаются явно через follow-up PR или ветки до завершения CI и живого Playwright QA.",
+      archifyNote:
+        "Интерактивные схемы, закреплённые ссылки GitHub и последовательность 403/410 доступны в /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
+    },
   },
 };

@@ -153,6 +153,13 @@ export const navigationData: DocCategoryData[] = [
         icon: "share-2",
         order: 13,
       },
+      {
+        id: "arch-modernization",
+        titleKey: "architecture.modernization.title",
+        slug: "architecture/modernization",
+        icon: "sparkles",
+        order: 14,
+      },
     ],
   },
 

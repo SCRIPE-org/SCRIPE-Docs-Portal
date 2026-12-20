@@ -552,5 +552,23 @@ export const zh = {
       keyInsightTip:
         "核心架构洞察：Identity 与 Entitlements 彼此零引用，双向解耦保证了独立构建、独立测试与微服务化演进能力。",
     },
+    modernization: {
+      title: "平台现代化基线",
+      description:
+        "已合并的 P03/P06/P07/P08/P10 切片、隔离防火墙、待合并跟进项以及 React 19 + Vite 8 + TanStack Router 基线。",
+      intro:
+        "本页追踪 SCRIPE 在 development 分支上已合并的现代化基线，涵盖 .NET 10 后端隔离机制与 React 19、Vite 8、TanStack Router 运营前端（GH-75）。",
+      runtimeTitle: "运营前端运行时基线（GH-75）",
+      runtimeIntro:
+        "SCRIPE-Frontend 基于 Vite 8 与 TanStack Router 构建，而 SCRIPE-Docs-Portal 保持为运行在 3002 端口的独立 Next.js 16 文档引擎。",
+      mergedTitle: "development 上已合并的现代化切片",
+      mergedIntro:
+        "每个切片都位于增量边界之后，保持受保护的 Legacy Nexus（src/core/ui/layout/nexus/*）不被修改，支持即时回滚。",
+      openTitle: "活跃跟进项（尚未合并）",
+      openIntro:
+        "合并后发现的问题会以独立的跟进 PR 或分支明确追踪，直到通过 CI 与真实 Playwright 验收。",
+      archifyNote:
+        "请在 /archify?pillar=fullstack&artifact=platform-modernization-ssot 查看交互式架构图、固定 GitHub 引用与 403/410 隔离时序。",
+    },
   },
 };
