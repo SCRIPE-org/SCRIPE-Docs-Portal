@@ -353,7 +353,8 @@ export const ar = {
         cmdNewE2eDesc:
           "يولد اختبارات رحلة المتصفح الشاملة عبر Playwright للتحقق من تدفقات المستخدم الحرجة عبر Chromium وFirefox وWebKit.",
         cmdMobileGen: "مولدات Flutter BLoC والشاشات (new-bloc, new-screen)",
-        cmdMobileGenDesc: "توليد حزم SafeBloc لإدارة الحالة وشاشات Flutter داخل تطبيق المدرب SCRIPE-Coach-App.",
+        cmdMobileGenDesc:
+          "توليد حزم SafeBloc لإدارة الحالة وشاشات Flutter داخل تطبيق المدرب SCRIPE-Coach-App.",
         cmdNewHook: "أمر NewHook",
         cmdNewHookDesc:
           "ينشئ خطاف TanStack React Query (useQuery / useMutation) مع إبطال تلقائي للتخزين المؤقت وحقن التبعيات.",
@@ -448,7 +449,8 @@ export const ar = {
         cmdDiffDesc:
           "تنفيذ الأمر المؤسسي Diff مع معاملات آمنة الأنواع، وحواجز أمان، ودعم المعاينة قبل التطبيق.",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "فحص وتطبيق والتحقق من سياسات أمان مستوى الصفوف (RLS) وتهيئة أدوار التشغيل الأقل امتيازاً (scripe_app / scripe_migrator) عبر قواعد البيانات الثلاث.",
+        cmdRlsDesc:
+          "فحص وتطبيق والتحقق من سياسات أمان مستوى الصفوف (RLS) وتهيئة أدوار التشغيل الأقل امتيازاً (scripe_app / scripe_migrator) عبر قواعد البيانات الثلاث.",
         cmdRemoveMigration: "أمر RemoveMigration",
         cmdRemoveMigrationDesc:
           "تنفيذ الأمر المؤسسي RemoveMigration مع معاملات آمنة الأنواع، وحواجز أمان، ودعم المعاينة قبل التطبيق.",
@@ -957,8 +959,10 @@ export const ar = {
     studio: {
       catalog: {
         title: "مزامنة الكتالوج",
-        description: "مقارنة ومزامنة كتالوجات الصلاحيات والأدوار والميزات والباقات ومساحات العمل والقوائم من Studio (/catalog).",
-        intro: "توفر صفحة مزامنة الكتالوج (/catalog) واجهة بصرية لأوامر `scripe catalog discover` و`diff` و`sync` لاكتشاف الفروقات بين الكود وقاعدة البيانات.",
+        description:
+          "مقارنة ومزامنة كتالوجات الصلاحيات والأدوار والميزات والباقات ومساحات العمل والقوائم من Studio (/catalog).",
+        intro:
+          "توفر صفحة مزامنة الكتالوج (/catalog) واجهة بصرية لأوامر `scripe catalog discover` و`diff` و`sync` لاكتشاف الفروقات بين الكود وقاعدة البيانات.",
         nDiscover: "اكتشاف الكود",
         nDiff: "مقارنة القاعدة",
         nReview: "تصفية النطاق",
@@ -972,7 +976,8 @@ export const ar = {
         cEnv: "محدد البيئة",
         cEnvD: "التبديل بين بيئات development وlocal وproduction.",
         cDomains: "تبويبات النطاقات",
-        cDomainsD: "فحص الصلاحيات والأدوار والميزات والباقات ومساحات العمل والقوائم وصحة المستأجر الداخلي.",
+        cDomainsD:
+          "فحص الصلاحيات والأدوار والميزات والباقات ومساحات العمل والقوائم وصحة المستأجر الداخلي.",
         cFilter: "مرشح الفروقات",
         cFilterD: "تصفية السجلات حسب الكل أو المفقود أو المعدل أو المعاد تسميته أو اليتيم.",
         cPrune: "حماية حذف اليتامى",
@@ -990,8 +995,10 @@ export const ar = {
       },
       crypto: {
         title: "استوديو التشفير",
-        description: "مراقبة حلقة المفاتيح وحالة Magic Frame v2 وتدوير المفاتيح وإعادة التغليف دون توقف (/crypto).",
-        intro: "تعرض صفحة التشفير (/crypto) حالة حلقة المفاتيح (`AES-256-GCM + HKDF-SHA256`) وإصدار المفتاح النشط وأدوات التدوير وإعادة تغليف البيانات.",
+        description:
+          "مراقبة حلقة المفاتيح وحالة Magic Frame v2 وتدوير المفاتيح وإعادة التغليف دون توقف (/crypto).",
+        intro:
+          "تعرض صفحة التشفير (/crypto) حالة حلقة المفاتيح (`AES-256-GCM + HKDF-SHA256`) وإصدار المفتاح النشط وأدوات التدوير وإعادة تغليف البيانات.",
         nKeyring: "حلقة المفاتيح",
         nRotate: "تدوير المفتاح",
         nRewrap: "إعادة التغليف",
@@ -1011,12 +1018,15 @@ export const ar = {
         sRewrap: "مراقب إعادة التغليف (RewrapJobMonitor)",
         sRewrapD: "ينفّذ `scripe crypto rewrap --batch 500` لترحيل النصوص المشفرة دون توقف.",
         noteTitle: "عدم كشف المفاتيح الخام",
-        noteBody: "يتم تقنيع مادة المفاتيح دائماً في استجابات API ولا تظهر المفاتيح الخام في الواجهة أبداً.",
+        noteBody:
+          "يتم تقنيع مادة المفاتيح دائماً في استجابات API ولا تظهر المفاتيح الخام في الواجهة أبداً.",
       },
       documentation: {
         title: "مركز التوثيق",
-        description: "تصفح وبحث وتقييم وتصدير توثيق SCRIPE بجميع اللغات السبع من Studio (/documentation).",
-        intro: "يدمج مركز التوثيق (/documentation) قدرات `scripe docs` داخل Studio لعرض الإحصائيات وجودة الصفحات (0–100) والصفحات القديمة وشجرة الملفات والبحث.",
+        description:
+          "تصفح وبحث وتقييم وتصدير توثيق SCRIPE بجميع اللغات السبع من Studio (/documentation).",
+        intro:
+          "يدمج مركز التوثيق (/documentation) قدرات `scripe docs` داخل Studio لعرض الإحصائيات وجودة الصفحات (0–100) والصفحات القديمة وشجرة الملفات والبحث.",
         nPortal: "مصدر البوابة",
         nSync: "مزامنة التوثيق",
         nHealth: "مقياس الجودة",
@@ -1045,12 +1055,14 @@ export const ar = {
         aSync: "مزامنة وفهرسة بيانات الصفحات داخل SQLite.",
         aActions: "تنفيذ إجراءات التوثيق عبر CLI.",
         tipTitle: "مصدر الحقيقة الواحد",
-        tipBody: "عدّل المحتوى في `SCRIPE-Docs-Portal` ثم نفّذ `scripe docs sync --lang all` لتحديث ملفات Markdown.",
+        tipBody:
+          "عدّل المحتوى في `SCRIPE-Docs-Portal` ثم نفّذ `scripe docs sync --lang all` لتحديث ملفات Markdown.",
       },
       themes: {
         title: "مختبر السمات (20)",
         description: "استعراض وتبديل 20 اتجاهاً بصرياً لـ SCRIPE CLI وStudio (/themes).",
-        intro: "يعرض مختبر السمات (/themes) 20 هوية بصرية مخصصة مع معاينة شعار ASCII والألوان وحفظ الاختيار عبر `scripe theme set`.",
+        intro:
+          "يعرض مختبر السمات (/themes) 20 هوية بصرية مخصصة مع معاينة شعار ASCII والألوان وحفظ الاختيار عبر `scripe theme set`.",
         nCatalog: "20 سمة",
         nPreview: "معاينة حية",
         nPersist: "scripe.config.json",

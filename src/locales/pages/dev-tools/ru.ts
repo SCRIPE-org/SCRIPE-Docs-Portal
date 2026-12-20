@@ -363,7 +363,8 @@ export const ru = {
         cmdNewE2eDesc:
           "Создает сквозные браузерные тесты Playwright, проверяющие критические пользовательские сценарии в Chromium, Firefox и WebKit.",
         cmdMobileGen: "Генераторы Flutter BLoC и экранов (new-bloc, new-screen)",
-        cmdMobileGenDesc: "Генерирует триады SafeBloc и экраны/виджеты Flutter в приложении SCRIPE-Coach-App.",
+        cmdMobileGenDesc:
+          "Генерирует триады SafeBloc и экраны/виджеты Flutter в приложении SCRIPE-Coach-App.",
         cmdNewHook: "Команда NewHook",
         cmdNewHookDesc:
           "Создает хук TanStack React Query (useQuery / useMutation) с автоматической инвалидацией кэша и внедрением зависимостей.",
@@ -459,7 +460,8 @@ export const ru = {
         cmdDiffDesc:
           "Выполняет корпоративную команду Diff с типобезопасными параметрами, проверками безопасности и режимом симуляции.",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "Проверка, применение, верификация политик RLS и настройка ролей с минимальными привилегиями (scripe_app / scripe_migrator) для SQL Server, PostgreSQL и Oracle.",
+        cmdRlsDesc:
+          "Проверка, применение, верификация политик RLS и настройка ролей с минимальными привилегиями (scripe_app / scripe_migrator) для SQL Server, PostgreSQL и Oracle.",
         cmdRemoveMigration: "Команда RemoveMigration",
         cmdRemoveMigrationDesc:
           "Выполняет корпоративную команду RemoveMigration с типобезопасными параметрами, проверками безопасности и режимом симуляции.",
@@ -977,8 +979,10 @@ export const ru = {
     studio: {
       catalog: {
         title: "Синхронизация каталогов",
-        description: "Визуальная сверка (/catalog) разрешений, ролей, фич, редакций, рабочих пространств и меню с базой данных.",
-        intro: "Страница Catalog Sync (/catalog) предоставляет интерфейс для `scripe catalog discover`, `diff` и `sync`, выявляя отсутствующие, изменённые и устаревшие записи.",
+        description:
+          "Визуальная сверка (/catalog) разрешений, ролей, фич, редакций, рабочих пространств и меню с базой данных.",
+        intro:
+          "Страница Catalog Sync (/catalog) предоставляет интерфейс для `scripe catalog discover`, `diff` и `sync`, выявляя отсутствующие, изменённые и устаревшие записи.",
         nDiscover: "Поиск в коде",
         nDiff: "Сверка с БД",
         nReview: "Фильтр доменов",
@@ -992,7 +996,8 @@ export const ru = {
         cEnv: "Выбор окружения",
         cEnvD: "Переключение между development, local и production.",
         cDomains: "Вкладки доменов",
-        cDomainsD: "Проверка Permissions, Roles, Features, Editions, Workspaces, Menus и внутреннего тенанта.",
+        cDomainsD:
+          "Проверка Permissions, Roles, Features, Editions, Workspaces, Menus и внутреннего тенанта.",
         cFilter: "Фильтр расхождений",
         cFilterD: "Фильтрация по all, missing, modified, renamed и orphaned.",
         cPrune: "Защита удаления",
@@ -1006,12 +1011,15 @@ export const ru = {
         aDiff: "Вычисление расхождений между кодом и БД.",
         aSync: "Запуск `scripe catalog sync` с `--prune-orphans` и `--dry-run`.",
         warnTitle: "Безопасность в Production",
-        warnBody: "Удаление устаревших записей в production требует явного подтверждения и `--confirm`.",
+        warnBody:
+          "Удаление устаревших записей в production требует явного подтверждения и `--confirm`.",
       },
       crypto: {
         title: "Студия криптографии",
-        description: "Мониторинг keyring, статус Magic Frame v2, ротация ключей и rewrap без простоя (/crypto).",
-        intro: "Страница криптографии (/crypto) отображает состояние keyring (`AES-256-GCM + HKDF-SHA256`), активную версию ключа и управление перешифрованием.",
+        description:
+          "Мониторинг keyring, статус Magic Frame v2, ротация ключей и rewrap без простоя (/crypto).",
+        intro:
+          "Страница криптографии (/crypto) отображает состояние keyring (`AES-256-GCM + HKDF-SHA256`), активную версию ключа и управление перешифрованием.",
         nKeyring: "Keyring",
         nRotate: "Ротация",
         nRewrap: "Пакетный Rewrap",
@@ -1035,8 +1043,10 @@ export const ru = {
       },
       documentation: {
         title: "Центр документации",
-        description: "Просмотр, поиск, оценка качества, проверка и экспорт документации SCRIPE на 7 языках (/documentation).",
-        intro: "Страница (/documentation) объединяет команды `scripe docs` в Studio: статистика слов, оценка здоровья (0–100), устаревшие страницы, дерево файлов и полнотекстовый поиск.",
+        description:
+          "Просмотр, поиск, оценка качества, проверка и экспорт документации SCRIPE на 7 языках (/documentation).",
+        intro:
+          "Страница (/documentation) объединяет команды `scripe docs` в Studio: статистика слов, оценка здоровья (0–100), устаревшие страницы, дерево файлов и полнотекстовый поиск.",
         nPortal: "Исходник портала",
         nSync: "Docs Sync",
         nHealth: "Оценка качества",
@@ -1065,12 +1075,15 @@ export const ru = {
         aSync: "Индексация метаданных в SQLite (`docs_pages`).",
         aActions: "Запуск CLI-команд документации с выводом в терминал.",
         tipTitle: "Единый источник истины",
-        tipBody: "Редактируйте контент в `SCRIPE-Docs-Portal` и выполняйте `scripe docs sync --lang all`.",
+        tipBody:
+          "Редактируйте контент в `SCRIPE-Docs-Portal` и выполняйте `scripe docs sync --lang all`.",
       },
       themes: {
         title: "Лаборатория тем (20)",
-        description: "Интерактивный просмотр и выбор 20 визуальных тем для SCRIPE CLI и Studio (/themes).",
-        intro: "Theme Lab (/themes) демонстрирует 20 тем SCRIPE с ASCII-баннерами и палитрами, сохраняя выбор через `scripe theme set`.",
+        description:
+          "Интерактивный просмотр и выбор 20 визуальных тем для SCRIPE CLI и Studio (/themes).",
+        intro:
+          "Theme Lab (/themes) демонстрирует 20 тем SCRIPE с ASCII-баннерами и палитрами, сохраняя выбор через `scripe theme set`.",
         nCatalog: "20 тем",
         nPreview: "Предпросмотр",
         nPersist: "scripe.config.json",
