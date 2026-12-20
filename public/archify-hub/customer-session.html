@@ -1799,6 +1799,7 @@ a{color:inherit}
     const script = `<script>(()=>{
       // The page around this Viewer names the diagram, so the preset's standalone badges stay off.
       document.documentElement.dataset.hosted='explainer';
+      document.documentElement.dataset.readingLinkTemplate=${JSON.stringify(location.href.split('#')[0]+'#view={state}').replaceAll('<','\\u003c')};
       const token=${JSON.stringify(token)};
       let pending=null;
       const settle=data=>requestAnimationFrame(()=>{
@@ -1852,6 +1853,19 @@ a{color:inherit}
   viewerDialog.addEventListener('close',()=>{ document.body.classList.remove('dialog-open'); viewerOpener?.focus({preventScroll:true}); });
   window.addEventListener('message',event=>{ if(!viewer || event.source !== viewer.frame.contentWindow || event.data?.token !== viewer.token) return; if(event.data.kind === 'archify-explainer-ready') {viewer.ready = true; viewerDialog.dataset.nativeReady = 'true'; viewerDialog.querySelector('.dialog-loading').hidden = true; sendViewer();} else if(event.data.kind === 'archify-explainer-focus-result') {viewerDialog.dataset.nativeFocus = JSON.stringify({nodes:event.data.nodes,edges:event.data.edges,active:event.data.active});} else if(event.data.kind === 'archify-explainer-escape') closeViewer(); });
   all('[data-open-diagram]').forEach(button=>button.addEventListener('click',()=>openViewer(button.dataset.openDiagram,'',button)));
+  function restoreCustomerDiagram() {
+    const raw = location.hash.slice(1);
+    let hash = raw;
+    if (raw.startsWith('view=')) {
+      try { hash = decodeURIComponent(raw.slice(5)); } catch { return; }
+    }
+    const trigger = document.querySelector('[data-open-diagram="profile-flow"]');
+    if (trigger && hash && validHash(diagrams['profile-flow'], hash)) {
+      openViewer('profile-flow', hash, trigger);
+    }
+  }
+  window.addEventListener('hashchange', restoreCustomerDiagram);
+  window.addEventListener('load', restoreCustomerDiagram, {once:true});
   // A node clicked in the preview opens the interactive view focused on it, with its links.
   all('.diagram-preview').forEach(preview=>preview.addEventListener('click',event=>{
     const node = event.target.closest('[data-node-id]'), block = preview.closest('.block');
@@ -1910,7 +1924,7 @@ a{color:inherit}
         fragment.append(value.slice(last)); text.replaceWith(fragment);
       }
     });
-    all('.term').forEach(term=>{ const lit = on => spotlight(previewOf(term.dataset.diagram),on ? [term.dataset.node] : []); term.addEventListener('mouseenter',()=>lit(true)); term.addEventListener('mouseleave',()=>lit(false)); });
+    all('.term').forEach(term=>{ const lit = on => { if (!walking) spotlight(previewOf(term.dataset.diagram),on ? [term.dataset.node] : []); }; term.addEventListener('mouseenter',()=>lit(true)); term.addEventListener('mouseleave',()=>lit(false)); });
     all('.diagram-preview').forEach(preview=>{
       const id = preview.closest('.block').id;
       preview.addEventListener('mouseover',event=>{ const node = event.target.closest('[data-node-id]')?.dataset.nodeId; all('.term').forEach(term=>term.classList.toggle('term-lit',term.dataset.diagram === id && term.dataset.node === node)); });

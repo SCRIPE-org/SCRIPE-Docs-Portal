@@ -179,9 +179,9 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "Verify tenant isolation and rejection of stale SAML handoffs.",
     ],
     keySources: [
-      "src/Core/Core.Application/Authorization/DynamicPermissionPolicyProvider.cs",
-      "src/Host/API/Controllers/Identity/CustomerAccountsController.cs",
-      "src/Modules/Identity/Identity.Application/Queries/CustomerAccount/GetCurrentCustomerAccountQueryHandler.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/Authorization/DynamicPermissionPolicyProvider.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Identity/CustomerAccountsController.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Queries/CustomerAccount/GetCurrentCustomerAccountQueryHandler.cs",
     ],
   },
   {

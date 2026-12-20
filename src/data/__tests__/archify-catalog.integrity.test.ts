@@ -26,6 +26,12 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
       expect(spec).toContain(url);
       expect(html).toContain(url);
     }
+    expect(entry!.keySources).toHaveLength(3);
+    for (const source of entry!.keySources) {
+      expect(resolveArchifySourceGithubUrl(entry!, source)).toBe(
+        `https://github.com/SCRIPE-org/SCRIPE-Backend/blob/${entry!.repoCommit}/${source.slice("SCRIPE-Backend/".length)}`,
+      );
+    }
     expect(html).toContain("/customer-accounts/current");
   });
 
