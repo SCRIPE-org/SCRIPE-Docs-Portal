@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f8f0737b-1419-459c-9744-a98d0ce61698",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\platform-modernization-ssot.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\platform-modernization-ssot.html",
+  "specification": {
+    "sha256": "f6eac546cedd11c00b44bf68384a1e52958a8e5b31bb51196d556701ca2c16cb",
+    "bytes": 19201
+  },
+  "artifact": {
+    "sha256": "89f32d46393f822c03a22dc1bf9c7638aa2596582a0df1dbb445e0e49dbf5738",
+    "bytes": 2041960
+  },
+  "explainer": {
+    "preparedSha256": "745b98b32b60062458774225de3b8e49b86e1d0d021ef734cca4708ddd62fd9f",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "shipped-modernization-arch",
+        "inline": true,
+        "sha256": "f2a847e229e3b09c3f09897ef2e338e3273a659dd7f1612bfeaf9d8c1d899231",
+        "bytes": 2241
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "s05-resolver-flow",
+        "inline": true,
+        "sha256": "55d30617117b47dd6d6c55ccea6543d218eac3daedcd330425fa501872bf0e09",
+        "bytes": 1489
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "p08-settings-branding-seq",
+        "inline": true,
+        "sha256": "a636e12588f6093daf194b58c690207b44dd5da0a5c77d0b9fd04daace6348a7",
+        "bytes": 2161
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "shipped-vs-next-tree",
+        "inline": true,
+        "sha256": "63808e5a0b879bc17a15a55de1c3c41bbeca217b076464f0f36d95d5718f01c1",
+        "bytes": 1316
+      }
+    ]
+  }
+}
