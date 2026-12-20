@@ -1,3 +1,14 @@
+# Match Oxfmt on Windows and Linux without touching generated portal assets.
+/*.md text eol=lf
+/*.json text eol=lf
+/*.config.ts text eol=lf
+/*.config.mjs text eol=lf
+/.github/**/*.md text eol=lf
+/.github/**/*.yml text eol=lf
+/src/**/*.css text eol=lf
+/src/**/*.json text eol=lf
+/src/**/*.ts text eol=lf
+/src/**/*.tsx text eol=lf
 public/archify-hub/platform-modernization-architecture.html text eol=lf
 public/archify-hub/platform-modernization-architecture.delivery.json text eol=lf
 public/archify-hub/specs/platform-modernization-architecture.archify.md text eol=lf
