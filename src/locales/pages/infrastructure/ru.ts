@@ -292,7 +292,8 @@ export const ru = {
       wiringSettings: "Интеграция строк в appsettings.json.",
       wiringDocker: "Ссылки в docker-compose.yml.",
       wiringPermissions: "Генерация констант разрешений для TypeScript (permissions.ts).",
-      wiringFrontendApp: "Регистрируйте маршруты TanStack в src/routes/ и импортируйте общие макеты из src/shell/.",
+      wiringFrontendApp:
+        "Регистрируйте маршруты TanStack в src/routes/ и импортируйте общие макеты из src/shell/.",
       wiringFrontEnv: "Маппинг переменных .env.",
       revertSafely: "Операции отката чисто вычищают все внедрения (injections).",
       dbSyncTitle: "Синхронизация БД и API",

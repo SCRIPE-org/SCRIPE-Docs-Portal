@@ -304,7 +304,8 @@ export const es = {
       wiringSettings: "Interviene los JSON base.",
       wiringDocker: "Extiende el docker-compose.",
       wiringPermissions: "Añade constantes React al árbol de RBAC.",
-      wiringFrontendApp: "Registra las rutas de TanStack en src/routes/ e importa los diseños compartidos desde src/shell/.",
+      wiringFrontendApp:
+        "Registra las rutas de TanStack en src/routes/ e importa los diseños compartidos desde src/shell/.",
       wiringFrontEnv: "Actualiza variables env.",
       revertSafely: "Limpia y purga las inyecciones al hacer rollback.",
       dbSyncTitle: "Operaciones de Base de Datos Remota",

@@ -98,9 +98,11 @@ export const en = {
       frontendStep1Content:
         "Install all npm dependencies using pnpm for faster, disk-efficient installation.",
       frontendStep2Title: "Configure Environment",
-      frontendStep2Content: "Use .env.local for public URLs. Keep credentials and relay secrets outside VITE_* variables.",
+      frontendStep2Content:
+        "Use .env.local for public URLs. Keep credentials and relay secrets outside VITE_* variables.",
       frontendStep3Title: "Start Dev Server",
-      frontendStep3Content: "Run Vite on http://localhost:3000. The comparison app uses port 3001 and the separate documentation portal uses 3002.",
+      frontendStep3Content:
+        "Run Vite on http://localhost:3000. The comparison app uses port 3001 and the separate documentation portal uses 3002.",
       defaultCredentialsTitle: "Default Credentials",
       credentialsWarning:
         "Change these passwords immediately in production! The default credentials are seeded by the database migration and should only be used for local development.",

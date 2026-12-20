@@ -78,8 +78,7 @@ export const zh = {
       step6Title: "步骤 6：在 DI 容器中注册",
       step6Desc: "在模块的 di.ts 容器中使用惰性 getter 注册新服务和仓储。",
       step7Title: "步骤 7：React + Vite 路由页面集成",
-      step7Desc:
-        "使用 createFileRoute 创建 src/routes/_modules/{route}.tsx 并注册访问策略。",
+      step7Desc: "使用 createFileRoute 创建 src/routes/_modules/{route}.tsx 并注册访问策略。",
     },
     addBackendModule: {
       title: "后端整洁架构与 CQRS",
