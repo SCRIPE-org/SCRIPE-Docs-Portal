@@ -102,7 +102,8 @@ export const de = {
       frontendStep2Content:
         "Erstellen Sie eine .env.local-Datei mit der API-URL und dem App-Namen.",
       frontendStep3Title: "Dev-Server starten",
-      frontendStep3Content: "Starten Sie den React + Vite-Entwicklungsserver auf http://localhost:3000.",
+      frontendStep3Content:
+        "Starten Sie den React + Vite-Entwicklungsserver auf http://localhost:3000.",
       defaultCredentialsTitle: "Standard-Zugangsdaten",
       credentialsWarning:
         "Ändern Sie diese Passwörter in der Produktion sofort! Die Standard-Zugangsdaten werden durch die Datenbankmigration erstellt und sollten nur für die lokale Entwicklung verwendet werden.",

@@ -411,7 +411,8 @@ export const zh = {
         cmdDiffDesc:
           "执行企业级指令 Diff，提供类型安全参数校验、安全防护门禁及预运行（dry-run）模式支持。",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "在 SQL Server、PostgreSQL 与 Oracle 中检查、应用、验证多库行级安全（RLS）策略及最小权限运行角色（scripe_app / scripe_migrator）。",
+        cmdRlsDesc:
+          "在 SQL Server、PostgreSQL 与 Oracle 中检查、应用、验证多库行级安全（RLS）策略及最小权限运行角色（scripe_app / scripe_migrator）。",
         cmdRemoveMigration: "RemoveMigration 指令",
         cmdRemoveMigrationDesc:
           "执行企业级指令 RemoveMigration，提供类型安全参数校验、安全防护门禁及预运行（dry-run）模式支持。",
@@ -873,8 +874,10 @@ export const zh = {
     studio: {
       catalog: {
         title: "目录同步 (Catalog Sync)",
-        description: "在 Studio (/catalog) 中将代码定义的权限、角色、功能、版本、工作区与菜单基线与数据库对齐。",
-        intro: "Catalog Sync 页面 (/catalog) 为 `scripe catalog discover`、`diff` 与 `sync` 提供可视化界面，检测缺失、修改、重命名或孤立的基线记录。",
+        description:
+          "在 Studio (/catalog) 中将代码定义的权限、角色、功能、版本、工作区与菜单基线与数据库对齐。",
+        intro:
+          "Catalog Sync 页面 (/catalog) 为 `scripe catalog discover`、`diff` 与 `sync` 提供可视化界面，检测缺失、修改、重命名或孤立的基线记录。",
         nDiscover: "代码发现",
         nDiff: "数据库比对",
         nReview: "域过滤",
@@ -888,7 +891,8 @@ export const zh = {
         cEnv: "环境选择器",
         cEnvD: "在 development、local 与 production 目标间切换。",
         cDomains: "域标签页",
-        cDomainsD: "检查 Permissions、Roles、Features、Editions、Workspaces、Menus 及内部租户健康度。",
+        cDomainsD:
+          "检查 Permissions、Roles、Features、Editions、Workspaces、Menus 及内部租户健康度。",
         cFilter: "漂移过滤器",
         cFilterD: "按 all、missing、modified、renamed 或 orphaned 状态筛选。",
         cPrune: "孤立清理保护",
@@ -907,7 +911,8 @@ export const zh = {
       crypto: {
         title: "密码学控制台",
         description: "实时密钥环状态、Magic Frame v2、密钥轮换与零停机重加密任务监控 (/crypto)。",
-        intro: "密码学页面 (/crypto) 展示平台密钥环 (`AES-256-GCM + HKDF-SHA256`)、当前激活密钥版本及零停机数据库重包装控制。",
+        intro:
+          "密码学页面 (/crypto) 展示平台密钥环 (`AES-256-GCM + HKDF-SHA256`)、当前激活密钥版本及零停机数据库重包装控制。",
         nKeyring: "平台密钥环",
         nRotate: "密钥轮换",
         nRewrap: "批量重包装",
@@ -931,8 +936,10 @@ export const zh = {
       },
       documentation: {
         title: "文档中心 (Documentation Hub)",
-        description: "在 Studio (/documentation) 中跨 7 种语言浏览、搜索、评分、校验并导出 SCRIPE 文档。",
-        intro: "文档中心 (/documentation) 将 `scripe docs` 能力集成到 Studio：查看总字数、健康评分（0–100）、过期页面、目录树与全文搜索。",
+        description:
+          "在 Studio (/documentation) 中跨 7 种语言浏览、搜索、评分、校验并导出 SCRIPE 文档。",
+        intro:
+          "文档中心 (/documentation) 将 `scripe docs` 能力集成到 Studio：查看总字数、健康评分（0–100）、过期页面、目录树与全文搜索。",
         nPortal: "Portal TS 源码",
         nSync: "文档同步",
         nHealth: "健康评分",
@@ -952,7 +959,8 @@ export const zh = {
         tSearch: "全文检索",
         tSearchD: "跨已生成 Markdown 文件检索并返回行号与上下文。",
         tActions: "文档引擎操作",
-        tActionsD: "通过引擎流式执行 `docs sync`、`validate`、`coverage`、`diff`、`export` 与 `ci`。",
+        tActionsD:
+          "通过引擎流式执行 `docs sync`、`validate`、`coverage`、`diff`、`export` 与 `ci`。",
         hApi: "引擎 API",
         thMethod: "方法",
         thPath: "端点",
@@ -961,12 +969,14 @@ export const zh = {
         aSync: "将文档元数据同步写入 Studio SQLite (`docs_pages`)。",
         aActions: "调度 CLI 文档操作并实时输出到终端。",
         tipTitle: "单一事实来源",
-        tipBody: "在 `SCRIPE-Docs-Portal` 中编辑源数据后运行 `scripe docs sync --lang all` 重新生成 Markdown。",
+        tipBody:
+          "在 `SCRIPE-Docs-Portal` 中编辑源数据后运行 `scripe docs sync --lang all` 重新生成 Markdown。",
       },
       themes: {
         title: "主题实验室 (Theme Lab)",
         description: "交互式预览与切换 20 套 SCRIPE CLI 与 Studio 视觉主题 (/themes)。",
-        intro: "Theme Lab (/themes) 展示全部 20 套 SCRIPE 视觉主题（含 ASCII 横幅、字符集与色板），并通过 `scripe theme set` 持久化。",
+        intro:
+          "Theme Lab (/themes) 展示全部 20 套 SCRIPE 视觉主题（含 ASCII 横幅、字符集与色板），并通过 `scripe theme set` 持久化。",
         nCatalog: "20 套主题",
         nPreview: "实时预览",
         nPersist: "scripe.config.json",

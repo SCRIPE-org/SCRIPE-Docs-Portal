@@ -361,7 +361,8 @@ export const en = {
         cmdNewE2eDesc:
           "Generates Playwright end-to-end browser journey tests verifying critical user flows across Chromium, Firefox, and WebKit.",
         cmdMobileGen: "Flutter BLoC & Screen Generators (new-bloc, new-screen)",
-        cmdMobileGenDesc: "Generate SafeBloc state-management triads and Flutter screens/widgets inside SCRIPE-Coach-App.",
+        cmdMobileGenDesc:
+          "Generate SafeBloc state-management triads and Flutter screens/widgets inside SCRIPE-Coach-App.",
         cmdNewHook: "NewHook Command",
         cmdNewHookDesc:
           "Scaffolds a TanStack React Query hook (useQuery / useMutation) with automatic cache invalidation and DI injection.",
@@ -457,7 +458,8 @@ export const en = {
         cmdDiffDesc:
           "Executes platform operational workflow for Diff with type-safe parameters, verification gates, and dry-run preview support.",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "Inspect, apply, verify, and provision Multi-DB Row-Level Security policies and least-privilege runtime roles (scripe_app / scripe_migrator) across SQL Server, PostgreSQL, and Oracle.",
+        cmdRlsDesc:
+          "Inspect, apply, verify, and provision Multi-DB Row-Level Security policies and least-privilege runtime roles (scripe_app / scripe_migrator) across SQL Server, PostgreSQL, and Oracle.",
         cmdRemoveMigration: "RemoveMigration Command",
         cmdRemoveMigrationDesc:
           "Executes platform operational workflow for RemoveMigration with type-safe parameters, verification gates, and dry-run preview support.",
@@ -975,8 +977,10 @@ export const en = {
     studio: {
       catalog: {
         title: "Catalog Sync",
-        description: "Visual baseline reconciliation (/catalog) comparing code-defined permissions, roles, features, editions, workspaces, and menus against the database.",
-        intro: "The Catalog Sync page (/catalog) provides a visual interface over `scripe catalog discover`, `diff`, and `sync`, detecting missing, modified, renamed, or orphaned baseline records across environments.",
+        description:
+          "Visual baseline reconciliation (/catalog) comparing code-defined permissions, roles, features, editions, workspaces, and menus against the database.",
+        intro:
+          "The Catalog Sync page (/catalog) provides a visual interface over `scripe catalog discover`, `diff`, and `sync`, detecting missing, modified, renamed, or orphaned baseline records across environments.",
         nDiscover: "Code Discovery",
         nDiff: "DB Diff",
         nReview: "Domain Filter",
@@ -988,13 +992,16 @@ export const en = {
         thControl: "Control",
         thBehavior: "Behavior",
         cEnv: "Environment Selector",
-        cEnvD: "Switch between development, local, and production targets for diffing and reconciliation.",
+        cEnvD:
+          "Switch between development, local, and production targets for diffing and reconciliation.",
         cDomains: "Domain Tabs",
-        cDomainsD: "Inspect Permissions, Roles, Features, Editions, Workspaces, Menus, and Internal Tenant health.",
+        cDomainsD:
+          "Inspect Permissions, Roles, Features, Editions, Workspaces, Menus, and Internal Tenant health.",
         cFilter: "Drift Filter",
         cFilterD: "Filter items by all, missing, modified, renamed, or orphaned status.",
         cPrune: "Prune Orphans Guard",
-        cPruneD: "Opt-in toggle protected by an explicit ConfirmationDialog when targeting production.",
+        cPruneD:
+          "Opt-in toggle protected by an explicit ConfirmationDialog when targeting production.",
         cDryRun: "Dry Run & Live Sync",
         cDryRunD: "Preview exact reconciliation actions before applying changes to the database.",
         hApi: "Engine API",
@@ -1004,12 +1011,15 @@ export const en = {
         aDiff: "Compute drift between code catalogs and persisted DB state.",
         aSync: "Execute `scripe catalog sync` with optional `--prune-orphans` and `--dry-run`.",
         warnTitle: "Production Safety",
-        warnBody: "Orphan pruning in production requires explicit confirmation through the Critical ConfirmationDialog and `--confirm` flag.",
+        warnBody:
+          "Orphan pruning in production requires explicit confirmation through the Critical ConfirmationDialog and `--confirm` flag.",
       },
       crypto: {
         title: "Cryptography Studio",
-        description: "Live keyring monitoring, Magic Frame v2 status, key rotation, and zero-downtime database rewrap console (/crypto).",
-        intro: "The Cryptography page (/crypto) surfaces live platform keyring state (`AES-256-GCM + HKDF-SHA256`, Magic Frame v2), active key versions, and encrypted record rewrap controls backed by `GET /api/crypto/status` and `scripe crypto`.",
+        description:
+          "Live keyring monitoring, Magic Frame v2 status, key rotation, and zero-downtime database rewrap console (/crypto).",
+        intro:
+          "The Cryptography page (/crypto) surfaces live platform keyring state (`AES-256-GCM + HKDF-SHA256`, Magic Frame v2), active key versions, and encrypted record rewrap controls backed by `GET /api/crypto/status` and `scripe crypto`.",
         nKeyring: "Platform Keyring",
         nRotate: "Key Rotation",
         nRewrap: "Batch Rewrap",
@@ -1021,20 +1031,26 @@ export const en = {
         thControl: "Component",
         thBehavior: "Behavior",
         sMetrics: "Summary Cards",
-        sMetricsD: "Shows active key ID, wire format (`Magic Frame v2`), encrypted record count, and active DB provider.",
+        sMetricsD:
+          "Shows active key ID, wire format (`Magic Frame v2`), encrypted record count, and active DB provider.",
         sKeyring: "KeyringTable",
-        sKeyringD: "Displays every key version, status, algorithm, UTC creation timestamp, and masked fingerprint.",
+        sKeyringD:
+          "Displays every key version, status, algorithm, UTC creation timestamp, and masked fingerprint.",
         sRotate: "Rotate Platform Key",
         sRotateD: "Executes `scripe crypto rotate --platform` and refreshes keyring status.",
         sRewrap: "RewrapJobMonitor",
-        sRewrapD: "Executes `scripe crypto rewrap --batch 500` for zero-downtime ciphertext migration.",
+        sRewrapD:
+          "Executes `scripe crypto rewrap --batch 500` for zero-downtime ciphertext migration.",
         noteTitle: "Zero-Plaintext Exposure",
-        noteBody: "Key material is always masked in API responses (`materialMasked`); raw keys never appear in Studio UI.",
+        noteBody:
+          "Key material is always masked in API responses (`materialMasked`); raw keys never appear in Studio UI.",
       },
       documentation: {
         title: "Documentation Hub",
-        description: "Browse, search, score, validate, and export SCRIPE documentation across all 7 languages from Studio (/documentation).",
-        intro: "The Documentation Hub (/documentation) integrates `scripe docs` operations into Studio: inspect total word counts, per-page health scores (0–100), stale pages, tree structure, full-text search, and 7-language parity.",
+        description:
+          "Browse, search, score, validate, and export SCRIPE documentation across all 7 languages from Studio (/documentation).",
+        intro:
+          "The Documentation Hub (/documentation) integrates `scripe docs` operations into Studio: inspect total word counts, per-page health scores (0–100), stale pages, tree structure, full-text search, and 7-language parity.",
         nPortal: "Portal TS Source",
         nSync: "Docs Sync",
         nHealth: "Health Scorer",
@@ -1046,29 +1062,37 @@ export const en = {
         thControl: "Tab / Feature",
         thBehavior: "Behavior",
         tOverview: "Overview Tab",
-        tOverviewD: "Displays total pages, word count, average health score, reading time, and language sync badges.",
+        tOverviewD:
+          "Displays total pages, word count, average health score, reading time, and language sync badges.",
         tHealth: "Health & Stale Tab",
-        tHealthD: "Ranks pages by 0–100 health score with actionable suggestions and flags pages untouched past threshold.",
+        tHealthD:
+          "Ranks pages by 0–100 health score with actionable suggestions and flags pages untouched past threshold.",
         tBrowser: "Tree & Markdown Reader",
         tBrowserD: "Interactive directory tree with syntax-highlighted GFM Markdown preview.",
         tSearch: "Full-Text Search",
-        tSearchD: "Searches across generated Markdown files with file, line number, and context snippets.",
+        tSearchD:
+          "Searches across generated Markdown files with file, line number, and context snippets.",
         tActions: "Docs Engine Actions",
-        tActionsD: "Triggers `docs sync`, `validate`, `coverage`, `diff`, `clean`, `export`, and `ci` via Studio Engine.",
+        tActionsD:
+          "Triggers `docs sync`, `validate`, `coverage`, `diff`, `clean`, `export`, and `ci` via Studio Engine.",
         hApi: "Engine API",
         thMethod: "Method",
         thPath: "Endpoint",
-        aRead: "Browse docs tree, read Markdown files, inspect aggregate stats, and search content.",
+        aRead:
+          "Browse docs tree, read Markdown files, inspect aggregate stats, and search content.",
         aAudit: "Inspect coverage gaps, stale pages, health scores, and 7-language parity.",
         aSync: "Reconcile and ingest Docs Portal metadata into Studio SQLite (`docs_pages`).",
         aActions: "Dispatch CLI documentation actions with real-time terminal streaming.",
         tipTitle: "Single Source of Truth",
-        tipBody: "Edit documentation inside `SCRIPE-Docs-Portal/src/data/content/` and locales, then run `scripe docs sync --lang all` to regenerate Markdown exports.",
+        tipBody:
+          "Edit documentation inside `SCRIPE-Docs-Portal/src/data/content/` and locales, then run `scripe docs sync --lang all` to regenerate Markdown exports.",
       },
       themes: {
         title: "Theme Lab (20)",
-        description: "Interactive showcase and live switcher for all 20 SCRIPE CLI and Studio visual directions (/themes).",
-        intro: "Theme Lab (/themes) showcases all 20 curated SCRIPE visual directions (`tri-material`, `titanium-cyber`, `hyper-neon`, etc.) with live ASCII banners, box-drawing glyphs, and color swatches, persisting selections via `scripe theme set`.",
+        description:
+          "Interactive showcase and live switcher for all 20 SCRIPE CLI and Studio visual directions (/themes).",
+        intro:
+          "Theme Lab (/themes) showcases all 20 curated SCRIPE visual directions (`tri-material`, `titanium-cyber`, `hyper-neon`, etc.) with live ASCII banners, box-drawing glyphs, and color swatches, persisting selections via `scripe theme set`.",
         nCatalog: "20 Themes",
         nPreview: "Live Preview",
         nPersist: "scripe.config.json",
@@ -1078,17 +1102,23 @@ export const en = {
         thCategory: "Category",
         thDetails: "Included Visual Directions & Purpose",
         cFlagship: "Flagship",
-        cFlagshipD: "Includes `tri-material` (Direction #8) grounded in SCRIPE Signal Lime (#C6FF00), Mineral Silver, and Graphite Slate.",
+        cFlagshipD:
+          "Includes `tri-material` (Direction #8) grounded in SCRIPE Signal Lime (#C6FF00), Mineral Silver, and Graphite Slate.",
         cEnterprise: "Enterprise",
-        cEnterpriseD: "High-contrast datacenter palettes such as `titanium-cyber` for precision daily engineering.",
+        cEnterpriseD:
+          "High-contrast datacenter palettes such as `titanium-cyber` for precision daily engineering.",
         cCyber: "Cyber",
-        cCyberD: "Vibrant neon/synth palettes such as `hyper-neon` with high-contrast terminal accents.",
+        cCyberD:
+          "Vibrant neon/synth palettes such as `hyper-neon` with high-contrast terminal accents.",
         cSports: "Sports",
-        cSportsD: "Club-inspired telemetry palettes tailored for Football Academy OS vertical engineering.",
+        cSportsD:
+          "Club-inspired telemetry palettes tailored for Football Academy OS vertical engineering.",
         cMinimal: "Minimal",
-        cMinimalD: "Low-glare monochrome and distraction-free palettes for long debugging sessions.",
+        cMinimalD:
+          "Low-glare monochrome and distraction-free palettes for long debugging sessions.",
         noteTitle: "Shared CLI & Studio State",
-        noteBody: "Activating a theme in Studio updates `scripe.config.json` so both `scripe` CLI banners and Studio components stay aligned.",
+        noteBody:
+          "Activating a theme in Studio updates `scripe.config.json` so both `scripe` CLI banners and Studio components stay aligned.",
       },
       astraflow: {
         aBaseline: "Save a baseline.",

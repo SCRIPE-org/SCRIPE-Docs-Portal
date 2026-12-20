@@ -307,7 +307,8 @@ export const en = {
       wiringSettings: "appsettings.json (Database scaling connection string integrations).",
       wiringDocker: "docker-compose.yml (Injects gateway microservices references).",
       wiringPermissions: "permissions.ts (React + Vite client-bound RBAC constant mapping arrays).",
-      wiringFrontendApp: "Register TanStack routes in src/routes/ and import shared layouts from src/shell/.",
+      wiringFrontendApp:
+        "Register TanStack routes in src/routes/ and import shared layouts from src/shell/.",
       wiringFrontEnv: ".env variables mapping proxy configurations cleanly.",
       revertSafely:
         "Remove commands accurately reverse all mapped configurations without destructive breaking changes.",

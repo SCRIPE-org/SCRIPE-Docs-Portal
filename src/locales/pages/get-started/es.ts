@@ -102,7 +102,8 @@ export const es = {
       frontendStep2Content:
         "Crea un archivo .env.local con la URL de la API y el nombre de la app.",
       frontendStep3Title: "Iniciar Servidor de Desarrollo",
-      frontendStep3Content: "Inicia el servidor de desarrollo de React + Vite en http://localhost:3000.",
+      frontendStep3Content:
+        "Inicia el servidor de desarrollo de React + Vite en http://localhost:3000.",
       defaultCredentialsTitle: "Credenciales por Defecto",
       credentialsWarning:
         "¡Cambia estas contraseñas inmediatamente en producción! Las credenciales predeterminadas se generan mediante la migración de la base de datos y solo deben usarse para desarrollo local.",

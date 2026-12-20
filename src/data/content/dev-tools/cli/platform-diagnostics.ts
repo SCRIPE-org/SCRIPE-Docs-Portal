@@ -222,7 +222,12 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
-      ["list | current | preview | set", "subcommand", "-", "List all 20 themes, inspect active config, preview banners, or persist theme"],
+      [
+        "list | current | preview | set",
+        "subcommand",
+        "-",
+        "List all 20 themes, inspect active config, preview banners, or persist theme",
+      ],
     ],
   },
   {
@@ -310,9 +315,19 @@ const sections: DocSection[] = [
     headers: ["Parameter / Flag", "Type", "Default", "Description"],
     rows: [
       ["trace [-p <port>]", "command", "4317", "Start terminal OpenTelemetry trace viewer"],
-      ["pr <create|status>", "subcommand", "-", "Open template-populated PRs and inspect check-run readiness across repos"],
+      [
+        "pr <create|status>",
+        "subcommand",
+        "-",
+        "Open template-populated PRs and inspect check-run readiness across repos",
+      ],
       ["mobile check", "command", "-", "Run flutter analyze & unit tests in SCRIPE-Coach-App"],
-      ["skill <list|find>", "subcommand", "-", "Discover SCRIPE skills, CLI commands, and platform rules"],
+      [
+        "skill <list|find>",
+        "subcommand",
+        "-",
+        "Discover SCRIPE skills, CLI commands, and platform rules",
+      ],
       ["eval-agent", "command", "-", "Run agent discovery & safety benchmark suite"],
     ],
   },

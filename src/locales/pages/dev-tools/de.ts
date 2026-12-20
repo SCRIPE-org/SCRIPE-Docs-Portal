@@ -367,7 +367,8 @@ export const de = {
         cmdNewE2eDesc:
           "Generiert Playwright-End-to-End-Browsertests zur Überprüfung kritischer Benutzerabläufe über Chromium, Firefox und WebKit.",
         cmdMobileGen: "Flutter BLoC & Screen-Generatoren (new-bloc, new-screen)",
-        cmdMobileGenDesc: "Erzeugt SafeBloc-Zustandstriaden und Flutter-Screens/-Widgets in SCRIPE-Coach-App.",
+        cmdMobileGenDesc:
+          "Erzeugt SafeBloc-Zustandstriaden und Flutter-Screens/-Widgets in SCRIPE-Coach-App.",
         cmdNewHook: "NewHook-Befehl",
         cmdNewHookDesc:
           "Erstellt einen TanStack React Query-Hook (useQuery / useMutation) mit automatischer Cache-Invalidierung und DI-Injektion.",
@@ -463,7 +464,8 @@ export const de = {
         cmdDiffDesc:
           "Führt den Enterprise-Befehl Diff mit typsicheren Parametern, Sicherheits-Gates und Dry-Run-Vorschau aus.",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "Multi-DB Row-Level Security-Richtlinien und Least-Privilege-Laufzeitrollen (scripe_app / scripe_migrator) für SQL Server, PostgreSQL und Oracle prüfen, anwenden und verifizieren.",
+        cmdRlsDesc:
+          "Multi-DB Row-Level Security-Richtlinien und Least-Privilege-Laufzeitrollen (scripe_app / scripe_migrator) für SQL Server, PostgreSQL und Oracle prüfen, anwenden und verifizieren.",
         cmdRemoveMigration: "RemoveMigration-Befehl",
         cmdRemoveMigrationDesc:
           "Führt den Enterprise-Befehl RemoveMigration mit typsicheren Parametern, Sicherheits-Gates und Dry-Run-Vorschau aus.",
@@ -981,8 +983,10 @@ export const de = {
     studio: {
       catalog: {
         title: "Catalog Sync",
-        description: "Visuelle Basislinien-Abstimmung (/catalog) für Berechtigungen, Rollen, Features, Editionen, Workspaces und Menüs.",
-        intro: "Die Catalog-Sync-Seite (/catalog) bietet eine visuelle Oberfläche für `scripe catalog discover`, `diff` und `sync` zur Erkennung von Abweichungen zwischen Code und Datenbank.",
+        description:
+          "Visuelle Basislinien-Abstimmung (/catalog) für Berechtigungen, Rollen, Features, Editionen, Workspaces und Menüs.",
+        intro:
+          "Die Catalog-Sync-Seite (/catalog) bietet eine visuelle Oberfläche für `scripe catalog discover`, `diff` und `sync` zur Erkennung von Abweichungen zwischen Code und Datenbank.",
         nDiscover: "Code-Erkennung",
         nDiff: "DB-Diff",
         nReview: "Domänenfilter",
@@ -996,7 +1000,8 @@ export const de = {
         cEnv: "Umgebungsauswahl",
         cEnvD: "Wechselt zwischen development, local und production.",
         cDomains: "Domänen-Tabs",
-        cDomainsD: "Prüft Permissions, Roles, Features, Editions, Workspaces, Menus und Internal-Tenant-Status.",
+        cDomainsD:
+          "Prüft Permissions, Roles, Features, Editions, Workspaces, Menus und Internal-Tenant-Status.",
         cFilter: "Drift-Filter",
         cFilterD: "Filtert nach all, missing, modified, renamed oder orphaned.",
         cPrune: "Orphan-Prune-Schutz",
@@ -1010,12 +1015,15 @@ export const de = {
         aDiff: "Abweichungen zwischen Code und DB berechnen.",
         aSync: "`scripe catalog sync` mit optionalem `--prune-orphans` und `--dry-run` ausführen.",
         warnTitle: "Produktionssicherheit",
-        warnBody: "Das Entfernen verwaister Einträge in Produktion erfordert explizite Bestätigung und `--confirm`.",
+        warnBody:
+          "Das Entfernen verwaister Einträge in Produktion erfordert explizite Bestätigung und `--confirm`.",
       },
       crypto: {
         title: "Kryptografie-Studio",
-        description: "Keyring-Status, Magic Frame v2, Schlüsselrotation und Zero-Downtime-Rewrap (/crypto).",
-        intro: "Die Kryptografie-Seite (/crypto) zeigt den Live-Status des Plattform-Keyrings (`AES-256-GCM + HKDF-SHA256`), aktive Schlüsselversionen und Rewrap-Steuerung.",
+        description:
+          "Keyring-Status, Magic Frame v2, Schlüsselrotation und Zero-Downtime-Rewrap (/crypto).",
+        intro:
+          "Die Kryptografie-Seite (/crypto) zeigt den Live-Status des Plattform-Keyrings (`AES-256-GCM + HKDF-SHA256`), aktive Schlüsselversionen und Rewrap-Steuerung.",
         nKeyring: "Keyring",
         nRotate: "Rotation",
         nRewrap: "Batch-Rewrap",
@@ -1029,7 +1037,8 @@ export const de = {
         sMetrics: "Statuskarten",
         sMetricsD: "Zeigt aktive Key-ID, `Magic Frame v2`, Datensatzanzahl und DB-Provider.",
         sKeyring: "KeyringTable",
-        sKeyringD: "Listet alle Schlüsselversionen, Status, Algorithmus und maskierten Fingerprint.",
+        sKeyringD:
+          "Listet alle Schlüsselversionen, Status, Algorithmus und maskierten Fingerprint.",
         sRotate: "Plattformschlüssel rotieren",
         sRotateD: "Führt `scripe crypto rotate --platform` aus.",
         sRewrap: "RewrapJobMonitor",
@@ -1039,8 +1048,10 @@ export const de = {
       },
       documentation: {
         title: "Dokumentations-Hub",
-        description: "SCRIPE-Dokumentation in allen 7 Sprachen direkt in Studio (/documentation) durchsuchen, bewerten und exportieren.",
-        intro: "Der Dokumentations-Hub (/documentation) integriert `scripe docs` in Studio mit Health-Scores (0–100), Stale-Erkennung, Dateibaum, Volltextsuche und Sprachabgleich.",
+        description:
+          "SCRIPE-Dokumentation in allen 7 Sprachen direkt in Studio (/documentation) durchsuchen, bewerten und exportieren.",
+        intro:
+          "Der Dokumentations-Hub (/documentation) integriert `scripe docs` in Studio mit Health-Scores (0–100), Stale-Erkennung, Dateibaum, Volltextsuche und Sprachabgleich.",
         nPortal: "Portal-TS-Quelle",
         nSync: "Docs Sync",
         nHealth: "Health-Score",
@@ -1054,7 +1065,8 @@ export const de = {
         tOverview: "Übersicht-Tab",
         tOverviewD: "Zeigt Seitenzahl, Wörter, durchschnittlichen Health-Score und Sprachstatus.",
         tHealth: "Health- & Stale-Tab",
-        tHealthD: "Bewertet Seiten von 0–100 mit Verbesserungsvorschlägen und meldet veraltete Seiten.",
+        tHealthD:
+          "Bewertet Seiten von 0–100 mit Verbesserungsvorschlägen und meldet veraltete Seiten.",
         tBrowser: "Dateibaum & Markdown-Reader",
         tBrowserD: "Interaktiver Baum mit Syntax-Highlighting für GFM-Markdown.",
         tSearch: "Volltextsuche",
@@ -1069,12 +1081,15 @@ export const de = {
         aSync: "Portal-Metadaten in Studio-SQLite (`docs_pages`) synchronisieren.",
         aActions: "CLI-Dokumentationsaktionen mit Terminal-Streaming ausführen.",
         tipTitle: "Single Source of Truth",
-        tipBody: "Quellen in `SCRIPE-Docs-Portal` bearbeiten und mit `scripe docs sync --lang all` exportieren.",
+        tipBody:
+          "Quellen in `SCRIPE-Docs-Portal` bearbeiten und mit `scripe docs sync --lang all` exportieren.",
       },
       themes: {
         title: "Theme Lab (20)",
-        description: "Interaktive Vorschau und Umschaltung für alle 20 visuellen SCRIPE-Themes (/themes).",
-        intro: "Theme Lab (/themes) präsentiert alle 20 SCRIPE-Designs inklusive ASCII-Banner, Glyphen und Farbpaletten und speichert die Auswahl über `scripe theme set`.",
+        description:
+          "Interaktive Vorschau und Umschaltung für alle 20 visuellen SCRIPE-Themes (/themes).",
+        intro:
+          "Theme Lab (/themes) präsentiert alle 20 SCRIPE-Designs inklusive ASCII-Banner, Glyphen und Farbpaletten und speichert die Auswahl über `scripe theme set`.",
         nCatalog: "20 Themes",
         nPreview: "Live-Vorschau",
         nPersist: "scripe.config.json",
@@ -1084,7 +1099,8 @@ export const de = {
         thCategory: "Kategorie",
         thDetails: "Enthaltene Richtungen",
         cFlagship: "Flagship",
-        cFlagshipD: "Enthält `tri-material` basierend auf Signal Lime (#C6FF00) und Graphite Slate.",
+        cFlagshipD:
+          "Enthält `tri-material` basierend auf Signal Lime (#C6FF00) und Graphite Slate.",
         cEnterprise: "Enterprise",
         cEnterpriseD: "Kontrastreiche Datacenter-Paletten wie `titanium-cyber`.",
         cCyber: "Cyber",

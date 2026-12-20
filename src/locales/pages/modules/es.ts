@@ -1490,8 +1490,7 @@ export const es = {
         listBusinessUnits: "Consultar unidades estratégicas de negocio y divisiones operativas",
         listBranches: "Recuperar sucursales operativas con mapeo de sedes regionales",
         createBranch: "Registrar una nueva sucursal vinculada a una unidad de negocio existente",
-        listSites:
-          "Listar sedes de campus físicos, centros de entrenamiento e instalaciones",
+        listSites: "Listar sedes de campus físicos, centros de entrenamiento e instalaciones",
         listDepartments: "Recuperar departamentos accesibles dentro del alcance de sucursales",
         listTeams: "Listar equipos operativos dentro de departamentos accesibles",
       },

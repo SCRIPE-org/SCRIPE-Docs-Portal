@@ -279,11 +279,7 @@ colors: {
         "Domain-specific, only this module uses",
         "AdminCard, TenantBadge, RolePicker",
       ],
-      [
-        "src/routes/_modules/{route}.tsx",
-        "Route definitions and view imports",
-        "createFileRoute",
-      ],
+      ["src/routes/_modules/{route}.tsx", "Route definitions and view imports", "createFileRoute"],
     ],
   },
   {

@@ -284,7 +284,8 @@ export const de = {
       wiringSettings: "Datenbank-Verbindungen in der appsettings.json.",
       wiringDocker: "Microservice-Verweise im docker-compose.",
       wiringPermissions: "TypeScript Konstanten-Mapping für React + Vite.",
-      wiringFrontendApp: "TanStack-Routen in src/routes/ registrieren und gemeinsame Layouts aus src/shell/ importieren.",
+      wiringFrontendApp:
+        "TanStack-Routen in src/routes/ registrieren und gemeinsame Layouts aus src/shell/ importieren.",
       wiringFrontEnv: "Proxy-Umgebungsvariablen.",
       revertSafely: "Sauberes Entfernen aller Einträge ohne Breaking Changes.",
       dbSyncTitle: "Datenbank & API-Synchronisierung",

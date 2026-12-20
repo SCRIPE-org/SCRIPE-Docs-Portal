@@ -49,7 +49,8 @@ export const es = {
         "Esquema Zod, integración con TanStack Query, Vista, orquestador ViewModel, registro DI.",
       layerRoute: "Enrutamiento Conectivo",
       layerRouteFiles: "1 Punto de Entrada",
-      layerRouteIncs: "Diseño (Layout) del TanStack Router de React + Vite y conector dinámico de datos.",
+      layerRouteIncs:
+        "Diseño (Layout) del TanStack Router de React + Vite y conector dinámico de datos.",
       itemConfig: "Control granular mediante esquemas rigurosos de scripe.config.json.",
       itemArch:
         "Fuerza matemáticamente la Arquitectura Limpia, eliminando físicamente la desviación del desarrollador.",

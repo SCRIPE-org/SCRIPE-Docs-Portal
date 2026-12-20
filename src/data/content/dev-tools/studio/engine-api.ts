@@ -101,7 +101,7 @@ const sections: DocSection[] = [
       {
         titleKey: "devTools.studio.engineApi.title",
         contentKey: "devTools.studio.engineApi.description",
-        code: "curl -H \"Authorization: Bearer $STUDIO_TOKEN\" http://127.0.0.1:4201/api/modules",
+        code: 'curl -H "Authorization: Bearer $STUDIO_TOKEN" http://127.0.0.1:4201/api/modules',
         codeLanguage: "bash",
         codeFilename: "Step 1: Query Modules State",
       },
@@ -115,7 +115,7 @@ const sections: DocSection[] = [
       {
         titleKey: "devTools.studio.engineApi.title",
         contentKey: "devTools.studio.engineApi.description",
-        code: "curl -X POST -H \"Authorization: Bearer $STUDIO_TOKEN\" -H \"Content-Type: application/json\" http://127.0.0.1:4201/api/codegen/preview -d '{}'",
+        code: 'curl -X POST -H "Authorization: Bearer $STUDIO_TOKEN" -H "Content-Type: application/json" http://127.0.0.1:4201/api/codegen/preview -d \'{}\'',
         codeLanguage: "bash",
         codeFilename: "Step 3: Preview @scripe/codegen Blueprint",
       },

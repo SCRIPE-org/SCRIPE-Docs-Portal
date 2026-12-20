@@ -366,7 +366,8 @@ export const fr = {
         cmdNewE2eDesc:
           "Génère des tests de parcours de bout en bout Playwright vérifiant les flux utilisateurs critiques sur Chromium, Firefox et WebKit.",
         cmdMobileGen: "Générateurs Flutter BLoC & Écrans (new-bloc, new-screen)",
-        cmdMobileGenDesc: "Génère des triades SafeBloc et des écrans/widgets Flutter dans SCRIPE-Coach-App.",
+        cmdMobileGenDesc:
+          "Génère des triades SafeBloc et des écrans/widgets Flutter dans SCRIPE-Coach-App.",
         cmdNewHook: "Commande NewHook",
         cmdNewHookDesc:
           "Génère un hook TanStack React Query (useQuery / useMutation) avec invalidation automatique du cache et injection DI.",
@@ -462,7 +463,8 @@ export const fr = {
         cmdDiffDesc:
           "Exécute la commande d'entreprise Diff avec des paramètres typés, des contrôles de sécurité et un aperçu.",
         cmdRls: "scripe db rls",
-        cmdRlsDesc: "Inspecte, applique, vérifie et provisionne les politiques RLS multi-bases et les rôles d'exécution à privilèges minimaux (scripe_app / scripe_migrator) sur SQL Server, PostgreSQL et Oracle.",
+        cmdRlsDesc:
+          "Inspecte, applique, vérifie et provisionne les politiques RLS multi-bases et les rôles d'exécution à privilèges minimaux (scripe_app / scripe_migrator) sur SQL Server, PostgreSQL et Oracle.",
         cmdRemoveMigration: "Commande RemoveMigration",
         cmdRemoveMigrationDesc:
           "Exécute la commande d'entreprise RemoveMigration avec des paramètres typés, des contrôles de sécurité et un aperçu.",
@@ -980,8 +982,10 @@ export const fr = {
     studio: {
       catalog: {
         title: "Synchronisation du Catalogue",
-        description: "Réconciliation visuelle (/catalog) des permissions, rôles, fonctionnalités, éditions, espaces et menus avec la base de données.",
-        intro: "La page Catalog Sync (/catalog) expose `scripe catalog discover`, `diff` et `sync` pour détecter les éléments manquants, modifiés, renommés ou orphelins.",
+        description:
+          "Réconciliation visuelle (/catalog) des permissions, rôles, fonctionnalités, éditions, espaces et menus avec la base de données.",
+        intro:
+          "La page Catalog Sync (/catalog) expose `scripe catalog discover`, `diff` et `sync` pour détecter les éléments manquants, modifiés, renommés ou orphelins.",
         nDiscover: "Découverte Code",
         nDiff: "Diff Base",
         nReview: "Filtre Domaine",
@@ -995,7 +999,8 @@ export const fr = {
         cEnv: "Sélecteur d'Environnement",
         cEnvD: "Bascule entre development, local et production.",
         cDomains: "Onglets de Domaine",
-        cDomainsD: "Inspecte Permissions, Roles, Features, Editions, Workspaces, Menus et santé du tenant interne.",
+        cDomainsD:
+          "Inspecte Permissions, Roles, Features, Editions, Workspaces, Menus et santé du tenant interne.",
         cFilter: "Filtre de Dérive",
         cFilterD: "Filtre par all, missing, modified, renamed ou orphaned.",
         cPrune: "Garde Suppression Orphelins",
@@ -1009,12 +1014,15 @@ export const fr = {
         aDiff: "Calcule les écarts entre le code et la base de données.",
         aSync: "Exécute `scripe catalog sync` avec `--prune-orphans` et `--dry-run`.",
         warnTitle: "Sécurité Production",
-        warnBody: "La suppression des orphelins en production exige une confirmation explicite et `--confirm`.",
+        warnBody:
+          "La suppression des orphelins en production exige une confirmation explicite et `--confirm`.",
       },
       crypto: {
         title: "Studio Cryptographie",
-        description: "Suivi du keyring, état Magic Frame v2, rotation de clés et ré-emballage sans interruption (/crypto).",
-        intro: "La page Cryptographie (/crypto) affiche l'état du keyring (`AES-256-GCM + HKDF-SHA256`), les versions actives et les actions de rotation/rewrap.",
+        description:
+          "Suivi du keyring, état Magic Frame v2, rotation de clés et ré-emballage sans interruption (/crypto).",
+        intro:
+          "La page Cryptographie (/crypto) affiche l'état du keyring (`AES-256-GCM + HKDF-SHA256`), les versions actives et les actions de rotation/rewrap.",
         nKeyring: "Keyring",
         nRotate: "Rotation",
         nRewrap: "Rewrap par Lots",
@@ -1026,7 +1034,8 @@ export const fr = {
         thControl: "Composant",
         thBehavior: "Comportement",
         sMetrics: "Cartes Résumé",
-        sMetricsD: "Affiche l'ID de clé active, `Magic Frame v2`, le nombre d'enregistrements et le fournisseur BD.",
+        sMetricsD:
+          "Affiche l'ID de clé active, `Magic Frame v2`, le nombre d'enregistrements et le fournisseur BD.",
         sKeyring: "KeyringTable",
         sKeyringD: "Liste chaque version, statut, algorithme et empreinte masquée.",
         sRotate: "Rotation Clé Plateforme",
@@ -1038,8 +1047,10 @@ export const fr = {
       },
       documentation: {
         title: "Centre de Documentation",
-        description: "Parcourez, recherchez, notez, validez et exportez la documentation SCRIPE dans les 7 langues (/documentation).",
-        intro: "Le centre (/documentation) intègre `scripe docs` dans Studio : statistiques, score de santé (0–100), pages obsolètes, arborescence Markdown et recherche plein texte.",
+        description:
+          "Parcourez, recherchez, notez, validez et exportez la documentation SCRIPE dans les 7 langues (/documentation).",
+        intro:
+          "Le centre (/documentation) intègre `scripe docs` dans Studio : statistiques, score de santé (0–100), pages obsolètes, arborescence Markdown et recherche plein texte.",
         nPortal: "Source Portail TS",
         nSync: "Docs Sync",
         nHealth: "Score Santé",
@@ -1072,8 +1083,10 @@ export const fr = {
       },
       themes: {
         title: "Laboratoire de Thèmes (20)",
-        description: "Vitrine interactive et sélecteur des 20 directions visuelles SCRIPE CLI & Studio (/themes).",
-        intro: "Theme Lab (/themes) présente les 20 thèmes SCRIPE avec bannières ASCII et palettes, enregistrés via `scripe theme set`.",
+        description:
+          "Vitrine interactive et sélecteur des 20 directions visuelles SCRIPE CLI & Studio (/themes).",
+        intro:
+          "Theme Lab (/themes) présente les 20 thèmes SCRIPE avec bannières ASCII et palettes, enregistrés via `scripe theme set`.",
         nCatalog: "20 Thèmes",
         nPreview: "Aperçu Direct",
         nPersist: "scripe.config.json",
