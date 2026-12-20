@@ -200,7 +200,7 @@ export default function DocsLandingHub() {
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                   Deep dive into Clean Architecture 3-project modular monoliths, AstraFlow CQRS
                   pipelines, Result&lt;T&gt; return invariants, EF Core multi-DB persistence, and
-                  Next.js frontend sub-modules.
+                  React 19, Vite 8, and TanStack Router frontend sub-modules.
                 </p>
 
                 {/* Feature Chips */}
@@ -390,7 +390,7 @@ export default function DocsLandingHub() {
                     href="/archify?pillar=frontend&artifact=frontend-master-explainer"
                     className="px-3 py-2 rounded-lg border border-border bg-muted/60 hover:border-primary/50 text-xs font-mono font-semibold text-foreground transition-colors"
                   >
-                    3. Frontend Next 16 ({ARCHIFY_PILLAR_META.frontend.count}) →
+                    3. Frontend Vite + React ({ARCHIFY_PILLAR_META.frontend.count}) →
                   </Link>
                 </div>
 

@@ -633,5 +633,23 @@ export const en = {
       keyInsightTip:
         "The key insight: Identity never imports Entitlements, and Entitlements never imports Identity. They only both depend on Core.Application — the neutral common ground. This enables independent deployment, isolated testing, and zero circular dependency risk.",
     },
+    modernization: {
+      title: "Platform Modernization Baseline",
+      description:
+        "Merged P03/P06/P07/P08/P10 modernization slices, containment firewalls, open follow-ups, and the React 19 + Vite 8 + TanStack Router baseline.",
+      intro:
+        "This page tracks SCRIPE's merged modernization baselines on development across .NET 10 backend containment and the React 19, Vite 8, and TanStack Router operations frontend (GH-75), separating shipped contracts from open follow-up PRs.",
+      runtimeTitle: "Operations Frontend Runtime Baseline (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend compiles on Vite 8 and TanStack Router while SCRIPE-Docs-Portal stays an isolated Next.js 16 documentation engine on port 3002.",
+      mergedTitle: "Merged Modernization Slices on development",
+      mergedIntro:
+        "Every slice lands behind an additive seam so protected Legacy Nexus (src/core/ui/layout/nexus/*) stays untouched for instant rollback.",
+      openTitle: "Active Follow-Ups (Not Yet Merged)",
+      openIntro:
+        "Post-merge findings are tracked explicitly as follow-up PRs or branches until verified in CI and live unmocked Playwright QA.",
+      archifyNote:
+        "Explore the interactive diagrams, pinned GitHub citations, and 403/410 containment sequence inside /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
+    },
   },
 };

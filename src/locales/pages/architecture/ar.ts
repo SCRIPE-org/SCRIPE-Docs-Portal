@@ -613,5 +613,23 @@ export const ar = {
       keyInsightTip:
         "الفكرة الأساسية: لا تستورد Identity وحدة Entitlements أبدًا، ولا تستورد Entitlements وحدة Identity أبدًا. يعتمد كلاهما فقط على Core.Application — الأرضية المشتركة المحايدة. هذا يُتيح النشر المستقل والاختبار المعزول وصفر من مخاطر التبعية الدائرية.",
     },
+    modernization: {
+      title: "خط أساس تحديث المنصة",
+      description:
+        "شرائح التحديث المدمجة P03/P06/P07/P08/P10، وجدران الاحتواء، والمتابعات المفتوحة، وبيئة React 19 وVite 8 وTanStack Router.",
+      intro:
+        "توثق هذه الصفحة خطوط الأساس المدمجة لبرنامج تحديث SCRIPE على فرع development عبر احتواء الواجهة الخلفية بـ .NET 10 وواجهة العمليات المبنية بـ React 19 وVite 8 وTanStack Router (GH-75)، مع فصل العقود المدمجة عن طلبات المتابعة المفتوحة.",
+      runtimeTitle: "خط أساس تشغيل الواجهة الأمامية للعمليات (GH-75)",
+      runtimeIntro:
+        "يتم بناء SCRIPE-Frontend باستخدام Vite 8 وTanStack Router بينما تبقى SCRIPE-Docs-Portal محرك توثيق معزول بـ Next.js 16 على المنفذ 3002.",
+      mergedTitle: "شرائح التحديث المدمجة في فرع development",
+      mergedIntro:
+        "تهبط كل شريحة خلف فاصل إضافي بحيث يبقى Legacy Nexus المحمي (src/core/ui/layout/nexus/*) دون تعديل لضمان التراجع الفوري.",
+      openTitle: "طلبات المتابعة النشطة (غير مدمجة بعد)",
+      openIntro:
+        "تُتتبّع الملاحظات اللاحقة للدمج صراحةً كطلبات سحب أو فروع متابعة حتى يتم التحقق منها في CI واختبارات Playwright الحية غير المحاكاة.",
+      archifyNote:
+        "استعرض المخططات التفاعلية ومراجع GitHub المثبتة وتسلسل الاحتواء 403/410 داخل /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
+    },
   },
 };

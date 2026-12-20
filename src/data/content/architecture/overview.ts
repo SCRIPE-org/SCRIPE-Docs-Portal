@@ -204,5 +204,5 @@ registerPage({
   order: 1,
   sections,
   relatedSlugs: ["architecture/backend", "architecture/frontend", "architecture/modules"],
-  lastUpdated: "2026-02-19",
+  lastUpdated: "2026-12-20",
 });

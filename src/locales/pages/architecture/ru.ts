@@ -17,7 +17,7 @@ export const ru = {
         "Бэкенд следует архитектуре конвейера запросов (pipeline), где каждый HTTP-запрос проходит через middleware, контроллеры, поведения (behaviors) SCRIPE mediator и, наконец, обработчик CQRS. Это обеспечивает согласованную валидацию, аудит и обработку ошибок.",
       frontendArchTitle: "Архитектура фронтенда",
       frontendArchIntro:
-        "Во фронтенде используется паттерн SOLID View/ViewModel, где Views (представления) — это чистый UI (без состояния и логики), а ViewModels содержат всю бизнес-логику. Паттерн коннектора отделяет маршрутизацию React + Vite (Server Components) от логики приложения (Client Components).",
+        "Vite собирает React-клиент. TanStack Router связывает каждый URL с представлением модуля SCRIPE. Представления делегируют состояние и поведение хукам ViewModel.",
       moduleBoundariesTitle: "Границы модулей",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -576,6 +576,24 @@ export const ru = {
         "Полная изоляция хранилищ данных: ни один модуль не обращается напрямую к таблицам другого модуля.",
       keyInsightTip:
         "Ключевой вывод: Identity не импортирует Entitlements, а Entitlements не импортирует Identity. Это исключает циклические ссылки.",
+    },
+    modernization: {
+      title: "Базовый уровень модернизации платформы",
+      description:
+        "Влитые срезы P03/P06/P07/P08/P10, защитные барьеры, открытые доработки и стек React 19 + Vite 8 + TanStack Router.",
+      intro:
+        "Эта страница фиксирует влитые базовые срезы модернизации SCRIPE в development для backend на .NET 10 и операционного frontend на React 19, Vite 8 и TanStack Router (GH-75).",
+      runtimeTitle: "Базовый стек операционного frontend (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend собирается через Vite 8 и TanStack Router, а SCRIPE-Docs-Portal остаётся изолированным порталом документации на Next.js 16 (порт 3002).",
+      mergedTitle: "Влитые срезы модернизации в development",
+      mergedIntro:
+        "Каждый срез добавляется за аддитивной границей, оставляя Legacy Nexus (src/core/ui/layout/nexus/*) нетронутым для мгновенного отката.",
+      openTitle: "Активные доработки (ещё не влиты)",
+      openIntro:
+        "Найденные после слияния замечания отслеживаются явно через follow-up PR или ветки до завершения CI и живого Playwright QA.",
+      archifyNote:
+        "Интерактивные схемы, закреплённые ссылки GitHub и последовательность 403/410 доступны в /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
     },
   },
 };

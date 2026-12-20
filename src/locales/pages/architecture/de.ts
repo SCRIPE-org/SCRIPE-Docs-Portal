@@ -17,7 +17,7 @@ export const de = {
         "Das Backend folgt einer Request-Pipeline-Architektur, bei der jede HTTP-Anfrage durch Middleware, Controller, SCRIPE mediator-Verhaltensweisen (Behaviors) und schließlich den CQRS-Handler fließt. Dies gewährleistet konsistente Validierung, Auditierung und Fehlerbehandlung.",
       frontendArchTitle: "Frontend-Architektur",
       frontendArchIntro:
-        "Das Frontend verwendet ein SOLID View/ViewModel-Muster, bei dem Views reine Benutzeroberflächen sind (kein State, keine Logik) und ViewModels die gesamte Geschäftslogik enthalten. Das Connector-Muster trennt das React + Vite-Routing (Server Components) von der Anwendungslogik (Client Components).",
+        "Vite erstellt den React-Client. TanStack Router verbindet jede URL mit einer SCRIPE-Modulansicht. Views delegieren Zustand und Verhalten an ViewModel-Hooks.",
       moduleBoundariesTitle: "Modulgrenzen",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -608,6 +608,24 @@ export const de = {
         "Klare Trennung der Zuständigkeiten: Kein Modul greift jemals direkt auf die Datenbank eines anderen Moduls zu.",
       keyInsightTip:
         "Entscheidende Erkenntnis: Weder Identity importiert Entitlements noch umgekehrt. Beide hängen ausschließlich von Core.Application ab.",
+    },
+    modernization: {
+      title: "Plattform-Modernisierungs-Baseline",
+      description:
+        "Gemergte P03/P06/P07/P08/P10-Slices, Schutz-Firewalls, offene Follow-ups und die React-19-/Vite-8-/TanStack-Router-Basis.",
+      intro:
+        "Diese Seite dokumentiert SCRIPEs gemergte Modernisierungs-Baselines auf development über .NET-10-Containment und das Operations-Frontend mit React 19, Vite 8 und TanStack Router (GH-75).",
+      runtimeTitle: "Operations-Frontend-Laufzeitbasis (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend nutzt Vite 8 und TanStack Router, während SCRIPE-Docs-Portal als isolierte Next.js-16-Dokumentations-Engine auf Port 3002 läuft.",
+      mergedTitle: "Gemergte Modernisierungs-Slices auf development",
+      mergedIntro:
+        "Jeder Slice liegt hinter einer additiven Nahtstelle, sodass Legacy Nexus (src/core/ui/layout/nexus/*) für sofortigen Rollback unberührt bleibt.",
+      openTitle: "Aktive Follow-ups (noch nicht gemergt)",
+      openIntro:
+        "Befunde nach dem Merge werden explizit als Follow-up-PRs oder Branches verfolgt, bis CI und Live-Playwright-QA abgeschlossen sind.",
+      archifyNote:
+        "Interaktive Diagramme, gepinnte GitHub-Quellen und die 403/410-Sequenz findest du unter /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
     },
   },
 };

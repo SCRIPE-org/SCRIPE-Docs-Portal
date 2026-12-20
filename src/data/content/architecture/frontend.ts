@@ -211,5 +211,5 @@ registerPage({
     "architecture/solid-pattern",
     "architecture/state-management",
   ],
-  lastUpdated: "2026-02-19",
+  lastUpdated: "2026-12-20",
 });

@@ -17,7 +17,7 @@ export const es = {
         "El backend sigue una arquitectura de pipeline de solicitudes donde cada solicitud HTTP fluye a través de middlewares, controladores, comportamientos (behaviors) de SCRIPE mediator y, finalmente, el manejador CQRS. Esto garantiza validación, auditoría y manejo de errores consistentes.",
       frontendArchTitle: "Arquitectura del Frontend",
       frontendArchIntro:
-        "El frontend utiliza un patrón SOLID View/ViewModel donde las Vistas son UI pura (sin estado ni lógica) y los ViewModels contienen toda la lógica de negocio. El patrón conector separa el enrutamiento de React + Vite (Server Components) de la lógica de la aplicación (Client Components).",
+        "Vite compila el cliente React. TanStack Router conecta cada URL con una vista de módulo de SCRIPE. Las vistas delegan el estado y el comportamiento en hooks ViewModel.",
       moduleBoundariesTitle: "Límites de los Módulos",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",
@@ -613,6 +613,24 @@ export const es = {
         "Ningún módulo accede directamente al almacén de datos de otro módulo. Todo acceso se rige por interfaces neutrales.",
       keyInsightTip:
         "Principio clave: Ni Identity importa Entitlements, ni Entitlements importa Identity. La independencia garantiza despliegues y pruebas aisladas.",
+    },
+    modernization: {
+      title: "Línea base de modernización de la plataforma",
+      description:
+        "Entregas fusionadas P03/P06/P07/P08/P10, cortafuegos de contención, seguimientos abiertos y la base React 19 + Vite 8 + TanStack Router.",
+      intro:
+        "Esta página rastrea las líneas base fusionadas de SCRIPE en development entre la contención backend .NET 10 y el frontend operativo con React 19, Vite 8 y TanStack Router (GH-75).",
+      runtimeTitle: "Base de ejecución del frontend operativo (GH-75)",
+      runtimeIntro:
+        "SCRIPE-Frontend compila con Vite 8 y TanStack Router mientras SCRIPE-Docs-Portal permanece como motor aislado Next.js 16 en el puerto 3002.",
+      mergedTitle: "Entregas de modernización fusionadas en development",
+      mergedIntro:
+        "Cada entrega se ubica tras un límite aditivo para preservar Legacy Nexus (src/core/ui/layout/nexus/*) sin cambios y con reversión inmediata.",
+      openTitle: "Seguimientos activos (aún no fusionados)",
+      openIntro:
+        "Los hallazgos posteriores a la fusión se siguen explícitamente en PRs o ramas hasta completar CI y QA real con Playwright.",
+      archifyNote:
+        "Explora los diagramas interactivos, citas fijas de GitHub y la secuencia 403/410 en /archify?pillar=fullstack&artifact=platform-modernization-ssot.",
     },
   },
 };

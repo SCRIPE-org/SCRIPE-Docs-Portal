@@ -37,7 +37,7 @@ scripe check --quick`,
     output: [
       "[INFO] Resolving environment: development",
       "[BE]   Kestrel (.NET 10) Host listening on https://localhost:5001",
-      "[FE]   Next.js 16 Web Portal ready on http://localhost:3000",
+      "[FE]   React 19 + Vite 8 + TanStack Router ready on http://localhost:3000",
       "[DOCS] Next.js Docs Portal ready on http://localhost:3002",
       "[SYS]  Dual-Mode schema isolation: active (venue.*)",
       "[OK]   All 3 services online. Telemetry pipeline attached.",
