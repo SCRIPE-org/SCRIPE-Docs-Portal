@@ -70,7 +70,7 @@ export const fr = {
       connectorPatternIntro:
         "Définissez les routes avec createFileRoute dans src/routes. Importez les vues de src/shell ou du module. Le plugin TanStack Router actualise src/routeTree.gen.ts au démarrage de Vite et à la compilation.",
       connectorWarning:
-        "Gardez la logique métier dans le module. Après toute modification des routes, exécutez pnpm build avant pnpm typecheck puis les tests de parité des routes avec Vitest.",
+        "Gardez la logique métier dans le module. Versionnez les fichiers de routes. Git ignore l’arbre généré. Les commandes pnpm typecheck et pnpm test le régénèrent automatiquement. Pour générer uniquement l’arbre, lancez pnpm routes:generate.",
     },
     cqrs: {
       title: "Modèle CQRS",

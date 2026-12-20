@@ -77,7 +77,7 @@ const sections: DocSection[] = [
 │   ├── routes/                         # Native TanStack routes
 │   │   ├── __root.tsx                  # Root route
 │   │   └── _modules/                   # Operational routes
-│   ├── routeTree.gen.ts                # Managed by the Vite plugin
+│   ├── routeTree.gen.ts                # Generated locally by TanStack Router and ignored by Git
 │   ├── app/                            # Existing views, layouts and providers
 │   │
 │   ├── core/                           # Shared infrastructure

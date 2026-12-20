@@ -70,7 +70,7 @@ export const en = {
       connectorPatternIntro:
         "Define each route with createFileRoute in src/routes. A route can import a view from src/shell or its feature module. The TanStack Router plugin updates src/routeTree.gen.ts automatically during Vite development and builds.",
       connectorWarning:
-        "Keep business logic in the owning module. After changing routes, run pnpm build before pnpm typecheck and run the Vitest route parity tests.",
+        "Keep business logic in its module. Commit the route files. Git ignores the generated tree. Both pnpm typecheck and pnpm test regenerate it automatically. Run pnpm routes:generate for generation only.",
     },
     cqrs: {
       title: "CQRS Pattern",

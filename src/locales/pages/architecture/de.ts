@@ -70,7 +70,7 @@ export const de = {
       connectorPatternIntro:
         "Definiere Routen mit createFileRoute in src/routes. Importiere Ansichten aus src/shell oder dem Fachmodul. Das TanStack-Router-Plugin aktualisiert src/routeTree.gen.ts beim Vite-Start und beim Build.",
       connectorWarning:
-        "Die Geschäftslogik bleibt im Modul. Führe nach Routenänderungen pnpm build vor pnpm typecheck und die Vitest-Tests zur Routenparität aus.",
+        "Die Geschäftslogik bleibt im Modul. Committe die Routendateien. Git ignoriert den generierten Baum. pnpm typecheck und pnpm test erzeugen ihn automatisch neu. Mit pnpm routes:generate wird nur der Baum erzeugt.",
     },
     cqrs: {
       title: "CQRS-Muster",
