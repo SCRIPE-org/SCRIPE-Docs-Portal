@@ -30,7 +30,7 @@ export const es = {
         "El sistema utiliza tokens de acceso de corta duración (30 minutos por defecto vía Jwt:ExpiryMinutes y SessionPolicyDto) junto con tokens de refresco rotativos acotados por AbsoluteExpiresAt (24 h estándar, >= 30 días StaySignedIn y 8 h en suplantación).",
       dualAuthTitle: "Autenticación Dual (Admin y Usuario)",
       dualAuthIntro:
-        "SCRIPE tiene dos pipelines de autenticación separados. La autenticación de administrador (AdminAuthController) emite JWT con reclamaciones específicas de administrador (TenantId, IsSuperAdmin, Roles). La autenticación de usuario (UserAuthController) emite JWT con reclamaciones específicas de usuario (NationalId, Gender, Country). Cada uno tiene sus propios endpoints de inicio de sesión, registro y actualización de tokens.",
+        "CustomerAccountAuthController gestiona el registro y el inicio de sesión de clientes. AdminAuthController gestiona el acceso operativo. Cada tipo de cuenta tiene su propia ruta de renovación.",
       adminEntityTitle: "Entidad Admin (Características de Seguridad)",
       adminEntityIntro:
         "La entidad Admin tiene varios campos críticos de seguridad que controlan el comportamiento y la protección de la cuenta.",
@@ -42,7 +42,7 @@ export const es = {
         "Los requisitos de la contraseña son configurables por inquilino a través de TenantSettings. Cada inquilino puede establecer la longitud mínima, requisitos de mayúsculas, números, caracteres especiales y duración de vencimiento. El campo PasswordLastChanged en la entidad Admin se verifica con PasswordExpiryDays del inquilino para exigir la rotación de contraseñas.",
       endpointsTitle: "Endpoints de la API de Autenticación",
       endpointsAdminTitle: "Endpoints de Auth para Admin",
-      endpointsUserTitle: "Endpoints de Auth para Usuario",
+      endpointsUserTitle: "API de autenticación de cuentas de clientes",
       rateLimitingTitle: "Limitación de Tasa (Rate Limiting)",
       rateLimitingIntro:
         "Los endpoints de autenticación están protegidos por múltiples políticas de limitación de tasa para prevenir ataques de fuerza bruta y abusos.",

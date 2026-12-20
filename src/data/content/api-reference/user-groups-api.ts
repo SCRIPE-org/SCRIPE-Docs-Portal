@@ -225,7 +225,7 @@ const sections: DocSection[] = [
       "restrictedFields": ["salary", "bankAccount", "ssn"]
     },
     {
-      "permissionCode": "users.view",
+      "permissionCode": "customer-accounts.view",
       "restrictedFields": ["email", "phoneNumber"]
     }
   ]

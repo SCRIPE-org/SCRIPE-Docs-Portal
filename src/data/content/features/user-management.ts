@@ -13,20 +13,20 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "features.userManagement.adminVsUserIntro" },
   {
     type: "table",
-    headers: ["Aspect", "Admin", "User"],
+    headers: ["Aspect", "Admin", "Customer account"],
     rows: [
-      ["Entity", "Admin (extends AuditableEntity)", "User (extends AuditableEntity)"],
-      ["Auth Prefix", "/api/auth/admin/*", "/api/auth/user/*"],
+      ["Entity", "Admin (extends AuditableEntity)", "CustomerAccount (extends AuditableEntity)"],
+      ["Auth Prefix", "/api/auth/admin/*", "/api/v1/auth/customer-account/*"],
       ["Permissions", "Full RBAC, assigned roles", "Limited, self-service"],
-      ["Can Manage Others", "Yes (CRUD admins/users)", "No"],
+      ["Can Manage Others", "Yes (manage admins and customer accounts)", "No"],
       ["Tenant Scoped", "Yes", "Yes"],
       ["Has Roles", "Yes (many-to-many AdminRole)", "No"],
       ["Protected Flag", "IsProtected on super admin", "No"],
-      ["Controller", "AdminsController (27 endpoints)", "UsersController"],
+      ["Controller", "AdminsController (27 endpoints)", "CustomerAccountsController"],
     ],
   },
 
-  // € RegisterUserCommand Validation
+  // € RegisterCustomerAccountCommand Validation
   {
     type: "heading",
     level: 2,
@@ -37,10 +37,10 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "RegisterUserCommandValidator.cs",
-    code: `public sealed class RegisterUserCommandValidator : AbstractValidator<RegisterUserCommand>
+    filename: "RegisterCustomerAccountCommandValidator.cs",
+    code: `public sealed class RegisterCustomerAccountCommandValidator : AbstractValidator<RegisterCustomerAccountCommand>
 {
-    public RegisterUserCommandValidator()
+    public RegisterCustomerAccountCommandValidator()
     {
         RuleFor(x => x.Username)
             .NotEmpty().MaximumLength(100)

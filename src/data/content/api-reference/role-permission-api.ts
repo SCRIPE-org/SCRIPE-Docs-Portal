@@ -91,7 +91,7 @@ const sections: DocSection[] = [
   "menuItemIds": ["menu-uuid-1", "menu-uuid-2"],
   "restrictedFields": {
     "admins.view": ["phoneNumber", "lastLoginAt"],
-    "users.view": ["email", "phoneNumber"]
+    "customer-accounts.view": ["email", "phoneNumber"]
   }
 }`,
       },
@@ -239,11 +239,11 @@ const sections: DocSection[] = [
     ]
   },
   {
-    "name": "User Management",
-    "slug": "users",
+    "name": "Customer accounts",
+    "slug": "customer-accounts",
     "permissions": [
-      { "id": "p5", "name": "users.view", "description": "View user list" },
-      { "id": "p6", "name": "users.create", "description": "Register users" }
+      { "id": "p5", "name": "customer-accounts.view", "description": "View customer accounts" },
+      { "id": "p6", "name": "customer-accounts.create", "description": "Register customer accounts" }
     ]
   }
 ]`,

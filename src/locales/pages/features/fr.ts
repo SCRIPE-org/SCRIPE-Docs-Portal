@@ -30,7 +30,7 @@ export const fr = {
         "Le système utilise des jetons d'accès de courte durée (30 minutes par défaut via Jwt:ExpiryMinutes et SessionPolicyDto) associés à des jetons d'actualisation rotatifs plafonnés par AbsoluteExpiresAt (24 h standard, >= 30 jours StaySignedIn, 8 h en usurpation).",
       dualAuthTitle: "Double Authentification (Admin et Utilisateur)",
       dualAuthIntro:
-        "SCRIPE dispose de deux pipelines d'authentification distincts. L'authentification admin (AdminAuthController) émet des JWT avec des revendications spécifiques à l'admin (TenantId, IsSuperAdmin, Roles). L'authentification utilisateur (UserAuthController) émet des JWT avec des revendications spécifiques à l'utilisateur (NationalId, Gender, Country). Chacun a ses propres endpoints de connexion, d'inscription et de rafraîchissement de jeton.",
+        "CustomerAccountAuthController gère l’inscription et la connexion des clients. AdminAuthController gère les accès opérationnels. Chaque type de compte dispose de son propre point de renouvellement.",
       adminEntityTitle: "Entité Admin (Sécurité)",
       adminEntityIntro:
         "L'entité Admin possède plusieurs champs critiques pour la sécurité qui contrôlent le comportement et la protection du compte.",
@@ -42,7 +42,7 @@ export const fr = {
         "Les exigences de mot de passe sont configurables par locataire via TenantSettings. Chaque locataire peut définir la longueur minimale, les exigences de majuscules, de chiffres, de caractères spéciaux et la durée d'expiration. Le champ PasswordLastChanged sur l'entité Admin est vérifié par rapport aux PasswordExpiryDays du locataire pour imposer la rotation des mots de passe.",
       endpointsTitle: "Endpoints API d'Authentification",
       endpointsAdminTitle: "Endpoints d'Authentification Admin",
-      endpointsUserTitle: "Endpoints d'Authentification Utilisateur",
+      endpointsUserTitle: "API d’authentification des comptes clients",
       rateLimitingTitle: "Limitation de Débit (Rate Limiting)",
       rateLimitingIntro:
         "Les endpoints d'authentification sont protégés par plusieurs politiques de limitation de débit pour empêcher les attaques par force brute et les abus.",

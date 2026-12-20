@@ -14,7 +14,7 @@ export const ru = {
       baseInfoTitle: "Базовая информация",
       authEndpointsTitle: "Эндпоинты аутентификации",
       adminEndpointsTitle: "Эндпоинты управления администраторами",
-      userEndpointsTitle: "Эндпоинты управления пользователями",
+      userEndpointsTitle: "Управление учётными записями клиентов",
       roleEndpointsTitle: "Эндпоинты ролей и прав (RBAC)",
       tenantEndpointsTitle: "Эндпоинты управления тенантами",
       otherEndpointsTitle: "Прочие эндпоинты",
@@ -94,7 +94,7 @@ export const ru = {
         "Выполнение принудительной смены пароля (mcp=true) с перевыпуском TokenResponse.",
     },
     userAuthApi: {
-      title: "API аутентификации пользователей",
+      title: "API аутентификации клиентов",
       description:
         "Самостоятельная регистрация, подтверждение почты/телефона, OAuth, сброс пароля и 2FA для конечных пользователей.",
       intro:
@@ -137,7 +137,7 @@ export const ru = {
         "Обязательная смена пароля (mcp=true) для пользователя с перевыпуском TokenResponse.",
       summaryTitle: "Резюме по эндпоинтам",
       diffNote:
-        "API пользователей (/api/v1/auth/user/*) строго изолировано от API админов (/api/v1/auth/admin/*); оба используют TokenResponse и HttpOnly cookie BrandingSettings с раздельными областями субъектов.",
+        "Для клиентов используется /api/v1/auth/customer-account/*, для администраторов — /api/v1/auth/admin/*. Токены клиентов должны содержать principal_type=customer_account. Если атрибут отсутствует, войдите снова.",
       loginProviderDesc: "Инициация процесса входа через внешний SSO или OAuth2 провайдер.",
       sendEmailVerificationDesc:
         "Отправка проверочного токена на основной подтвержденный email пользователя.",

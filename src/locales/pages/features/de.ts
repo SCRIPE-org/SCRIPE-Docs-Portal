@@ -30,7 +30,7 @@ export const de = {
         "Das System verwendet kurzlebige Access-Tokens (Standard: 30 Minuten über Jwt:ExpiryMinutes und SessionPolicyDto) sowie rotierende Refresh-Tokens mit AbsoluteExpiresAt-Obergrenzen (24 Std. Standard, >= 30 Tage bei StaySignedIn, 8 Std. bei Impersonation).",
       dualAuthTitle: "Duale Authentifizierung (Admin & User)",
       dualAuthIntro:
-        "SCRIPE verfügt über zwei separate Authentifizierungspipelines. Die Admin-Authentifizierung (AdminAuthController) stellt JWTs mit admin-spezifischen Claims (TenantId, IsSuperAdmin, Roles) aus. Die User-Authentifizierung (UserAuthController) stellt JWTs mit benutzerspezifischen Claims (NationalId, Gender, Country) aus. Jede Pipeline hat ihre eigenen Anmelde-, Registrierungs- und Token-Aktualisierungs-Endpunkte.",
+        "CustomerAccountAuthController verwaltet Anmeldung und Registrierung von Kunden. AdminAuthController verwaltet den betrieblichen Zugriff. Beide Kontotypen haben eigene Endpunkte für die Token-Erneuerung.",
       adminEntityTitle: "Admin-Entität (Sicherheitsfunktionen)",
       adminEntityIntro:
         "Die Admin-Entität verfügt über mehrere sicherheitskritische Felder, die das Kontoverhalten und den Schutz steuern.",
@@ -42,7 +42,7 @@ export const de = {
         "Passwortanforderungen sind pro Mandant über TenantSettings konfigurierbar. Jeder Mandant kann Mindestlänge, Großbuchstaben, Zahlen, Sonderzeichen und Ablaufdauer festlegen. Das Feld PasswordLastChanged in der Admin-Entität wird mit den PasswordExpiryDays des Mandanten abgeglichen, um die Passwortrotation zu erzwingen.",
       endpointsTitle: "Authentifizierungs-API-Endpunkte",
       endpointsAdminTitle: "Admin Auth Endpunkte",
-      endpointsUserTitle: "User Auth Endpunkte",
+      endpointsUserTitle: "API für die Anmeldung mit Kundenkonto",
       rateLimitingTitle: "Rate Limiting",
       rateLimitingIntro:
         "Authentifizierungsendpunkte sind durch mehrere Rate-Limiting-Richtlinien geschützt, um Brute-Force-Angriffe und Missbrauch zu verhindern.",

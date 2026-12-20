@@ -13,7 +13,7 @@ export const zh = {
       baseInfoTitle: "API 基础约定",
       authEndpointsTitle: "认证及权限换发端点",
       adminEndpointsTitle: "管理员运维操作端点",
-      userEndpointsTitle: "前端用户端操作端点",
+      userEndpointsTitle: "客户账户管理",
       roleEndpointsTitle: "RBAC 授权控制端点",
       tenantEndpointsTitle: "多租户管控端点",
       otherEndpointsTitle: "系统辅助接口集群",
@@ -83,7 +83,7 @@ export const zh = {
       forceChangePasswordDesc: "完成强制改密流程 (mcp=true) 并重新签发轮换后的 TokenResponse。",
     },
     userAuthApi: {
-      title: "客户端认证 API",
+      title: "客户账户身份验证 API",
       description: "针对终端消费者：注册分发、OAuth 集成、邮件手机挂钩、密码重置及身份令牌。",
       intro: "支撑外部 C 端和 B 端用户自服务系统的鉴权大门。与内部运营人员严格分割管控。",
       configTitle: "请求基础信息",
@@ -121,7 +121,7 @@ export const zh = {
       forceChangePasswordDesc: "完成终端用户强制改密 (mcp=true) 并重新签发 TokenResponse。",
       summaryTitle: "接口分割要点",
       diffNote:
-        "用户认证 API (/api/v1/auth/user/*) 与管理员认证 API (/api/v1/auth/admin/*) 在主身份隔离下均返回 TokenResponse 与 BrandingSettings HttpOnly 刷新 Cookie，双方令牌绝不可混用。",
+        "客户账户使用 /api/v1/auth/customer-account/*，管理员使用 /api/v1/auth/admin/*。客户访问令牌必须包含 principal_type=customer_account。若缺少此声明，请重新登录。",
       loginProviderDesc: "唤起并初始化基于外部第三方社交身份源或企业 SSO 的 OAuth2 授权登录流",
       sendEmailVerificationDesc: "向用户已登记的主注册电子邮箱下发账户激活与身份所有权验证凭证",
       sendPhoneVerificationDesc: "向用户已绑定的手机号码下发短信一次性动态安全验证码（OTP）",

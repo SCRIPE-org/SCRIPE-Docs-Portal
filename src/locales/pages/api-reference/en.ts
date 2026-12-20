@@ -14,7 +14,7 @@ export const en = {
       baseInfoTitle: "Base Information",
       authEndpointsTitle: "Authentication Endpoints",
       adminEndpointsTitle: "Admin Management Endpoints",
-      userEndpointsTitle: "User Management Endpoints",
+      userEndpointsTitle: "Customer account management",
       roleEndpointsTitle: "Role & Permission Endpoints",
       tenantEndpointsTitle: "Tenant Management Endpoints",
       otherEndpointsTitle: "Other Endpoints",
@@ -95,7 +95,7 @@ export const en = {
         "Complete mandatory first-login or expired password rotation (mcp=true) and return rotated TokenResponse.",
     },
     userAuthApi: {
-      title: "User Authentication API",
+      title: "Customer account authentication API",
       description:
         "User registration, email/phone verification, login, external OAuth, password reset, 2FA, and profile management.",
       intro:
@@ -141,7 +141,7 @@ export const en = {
         "Complete mandatory password rotation (mcp=true) for end users and reissue TokenResponse.",
       summaryTitle: "Endpoint Summary",
       diffNote:
-        "The User Auth API (/api/v1/auth/user/*) is strictly isolated from the Admin Auth API (/api/v1/auth/admin/*). Both issue HMAC-SHA256 TokenResponse payloads with BrandingSettings HttpOnly refresh cookies but enforce distinct principal scopes and guards.",
+        "Customer accounts use /api/v1/auth/customer-account/* and administrators use /api/v1/auth/admin/*. Customer access tokens require principal_type=customer_account. Sign in again if your token lacks this claim.",
       loginProviderDesc:
         "Initiate SSO or OAuth2 authentication flow with an external identity provider.",
       sendEmailVerificationDesc:

@@ -14,7 +14,7 @@ export const es = {
       baseInfoTitle: "Formato y Consideraciones Base",
       authEndpointsTitle: "Endpoints de Identidad",
       adminEndpointsTitle: "Endpoints del Panel Administrativo",
-      userEndpointsTitle: "Endpoints de Clientes Finales",
+      userEndpointsTitle: "Gestión de cuentas de clientes",
       roleEndpointsTitle: "Endpoints del Control RBAC",
       tenantEndpointsTitle: "Endpoints de Gestión de Inquilinos",
       otherEndpointsTitle: "Agrupación de Sistemas Auxiliares",
@@ -97,7 +97,7 @@ export const es = {
         "Completar rotación obligatoria de contraseña (mcp=true) y devolver TokenResponse rotado.",
     },
     userAuthApi: {
-      title: "API de Autenticación de Usuario",
+      title: "API de autenticación de cuentas de clientes",
       description:
         "Login autoservicio (Self-Service) para las personas que consumen al inquilino, reseteo, OAuth y 2FA móvil.",
       intro:
@@ -144,7 +144,7 @@ export const es = {
         "Completar rotación obligatoria de contraseña (mcp=true) y reemitir TokenResponse.",
       summaryTitle: "Aclaratoria de Rutas",
       diffNote:
-        "La API de usuario (/api/v1/auth/user/*) está aislada de la de administración (/api/v1/auth/admin/*); ambas devuelven TokenResponse y cookies HttpOnly BrandingSettings sin tokens intercambiables.",
+        "Las cuentas de clientes usan /api/v1/auth/customer-account/* y los administradores usan /api/v1/auth/admin/*. Los tokens de clientes requieren principal_type=customer_account. Si falta este atributo, vuelva a iniciar sesión.",
       loginProviderDesc:
         "Iniciar flujo de autenticación SSO o OAuth2 con proveedor externo de identidad.",
       sendEmailVerificationDesc:
