@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "receiptId": "f8f0737b-1419-459c-9744-a98d0ce61698",
+  "receiptId": "47a63649-9aa1-454c-8c7d-dc20d5305876",
   "status": "current",
   "command": "deliver",
   "type": "explainer",
   "input": "d:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\platform-modernization-ssot.archify.md",
   "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\platform-modernization-ssot.html",
   "specification": {
-    "sha256": "f6eac546cedd11c00b44bf68384a1e52958a8e5b31bb51196d556701ca2c16cb",
-    "bytes": 19201
+    "sha256": "3b4662947b6409bfd89440ec6e6392cb844d69ba7f7332a2c87307a36604628c",
+    "bytes": 19411
   },
   "artifact": {
-    "sha256": "89f32d46393f822c03a22dc1bf9c7638aa2596582a0df1dbb445e0e49dbf5738",
-    "bytes": 2041960
+    "sha256": "c6f95f47d460efb2c9ae1dbffe0034f9ad492b84a2c7e3635a9f0fe2c91fb216",
+    "bytes": 2043877
   },
   "explainer": {
-    "preparedSha256": "745b98b32b60062458774225de3b8e49b86e1d0d021ef734cca4708ddd62fd9f",
+    "preparedSha256": "a35bd2487468306d0eeaed659182e38e020a255d66b7d8d2097772a3f2aa62d8",
     "dependencies": [
       {
         "kind": "diagram-spec",
@@ -42,8 +42,8 @@
         "kind": "diagram-spec",
         "id": "shipped-vs-next-tree",
         "inline": true,
-        "sha256": "63808e5a0b879bc17a15a55de1c3c41bbeca217b076464f0f36d95d5718f01c1",
-        "bytes": 1316
+        "sha256": "f2eccf19412f78290989e6727fcda9f6a513c9576477ad97eb7d8a10d3950a04",
+        "bytes": 1312
       }
     ]
   }

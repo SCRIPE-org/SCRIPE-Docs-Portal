@@ -74,17 +74,27 @@ const sections: DocSection[] = [
       [
         "SCRIPE-828 (P07)",
         "FE #234 (cdd1ae8ff)",
-        "Hub DOM focus order, 44x44px touch floors (<=1180px & coarse pointer), banner-offset tablet drawer",
+        "<=1180px narrow Hub DOM focus order (desktop >1180px preserved), 44x44px touch floors & coarse pointer, banner-offset tablet drawer",
       ],
       [
         "SCRIPE-1113 (P08)",
         "FE #235 (73f35ee27)",
-        "Single neutral Auth Shell (SplitRightLayout), BE #241 branding field parity, transient tenant error view",
+        "Single neutral Auth Shell (SplitRightLayout), BE #241 branding field parity, https-only external / app-rooted legal URLs, transient tenant error view",
       ],
       [
         "SCRIPE-1112 (P06)",
-        "FE #238 (7ad5704a7)",
-        "Live opt-in on identity.users, crm.leads, venue.receivables; activeScopeKeyRef fencing; Reset to adaptive",
+        "FE #238 (7ad5704a7), FE #240 (ab6c1effe)",
+        "Live opt-in on identity.users, crm.leads, venue.receivables; activeScopeKeyRef fencing; Reset to adaptive; View More/Edit footer & full_page handoff",
+      ],
+      [
+        "SCRIPE-832 (P10)",
+        "FE #239 (372e6ac10)",
+        "Capability availability lifecycle, unknown-404 SPA fallback, unauth recovery & landing lifecycle guard",
+      ],
+      [
+        "SCRIPE-786 (DT)",
+        "DT #72 (029120fd6)",
+        "102 arch-check rules (50 BE / 47 FE / 5 MO), Vite 8 routes & EGM parity",
       ],
     ],
   },
@@ -100,19 +110,19 @@ const sections: DocSection[] = [
     headers: ["Ticket", "Active PR / Branch", "Status & Remaining Scope"],
     rows: [
       [
-        "SCRIPE-1112",
-        "FE #240 (9115f80c1)",
-        "Open follow-up to FE #238 restoring View inspector More/Edit footer (GqXug) and default full_page handoff (GqXui)",
-      ],
-      [
         "SCRIPE-832",
-        "FE #239 (53506a915)",
-        "Open CI rework for check-browser.mjs, unknown-404 proxy response, active preview routes, and gate a11y/RTL",
+        "fix/SCRIPE-832-retired-route-spa-recovery",
+        "Queued Option A follow-up to FE #239 (PRRT_kwDOREZNvM7GrF0v): serve standalone recovery HTML on retired routes while keeping prod-dev 0-byte 404",
       ],
       [
         "SCRIPE-832",
         "fix/SCRIPE-832-platform-admin-marketplace-and-menu-reparenting",
         "Queued follow-up to BE #247 for tenantless Platform Admin Marketplace.Enabled, custom menu reparenting, and slug preservation",
+      ],
+      [
+        "SCRIPE-828/829/830/832/1112/1113",
+        "Post-merge live Playwright QA",
+        "Required unmocked browser verification across 320-2560px, Auth Shell, RecordDisplay, A11y, and AR RTL before Done",
       ],
     ],
   },
