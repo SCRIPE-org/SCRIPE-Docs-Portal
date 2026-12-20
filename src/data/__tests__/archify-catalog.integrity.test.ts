@@ -13,6 +13,22 @@ import {
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 describe("Archify SSOT catalog registration & asset integrity", () => {
+  it("links the customer session explainer to both reviewed source revisions", () => {
+    const entry = ARCHIFY_CATALOG.find((item) => item.id === "customer-session");
+    expect(entry?.pillar).toBe("fullstack");
+    expect(entry?.mode).toBe("explainer");
+    const spec = readFileSync(path.join(PUBLIC_DIR, entry!.specUrl), "utf8");
+    const html = readFileSync(path.join(PUBLIC_DIR, entry!.htmlUrl), "utf8");
+    for (const repo of ["SCRIPE-Backend", "SCRIPE-Frontend"] as const) {
+      const revision = entry!.sourceRevisions?.[repo];
+      expect(revision).toMatch(/^[0-9a-f]{40}$/);
+      const url = `https://github.com/SCRIPE-org/${repo}/blob/${revision}/`;
+      expect(spec).toContain(url);
+      expect(html).toContain(url);
+    }
+    expect(html).toContain("/customer-accounts/current");
+  });
+
   it("registers the ADR-050 enterprise-architecture-integrity-hardening explainer with valid HTML and spec assets", () => {
     const entry = ARCHIFY_CATALOG.find(
       (item) => item.id === "enterprise-architecture-integrity-hardening",
