@@ -109,7 +109,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 41,
+    count: 42,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -183,6 +183,42 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "src/core/config/app-route-manifest.ts",
       "src/core/locales/module-registry.ts",
       "src/core/services/session-relay-hmac.ts",
+    ],
+  },
+  {
+    id: "platform-modernization-ssot",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "SCRIPE-786 · P03/P06/P07/P08 · GH-75",
+    title: "Merged Platform Modernization SSOT: Skeletons, Adaptive Shell, S05 & Containment",
+    subtitle:
+      "BE #239–#241, #245, #247 · FE #217–#223, #234, #235, #238 · React 19.3.1, Vite 8.4.4, TanStack Router 1.171.0 & 403/410 Containment",
+    description:
+      "Code-grounded Single Source of Truth covering SCRIPE's merged modernization slices on development: P03 Candidate A skeletons (FE #220, FE-045 = 0), P07 ShellSwitchHost, AdaptiveShellLayout, standalone /hub, and FE #234 responsive touch floors (SCRIPE-822..824, 828), P06 five-host S05 Record Experience and SCRIPE-1112 registry sync (FE #223, FE #238; FE #240 follow-up open), P08 five-scope settings, merged BE #241 governed auth branding parity, and FE #235 neutral Auth Shell (SCRIPE-826/827/1113), plus BE #245 branding firewall and BE #247 410 Gone retirements (SCRIPE-825/832; FE #239 and 3 BE-832 follow-ups open) on the Vite 8 / TanStack Router frontend (GH-75).",
+    htmlUrl: "/archify-hub/platform-modernization-ssot.html",
+    specUrl: "/archify-hub/specs/platform-modernization-ssot.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Docs-Portal",
+    repoCommit: "7ad5704a7",
+    sourceRevisions: {
+      "SCRIPE-Frontend": "7ad5704a7",
+      "SCRIPE-Backend": "fd872975e",
+    },
+    featured: true,
+    highlights: [
+      "Ships P03 Candidate A skeletons (FE #220, FE-045 = 0) and P07 ShellSwitchHost / Adaptive Shell / standalone /hub hardened by FE #234 44x44px touch floors",
+      "Delivers all five S05 Record Experience hosts (side_sheet, split_view, dialog, expanded_row, full_page) under Amendment A and opts in identity.users, crm.leads, and venue.receivables (FE #238; FE #240 open)",
+      "Unifies governed auth branding parity (merged BE #241 at 02133a737) with FE #235 neutral Auth Shell and atomic RowVersion settings PATCH (BE #239/#240)",
+      "Enforces 403 non-branding settings firewall and 410 Gone deferred menu / retired theme and preset APIs (BE #245, BE #247; 3 BE-832 follow-ups and FE #239 open)",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/core/crud/components/generic-crud-view.tsx",
+      "SCRIPE-Frontend/src/core/ui/layout/adaptive/AdaptiveTopbar.tsx",
+      "SCRIPE-Frontend/src/core/record-experience/useSyncedRecordDisplayPreferences.ts",
+      "SCRIPE-Frontend/src/modules/shared/auth/signin/src/presentation/__tests__/governed-auth-shell.test.tsx",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Commands/Account/PatchAccountRecordDisplayPreferencesCommandHandler.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Services/GovernedAuthBrandingProjector.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Customization/CustomizationController.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Infrastructure/Persistence/Seeding/MenuItemSeeder.LegacyRetirements.cs",
     ],
   },
   {

@@ -98,6 +98,69 @@ describe("Archify SSOT catalog registration & asset integrity", () => {
     ]);
   });
 
+  it("registers the SCRIPE-786 platform-modernization-ssot explainer with LF SHA-256 parity and pinned GitHub @source links", () => {
+    const entry = ARCHIFY_CATALOG.find((item) => item.id === "platform-modernization-ssot");
+    expect(entry).toBeDefined();
+    expect(entry?.pillar).toBe("fullstack");
+    expect(entry?.mode).toBe("explainer");
+    expect(entry?.htmlUrl).toBe("/archify-hub/platform-modernization-ssot.html");
+    expect(entry?.specUrl).toBe("/archify-hub/specs/platform-modernization-ssot.archify.md");
+
+    const htmlPath = path.join(PUBLIC_DIR, entry!.htmlUrl.replace(/^\//, ""));
+    const specPath = path.join(PUBLIC_DIR, entry!.specUrl.replace(/^\//, ""));
+    const receiptPath = path.join(
+      PUBLIC_DIR,
+      "archify-hub",
+      "platform-modernization-ssot.delivery.json",
+    );
+    expect(existsSync(htmlPath)).toBe(true);
+    expect(existsSync(specPath)).toBe(true);
+    expect(existsSync(receiptPath)).toBe(true);
+
+    const htmlBuffer = readFileSync(htmlPath);
+    const specBuffer = readFileSync(specPath);
+    const receiptBuffer = readFileSync(receiptPath);
+    expect(htmlBuffer.includes("\r\n")).toBe(false);
+    expect(specBuffer.includes("\r\n")).toBe(false);
+    expect(receiptBuffer.includes("\r\n")).toBe(false);
+
+    const receipt = JSON.parse(receiptBuffer.toString("utf8")) as {
+      specification: { sha256: string; bytes: number };
+      artifact: { sha256: string; bytes: number };
+    };
+    expect(receipt.specification.bytes).toBe(specBuffer.length);
+    expect(receipt.specification.sha256).toBe(
+      createHash("sha256").update(specBuffer).digest("hex"),
+    );
+    expect(receipt.artifact.bytes).toBe(htmlBuffer.length);
+    expect(receipt.artifact.sha256).toBe(createHash("sha256").update(htmlBuffer).digest("hex"));
+
+    const sourceUrls = specBuffer
+      .toString("utf8")
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith("@source "))
+      .map((line) => line.match(/url=(\S+)/)?.[1] ?? "");
+    expect(sourceUrls.length).toBeGreaterThanOrEqual(10);
+    for (const url of sourceUrls) {
+      expect(url.startsWith("https://github.com/SCRIPE-org/")).toBe(true);
+      expect(url).not.toMatch(/\/(tree|blob)\/development\//);
+    }
+
+    const renderedSources = entry!.keySources.map((src) =>
+      resolveArchifySourceGithubUrl(entry!, src),
+    );
+    expect(renderedSources).toEqual([
+      "https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/7ad5704a7/src/core/crud/components/generic-crud-view.tsx",
+      "https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/7ad5704a7/src/core/ui/layout/adaptive/AdaptiveTopbar.tsx",
+      "https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/7ad5704a7/src/core/record-experience/useSyncedRecordDisplayPreferences.ts",
+      "https://github.com/SCRIPE-org/SCRIPE-Frontend/blob/7ad5704a7/src/modules/shared/auth/signin/src/presentation/__tests__/governed-auth-shell.test.tsx",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/fd872975e/src/Modules/Identity/Identity.Application/Commands/Account/PatchAccountRecordDisplayPreferencesCommandHandler.cs",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/fd872975e/src/Modules/Identity/Identity.Application/Services/GovernedAuthBrandingProjector.cs",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/fd872975e/src/Host/API/Controllers/Customization/CustomizationController.cs",
+      "https://github.com/SCRIPE-org/SCRIPE-Backend/blob/fd872975e/src/Modules/Identity/Identity.Infrastructure/Persistence/Seeding/MenuItemSeeder.LegacyRetirements.cs",
+    ]);
+  });
+
   it("resolves clean GitHub blob URLs for every catalog entry keySources link and preserves slash-named branch refs", () => {
     const validGithubBlobUrlRe = /^https:\/\/github\.com\/SCRIPE-org\/[^/\s]+\/blob\/\S+$/;
     for (const item of ARCHIFY_CATALOG) {
