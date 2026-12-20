@@ -17,7 +17,7 @@ export const ru = {
         "Бэкенд следует архитектуре конвейера запросов (pipeline), где каждый HTTP-запрос проходит через middleware, контроллеры, поведения (behaviors) SCRIPE mediator и, наконец, обработчик CQRS. Это обеспечивает согласованную валидацию, аудит и обработку ошибок.",
       frontendArchTitle: "Архитектура фронтенда",
       frontendArchIntro:
-        "Во фронтенде используется паттерн SOLID View/ViewModel, где Views (представления) — это чистый UI (без состояния и логики), а ViewModels содержат всю бизнес-логику. Паттерн коннектора отделяет маршрутизацию React + Vite (Server Components) от логики приложения (Client Components).",
+        "Vite собирает React-клиент. TanStack Router связывает каждый URL с представлением модуля SCRIPE. Представления делегируют состояние и поведение хукам ViewModel.",
       moduleBoundariesTitle: "Границы модулей",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",

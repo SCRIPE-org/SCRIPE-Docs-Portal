@@ -94,7 +94,7 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
   {
     id: "graph-fullstack",
     shortLabel: "3. Full-Stack Graph",
-    title: "Unified Full-Stack Monorepo Graph (Backend .NET 10 + Frontend Next.js 16)",
+    title: "Unified Full-Stack Monorepo Graph (Backend .NET 10 + Frontend Snapshot)",
     port: 5175,
     staticUrl:
       "/understand-hub/viewer/index.html?graph=/understand-hub/fullstack-knowledge-graph.json&domain=/understand-hub/fullstack-domain-graph.json",
@@ -113,12 +113,12 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
   {
     id: "graph-frontend",
     shortLabel: "4. Frontend Graph",
-    title: "SCRIPE-Frontend Next.js 16 + React 19 MVVM & Nexus Design Graph",
+    title: "SCRIPE-Frontend MVVM & Nexus Design Graph (Pre-Migration Next.js 16 Snapshot)",
     port: 5176,
     staticUrl:
       "/understand-hub/viewer/index.html?graph=/understand-hub/frontend-knowledge-graph.json&domain=/understand-hub/frontend-domain-graph.json",
     liveUrl: "http://127.0.0.1:5176/?token=scripe",
-    badge: "NEXT.JS 16 MVVM",
+    badge: "NEXT.JS 16 SNAPSHOT",
     stats: "9,269 Nodes · 18,142 Edges · 16 MVVM Layers · 16-Step Tour · 14 Domains",
     description:
       "Complete frontend structural and domain graph mapping 4,156 files and 5,113 exported Views, ViewModels, Hooks, Repositories, Services, and bilingual EN/AR locales.",

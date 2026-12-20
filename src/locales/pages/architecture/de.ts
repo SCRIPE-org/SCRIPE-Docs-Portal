@@ -17,7 +17,7 @@ export const de = {
         "Das Backend folgt einer Request-Pipeline-Architektur, bei der jede HTTP-Anfrage durch Middleware, Controller, SCRIPE mediator-Verhaltensweisen (Behaviors) und schließlich den CQRS-Handler fließt. Dies gewährleistet konsistente Validierung, Auditierung und Fehlerbehandlung.",
       frontendArchTitle: "Frontend-Architektur",
       frontendArchIntro:
-        "Das Frontend verwendet ein SOLID View/ViewModel-Muster, bei dem Views reine Benutzeroberflächen sind (kein State, keine Logik) und ViewModels die gesamte Geschäftslogik enthalten. Das Connector-Muster trennt das React + Vite-Routing (Server Components) von der Anwendungslogik (Client Components).",
+        "Vite erstellt den React-Client. TanStack Router verbindet jede URL mit einer SCRIPE-Modulansicht. Views delegieren Zustand und Verhalten an ViewModel-Hooks.",
       moduleBoundariesTitle: "Modulgrenzen",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",

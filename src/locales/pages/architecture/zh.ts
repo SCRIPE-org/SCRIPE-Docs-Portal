@@ -16,7 +16,7 @@ export const zh = {
         "后端遵循请求管道 (Request Pipeline) 架构，每个 HTTP 请求流经中间件、控制器、SCRIPE mediator 行为管道，最后到达 CQRS 处理程序。这确保了验证、审计和错误处理的一致性。",
       frontendArchTitle: "前端架构",
       frontendArchIntro:
-        "前端使用 SOLID View/ViewModel 模式，其中视图 (View) 是纯 UI（无状态、无逻辑），而视图模型 (ViewModel) 包含所有业务逻辑。连接器模式将 React + Vite 路由（服务端组件）与应用逻辑（客户端组件）分离。",
+        "Vite 构建 React 客户端。TanStack Router 将每个 URL 连接到 SCRIPE 模块视图。视图将状态与行为委托给 ViewModel Hooks。",
       moduleBoundariesTitle: "模块边界",
       moduleBoundariesIntro:
         "Modules have strict code boundaries. This supports future extraction, but extraction is not the same as proven production microservices readiness.",

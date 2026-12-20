@@ -29,7 +29,7 @@ const NODES: NodeData[] = [
     id: "frontend",
     name: "SCRIPE Frontend",
     role: "Operational Web Portal",
-    tech: "Next.js 16, React 19, Tailwind",
+    tech: "React 19, Vite 8, TanStack Router, Tailwind 4",
     protocol: "MVVM, @core/ui, Clean Architecture",
     icon: Globe,
     x: 20,
