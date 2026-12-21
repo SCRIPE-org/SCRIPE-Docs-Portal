@@ -96,6 +96,16 @@ const sections: DocSection[] = [
         "DT #72 (029120fd6)",
         "102 arch-check rules (50 BE / 47 FE / 5 MO), Vite 8 routes & EGM parity",
       ],
+      [
+        "SCRIPE-836 / 818 Slice 1",
+        "BE #254 (f9605b0dd), FE #255 (c955944d5), FE #260",
+        "Single runtime ScripeMainLayout shell (Legacy Nexus frozen at 24 files for release-pointer rollback; Hub switching remains live); removed synthetic default admin workspace pin",
+      ],
+      [
+        "SCRIPE-858 (Docs)",
+        "Docs #32 (b58c43c), Docs #33 (341caf8)",
+        "Customer account authentication, session restoration, tenant checks, and webhook contract alignment",
+      ],
     ],
   },
   {
@@ -120,7 +130,12 @@ const sections: DocSection[] = [
         "Queued follow-up to BE #247 for tenantless Platform Admin Marketplace.Enabled, custom menu reparenting, and slug preservation",
       ],
       [
-        "SCRIPE-828/829/830/832/1112/1113",
+        "SCRIPE-834",
+        "refactor/SCRIPE-834-retire-customization-tables-and-columns + docs/SCRIPE-834-retire-legacy-customization-docs",
+        "Retiring 6 authorized legacy tables (LoginThemePurchases, TenantThemeFavorites, ThemeApplyLogs, LoginThemes, DashboardPresets, TenantMenuOverrides), 25 seeders, dead BootstrapAdminPinsCommand, and obsolete theme/menu/dashboard-builder feature flags; column drops (incl. AdminSettingsJson) and Identity.DashboardBuilder.AdminOverride.Enabled deferred until post-FE decoupling PR",
+      ],
+      [
+        "SCRIPE-828/829/830/832/835/1112/1113",
         "Post-merge live Playwright QA",
         "Required unmocked browser verification across 320-2560px, Auth Shell, RecordDisplay, A11y, and AR RTL before Done",
       ],
@@ -141,5 +156,5 @@ registerPage({
   order: 14,
   sections,
   relatedSlugs: ["architecture/overview", "architecture/frontend", "architecture/backend"],
-  lastUpdated: "2026-12-20",
+  lastUpdated: "2026-12-21",
 });
