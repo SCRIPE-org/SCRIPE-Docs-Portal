@@ -301,15 +301,15 @@ export const es = {
         "Árbol de menú dinámico con filtrado de permisos, alcance por inquilino, visibilidad por rol y reordenamiento de arrastrar y soltar.",
       architectureTitle: "Arquitectura del Menú",
       architectureIntro:
-        "Estructura de árbol autorreferenciada (ParentMenuItemId) que pasa por un pipeline de 6 filtros de seguridad.",
+        "Estructura de árbol autorreferenciada (ParentMenuItemId) que pasa por un pipeline de 5 filtros de seguridad.",
       entityTitle: "Entidad MenuItem",
       endpointsTitle: "Endpoints de Menú",
       filteringTitle: "Pipeline de Filtrado de Menú",
       filteringIntro:
-        "Al solicitar su menú (/menus/my), un usuario pasa por 6 filtros estrictos que aseguran que solo vea lo permitido por su rol.",
-      overrideTitle: "Sistema de Sobreescritura (Override)",
+        "Al solicitar su menú (/menus/my), un usuario pasa por 5 filtros estrictos que aseguran que solo vea lo permitido por su rol.",
+      overrideTitle: "Visibilidad por rol y anulaciones retiradas",
       overrideNote:
-        "Las anulaciones/sobreescrituras del usuario tienen prioridad sobre las configuraciones del inquilino, permitiendo personalizar la barra lateral libremente.",
+        "TenantMenuOverrides y /menus/overrides se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/{id}/role-visibility permanece activa.",
       reorderTitle: "Reordenar con Arrastrar y Soltar (Drag & Drop)",
       customDomainTitle: "Compatibilidad con Dominios Personalizados en Menús",
       customDomainIntro:
@@ -644,252 +644,6 @@ export const es = {
       cssPreviewsIntro:
         "El marco de Vista Previa en Vivo en Customizer Studio se comunica a través de un canal postMessage seguro y validado por origen utilizando el gancho useStudioBridge. Cuando un administrador modifica cualquier token de diseño en el panel de la barra lateral, la ventana principal envía un evento postMessage en tiempo real que contiene el objeto StudioDraft serializado completo. El iframe de vista previa (por ejemplo, LoginPreviewShell) intercepta el mensaje e invoca useLoginBrandingTokens para actualizar instantáneamente las variables personalizadas de CSS (--login-*) en el elemento document :root, lo que proporciona redibujados del DOM sin latencia sin activar actualizaciones completas de la página.",
     },
-    dashboardBuilder: {
-      title: "Constructor de Dashboard",
-      description:
-        "Preferencias de administrador sincronizadas con el servidor con motor de fusión de 4 capas, 61 ajustes configurables, prevención de FOUC, resolución de conflictos 409 y control de características basado en ediciones.",
-      intro:
-        "El Constructor de Dashboard es el sistema de preferencias de administrador de nivel empresarial de SCRIPE que sincroniza 61 ajustes de dashboard configurables entre el navegador y el servidor. Utiliza un motor de fusión de 4 capas (Plataforma → Inquilino → Admin → Tiempo de ejecución) para la resolución de ajustes con control de anulación basado en inquilino, persistencia entre dispositivos a través de AdminSettingsJson y 5 protecciones contra casos extremos.",
-      overviewTitle: "Visión General del Sistema",
-      overviewIntro:
-        "El Constructor de Dashboard proporciona un ciclo de vida completo para las preferencias del administrador — desde el renderizado inmediato cache-first hasta la reconciliación en segundo plano con el servidor.",
-      overviewTip:
-        "Los ajustes se renderizan inmediatamente desde la caché de localStorage al cargar la página. La obtención del servidor ocurre en segundo plano.",
-      mergeEngineTitle: "Motor de Fusión de 4 Capas",
-      mergeEngineIntro:
-        "Los ajustes siguen una cadena de prioridad estricta de 4 capas. Cada capa puede anular la anterior, con control de acceso opcional basado en rutas a nivel de inquilino.",
-      mergeEngineNote:
-        "La Capa 2 (Restricciones de Edición) se maneja del lado del servidor a través del pipeline FeatureCheckBehavior.",
-      syncHookTitle: "Hook de Sincronización con el Servidor",
-      syncHookIntro:
-        "El hook useAdminSettingsSync gestiona el ciclo de vida completo de las preferencias del administrador: carga inicial desde caché, flush diferido, obtención del servidor en segundo plano y reconciliación silenciosa.",
-      edgeCasesTitle: "Protecciones contra Casos Extremos",
-      edgeCasesIntro:
-        "El sistema de sincronización maneja 5 casos extremos críticos que ocurren comúnmente en entornos empresariales.",
-      edgeCasesWarning:
-        "La clave PENDING_SETTINGS_FLUSH sobrevive intencionalmente al cierre de sesión para realizar el flush de ajustes en el próximo inicio de sesión.",
-      settingsRefTitle: "Referencia de Ajustes (61 Ajustes)",
-      settingsRefIntro:
-        "Los 61 ajustes están organizados en 9 secciones. Cada ajuste tiene un tipo definido, valor predeterminado, atributo de datos DOM y control de edición opcional.",
-      overrideControlTitle: "Control de Anulación de Admin",
-      overrideControlIntro:
-        "Los administradores de inquilinos pueden controlar qué ajustes pueden personalizar los administradores individuales.",
-      securityTitle: "Modelo de Seguridad",
-      securityIntro:
-        "El Constructor de Dashboard implementa seguridad de defensa en profundidad para prevenir filtraciones de datos entre administradores y desbordamientos de payload.",
-      archTitle: "Arquitectura y Mapa de Archivos",
-      archIntro:
-        "El Constructor de Dashboard está implementado en 7 archivos en la capa Core, siguiendo el patrón de arquitectura basado en proveedores de SCRIPE.",
-      archTip:
-        "Para agregar un nuevo ajuste, extienda la interfaz Settings y defaultSettings en settings-provider.tsx.",
-      widgetConfigTitle: "Esquema de configuración de widgets y cuadrícula",
-      widgetConfigIntro:
-        "Cada widget colocado en el lienzo del constructor de paneles es un bloque posicionado en una cuadrícula CSS de 12 columnas. El constructor configura sus columnas, filas, alineación, propiedades específicas, zIndex y visibilidad, y los serializa en DashboardThemeJson junto con los tokens de tema existentes.",
-    },
-    themeMarketplace: {
-      title: "Theme Marketplace",
-      description:
-        "40 premium branding packages, 7 categories, 5 pricing tiers, per-page overrides, copy-on-apply snapshot semantics, and a full clean-architecture data layer — all seeded and ready to browse.",
-      intro:
-        "The Theme Marketplace is SCRIPE's curated catalog of 40 production-ready branding packages. Each theme is a comprehensive visual identity — not just a color swap — containing 50+ design tokens spanning colors, typography, spacing, overlay, dark mode, branding panel, and per-page overrides for Login, Forgot Password, and Reset Password pages. Themes are stored as structured JSON in the LoginTheme entity, browsable via a full-page gallery with rich filtering, and applied to tenant settings with copy-on-apply snapshot semantics that permanently isolate applied configurations from future marketplace updates.",
-      archTitle: "Marketplace Architecture",
-      archIntro:
-        "The Theme Marketplace follows a pipeline architecture: backend seeder populates the LoginTheme table with 40 records → API exposes paginated list, detail, and apply endpoints → frontend gallery renders themes with advanced filtering → apply action snapshots the ThemeDataJson into tenant's DraftBrandingJson → publish propagates to LiveBrandingJson. Each layer is fully decoupled.",
-      archDataFlowTitle: "Data Flow Pipeline",
-      archDataFlowIntro:
-        "1. LoginThemeSeeder.cs seeds 40 themes at application startup (upsert-safe). 2. ThemesController exposes GET /themes (list), GET /themes/{id} (detail), POST /themes/{id}/apply (apply). 3. Frontend ThemeMarketplaceService calls the API via IApiService. 4. ThemeMarketplaceMapper converts DTOs to domain entities. 5. ThemeMarketplaceRepository orchestrates services + mappers. 6. useThemeMarketplace hook provides ViewModel state. 7. ThemeGalleryView renders the marketplace UI.",
-      archLayersTitle: "Clean Architecture Layers",
-      archLayersIntro:
-        "The marketplace follows SCRIPE's standard 3-layer module structure: Domain layer (ThemeDetail entity, IThemeMarketplaceRepository, IThemeMarketplaceService interfaces), Data layer (ThemeMarketplaceService, ThemeMarketplaceRepository, ThemeMarketplaceMapper, ThemeMarketplaceTypes models), and Presentation layer (ThemeGalleryView, ThemeManagementView, ThemeDetailModal, ThemeCard, useThemeMarketplace hook).",
-      entityTitle: "LoginTheme Entity",
-      entityIntro:
-        "Each marketplace theme is stored as a LoginTheme entity in the Identity module's database. The entity extends AuditableEntity, providing soft-delete, audit trail, and optimistic concurrency. The core data is stored in ThemeDataJson — a JSON column containing the full design specification.",
-      entityFieldsTitle: "Entity Fields",
-      entityFieldName:
-        "Name — Human-readable theme name (e.g., 'Midnight Aurora', 'Sakura Bloom'). Unique per system.",
-      entityFieldCategory:
-        "Category — Classification tag (corporate, creative, dark, elegant, luxury, minimal, nature). Used for gallery filtering.",
-      entityFieldDescription:
-        "Description — Marketing-quality description of the theme's visual identity and design philosophy.",
-      entityFieldThumbnail: "ThumbnailUrl — Optional preview image URL for gallery cards.",
-      entityFieldPreviewUrl:
-        "PreviewUrl — Optional full-size preview image URL for the detail modal.",
-      entityFieldThemeData:
-        "ThemeDataJson — JSON column containing the complete design specification (50+ tokens). This is the heart of each theme.",
-      entityFieldTier:
-        "Tier — Pricing/access tier (Free, Starter, Professional, Enterprise, StandaloneAddon). Controls edition-based access gating.",
-      entityFieldIsSystem:
-        "IsSystemTheme — Boolean flag. System themes are seeded at startup and cannot be deleted by tenants.",
-      entityFieldIsActive:
-        "IsActive — Boolean flag. Inactive themes are hidden from the gallery but preserved in the database.",
-      entityFieldTag:
-        "Tags — Optional comma-separated tags for search (e.g., 'gradient, glass, modern, dark').",
-      entityFieldVersion:
-        "Version — Semantic version string (e.g., '1.0.0'). Incremented when the theme design is updated.",
-      entityFieldAuthor: "Author — Creator identifier (e.g., 'SCRIPE Design Team').",
-      entityFieldLikes:
-        "LikesCount — Engagement counter. Tracks how many tenants have favorited this theme.",
-      entityFieldApplied:
-        "AppliedCount — Usage counter. Tracks how many tenants have applied this theme.",
-      schemaTitle: "ThemeDataJson Schema (50+ Design Tokens)",
-      schemaIntro:
-        "The ThemeDataJson column stores a comprehensive JSON object containing every visual parameter needed to fully render a branded login page. The schema is versioned and contains 7 major sections: layout, colors, dark mode colors, typography, spacing, overlay, and branding panel. Each token maps directly to a CSS custom property via the useLoginBrandingTokens pipeline.",
-      schemaVersionTitle: "Schema Version",
-      schemaVersionIntro:
-        "The root 'version' field tracks the JSON schema version. Current version is '2.0'. The frontend handles backward compatibility — older schemas are normalized at read time.",
-      schemaLayoutTitle: "Layout Configuration",
-      schemaLayoutIntro:
-        "Controls the page structure: selectedLayout (one of 22 layout identifiers), loginPosition (left/center/right), formWidth, formMaxWidth, containerPadding, and formAlignment. Layout selection determines which rendering strategy the LoginPage component uses.",
-      schemaColorsTitle: "Color System (16 Tokens)",
-      schemaColorsIntro:
-        "The colors section defines the complete light-mode palette: primaryColor (brand accent), secondaryColor (complementary), backgroundColor (page background), formBackground (form card), textColor (primary text), secondaryTextColor (muted text), inputBackground (form input fields), inputBorderColor, inputTextColor, buttonColor (primary CTA), buttonTextColor, buttonHoverColor, linkColor, linkHoverColor, borderColor (general borders), and accentColor (highlights/badges).",
-      schemaDarkTitle: "Dark Mode Color System (10 Tokens)",
-      schemaDarkIntro:
-        "Independent dark-mode palette: darkEnabled (boolean toggle), darkFormBackground, darkTextColor, darkInputBackground, darkInputBorderColor, darkInputTextColor, darkButtonColor, darkButtonTextColor, darkSecondaryTextColor, and darkBorderColor. These tokens are emitted as --login-dark-* CSS variables and activated via the [data-theme='dark'] selector.",
-      schemaTypographyTitle: "Typography Configuration (8 Tokens)",
-      schemaTypographyIntro:
-        "Controls all text rendering: fontFamily (Google Fonts name, e.g., 'Playfair Display'), headingFontFamily (optional separate heading font), fontSize (base size in px), headingSize, labelSize, inputFontSize, fontWeight (normal/medium/semibold/bold), and letterSpacing. Fonts are loaded dynamically via the Google Fonts CDN.",
-      schemaSpacingTitle: "Spacing & Dimensions (6 Tokens)",
-      schemaSpacingIntro:
-        "Controls layout geometry: borderRadius (global border-radius in px), inputBorderRadius, buttonBorderRadius, inputHeight (in px), buttonHeight, and gap (spacing between form elements). These values are emitted as CSS custom properties and applied uniformly across all 22 layouts.",
-      schemaOverlayTitle: "Overlay & Effects (8 Tokens)",
-      schemaOverlayIntro:
-        "Controls visual effects layered on backgrounds: overlayColor (RGBA), overlayOpacity (0–100%), overlayBlur (0–20px in Gaussian blur), backgroundType ('color', 'gradient', 'image'), backgroundValue (CSS gradient string or image URL), backgroundSize, backgroundPosition, and backgroundRepeat. Overlay settings can be scoped to the form section or branding panel independently.",
-      schemaPanelTitle: "Branding Panel Configuration (12 Tokens)",
-      schemaPanelIntro:
-        "Controls the branding side of split layouts: panelLogo (URL), panelHeadline (heading text), panelSubtitle (subheading text), panelHeadlineColor, panelSubtitleColor, panelBackgroundType, panelBackgroundValue, panelOverlayColor, panelOverlayOpacity, panelOverlayBlur, panelLogoSize (small/medium/large), and panelAlignment (left/center/right). These tokens are only rendered in T1 Split layouts.",
-      perPageTitle: "Per-Page Branding Architecture",
-      perPageIntro:
-        "Each theme can define independent visual overrides for three authentication pages: Login, Forgot Password, and Reset Password. The 'pages' block in ThemeDataJson contains page-specific layout, headline, subtitle, overlay, and background settings that are merged on top of the global design when that page is active. This enables a single theme to present different messaging and visual treatments for different auth flows.",
-      perPageStructTitle: "Pages Block Structure",
-      perPageStructIntro:
-        "The 'pages' object in ThemeDataJson contains three optional keys: 'login', 'forgotPassword', and 'resetPassword'. Each key maps to a page override object with fields: selectedLayout, panelHeadline, panelSubtitle, overlayColor, overlayOpacity, backgroundType, backgroundValue, and any other token that should differ from the global configuration.",
-      perPageMergeTitle: "Merge Strategy",
-      perPageMergeIntro:
-        "When a tenant previews a theme's Forgot Password page, the frontend merges the global design tokens with the forgotPassword override using spread semantics: { ...globalTokens, ...pages.forgotPassword }. This means any token not specified in the page override inherits from the global design — only the explicitly overridden values change. The merge happens in the previewTheme() function in useStudioViewModel.ts.",
-      perPageIsolationTitle: "State Isolation",
-      perPageIsolationNote:
-        "Each auth page can have its own layout, headline, subtitle, and overlay without affecting the other pages. The Login page might use a full-image corporate layout while Forgot Password uses a clean centered card — all within the same theme.",
-      catalogTitle: "40-Theme Catalog Overview",
-      catalogIntro:
-        "SCRIPE ships with 40 meticulously designed branding packages. Each theme is a unique visual identity crafted for a specific market segment or brand aesthetic. Themes span 7 categories, use 30+ different Google Fonts, cover all 22 layouts, and include per-page branding overrides for Login, Forgot Password, and Reset Password.",
-      catalogDiversityTitle: "Design Diversity Matrix",
-      catalogDiversityIntro:
-        "The 40-theme catalog achieves maximum diversity across multiple axes: each theme uses a unique Google Font pairing, no two themes share the same color palette, all 7 categories are represented, and the layout distribution covers T1 Split (16), T2 Full-Page (12), T3 Centered (6), and T4 Special (6). This ensures every tenant can find a theme that matches their brand identity.",
-      tierTitle: "5-Tier Pricing Model",
-      tierIntro:
-        "Themes are organized into 5 pricing tiers that align with SCRIPE's edition system. Each tier provides increasing design sophistication and customization depth. Tier enforcement is handled by the theme marketplace frontend — themes from higher tiers display an 'Upgrade Required' badge and disable the Apply button for tenants on lower editions.",
-      tierFreeTitle: "Free Tier (8 Themes)",
-      tierFreeIntro:
-        "Essential branding packages available to all tenants regardless of edition. Clean, professional designs suitable for quick deployment. Includes Starter themes across corporate, minimal, and creative categories.",
-      tierStarterTitle: "Starter Tier (8 Themes)",
-      tierStarterIntro:
-        "Enhanced branding packages for Starter-edition tenants. Richer color palettes, premium font pairings, and gradient backgrounds. Includes Starter-exclusive designs across corporate, dark, and elegant categories.",
-      tierProTitle: "Professional Tier (10 Themes)",
-      tierProIntro:
-        "Advanced branding packages for Professional-edition tenants. Sophisticated visual treatments with glass-morphism effects, editorial typography, and multi-tone overlays. Includes the most diverse category coverage.",
-      tierEnterpriseTitle: "Enterprise Tier (8 Themes)",
-      tierEnterpriseIntro:
-        "Premium branding packages for Enterprise-edition tenants. Ultra-premium designs with cinematic layouts, luxury typography (Cormorant Garamond, Italiana, Cinzel Decorative), and exclusive dark-mode treatments.",
-      tierStandaloneTitle: "Standalone Add-on Tier (6 Themes)",
-      tierStandaloneIntro:
-        "Ultra-exclusive standalone branding packages available as individual add-on purchases. These represent the most unique and specialized designs — botanical illustrations, art deco, brutalist, vaporwave, and zen-inspired themes that make a bold brand statement.",
-      categoriesTitle: "7 Theme Categories",
-      categoriesIntro:
-        "Every theme belongs to exactly one category. Categories enable intuitive gallery browsing and filtering. The distribution ensures broad coverage: Corporate (8), Creative (6), Dark (6), Minimal (5), Elegant (5), Luxury (5), Nature (5).",
-      catCorporate:
-        "Corporate — Professional business identity. Clean lines, serif/sans-serif font pairs, subtle gradients, blue/navy/gray palettes. Designed for financial services, consulting, law firms.",
-      catCreative:
-        "Creative — Bold, expressive identity. Vibrant colors, playful typography (Poppins, Quicksand), animated gradients, modern card layouts. Designed for agencies, startups, tech companies.",
-      catDark:
-        "Dark — Sophisticated dark-mode-first identity. Deep backgrounds (slate, zinc, charcoal), accent-driven highlights (cyan, amber, rose), premium glass effects. Designed for developer tools, media, gaming.",
-      catMinimal:
-        "Minimal — Reductive, content-focused identity. Monochromatic palettes, generous whitespace, thin borders, system-optimized typography. Designed for productivity tools, documentation, SaaS platforms.",
-      catElegant:
-        "Elegant — Refined, luxurious identity. Rose gold, champagne, pearl gradients, serif typography (Playfair Display, Cormorant), delicate overlays. Designed for beauty, fashion, hospitality.",
-      catLuxury:
-        "Luxury — Ultra-premium brand identity. Black/gold/platinum palettes, display typography (Italiana, Cinzel Decorative), full-bleed imagery, art-directed layouts. Designed for high-end brands, private banking, exclusive services.",
-      catNature:
-        "Nature — Organic, earth-inspired identity. Forest greens, terracotta, ocean blues, botanical accents, rounded shapes, warm serif typography. Designed for sustainability, wellness, organic brands.",
-      componentsTitle: "Frontend Component Inventory",
-      componentsIntro:
-        "The Theme Marketplace frontend consists of 8 purpose-built components spanning 3 pages and 1 modal. Each component follows SCRIPE's presentation-layer patterns using domain entities (never DTOs) and consuming data exclusively through the DI container.",
-      compGalleryView:
-        "ThemeGalleryView (26KB) — Full-page marketplace with animated hero section, category filter chips, search bar, grid/list view toggle, tier filter tabs, sort controls (popular/newest/name), infinite scroll pagination, and a responsive 3-column grid of ThemeCard components.",
-      compManagementView:
-        "ThemeManagementView (12KB) — Admin CRUD page for managing system themes. DataTable with columns: thumbnail, name, category, tier, status, likes, applies, actions. Supports create, edit, activate/deactivate, and bulk operations.",
-      compDetailModal:
-        "ThemeDetailModal (28KB) — Richly detailed theme preview modal. Contains: full-size preview image, design token summary (colors, fonts, spacing), feature matrix (dark mode, per-page, overlay), category/tier badges, Apply button with confirmation dialog, and like/favorite toggles.",
-      compThemeCard:
-        "ThemeCard — Gallery grid item. Displays: thumbnail, name, category badge, tier badge, color palette strip (5 primary colors), font family name, like count, apply count, and hover-to-preview animation.",
-      compMarketplacePanel:
-        "ThemeMarketplacePanel — Inline panel within the Customizer Studio sidebar. Shows a compact gallery of themes with quick-apply functionality. Allows browsing and applying themes without leaving the studio.",
-      applyTitle: "Theme Application Flow",
-      applyIntro:
-        "Applying a marketplace theme follows a 5-step pipeline: 1. User clicks Apply on a theme. 2. Frontend reads the theme's ThemeDataJson. 3. previewTheme() in useStudioViewModel merges the design tokens (including per-page overrides) into the current StudioDraft. 4. The merged draft is saved to the tenant's DraftBrandingJson via PUT /tenants/{id}/settings. 5. Admin publishes the draft to make it live.",
-      copyOnApplyTitle: "Copy-on-Apply Snapshot Semantics",
-      copyOnApplyIntro:
-        "When a theme is applied, the ThemeDataJson is COPIED into the tenant's DraftBrandingJson — not linked. This means the tenant's branding is permanently isolated from future marketplace updates. If the theme is updated in v2.0, existing tenants who applied v1.0 retain their v1.0 snapshot. This prevents unexpected visual changes to production login pages.",
-      copyOnApplyNote:
-        "Copy-on-apply is a deliberate architectural decision. It trades storage efficiency for deployment safety — a critical requirement for enterprise tenants who negotiate specific branding contracts.",
-      previewFlowTitle: "Preview Before Apply",
-      previewFlowIntro:
-        "The previewTheme() function in useStudioViewModel.ts performs a non-destructive preview by temporarily injecting theme tokens into the draft state. The preview is displayed in the sandboxed iframe via postMessage CSS variable injection. The draft is NOT saved until the user explicitly confirms the application. Canceling the preview restores the previous draft state.",
-      seedingTitle: "Backend Seeding Architecture",
-      seedingIntro:
-        "All 40 themes are seeded at application startup by LoginThemeSeeder.cs. The seeder uses an upsert-safe strategy: it checks for existing themes by Name and only inserts new ones — existing themes are never overwritten. This ensures idempotent deployment across environments.",
-      seedHelperTitle: "Build() Helper Architecture",
-      seedHelperIntro:
-        "The seeder uses a fluent Build() helper with ThemeMeta and ThemeDesign records for clean theme definition. ThemeMeta contains name, category, tier, description, author, version, and tags. ThemeDesign contains all 50+ design tokens plus per-page overrides (PageOverrideDesign records for ForgotPassword and ResetPassword). The BuildFullThemeJson() method serializes the ThemeDesign record into the JSON format expected by the frontend.",
-      seedUpsertTitle: "Upsert-Safe Strategy",
-      seedUpsertIntro:
-        "The seeder queries all existing theme names before processing. For each of the 40 themes, it checks the existing set — if the name exists, the theme is skipped. New themes are added to the DbContext in a single batch and saved with one SaveChangesAsync call. This makes the seeder safe to run repeatedly without duplicating themes or losing manual edits.",
-      governanceTitle: "Marketplace Governance",
-      governanceIntro:
-        "Theme access is controlled by a combination of edition-based tier enforcement and permission-based administrative access. The marketplace respects SCRIPE's multi-tenancy model — themes are globally visible but apply operations are scoped to the current tenant.",
-      governanceEditionTitle: "Edition-Based Tier Enforcement",
-      governanceEditionIntro:
-        "Each theme's Tier field maps to an edition level. The frontend gallery marks themes above the tenant's edition with an 'Upgrade Required' badge and disables the Apply button. The backend apply endpoint verifies the tenant's active subscription against the theme's tier before allowing application.",
-      governancePermissionTitle: "Permission Requirements",
-      governancePermissionIntro:
-        "Browsing the marketplace requires the branding.view permission. Applying a theme requires branding.manage. Managing system themes (CRUD) requires the themes.manage permission, which is restricted to System Admins.",
-      governanceTenantTitle: "Tenant Isolation",
-      governanceTenantIntro:
-        "When a theme is applied, it modifies only the current tenant's DraftBrandingJson. The apply operation is scoped via the JWT tenant_id claim. SuperAdmins can apply themes on behalf of any tenant via the 'Enter Tenant World' drill-down capability.",
-      endpointsTitle: "Theme API Endpoints",
-      endpointsIntro:
-        "The theme marketplace exposes endpoints through the existing TenantSettings and Themes controllers. Theme data is served as part of the branding configuration pipeline.",
-      endpointList:
-        "GET /api/v1/themes — Paginated list of active themes with category, tier, and search filters.",
-      endpointDetail:
-        "GET /api/v1/themes/{id} — Full theme detail including ThemeDataJson, metadata, and engagement counters.",
-      endpointApply:
-        "POST /api/v1/themes/{id}/apply — Apply theme to the current tenant's draft settings. Copies ThemeDataJson to DraftBrandingJson.",
-      endpointLike:
-        "POST /api/v1/themes/{id}/like — Toggle like/favorite for the current admin. Increments/decrements LikesCount.",
-      endpointManage:
-        "POST/PUT/DELETE /api/v1/themes — System admin CRUD for managing theme catalog (create, update, deactivate).",
-      sourceTitle: "Source File Reference",
-      sourceBackend:
-        "Backend: LoginThemeSeeder.cs (seeder), LoginTheme.cs (entity), ThemeConfiguration.cs (EF config)",
-      sourceFrontend:
-        "Frontend: ThemeGalleryView.tsx, ThemeManagementView.tsx, ThemeDetailModal.tsx, ThemeCard.tsx",
-      sourceData:
-        "Data Layer: ThemeMarketplaceService.ts, ThemeMarketplaceRepository.ts, ThemeMarketplaceMapper.ts, ThemeMarketplaceTypes.ts",
-      sourceDomain:
-        "Domain Layer: ThemeDetail.ts (entity), IThemeMarketplaceService.ts, IThemeMarketplaceRepository.ts",
-      sourceViewModel:
-        "ViewModel: useThemeMarketplace.ts (gallery state), useStudioViewModel.ts (preview/apply integration)",
-      devProfilesTitle: "Portal y Perfiles de Desarrolladores de Temas",
-      devProfilesIntro:
-        "El mercado de temas permite a los desarrolladores de temas registrados publicar sus diseños. Los perfiles de desarrollador se registran y administran a través de DeveloperProfileController y se almacenan como entidades DeveloperProfile vinculadas al inquilino. La verificación de perfiles está restringida a los administradores de la plataforma (VerifyDeveloperCommand), mientras que los pagos y las tasas de comisión se controlan a través de AppFinancialsController (que requiere permisos como developerprofiles.verify y developerpayouts.process) y pasarelas de pago (Stripe Connect).",
-      purchaseVerifyTitle: "Secuencia de Verificación de Compra",
-      purchaseVerifyIntro:
-        "Los temas premium y solo independientes requieren una compra explícita antes de que un inquilino pueda aplicarlos. El sistema verifica el nivel del inquilino y las compras existentes (GetPurchasedThemeIdsAsync) en la base de datos. Si se requiere una compra, el sistema redirige al administrador a una sesión segura de Stripe Checkout. Tras un pago exitoso, Stripe emite un webhook checkout.session.completed que contiene el ID de correlación, creando un registro LoginThemePurchase en la base de datos que otorga acceso permanente a ese tema.",
-      downloadsVerifyTitle: "Verificación de Descargas de Temas",
-      downloadsVerifyIntro:
-        "Para descargar de forma segura preajustes de temas personalizados o activos de configuración sin conexión, el sistema implementa un marco de descarga de archivos vinculado a la sesión. El controlador de descargas de medios genera una sessionId de duración limitada y criptográficamente aleatoria a través de IDownloadService. El usuario descarga el paquete a través de una solicitud GET segura a /api/v1/downloads/session/{sessionId}, lo que evita la necesidad de encabezados de autenticación del lado del cliente en el enlace de descarga mientras protege los archivos del acceso no autorizado.",
-    },
     multiPageBranding: {
       title: "Multi-Page Branding",
       description:
@@ -969,7 +723,7 @@ export const es = {
       sourceTypes:
         "Types: StudioDraft.ts (pageOverrides interface), ThemeTypes.ts (page override type definitions)",
       sourceSeeder:
-        "Backend: LoginThemeSeeder.cs (PageOverrideDesign records, BuildFullThemeJson pages serialization)",
+        "Backend: GovernedAuthBrandingProjector.cs (LoginThemeSeeder.cs retirado en SCRIPE-834)",
       domainMatchingTitle: "Coincidencia de Dominio y Aislamiento de Inquilinos",
       domainMatchingIntro:
         "Para resolver el contexto correcto del inquilino en tiempo de ejecución, la puerta de enlace de la API y el TenantContextMiddleware del backend inspeccionan los encabezados de las solicitudes entrantes. Cuando un SuperAdmin desciende a un espacio de trabajo de inquilino específico, la aplicación cliente transmite el ID del inquilino cifrado en el encabezado 'X-Tenant-Context'. El middleware intercepta la solicitud, verifica el permiso tenants.drill_down, descifra el encabezado utilizando AES y lo asigna a CurrentUserService.TenantId. Para el tráfico de clientes estándar que llega a dominios personalizados, la resolución del nombre de host hace coincidir los encabezados de host con las asignaciones de dominio del inquilino.",

@@ -3144,9 +3144,9 @@ export const de = {
     identityMenuSystem: {
       title: "Identitäts-Menüsystem & Rechtesteuerung",
       description:
-        "Verwaltung von Menüpunkten, Rollenvererbung und mandantenspezifischen Navigations-Overrides.",
+        "Verwaltung von Menüpunkten (MenuItem) und rollenbasierter Sichtbarkeit (RoleMenuItem). Legacy-TenantMenuOverrides wurden in SCRIPE-834 entfernt.",
       intro:
-        "Das Menüsystem passt die Navigation in Echtzeit an Berechtigungen, Mandantenkontext und Workspaces an.",
+        "Das Menüsystem passt die Navigation in Echtzeit über MenuItem und RoleMenuItem an Berechtigungen und Mandantenkontext an. Die Tabelle TenantMenuOverrides wurde in SCRIPE-834 entfernt.",
       menuItemTitle: "Menüpunkt-Datenmodell",
       menuItemIntro:
         "Definiert Pfade, Icons, lokalisierte Bezeichnungen und erforderliche Berechtigungs-Tokens.",
@@ -3154,19 +3154,11 @@ export const de = {
       roleMenuItemIntro: "Filtert Menüeinträge serverseitig nach den zugewiesenen Benutzerrollen.",
       roleMenuItemNote:
         "Unerlaubte Menüpunkte werden vor der Übertragung an den Client restlos aus dem Navigationsbaum entfernt.",
-      menuOverrideScopeTitle: "Geltungsbereich von Menü-Overrides",
-      menuOverrideScopeIntro:
-        "Ermöglicht das Übersteuern von Bezeichnungen und Reihenfolgen auf Mandanten- oder Rollenebene.",
-      menuOverrideScopeNote:
-        "Erlaubt Mandanten, die Terminologie im Navigationsmenü an ihre internen Unternehmensbegriffe anzupassen.",
-      tenantMenuOverrideTitle: "Mandantenspezifische Menüanpassungen",
-      tenantMenuOverrideIntro:
-        "Eigenständige Navigation für Mandanten bei garantierter Kompatibilität zu Core-Updates.",
       resolutionFlowTitle: "Navigationsbaum-Auflösung",
       resolutionFlowIntro:
-        "Führt Basis-Menüs, Mandanten-Overrides und Berechtigungsfilter zu einem performanten Baum zusammen.",
+        "Führt Basis-Menüs (MenuItem), Mandanten-Scoping, Berechtigungsfilter und RoleMenuItem zu einem performanten Baum zusammen.",
       resolutionNote:
-        "Die finale Menüstruktur wird effizient gecacht, um maximale Geschwindigkeit beim Seitenwechsel zu gewährleisten.",
+        "TenantMenuOverrides und MenuOverrideScope wurden in SCRIPE-834 entfernt. Die rollenbasierte Sichtbarkeit über PUT /menus/{id}/role-visibility bleibt aktiv.",
     },
     identityTenantConfig: {
       title: "Mandanten-Systemkonfiguration",
@@ -3196,22 +3188,11 @@ export const de = {
         "Änderungen an Sicherheits- oder Domänenparametern werden als hochkritische Ereignisse protokolliert.",
     },
     identityThemesWorkspace: {
-      title: "Theme- & Workspace-Customizer",
+      title: "Workspaces & Pinning-Entitäten",
       description:
-        "Personalisierung von Oberflächen, Login-Themes, Favoriten, angepinnten Workspaces und Dashboard-Presets.",
+        "Dokumentation der aktiven Entitäten Workspace und AdminWorkspacePin. Legacy-Theme-Marktplatz und Dashboard-Presets wurden in SCRIPE-834 entfernt.",
       intro:
-        "Gestalten Sie Erscheinungsbild und Arbeitsbereiche individuell zur Stärkung des Corporate Brandings.",
-      loginThemePurchaseTitle: "Katalog für Login-Themes",
-      loginThemePurchaseIntro:
-        "Auswahl und Aktivierung moderner Design-Vorlagen für Anmeldeseiten.",
-      loginThemePurchaseNote:
-        "Änderungen am Login-Design können in Echtzeit für die Mandantendomain aktiviert werden.",
-      tenantThemeFavoriteTitle: "Mandanten-Designfavoriten",
-      tenantThemeFavoriteIntro:
-        "Speichern bevorzugter Farbschemata für den schnellen Wechsel im Betriebsalltag.",
-      themeApplyLogTitle: "Theme-Änderungsprotokoll",
-      themeApplyLogIntro:
-        "Chronologische Übersicht über angewendete Designs und Anpassungen der Benutzeroberfläche.",
+        "Die Workspace-Navigation basiert auf Workspace und AdminWorkspacePin. LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog und DashboardPreset wurden in SCRIPE-834 entfernt.",
       workspaceTitle: "Workspace-Verwaltung",
       workspaceIntro:
         "Individuelle Anordnung von Schnellzugriffen und Widgets für maximale Arbeitseffizienz.",
@@ -3219,10 +3200,7 @@ export const de = {
       adminWorkspacePinIntro:
         "Häufig genutzte Arbeitsbereiche in der Schnellzugriffsleiste fixieren.",
       adminWorkspacePinNote:
-        "Erleichtert Administratoren die parallele Betreuung mehrerer Mandanten und Standorte.",
-      dashboardPresetTitle: "Dashboard-Vorlagen & Presets",
-      dashboardPresetIntro:
-        "Vordefinierte Widget-Zusammenstellungen für spezifische Unternehmensrollen abspeichern und zuweisen.",
+        "Erleichtert Administratoren die parallele Betreuung mehrerer Mandanten. Das synthetische Auto-Pinning und BootstrapAdminPinsCommand wurden entfernt (BE #254 / SCRIPE-834).",
     },
   },
 };

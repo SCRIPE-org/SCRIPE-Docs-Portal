@@ -287,7 +287,6 @@ public class ServiceDiscoveryOptions
       ["IRolePermissionRepository", "RolePermissionRepository", "Role-permission mappings"],
       ["IRoleMenuItemRepository", "RoleMenuItemRepository", "Role-menu visibility"],
       ["ITenantPermissionRepository", "TenantPermissionRepository", "Tenant permission overrides"],
-      ["ITenantMenuOverrideRepository", "TenantMenuOverrideRepository", "Tenant menu overrides"],
       ["IRecycleBinRepository", "RecycleBinRepository", "Soft-deleted entity operations"],
       ["IMessageTemplateRepository", "MessageTemplateRepository", "Email/notification templates"],
       ["ISentEmailLogRepository", "SentEmailLogRepository", "Email delivery logs"],

@@ -3199,9 +3199,9 @@ export const es = {
     identityMenuSystem: {
       title: "Sistema de Menús y Navegación de Identidad",
       description:
-        "Gestión avanzada de opciones de menú, herencia de permisos y personalizaciones por inquilino.",
+        "Gestión de MenuItem y visibilidad por roles (RoleMenuItem). Las anulaciones heredadas TenantMenuOverrides se retiraron en SCRIPE-834.",
       intro:
-        "Adapta la estructura de navegación en tiempo real según el rol, los permisos y el contexto corporativo del usuario.",
+        "Adapta la estructura de navegación en tiempo real según el rol y los permisos mediante MenuItem y RoleMenuItem. TenantMenuOverrides se retiró en SCRIPE-834.",
       menuItemTitle: "Modelo de Elementos de Menú",
       menuItemIntro:
         "Define rutas de destino, iconos, etiquetas traducidas y requisitos de contexto de inquilino.",
@@ -3210,19 +3210,11 @@ export const es = {
         "Filtra en el servidor los accesos disponibles de acuerdo con los privilegios asignados.",
       roleMenuItemNote:
         "Los accesos restringidos se eliminan del menú antes de su entrega al navegador del cliente.",
-      menuOverrideScopeTitle: "Alcance de Sobrescritura de Menús",
-      menuOverrideScopeIntro:
-        "Permite cambiar títulos, iconos y orden de navegación a nivel de organización o perfil.",
-      menuOverrideScopeNote:
-        "Facilita la adaptación de los términos de navegación al vocabulario interno de cada corporación.",
-      tenantMenuOverrideTitle: "Menús Personalizados por Organización",
-      tenantMenuOverrideIntro:
-        "Navegación adaptada a cada empresa preservando la compatibilidad con futuras versiones del sistema.",
       resolutionFlowTitle: "Resolución de la Estructura de Navegación",
       resolutionFlowIntro:
-        "Compone el menú definitivo combinando la configuración base con las reglas específicas del inquilino.",
+        "Compone el menú definitivo combinando MenuItem activos con el alcance del inquilino y las reglas RoleMenuItem.",
       resolutionNote:
-        "La estructura final se almacena en caché de alta velocidad para lograr una navegación instantánea.",
+        "TenantMenuOverrides y MenuOverrideScope se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/{id}/role-visibility permanece activa.",
     },
     identityTenantConfig: {
       title: "Configuración Avanzada de Inquilinos",
@@ -3252,22 +3244,11 @@ export const es = {
         "Los cambios en parámetros de seguridad o enrutamiento de dominios se catalogan como eventos críticos.",
     },
     identityThemesWorkspace: {
-      title: "Personalización Visual y Espacios de Trabajo",
+      title: "Entidades de Espacios de Trabajo y Fijación",
       description:
-        "Gestión de temas visuales, pantallas de acceso, favoritos, espacios fijados y plantillas de panel.",
+        "Documentación de las entidades activas Workspace y AdminWorkspacePin. El mercado de temas y las plantillas heredadas se retiraron en SCRIPE-834.",
       intro:
-        "Permite configurar la estética y los escritorios de trabajo para reforzar la identidad corporativa de la entidad.",
-      loginThemePurchaseTitle: "Catálogo de Temas de Inicio de Sesión",
-      loginThemePurchaseIntro:
-        "Selección de diseños modernos para las pantallas de acceso de colaboradores y clientes.",
-      loginThemePurchaseNote:
-        "Los temas elegidos se despliegan de inmediato en el dominio asignado a la empresa.",
-      tenantThemeFavoriteTitle: "Temas Preferidos por la Empresa",
-      tenantThemeFavoriteIntro:
-        "Almacenamiento de paletas de color institucionales para transiciones de imagen rápidas.",
-      themeApplyLogTitle: "Historial de Cambios de Diseño",
-      themeApplyLogIntro:
-        "Registro pormenorizado de las modificaciones estéticas aplicadas en el entorno.",
+        "La navegación de espacios se apoya en Workspace y AdminWorkspacePin. LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog y DashboardPreset se retiraron en SCRIPE-834.",
       workspaceTitle: "Gestión de Espacios de Trabajo",
       workspaceIntro:
         "Organización de escritorios, paneles y accesos directos para agilizar el trabajo diario.",
@@ -3275,10 +3256,7 @@ export const es = {
       adminWorkspacePinIntro:
         "Anclaje de organizaciones de uso frecuente en la barra de herramientas principal.",
       adminWorkspacePinNote:
-        "Optimiza la supervisión simultánea de múltiples sedes o divisiones por parte de la administración.",
-      dashboardPresetTitle: "Plantillas de Panel Prediseñadas",
-      dashboardPresetIntro:
-        "Configuraciones predeterminadas de indicadores e informes asignables según el cargo del usuario.",
+        "Optimiza la supervisión simultánea de múltiples sedes. El anclaje automático sintético y BootstrapAdminPinsCommand fueron retirados (BE #254 / SCRIPE-834).",
     },
   },
 };

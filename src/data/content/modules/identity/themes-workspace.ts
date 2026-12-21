@@ -8,114 +8,6 @@ const sections: DocSection[] = [
     contentKey: "modules.identityThemesWorkspace.intro",
   },
 
-  // ── LoginThemePurchase ────────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityThemesWorkspace.loginThemePurchaseTitle",
-    id: "login-theme-purchase",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityThemesWorkspace.loginThemePurchaseIntro",
-  },
-  {
-    type: "table",
-    headers: ["Field", "Type", "Notes"],
-    rows: [
-      ["TenantId", "Guid", "The tenant that purchased the theme"],
-      ["LoginThemeId", "Guid", "FK → LoginTheme that was purchased"],
-      ["PurchasedByAdminId", "Guid", "The admin who initiated the purchase"],
-      [
-        "PaidAmount",
-        "decimal",
-        "Amount paid at time of purchase (locked — unaffected by future price changes)",
-      ],
-      ["Currency", "string (max 3, default 'USD')", "ISO 4217 currency code"],
-      [
-        "TransactionRef",
-        "string? (max 200)",
-        "External payment reference (e.g., Stripe PaymentIntent ID). 'manual-grant' for admin-granted purchases in v1",
-      ],
-      ["PurchasedAt", "DateTime", "When the purchase was made"],
-      ["IsRefunded", "bool", "Whether this purchase has been refunded"],
-      ["RefundedAt", "DateTime?", "When the refund was issued (null if not refunded)"],
-    ],
-  },
-  {
-    type: "info",
-    variant: "note",
-    contentKey: "modules.identityThemesWorkspace.loginThemePurchaseNote",
-  },
-
-  // ── TenantThemeFavorite ───────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityThemesWorkspace.tenantThemeFavoriteTitle",
-    id: "tenant-theme-favorite",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityThemesWorkspace.tenantThemeFavoriteIntro",
-  },
-  {
-    type: "table",
-    headers: ["Field", "Type", "Notes"],
-    rows: [
-      ["TenantId", "Guid", "The tenant the admin belongs to"],
-      ["AdminId", "Guid", "The admin who favorited the theme"],
-      ["LoginThemeId", "Guid", "The theme that was favorited"],
-      ["FavoritedAt", "DateTime (default UtcNow)", "When the theme was favorited"],
-    ],
-  },
-
-  // ── ThemeApplyLog ─────────────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityThemesWorkspace.themeApplyLogTitle",
-    id: "theme-apply-log",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityThemesWorkspace.themeApplyLogIntro",
-  },
-  {
-    type: "table",
-    headers: ["Field", "Type", "Notes"],
-    rows: [
-      ["TenantId", "Guid", "The tenant that applied the theme"],
-      ["AdminId", "Guid", "The admin who applied the theme"],
-      ["LoginThemeId", "Guid", "FK → LoginTheme that was applied"],
-      [
-        "ThemeSlug",
-        "string (max 100)",
-        "Slug of the theme at time of application (denormalized for analytics)",
-      ],
-      [
-        "AppliedAt",
-        "DateTime (default UtcNow)",
-        "When the theme was applied to the tenant's draft",
-      ],
-      [
-        "PreviousThemeSlug",
-        "string? (max 100)",
-        "Theme slug that was previously active (null if no previous theme)",
-      ],
-      [
-        "WasPublished",
-        "bool",
-        "Whether the applied theme was subsequently published (updated asynchronously when tenant publishes)",
-      ],
-      [
-        "MergeMode",
-        "bool",
-        "true = applied using merge mode (token overlay); false = full replace",
-      ],
-    ],
-  },
-
   // ── Workspace ─────────────────────────────────────────────────────────────────
   {
     type: "heading",
@@ -270,53 +162,6 @@ public class Workspace : AuditableEntity<Guid>
     variant: "note",
     contentKey: "modules.identityThemesWorkspace.adminWorkspacePinNote",
   },
-
-  // ── DashboardPreset ───────────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityThemesWorkspace.dashboardPresetTitle",
-    id: "dashboard-preset",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityThemesWorkspace.dashboardPresetIntro",
-  },
-  {
-    type: "table",
-    headers: ["Field", "Type", "Notes"],
-    rows: [
-      ["Name", "string (max 200)", "Display name (e.g., 'Corporate Blue', 'Dark Minimal')"],
-      ["Slug", "string (max 100)", "URL-friendly unique identifier (e.g., 'corporate-blue')"],
-      ["Description", "string? (max 500)", "Short description for gallery cards"],
-      [
-        "Category",
-        "string? (max 50)",
-        "Category for filtering (e.g., 'corporate', 'creative', 'minimal', 'dark')",
-      ],
-      [
-        "ThemeDataJson",
-        "string? (max 50000)",
-        "Complete dashboard theme configuration as JSON — applied as a full snapshot to DashboardThemeJson on the tenant",
-      ],
-      ["AccentColor", "string? (max 20)", "Hex color used for gallery card accent/highlight"],
-      ["PreviewImageUrl", "string? (max 500)", "URL to the preset preview screenshot"],
-      [
-        "IsSystem",
-        "bool",
-        "Whether this is a system-built-in preset (cannot be deleted by admins)",
-      ],
-      ["TenantId", "Guid?", "The tenant that owns this preset. null for system presets"],
-      ["CreatedByAdminId", "Guid?", "The admin who created this preset. null for system presets"],
-      ["DisplayOrder", "int", "Display order for sorting (lower = first)"],
-      ["IsActive", "bool (default true)", "Whether the preset is active and visible"],
-      [
-        "TagsJson",
-        "string? (max 500)",
-        "JSON array of tags for search/filtering (e.g., ['dark','modern','minimal'])",
-      ],
-    ],
-  },
 ];
 
 registerPage({
@@ -326,11 +171,6 @@ registerPage({
   category: "modules",
   order: 63,
   sections,
-  relatedSlugs: [
-    "features/theme-marketplace",
-    "features/login-customizer",
-    "features/dashboard-builder",
-    "features/dashboard-hub",
-  ],
-  lastUpdated: "2026-06-29",
+  relatedSlugs: ["features/login-customizer", "features/dashboard-hub"],
+  lastUpdated: "2026-12-21",
 });

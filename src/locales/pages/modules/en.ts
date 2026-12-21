@@ -1844,30 +1844,22 @@ export const en = {
     identityMenuSystem: {
       title: "Menu System Entities",
       description:
-        "Entity-level documentation for SCRIPE's dynamic navigation menu system: MenuItem, RoleMenuItem, MenuOverrideScope, and TenantMenuOverride — including the full menu resolution priority chain.",
+        "Entity-level documentation for SCRIPE's dynamic navigation menu system: MenuItem and RoleMenuItem — including the role-based visibility filtering chain.",
       intro:
-        "SCRIPE's navigation menu is fully dynamic and data-driven. MenuItems define the global navigation tree, seeded by IModuleMenuProvider instances at startup. RoleMenuItems control per-role visibility. TenantMenuOverrides allow tenant-level and personal menu customization without touching base data. The resolution chain (base → role filter → tenant override → user override) ensures the highest-priority override always wins.",
+        "SCRIPE's navigation menu is fully dynamic and data-driven. MenuItems define the global navigation tree, seeded by IModuleMenuProvider instances at startup. RoleMenuItems control per-role visibility. Legacy TenantMenuOverride / MenuOverrideScope records were retired in SCRIPE-834.",
       menuItemTitle: "MenuItem Entity",
       menuItemIntro:
-        "MenuItem is the core navigation node. Items form a tree via ParentMenuItemId. WorkspaceId links each item to the Nexus dual-rail workspace it belongs to. IsSystem items are seeded by module providers and refreshed on startup — display names and routes are updated, but admin-only fields (Order, TenantScopeJson) are preserved. Non-system items are fully user-editable.",
+        "MenuItem is the core navigation node. Items form a tree via ParentMenuItemId. WorkspaceId links each item to the workspace it belongs to. IsSystem items are seeded by module providers and refreshed on startup — display names and routes are updated, but admin-only fields (Order, TenantScopeJson) are preserved. Non-system items are fully user-editable.",
       roleMenuItemTitle: "RoleMenuItem Entity",
       roleMenuItemIntro:
         "RoleMenuItem provides explicit per-role menu visibility control. When IsVisible = true, the item is shown for that role. When false, it is hidden. If no RoleMenuItem record exists for a role/item pair, the system falls back to auto-inherit: the item is shown if the role has the corresponding resource permission.",
       roleMenuItemNote:
         "RoleMenuItem records are auditable — AuditableEntityInterceptor captures who changed menu visibility for which role. This provides a complete audit trail for menu permission changes, which is important for compliance in regulated environments.",
-      menuOverrideScopeTitle: "MenuOverrideScope Enum",
-      menuOverrideScopeIntro:
-        "MenuOverrideScope is a two-value enum controlling the reach of a TenantMenuOverride. User scope is personal (only the admin who created the override sees it). Tenant scope affects all admins in the tenant. Super admins without a tenant can only use User scope — to change menus for everyone, they edit the base MenuItem directly.",
-      menuOverrideScopeNote:
-        "The simplified 2-scope model (User / Tenant) replaces a previous 4-scope model. Super admins who want to change menus globally should update the base MenuItem or use the IModuleMenuProvider interface — not create Tenant-scoped overrides.",
-      tenantMenuOverrideTitle: "TenantMenuOverride Entity",
-      tenantMenuOverrideIntro:
-        "TenantMenuOverride allows each tenant (or individual admin) to customize menu item names, order, parent, and visibility without modifying the underlying MenuItem. Overrides are nullable — a null override field means 'inherit from base'. IsHidden = true completely suppresses the item for the scope regardless of role permissions.",
-      resolutionFlowTitle: "Menu Resolution Priority Chain",
+      resolutionFlowTitle: "Menu Resolution Chain",
       resolutionFlowIntro:
-        "When building the final menu for a request, SCRIPE applies overrides in priority order. The highest-priority override wins for each attribute (name, order, visibility).",
+        "When building the final menu for a request, SCRIPE starts from active MenuItems and applies tenant scoping, resource permissions, and RoleMenuItem visibility rules.",
       resolutionNote:
-        "The resolution chain is applied per-attribute, not per-item. For example, a user override may change only the display name, while the tenant override changes the order. Both are applied independently — SCRIPE does not require an override to be 'complete' to be effective.",
+        "Per-tenant and personal MenuOverrideScope overrides (TenantMenuOverrides table) were retired in SCRIPE-834. Role-level visibility via PUT /menus/{id}/role-visibility remains the supported customization contract.",
     },
     identityTenantConfig: {
       title: "Tenant Configuration Entities",
@@ -1897,33 +1889,19 @@ export const en = {
         "SettingsAuditLog entries cannot be modified or deleted by any admin through the application API. This immutability is enforced at the repository layer. Rollback uses PreviousValueJson as the source of truth — verify the VersionNumber matches your intended rollback target before applying it.",
     },
     identityThemesWorkspace: {
-      title: "Themes, Workspaces & Pinning Entities",
+      title: "Workspaces & Pinning Entities",
       description:
-        "Entity-level documentation for theme lifecycle entities (LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog) and the Nexus dual-rail workspace system (Workspace, AdminWorkspacePin, DashboardPreset).",
+        "Entity-level documentation for SCRIPE's workspace system (Workspace and AdminWorkspacePin). Legacy theme marketplace and dashboard preset entities were retired in SCRIPE-834.",
       intro:
-        "SCRIPE's visual layer is powered by six supporting entities. LoginThemePurchase records theme transactions for the marketplace. TenantThemeFavorite lets admins bookmark themes. ThemeApplyLog provides an append-only analytics trail of theme applications. Workspace defines top-level navigation contexts in the Nexus dual-rail layout. AdminWorkspacePin stores per-admin pinned workspaces. DashboardPreset holds reusable dashboard theme snapshots.",
-      loginThemePurchaseTitle: "LoginThemePurchase Entity",
-      loginThemePurchaseIntro:
-        "LoginThemePurchase records a theme acquisition by a tenant. In v1, system admins manually grant purchases (TransactionRef = 'manual-grant'). In v2, Stripe webhooks create records automatically (TransactionRef = Stripe PaymentIntent ID). The PaidAmount is locked at purchase time and is unaffected by future price changes — ensuring accurate revenue reporting.",
-      loginThemePurchaseNote:
-        "IsRefunded and RefundedAt are set by the billing system on refund events. A refunded purchase does NOT automatically remove the theme from the tenant — theme access revocation is a separate operation handled by the subscription/access layer.",
-      tenantThemeFavoriteTitle: "TenantThemeFavorite Entity",
-      tenantThemeFavoriteIntro:
-        "TenantThemeFavorite is a lightweight bookmark entity — an admin marks a theme as favorited in the marketplace. It uses Entity (not AuditableEntity) since favorite operations are ephemeral user preferences that don't need a full audit trail.",
-      themeApplyLogTitle: "ThemeApplyLog Entity",
-      themeApplyLogIntro:
-        "ThemeApplyLog is an append-only analytics and audit record created whenever an admin applies a theme to a tenant's login page draft. ThemeSlug is denormalized for analytics efficiency. WasPublished is updated asynchronously when the tenant publishes, enabling analytics on theme adoption vs. theme evaluation.",
+        "SCRIPE's workspace navigation layer is powered by two active entities: Workspace defines top-level navigation contexts, and AdminWorkspacePin stores per-admin pinned workspaces. Legacy LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog, and DashboardPreset tables were retired in SCRIPE-834.",
       workspaceTitle: "Workspace Entity",
       workspaceIntro:
-        "Workspace is the top-level navigation container in SCRIPE's Nexus dual-rail layout. The primary rail shows workspace icons; clicking one switches the secondary rail to that workspace's menu tree. System workspaces are seeded by IModuleMenuProvider at startup (smart-sync by Key). The Key field is an immutable stable identifier — changing it would break all FK references in MenuItem.",
+        "Workspace is the top-level navigation container in SCRIPE's dual-rail workspace model. The primary rail shows workspace icons; clicking one switches the secondary rail to that workspace's menu tree. System workspaces are seeded by IModuleMenuProvider at startup (smart-sync by Key). The Key field is an immutable stable identifier — changing it would break all FK references in MenuItem.",
       adminWorkspacePinTitle: "AdminWorkspacePin Entity",
       adminWorkspacePinIntro:
         "AdminWorkspacePin stores an admin's pinned workspaces in the primary rail. Pins are context-scoped: platform-level pins (TenantId = null) are shown when the admin has no tenant selected; tenant-level pins (TenantId = GUID) are shown when that tenant is active. This entity intentionally does NOT use soft delete — unpinning permanently removes the row (pins are ephemeral preferences, not business data).",
       adminWorkspacePinNote:
-        "AdminWorkspacePin uses a factory method (AdminWorkspacePin.Create) and private setters to enforce invariants. This is a deliberate domain design choice — the entity is immutable after creation except for SortOrder via SetSortOrder(). Bootstrap auto-pinning happens via BootstrapAdminPinsCommand on first workspace fetch.",
-      dashboardPresetTitle: "DashboardPreset Entity",
-      dashboardPresetIntro:
-        "DashboardPreset stores a complete DashboardThemeJson snapshot that can be applied to any tenant's dashboard. System presets (IsSystem = true) are seeded and available to all tenants; admin-created presets are tenant-scoped. Applying a preset replaces the tenant's DashboardThemeJson in full — this is a snapshot-based, not patch-based, apply operation.",
+        "AdminWorkspacePin uses a factory method (AdminWorkspacePin.Create) and private setters to enforce invariants. The entity is immutable after creation except for SortOrder via SetSortOrder(). Synthetic default workspace auto-pinning was retired alongside dead BootstrapAdminPinsCommand code (BE #254 / SCRIPE-834).",
     },
     identityAccessControlDeep: {
       title: "Access Control Deep Dive",

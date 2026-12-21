@@ -131,78 +131,6 @@ const sections: DocSection[] = [
     contentKey: "modules.identityMenuSystem.roleMenuItemNote",
   },
 
-  // ── MenuOverrideScope ─────────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityMenuSystem.menuOverrideScopeTitle",
-    id: "menu-override-scope",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityMenuSystem.menuOverrideScopeIntro",
-  },
-  {
-    type: "table",
-    headers: ["Value", "Integer", "Permission Required", "Who Sees It"],
-    rows: [
-      ["User", "0", "menus.customize", "Only the specific admin (personal override)"],
-      ["Tenant", "1", "menus.customize_tenant", "All admins in the tenant (organization override)"],
-    ],
-  },
-  {
-    type: "info",
-    variant: "note",
-    contentKey: "modules.identityMenuSystem.menuOverrideScopeNote",
-  },
-
-  // ── TenantMenuOverride ────────────────────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "modules.identityMenuSystem.tenantMenuOverrideTitle",
-    id: "tenant-menu-override",
-  },
-  {
-    type: "paragraph",
-    contentKey: "modules.identityMenuSystem.tenantMenuOverrideIntro",
-  },
-  {
-    type: "table",
-    headers: ["Field", "Type", "Notes"],
-    rows: [
-      ["MenuItemId", "Guid", "FK → the base MenuItem being overridden"],
-      ["TenantId", "Guid?", "Owning tenant. Required for Tenant scope. Null for User scope"],
-      [
-        "AdminId",
-        "Guid?",
-        "Admin who created the override. Set only for User scope (personal). Null for Tenant scope",
-      ],
-      ["Scope", "MenuOverrideScope", "User = personal | Tenant = organization-wide"],
-      [
-        "NameEnOverride",
-        "string? (max 200)",
-        "Override English name. Null = use base MenuItem.NameEn",
-      ],
-      [
-        "NameArOverride",
-        "string? (max 200)",
-        "Override Arabic name. Null = use base MenuItem.NameAr",
-      ],
-      ["OrderOverride", "int?", "Override display order. Null = use base MenuItem.Order"],
-      [
-        "ParentMenuItemIdOverride",
-        "Guid?",
-        "Override parent item — enables per-tenant menu restructuring",
-      ],
-      [
-        "IsHidden",
-        "bool",
-        "When true, hides this item for the scope. Overrides all other visibility rules",
-      ],
-    ],
-  },
-
   // ── Resolution Flowchart ──────────────────────────────────────────────────────
   {
     type: "heading",
@@ -219,16 +147,12 @@ const sections: DocSection[] = [
     direction: "horizontal",
     nodes: [
       { id: "A", label: "Base MenuItem\n(IsSystem)", type: "default" },
-      { id: "B", label: "Role filter\n(RoleMenuItem)", type: "default" },
-      { id: "C", label: "Tenant override\n(Scope=Tenant)", type: "default" },
-      { id: "D", label: "User override\n(Scope=User)", type: "primary" },
-      { id: "E", label: "Final rendered menu", type: "primary" },
+      { id: "B", label: "Role filter\n(RoleMenuItem)", type: "primary" },
+      { id: "C", label: "Final rendered menu", type: "primary" },
     ],
     connections: [
-      { from: "A", to: "B", label: "filter by role permissions" },
-      { from: "B", to: "C", label: "apply tenant overrides" },
-      { from: "C", to: "D", label: "apply personal overrides" },
-      { from: "D", to: "E" },
+      { from: "A", to: "B", label: "filter by role visibility & permissions" },
+      { from: "B", to: "C" },
     ],
   },
   {
@@ -246,5 +170,5 @@ registerPage({
   order: 61,
   sections,
   relatedSlugs: ["features/menu-system", "modules/identity/auth-sessions"],
-  lastUpdated: "2026-06-29",
+  lastUpdated: "2026-12-21",
 });
