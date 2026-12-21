@@ -109,7 +109,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 43,
+    count: 44,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -156,6 +156,43 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "echarts-option-a-migration-and-decisions",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "SCRIPE-1107..1111 · OPTION A · BOARD 100",
+    title: "Apache ECharts 6.1.0 (Canvas) Adoption & 7-Decision Founder Ledger",
+    subtitle:
+      "E05-B / E06 / E07 / E08 Evidence · 3 Transitive Deps · 4 Notices · echarts-gl HOLD · SCRIPE-1109 -> 1110 -> 1111",
+    description:
+      "Code-grounded explainer documenting SCRIPE's Option A selection of Apache ECharts 6.1.0 (tree-shaken echarts/core, Canvas default) as the single primary 2D visualization engine, comparing measured latency, incremental bundle size (+66.4 KiB gz lib-only vs Recharts), supply-chain/license findings (3 nodes, 4 notices, echarts-gl/claygl & plotly.js HOLDs), the SCRIPE-1109 -> 1110 -> 1111 migration workflow, and the 7 Board 100 Founder decisions.",
+    htmlUrl: "/archify-hub/echarts-option-a-migration-and-decisions.html",
+    specUrl: "/archify-hub/specs/echarts-option-a-migration-and-decisions.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Docs-Portal",
+    repoCommit: "f9ba17ace",
+    sourceRevisions: {
+      "SCRIPE-Frontend": "f9ba17ace",
+      "SCRIPE-Backend": "3542e537f",
+    },
+    featured: true,
+    highlights: [
+      "Option A selected: echarts@6.1.0 Canvas default (165.8 ms cold W01 paint, 1.90 ms linked selection DOM, 47.8 ms cold 8x1k pts, 0.00000 px geometry error)",
+      "Supply chain: 3 transitive deps, 0 install scripts, 0 copyleft, 4 bundled notices; echarts-gl@2.1.0/claygl and plotly.js@4.3.1 remain on HOLD",
+      "Migration stack: SCRIPE-1109 (host allowlists, ChartStyle/CSV guards, chart-palette.ts) -> 1110 (ECharts swap & retire Recharts/Chart.js) -> 1111 (BiDi & semantics)",
+      "Records all 7 Board 100 Founder decisions and binding RTL/BiDi safeguards (Unicode \\u200E + <bdi dir='ltr'>, zero edits to layout/nexus & legacy-hub)",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/core/ui/chart.tsx",
+      "SCRIPE-Frontend/src/modules/shared/home/presentation/components/tenant-command-center/tenantWidgetRegistry.ts",
+      "SCRIPE-Frontend/src/modules/shared/home/presentation/components/tenant-command-center/TenantActivityCharts.tsx",
+      "SCRIPE-Frontend/src/modules/venue/venue-overview/src/presentation/components/VenueOverviewDemandChart.tsx",
+      "SCRIPE-Frontend/src/modules/venue/venue-overview/src/presentation/components/VenueOverviewStatusDonut.tsx",
+      "SCRIPE-Frontend/src/routes/skeleton-poc/index.tsx",
+      "SCRIPE-Frontend/vite.config.ts",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Services/OverviewLayoutPolicyHelper.cs",
+      "SCRIPE-Backend/src/Core/Core.Application/DataExchange/CsvFormulaGuard.cs",
+    ],
+  },
   {
     id: "customer-session",
     pillar: "fullstack",

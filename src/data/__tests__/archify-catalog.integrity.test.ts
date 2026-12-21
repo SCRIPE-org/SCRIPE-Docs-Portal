@@ -13,6 +13,66 @@ import {
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 describe("Archify SSOT catalog registration & asset integrity", () => {
+  it("registers the SCRIPE-1107..1111 echarts-option-a-migration-and-decisions explainer with LF SHA-256 parity and pinned GitHub @source links", () => {
+    const entry = ARCHIFY_CATALOG.find(
+      (item) => item.id === "echarts-option-a-migration-and-decisions",
+    );
+    expect(entry).toBeDefined();
+    expect(entry?.pillar).toBe("fullstack");
+    expect(entry?.mode).toBe("explainer");
+    expect(entry?.htmlUrl).toBe("/archify-hub/echarts-option-a-migration-and-decisions.html");
+    expect(entry?.specUrl).toBe(
+      "/archify-hub/specs/echarts-option-a-migration-and-decisions.archify.md",
+    );
+
+    const htmlPath = path.join(PUBLIC_DIR, entry!.htmlUrl.replace(/^\//, ""));
+    const specPath = path.join(PUBLIC_DIR, entry!.specUrl.replace(/^\//, ""));
+    const receiptPath = path.join(
+      PUBLIC_DIR,
+      "archify-hub",
+      "echarts-option-a-migration-and-decisions.delivery.json",
+    );
+    expect(existsSync(htmlPath)).toBe(true);
+    expect(existsSync(specPath)).toBe(true);
+    expect(existsSync(receiptPath)).toBe(true);
+
+    const htmlBuffer = readFileSync(htmlPath);
+    const specBuffer = readFileSync(specPath);
+    const receiptBuffer = readFileSync(receiptPath);
+    expect(htmlBuffer.includes("\r\n")).toBe(false);
+    expect(specBuffer.includes("\r\n")).toBe(false);
+    expect(receiptBuffer.includes("\r\n")).toBe(false);
+
+    const receipt = JSON.parse(receiptBuffer.toString("utf8")) as {
+      specification: { sha256: string; bytes: number };
+      artifact: { sha256: string; bytes: number };
+    };
+    expect(receipt.specification.bytes).toBe(specBuffer.length);
+    expect(receipt.specification.sha256).toBe(
+      createHash("sha256").update(specBuffer).digest("hex"),
+    );
+    expect(receipt.artifact.bytes).toBe(htmlBuffer.length);
+    expect(receipt.artifact.sha256).toBe(createHash("sha256").update(htmlBuffer).digest("hex"));
+
+    const sourceUrls = specBuffer
+      .toString("utf8")
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith("@source "))
+      .map((line) => line.match(/url=(\S+)/)?.[1] ?? "");
+    expect(sourceUrls.length).toBeGreaterThanOrEqual(9);
+    for (const url of sourceUrls) {
+      expect(url.startsWith("https://github.com/SCRIPE-org/")).toBe(true);
+      expect(url).not.toMatch(/\/(tree|blob)\/development\//);
+    }
+
+    expect(entry!.keySources).toHaveLength(9);
+    for (const src of entry!.keySources) {
+      expect(resolveArchifySourceGithubUrl(entry!, src)).toMatch(
+        /^https:\/\/github\.com\/SCRIPE-org\/SCRIPE-(?:Frontend|Backend)\/blob\/(?:f9ba17ace|3542e537f)\//,
+      );
+    }
+  });
+
   it("links the customer session explainer to both reviewed source revisions", () => {
     const entry = ARCHIFY_CATALOG.find((item) => item.id === "customer-session");
     expect(entry?.pillar).toBe("fullstack");

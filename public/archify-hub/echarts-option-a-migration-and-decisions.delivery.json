@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c135149a-5a9c-4840-ac24-a53dfd73e097",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\echarts-option-a-migration-and-decisions.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE\\SCRIPE-Docs-Portal\\public\\archify-hub\\echarts-option-a-migration-and-decisions.html",
+  "specification": {
+    "sha256": "de7ff88220a56ae5e46e93ed867a708f0d7e08cf505f8ccbcda406bdfde1730f",
+    "bytes": 11168
+  },
+  "artifact": {
+    "sha256": "28757427251a26136c40c89db64c87ffe8016debc8f5a323bf1e010c4c9bf8be",
+    "bytes": 663571
+  },
+  "explainer": {
+    "preparedSha256": "f1eda02c2ecbd3fac2e9d4bdf4254e0573aee1cc32c8787b477715f335cf4f17",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "echarts-delivery-flow",
+        "inline": true,
+        "sha256": "1fcdbb88fafbef526a12341031df06ca456dedfedaeaf028121b4604ffbfa217",
+        "bytes": 1375
+      }
+    ]
+  }
+}
