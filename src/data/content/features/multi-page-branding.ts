@@ -126,45 +126,6 @@ const sections: DocSection[] = [
   },
   { type: "paragraph", contentKey: "features.multiPageBranding.studioResetIntro" },
 
-  // ─── Theme Import ─────────────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "features.multiPageBranding.themeTitle",
-    id: "theme-import",
-  },
-  { type: "paragraph", contentKey: "features.multiPageBranding.themeIntro" },
-  {
-    type: "heading",
-    level: 3,
-    titleKey: "features.multiPageBranding.themeImportTitle",
-    id: "import-flow",
-  },
-  { type: "paragraph", contentKey: "features.multiPageBranding.themeImportIntro" },
-  {
-    type: "flowchart",
-    title: "Theme Import with Per-Page Merge",
-    direction: "vertical",
-    nodes: [
-      { id: "apply", label: "Apply Theme (from marketplace)", type: "default" },
-      { id: "global2", label: "Merge 50+ global tokens to draft", type: "info" },
-      { id: "pages", label: "Check theme.pages for overrides", type: "warning" },
-      { id: "merge", label: "Merge each page's overrides to draft", type: "success" },
-    ],
-    connections: [
-      { from: "apply", to: "global2" },
-      { from: "global2", to: "pages" },
-      { from: "pages", to: "merge" },
-    ],
-  },
-  {
-    type: "heading",
-    level: 3,
-    titleKey: "features.multiPageBranding.themeCompatTitle",
-    id: "backward-compat",
-  },
-  { type: "paragraph", contentKey: "features.multiPageBranding.themeCompatIntro" },
-
   // ─── Serialization ────────────────────────────────────────
   {
     type: "heading",
