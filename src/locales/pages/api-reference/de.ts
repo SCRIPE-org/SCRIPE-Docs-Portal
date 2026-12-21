@@ -298,15 +298,19 @@ export const de = {
       testWebhookDesc: "Sendet ein Test-Ereignis zur Überprüfung der Verbindung.",
       emailTitle: "E-Mail-System",
       emailIntro: "Verarbeitet Einzel- und Massen-E-Mails asynchron über Hangfire.",
-      listEmailsDesc: "Listet E-Mails (gesendet, in Warteschlange, fehlgeschlagen).",
+      listEmailsDesc:
+        "Listet E-Mails (gesendet, in Warteschlange, fehlgeschlagen). Erforderliche Berechtigung emails.view.",
       sendEmailDesc:
-        "Eine E-Mail senden. Für recipientType sind Admin, CustomerAccount und Custom zulässig.",
-      sendBulkDesc: "Denselben Betreff und Text an alle Adressen in recipientEmails senden.",
-      cancelEmailDesc: "Bricht eine E-Mail in der Warteschlange ab.",
-      resendEmailDesc: "Sendet eine fehlgeschlagene E-Mail erneut.",
-      emailStatsDesc: "Holt E-Mail-Statistiken.",
+        "Eine E-Mail senden. Für recipientType sind Admin, CustomerAccount und Custom zulässig. Erforderliche Berechtigung emails.create.",
+      sendBulkDesc:
+        "Denselben Betreff und Text an alle Adressen in recipientEmails senden. Erforderliche Berechtigung emails.create.",
+      cancelEmailDesc:
+        "Bricht eine E-Mail in der Warteschlange ab. Erforderliche Berechtigung emails.create.",
+      resendEmailDesc:
+        "Sendet eine fehlgeschlagene E-Mail erneut. Erforderliche Berechtigung emails.create.",
+      emailStatsDesc: "Holt E-Mail-Statistiken. Erforderliche Berechtigung emails.view.",
       searchRecipientsDesc:
-        "Mit mindestens zwei Zeichen nach Benutzernamen von Administratoren suchen. Höchstens zehn Treffer.",
+        "Mit mindestens zwei Zeichen nach Benutzernamen von Administratoren suchen. Höchstens zehn Treffer. Erforderliche Berechtigung emails.view.",
       templatesTitle: "Nachrichtenvorlagen (Templates)",
       templatesIntro:
         "Scriban-Engine für Variableninterpolation in E-Mails und Benachrichtigungen.",

@@ -281,16 +281,16 @@ export const ar = {
       testWebhookDesc: "تجربة فحص اتصال الخدمة.",
       emailTitle: "نظام البريد الإلكتروني",
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
-      listEmailsDesc: "سجل البريد المُرسل والمخفق.",
+      listEmailsDesc: "سجل البريد المُرسل والمخفق. يتطلب الإذن emails.view.",
       sendEmailDesc:
-        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام Admin أو CustomerAccount أو Custom.",
+        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام Admin أو CustomerAccount أو Custom. يتطلب الإذن emails.create.",
       sendBulkDesc:
-        "أرسل الرسالة نفسها بالعنوان والمحتوى ذاتهما إلى العناوين المدرجة في recipientEmails.",
-      cancelEmailDesc: "إلغاء الإرسال للبريد في الطابور المجدول.",
-      resendEmailDesc: "إعادة التجربة لبريد أخفق مسبقاً.",
-      emailStatsDesc: "إحصائيات الإرساليات من الخادم.",
+        "أرسل الرسالة نفسها بالعنوان والمحتوى ذاتهما إلى العناوين المدرجة في recipientEmails. يتطلب الإذن emails.create.",
+      cancelEmailDesc: "إلغاء الإرسال للبريد في الطابور المجدول. يتطلب الإذن emails.create.",
+      resendEmailDesc: "إعادة التجربة لبريد أخفق مسبقاً. يتطلب الإذن emails.create.",
+      emailStatsDesc: "إحصائيات الإرساليات من الخادم. يتطلب الإذن emails.view.",
       searchRecipientsDesc:
-        "ابحث في أسماء مستخدمي المسؤولين بحرفين على الأقل. تظهر عشرة نتائج كحد أقصى.",
+        "ابحث في أسماء مستخدمي المسؤولين بحرفين على الأقل. تظهر عشرة نتائج كحد أقصى. يتطلب الإذن emails.view.",
       templatesTitle: "قوالب الرسائل",
       templatesIntro: "تستفيد من محرك Scriban لدمج المتغيرات مع القالب.",
       listTemplatesDesc: "سرد القوالب.",

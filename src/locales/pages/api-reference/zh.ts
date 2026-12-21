@@ -288,13 +288,17 @@ export const zh = {
       emailTitle: "全局邮递队列系统",
       emailIntro:
         "基于 Hangfire 列队运作的安全异步发送中心，处理所有的信件模板拼装、排队延时及补发。",
-      listEmailsDesc: "查询系统所有的成功、排队或丢包废弃纪录列表。",
-      sendEmailDesc: "发送单封邮件。将 recipientType 设为 Admin、CustomerAccount 或 Custom。",
-      sendBulkDesc: "向 recipientEmails 中的所有地址发送相同的主题和正文。",
-      cancelEmailDesc: "急救拦截：当信件还在 Hangfire 任务列队处于等待（Pending）时将其撤下。",
-      resendEmailDesc: "死信重唤：强行提取投递失败的记录进行重投。",
-      emailStatsDesc: "监控图表指标：退信数、排队数、及总发放量。",
-      searchRecipientsDesc: "按管理员用户名搜索。至少输入两个字符，最多返回十条结果。",
+      listEmailsDesc: "查询系统所有的成功、排队或丢包废弃纪录列表。所需权限为 emails.view。",
+      sendEmailDesc:
+        "发送单封邮件。将 recipientType 设为 Admin、CustomerAccount 或 Custom。所需权限为 emails.create。",
+      sendBulkDesc:
+        "向 recipientEmails 中的所有地址发送相同的主题和正文。所需权限为 emails.create。",
+      cancelEmailDesc:
+        "急救拦截：当信件还在 Hangfire 任务列队处于等待（Pending）时将其撤下。所需权限为 emails.create。",
+      resendEmailDesc: "死信重唤：强行提取投递失败的记录进行重投。所需权限为 emails.create。",
+      emailStatsDesc: "监控图表指标：退信数、排队数、及总发放量。所需权限为 emails.view。",
+      searchRecipientsDesc:
+        "按管理员用户名搜索。至少输入两个字符，最多返回十条结果。所需权限为 emails.view。",
       templatesTitle: "动态富文本编排系统 (Scriban)",
       templatesIntro: "用以配置可反复套用的信件与通知的骨架。具备 HTML 及变量代入系统。",
       listTemplatesDesc: "检视所有的基础骨架配置。",

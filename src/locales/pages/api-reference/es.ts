@@ -371,16 +371,19 @@ export const es = {
       emailIntro:
         "Canalizado con protección de repetición y reintentos (SMTP Protocol) blindado con encolador. Cero atascos en el cliente Frontend Web que generó la llamada.",
       listEmailsDesc:
-        "Histórico general log de operaciones que fallaron (Bad Request, SMTP Error, Spam filter).",
+        "Histórico general log de operaciones que fallaron (Bad Request, SMTP Error, Spam filter). Permiso necesario emails.view.",
       sendEmailDesc:
-        "Envía un correo con el valor Admin, CustomerAccount o Custom en recipientType.",
-      sendBulkDesc: "Envía el mismo asunto y contenido a las direcciones de recipientEmails.",
+        "Envía un correo con el valor Admin, CustomerAccount o Custom en recipientType. Permiso necesario emails.create.",
+      sendBulkDesc:
+        "Envía el mismo asunto y contenido a las direcciones de recipientEmails. Permiso necesario emails.create.",
       cancelEmailDesc:
-        "Interceptar y matar la orden de envío encolada antes que Hangfire la despache si es que estás a tiempo.",
-      resendEmailDesc: "Levantar el log fallido y empujar al retry del encolador.",
-      emailStatsDesc: "Gráficas operativas sobre caídas en red o porcentajes de error (Bounces).",
+        "Interceptar y matar la orden de envío encolada antes que Hangfire la despache si es que estás a tiempo. Permiso necesario emails.create.",
+      resendEmailDesc:
+        "Levantar el log fallido y empujar al retry del encolador. Permiso necesario emails.create.",
+      emailStatsDesc:
+        "Gráficas operativas sobre caídas en red o porcentajes de error (Bounces). Permiso necesario emails.view.",
       searchRecipientsDesc:
-        "Busca administradores por nombre de usuario con al menos dos caracteres. Devuelve hasta diez resultados.",
+        "Busca administradores por nombre de usuario con al menos dos caracteres. Devuelve hasta diez resultados. Permiso necesario emails.view.",
       templatesTitle: "Construcción de Piezas Liquid Scriban (Templates)",
       templatesIntro:
         "Paredes de texto y HTML base inyectado de plantillas Liquid donde las llaves de C# entran y sustituyen variables crudas (Hi {{UserName}}, Your Token is {{ActivationToken}}!).",

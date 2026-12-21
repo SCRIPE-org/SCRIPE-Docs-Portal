@@ -31,6 +31,19 @@ describe("manual email recipient contract", () => {
     );
   });
 
+  it("assigns read and write permissions to the published email operations", () => {
+    const rows = endpoints.filter((e) => e.path.startsWith("/api/v1/emails/"));
+    expect(rows.map((e) => [e.method, e.path, e.auth])).toEqual(
+      expect.arrayContaining([
+        ["GET", "/api/v1/emails/sent", "emails.view"],
+        ["GET", "/api/v1/emails/statistics", "emails.view"],
+        ["POST", "/api/v1/emails/send-bulk", "emails.create"],
+        ["POST", "/api/v1/emails/{id}/resend", "emails.create"],
+        ["DELETE", "/api/v1/emails/{id}", "emails.create"],
+      ]),
+    );
+  });
+
   it("uses the manual and bulk command shapes", () => {
     const request = (route: string) =>
       JSON.parse(
@@ -54,7 +67,24 @@ describe("manual email recipient contract", () => {
     "documents each supported recipient type in translation %#",
     (locale) => {
       const text = locale.apiReference.webhookEmailApi.sendEmailDesc;
-      for (const value of ["Admin", "CustomerAccount", "Custom"]) expect(text).toContain(value);
+      for (const value of ["Admin", "CustomerAccount", "Custom"])
+        expect(text).toMatch(new RegExp("\\b" + value + "\\b"));
+      const labels = locale.apiReference.webhookEmailApi;
+      for (const description of [
+        labels.searchRecipientsDesc,
+        labels.listEmailsDesc,
+        labels.emailStatsDesc,
+      ]) {
+        expect(description).toContain("emails.view");
+      }
+      for (const description of [
+        text,
+        labels.sendBulkDesc,
+        labels.cancelEmailDesc,
+        labels.resendEmailDesc,
+      ]) {
+        expect(description).toContain("emails.create");
+      }
     },
   );
 });
