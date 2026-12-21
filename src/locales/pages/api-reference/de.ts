@@ -299,12 +299,14 @@ export const de = {
       emailTitle: "E-Mail-System",
       emailIntro: "Verarbeitet Einzel- und Massen-E-Mails asynchron über Hangfire.",
       listEmailsDesc: "Listet E-Mails (gesendet, in Warteschlange, fehlgeschlagen).",
-      sendEmailDesc: "Sendet eine E-Mail auf Basis eines Templates.",
-      sendBulkDesc: "Sendet E-Mails an eine Gruppe von Empfängern.",
+      sendEmailDesc:
+        "Eine E-Mail senden. Für recipientType sind Admin, CustomerAccount und Custom zulässig.",
+      sendBulkDesc: "Denselben Betreff und Text an alle Adressen in recipientEmails senden.",
       cancelEmailDesc: "Bricht eine E-Mail in der Warteschlange ab.",
       resendEmailDesc: "Sendet eine fehlgeschlagene E-Mail erneut.",
       emailStatsDesc: "Holt E-Mail-Statistiken.",
-      searchRecipientsDesc: "Sucht nach E-Mail-Empfängern im System.",
+      searchRecipientsDesc:
+        "Mit mindestens zwei Zeichen nach Benutzernamen von Administratoren suchen. Höchstens zehn Treffer.",
       templatesTitle: "Nachrichtenvorlagen (Templates)",
       templatesIntro:
         "Scriban-Engine für Variableninterpolation in E-Mails und Benachrichtigungen.",

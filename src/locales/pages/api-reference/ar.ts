@@ -282,12 +282,15 @@ export const ar = {
       emailTitle: "نظام البريد الإلكتروني",
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
       listEmailsDesc: "سجل البريد المُرسل والمخفق.",
-      sendEmailDesc: "إرسال بريد بتعويض المتغيرات الداخلية للقالب.",
-      sendBulkDesc: "إرسال لعدة مستفيدين كدفعة واحدة.",
+      sendEmailDesc:
+        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام Admin أو CustomerAccount أو Custom.",
+      sendBulkDesc:
+        "أرسل الرسالة نفسها بالعنوان والمحتوى ذاتهما إلى العناوين المدرجة في recipientEmails.",
       cancelEmailDesc: "إلغاء الإرسال للبريد في الطابور المجدول.",
       resendEmailDesc: "إعادة التجربة لبريد أخفق مسبقاً.",
       emailStatsDesc: "إحصائيات الإرساليات من الخادم.",
-      searchRecipientsDesc: "البحث عن جهات إرسال للاستخدام.",
+      searchRecipientsDesc:
+        "ابحث في أسماء مستخدمي المسؤولين بحرفين على الأقل. تظهر عشرة نتائج كحد أقصى.",
       templatesTitle: "قوالب الرسائل",
       templatesIntro: "تستفيد من محرك Scriban لدمج المتغيرات مع القالب.",
       listTemplatesDesc: "سرد القوالب.",

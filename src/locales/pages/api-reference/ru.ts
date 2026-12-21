@@ -319,12 +319,14 @@ export const ru = {
       emailIntro:
         "Встроенный почтовый движок с поддержкой массовых рассылок (Bulk), отложенной отправкой и очередями (Queue).",
       listEmailsDesc: "Просмотр логов отправленных, в очереди и ошибочных (Failed) писем.",
-      sendEmailDesc: "Отправка одного письма на основе шаблона (Scriban Template).",
-      sendBulkDesc: "Массовая рассылка нескольким получателям.",
+      sendEmailDesc:
+        "Отправьте одно письмо. В поле recipientType укажите Admin, CustomerAccount или Custom.",
+      sendBulkDesc: "Отправьте письмо с одной темой и текстом на все адреса из recipientEmails.",
       cancelEmailDesc: "Отмена письма, ожидающего в очереди (до отправки).",
       resendEmailDesc: "Принудительная повторная отправка (Retry) неудачного письма.",
       emailStatsDesc: "Статистика (успех, ошибки, bounce rate).",
-      searchRecipientsDesc: "Поиск получателей в базе данных.",
+      searchRecipientsDesc:
+        "Поиск администраторов по логину. Введите не менее двух символов. Возвращается до десяти результатов.",
       templatesTitle: "Шаблоны сообщений (Scriban)",
       templatesIntro: "Создание шаблонов с подстановкой переменных (Liquid-совместимый синтаксис).",
       listTemplatesDesc: "Каталог шаблонов.",

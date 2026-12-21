@@ -373,15 +373,14 @@ export const es = {
       listEmailsDesc:
         "Histórico general log de operaciones que fallaron (Bad Request, SMTP Error, Spam filter).",
       sendEmailDesc:
-        "Dispara el servicio para reemplazar una plantilla general con el nombre puntual y mandar al SMTP de salida con un objeto Payload JSON.",
-      sendBulkDesc:
-        "Mandar en un batacazo un evento masivo por array JSON con variables sustitutivas y un ID plantilla particular para Mail-marketing o alertas masivas (Emergency Push).",
+        "Envía un correo con el valor Admin, CustomerAccount o Custom en recipientType.",
+      sendBulkDesc: "Envía el mismo asunto y contenido a las direcciones de recipientEmails.",
       cancelEmailDesc:
         "Interceptar y matar la orden de envío encolada antes que Hangfire la despache si es que estás a tiempo.",
       resendEmailDesc: "Levantar el log fallido y empujar al retry del encolador.",
       emailStatsDesc: "Gráficas operativas sobre caídas en red o porcentajes de error (Bounces).",
       searchRecipientsDesc:
-        "Autocompletar barra del UI del Front para no inventar destinatarios y cruzarlo a la BD limpia.",
+        "Busca administradores por nombre de usuario con al menos dos caracteres. Devuelve hasta diez resultados.",
       templatesTitle: "Construcción de Piezas Liquid Scriban (Templates)",
       templatesIntro:
         "Paredes de texto y HTML base inyectado de plantillas Liquid donde las llaves de C# entran y sustituyen variables crudas (Hi {{UserName}}, Your Token is {{ActivationToken}}!).",

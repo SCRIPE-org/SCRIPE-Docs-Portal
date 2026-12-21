@@ -391,9 +391,8 @@ export const fr = {
       listEmailsDesc:
         "Exploration des journaux : renvoie les rapports et compte-rendu SMTP (ex: Erreurs 500, Adresses Introuvables, Blocage Anti-Spam).",
       sendEmailDesc:
-        "Remplissage instantané d'un modèle (Template) et injection dans la pile d'exécution d'envoi en une étape d'API.",
-      sendBulkDesc:
-        "Envoie d'alertes groupées ; un array JSON d'e-mails cible une même matrice de gabarit pour générer une émission (Broadcast) massive sans ralentissement.",
+        "Envoyez un e-mail avec recipientType défini sur Admin, CustomerAccount ou Custom.",
+      sendBulkDesc: "Envoyez le même objet et le même contenu aux adresses de recipientEmails.",
       cancelEmailDesc:
         "Mécanisme de sauvetage qui peut attraper et anéantir un job e-mail encore en file d'attente (Pending) de la base de données avant sa phase de tir (Dispatch).",
       resendEmailDesc:
@@ -401,7 +400,7 @@ export const fr = {
       emailStatsDesc:
         "Exploitation du log : crée des statistiques mathématiques (Échecs, Réussites, Taux d'Attente).",
       searchRecipientsDesc:
-        "Point d'accroche pour les champs Autocomplete du Frontend permettant aux administrateurs de ne pas avoir à écrire de mémoire un contact.",
+        "Recherchez les administrateurs par identifiant avec au moins deux caractères. Dix résultats maximum.",
       templatesTitle: "Éditeur Logique de Gabarit (Scriban Templates)",
       templatesIntro:
         "Fini les chaînes de caractères brutes d'e-mails : conception de textes ou HTML structurés dotés du moteur de rendu Liquid / Scriban (variables, boucles intégrées de remplacement).",
