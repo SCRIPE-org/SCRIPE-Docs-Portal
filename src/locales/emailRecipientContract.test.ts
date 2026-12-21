@@ -75,7 +75,7 @@ describe("manual email recipient contract", () => {
         labels.listEmailsDesc,
         labels.emailStatsDesc,
       ]) {
-        expect(description).toContain("emails.view");
+        expect(description.match(/\bemails\.[\w-]+(?:\.[\w-]+)*/g)).toEqual(["emails.view"]);
       }
       for (const description of [
         text,
@@ -83,7 +83,7 @@ describe("manual email recipient contract", () => {
         labels.cancelEmailDesc,
         labels.resendEmailDesc,
       ]) {
-        expect(description).toContain("emails.create");
+        expect(description.match(/\bemails\.[\w-]+(?:\.[\w-]+)*/g)).toEqual(["emails.create"]);
       }
     },
   );
