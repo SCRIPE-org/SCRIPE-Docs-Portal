@@ -399,13 +399,7 @@ export const en = {
       listMenusDesc: "List all menu items in tree structure.",
       myMenuDesc:
         "Get the personalized menu tree for the current admin (filtered by role visibility).",
-      createMenuDesc: "Create a new menu item with title, icon, path, and parent.",
-      updateMenuDesc: "Update a menu item's title, icon, path, or parent.",
-      deleteMenuDesc: "Delete a menu item and all its children.",
-      reorderMenuDesc: "Reorder menu items by providing an array of {id, order} pairs.",
       roleVisibilityDesc: "Set which roles can see a specific menu item.",
-      tenantOverrideDesc: "Override a menu item's visibility or order for a specific tenant.",
-      myOverridesDesc: "Get the current tenant's menu overrides.",
       recycleBinTitle: "Recycle Bin",
       listDeletedDesc:
         "List soft-deleted entities with type, name, deleted date, and restore eligibility.",

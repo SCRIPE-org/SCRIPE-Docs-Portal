@@ -57,7 +57,7 @@ const sections: DocSection[] = [
       [
         "WorkspaceId",
         "Guid?",
-        "FK → Workspace. Links item to a specific workspace in the Nexus dual-rail layout. null = all workspaces",
+        "FK → Workspace. Links item to a specific workspace in the workspace navigation shell. null = all workspaces",
       ],
       [
         "IsSystem",

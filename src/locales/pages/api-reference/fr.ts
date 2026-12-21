@@ -462,19 +462,8 @@ export const fr = {
         "Exploration complète de l'arborescence (référence circulaire Parents/Enfants) des menus.",
       myMenuDesc:
         "Requête exclusive (la plus utilisée par Next JS) : récupère uniquement la partie du squelette de navigation à laquelle mon JWT me donne accès (masquage par Permission et Rôle des URLs du panneau de gauche).",
-      createMenuDesc:
-        "Permet l'ajout à chaud d'une nouvelle URL d'une nouvelle fonctionnalité sans compiler, ni redéployer NPM, tout en étant connectée instantanément aux groupes RBAC.",
-      updateMenuDesc:
-        "Modifications légères (Renommer, Mettre à jour les bibliothèques d'Icônes, Changement de chemin).",
-      deleteMenuDesc:
-        "Processus destructif global : si la fonction détruit le nœud parent (Ex: Paramètres), elle détruira également tous les sous-menus dépendants existants en dessous.",
-      reorderMenuDesc:
-        "Endpoint massif recevant un tableau dynamique (Array) d'indices depuis l'interface Drag & Drop du Frontend et l'imprimant instantanément de manière ordonnée en base de données.",
       roleVisibilityDesc:
         "Endpoint d'interconnexion liant tel Menu spécifique à l'affichage pour tel ou tel Rôle de travail (Visibilité).",
-      tenantOverrideDesc:
-        "Force la substitution contextuelle : la société 'A' a le droit de renommer la navigation 'Produits' en 'Voitures' sur son compte personnel, ce qui enregistre une surcharge isolée de l'interface qui n'affectera jamais le reste des sociétés hébergées.",
-      myOverridesDesc: "Fournit ces exceptions en liste condensée.",
       recycleBinTitle: "Garde-Fou Global : La Corbeille de Recyclage",
       listDeletedDesc:
         "Ajuste les requêtes EF Core à ignorer les filtres SQL pour fouiller dans les couches masquées (Tombstones/Ghosts) de la base de données qui détiennent la marque d'un effacement.",

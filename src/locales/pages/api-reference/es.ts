@@ -440,18 +440,8 @@ export const es = {
         "La lectura inicial de React FrontEnd que hace anidado para mostrar o apagar árboles del Drawer Izquierdo.",
       myMenuDesc:
         "El Front pide en la raíz el Menú y cruza contra las autorizaciones del Inquilino. Se suprimen URLs y grupos que el Admin no puede tener.",
-      createMenuDesc:
-        "Alta desde la Base de datos sin requerir redespliegue de NPM de Next JS para añadir pantallas operativas nuevas al Sidebar.",
-      updateMenuDesc: "Edición dinámica (Ej. Cambiar de ícono 'User' a 'Users').",
-      deleteMenuDesc:
-        "Destruir una pantalla y su ramificación de URLs hijas al momento de desautorizar una feature corporativa para que el Sidebar oculte y enrute a Forbidden.",
-      reorderMenuDesc:
-        "Endpoint masivo que lee Drag and Drop array position 0 a N del JSON en Frontend y repisa en DB transaccional el índice de Orden para que el sistema aprenda.",
       roleVisibilityDesc:
         "Acople que niega la URL al Sidebar Menu según la clase u oficio del Administrador (Role mapping de Menú a permisos).",
-      tenantOverrideDesc:
-        "Excepción del Sistema: la empresa central modifica el Título 'Usuarios' a 'Doctores' para el inquilino 'Hospital Norte' sin romper la plataforma en los demás Inquilinos.",
-      myOverridesDesc: "Saca los Overrides permitidos en esa instancia.",
       recycleBinTitle: "API de la Bóveda de Borrado o Papelera Global",
       listDeletedDesc:
         "El Inquilino usa IgnoreFilters para recuperar la lista que yace latente marcada como borrada en las tripas de la base con su ID, Fechas y Tiempos de Gracia de Salvación.",

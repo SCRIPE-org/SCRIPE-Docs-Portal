@@ -91,34 +91,6 @@ const sections: DocSection[] = [
         auth: "JWT",
       },
       {
-        method: "POST",
-        path: "/menus",
-        descriptionKey: "Create new menu item",
-        auth: "JWT",
-        permission: "menus.create",
-      },
-      {
-        method: "PUT",
-        path: "/menus/{id}",
-        descriptionKey: "Update menu item",
-        auth: "JWT",
-        permission: "menus.edit",
-      },
-      {
-        method: "DELETE",
-        path: "/menus/{id}",
-        descriptionKey: "Soft-delete menu item",
-        auth: "JWT",
-        permission: "menus.delete",
-      },
-      {
-        method: "PUT",
-        path: "/menus/reorder",
-        descriptionKey: "Drag-drop reorder (bulk update Order + ParentMenuItemId)",
-        auth: "JWT",
-        permission: "menus.edit",
-      },
-      {
         method: "PUT",
         path: "/menus/role-visibility",
         descriptionKey: "Set which roles can see this item",
@@ -190,18 +162,6 @@ const sections: DocSection[] = [
   // € Role Visibility & Retired Overrides
   { type: "heading", level: 2, titleKey: "features.menuSystem.overrideTitle", id: "overrides" },
   { type: "paragraph", contentKey: "features.menuSystem.overrideNote" },
-
-  //  Drag-Drop Reorder
-  { type: "heading", level: 2, titleKey: "features.menuSystem.reorderTitle", id: "reorder" },
-  {
-    type: "code",
-    language: "csharp",
-    filename: "MenusController.cs",
-    code: `// PUT /menus/reorder  batch update
-// Request body: [{ menuItemId, newOrder, newParentId }, ...]
-// Updates both Order AND ParentMenuItemId in a single transaction
-// Enables full tree restructuring via drag-drop UI`,
-  },
 ];
 
 registerPage({

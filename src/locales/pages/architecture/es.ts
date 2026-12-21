@@ -625,7 +625,7 @@ export const es = {
         "SCRIPE-Frontend compila con Vite 8 y TanStack Router mientras SCRIPE-Docs-Portal permanece como motor aislado Next.js 16 en el puerto 3002.",
       mergedTitle: "Entregas de modernización fusionadas en development",
       mergedIntro:
-        "Cada entrega se ubica tras un límite aditivo para preservar Legacy Nexus (src/core/ui/layout/nexus/*) sin cambios y con reversión inmediata.",
+        "Cada entrega se ubica tras un límite aditivo. FE #255 fijó ScripeMainLayout como shell único de ejecución manteniendo Legacy Nexus congelado (src/core/ui/layout/nexus/*) sin cambios para reversión por puntero de versión; el cambio de Hub en ejecución sigue activo.",
       openTitle: "Seguimientos activos (aún no fusionados)",
       openIntro:
         "Los hallazgos posteriores a la fusión se siguen explícitamente en PRs o ramas hasta completar CI y QA real con Playwright.",
