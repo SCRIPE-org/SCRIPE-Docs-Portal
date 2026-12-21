@@ -689,15 +689,14 @@ export const es = {
 
           whichTitle: "Entity Reference o User Reference",
           whichIntro:
-            "Hay dos tipos de valor de referencia y son mecánicamente casi idénticos. La diferencia está por completo en a qué puede apuntar cada uno, y por tanto en cuánto tienes que configurar. Elige User Reference siempre que la respuesta sea «una persona que inicia sesión»; elige Entity Reference para cualquier otro caso.",
+            "Elige User Reference para una cuenta de cliente y Entity Reference para otros registros admitidos, incluidos los administradores.",
           thAspect: "Aspecto",
           thEntityRef: "Entity Reference",
           thUserRef: "User Reference",
           aspTargets: "A qué puede apuntar",
           entTargets:
             "A cualquier tipo de registro que la plataforma pueda resolver actualmente y que tengas permiso para ver.",
-          usrTargets:
-            "A exactamente un tipo de registro: una cuenta de usuario. No se acepta nada más, nunca, y esa lista la fija la plataforma y no la configuración.",
+          usrTargets: "Cuenta de cliente (identity.customer-account)",
           aspConfig: "Qué configuras",
           entConfig:
             "Opcionalmente, un Target Entity Type en la definición. Dejarlo sin anclar es una opción real y permanentemente admitida, no una que quede a medias.",
@@ -706,12 +705,12 @@ export const es = {
           aspPicker: "Qué ve la persona que lo rellena",
           entPicker:
             "En un campo anclado, una lista con búsqueda de ese tipo de registro. En un campo sin anclar, dos controles: primero el tipo de registro, luego el registro.",
-          usrPicker: "Una lista con búsqueda de cuentas de usuario. Nunca hay un control de tipo.",
+          usrPicker:
+            "Una lista de cuentas de cliente de la organización actual con función de búsqueda.",
           aspUse: "Recurre a él cuando",
           entUse:
             "La respuesta es un registro de negocio —un miembro del personal, una persona, una instalación— o cuando distintos registros bajo el mismo campo apuntan legítimamente a tipos de cosas diferentes.",
-          usrUse:
-            "La respuesta es una cuenta: assigned to, reviewed by, account manager, approved by.",
+          usrUse: "Permite identificar al cliente que aprobó una reserva.",
           aspStorage: "Cómo se almacena la respuesta",
           entStorage:
             "El tipo de registro, más la identidad propia de ese registro. Los dos, siempre juntos.",
@@ -770,9 +769,9 @@ export const es = {
             "Toda respuesta nueva debe apuntar a un registro de ese único tipo. Una respuesta de cualquier otro tipo se rechaza con un mensaje que indica tanto lo que se esperaba como lo que llegó.",
           pickerPinned: "Un control: el registro. No hay ningún control de tipo.",
           stateUserRef: "Un campo User Reference",
-          meansUserRef:
-            "Permanentemente equivalente a estar anclado a cuentas de usuario, decidido por la plataforma. Un intento de anclarlo a cualquier otra cosa se rechaza al definirlo, no al guardar un valor.",
-          pickerUserRef: "Un control: la cuenta de usuario. Nunca hay un control de tipo.",
+          meansUserRef: "Cuenta de cliente (identity.customer-account)",
+          pickerUserRef:
+            "Una lista de cuentas de cliente de la organización actual con función de búsqueda.",
           pinRepoint:
             "El ajuste se puede cambiar más adelante, incluso en un campo que ya tiene respuestas, y esto es deliberado: negarlo significaría que un campo mal anclado nunca podría corregirse sin destruir antes datos reales. Merece la pena decir con exactitud qué ocurre, porque las dos mitades importan: cada respuesta ya almacenada se deja completamente intacta y se sigue leyendo correctamente, porque cada respuesta lleva su propio tipo de registro. El siguiente guardado de un registro cuya respuesta sea del tipo antiguo se rechaza, hasta que alguien vuelva a elegir esa respuesta.",
           pinRepointDetail:
@@ -793,8 +792,8 @@ export const es = {
           ownerStaff: "El módulo de gestión de personal",
           showsStaff:
             "El nombre de la persona, con su puesto debajo como elemento para distinguirla. Deliberadamente el puesto y no una dirección de correo: un selector necesita distinguir a dos personas con el mismo nombre, y no necesita sus datos de contacto para hacerlo.",
-          typeUser: "User",
-          keyUser: "identity.user",
+          typeUser: "Cuenta de cliente",
+          keyUser: "identity.customer-account",
           ownerUser: "El módulo de identidad",
           showsUser:
             "El nombre del titular de la cuenta, con el nombre de usuario debajo. Una cuenta cuyo inicio de sesión está actualmente bloqueado se muestra como inactiva pero se puede seguir seleccionando.",
@@ -1171,7 +1170,7 @@ export const es = {
           limNoAdminTarget:
             "User Reference sigue rechazando a un administrador, aunque Entity Reference ya no lo hace",
           limNoAdminTargetDetail:
-            "Ni desde el formulario de definición ni desde una solicitud que lo evite. El destino permitido de User Reference es exactamente una cosa, identity.user, por diseño original: el propio registro de un administrador es un tipo de fila distinto, y apuntar un campo User Reference a uno se rechaza sin importar por qué módulo haya llegado la solicitud. Entity Reference ofrece administradores como destino desde que una versión posterior le añadió un proveedor de búsqueda para ellos; este límite es solo de User Reference.",
+            "Ni desde el formulario de definición ni desde una solicitud que lo evite. El destino permitido de User Reference es exactamente una cosa, identity.customer-account, por diseño original: el propio registro de un administrador es un tipo de fila distinto, y apuntar un campo User Reference a uno se rechaza sin importar por qué módulo haya llegado la solicitud. Entity Reference ofrece administradores como destino desde que una versión posterior le añadió un proveedor de búsqueda para ellos; este límite es solo de User Reference.",
 
           nextTitle: "Dónde seguir",
           nextIntro:

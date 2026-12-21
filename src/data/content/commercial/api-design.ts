@@ -22,7 +22,7 @@ const sections: DocSection[] = [
       ["Sorting", "orderBy query param", "/api/employees?orderBy=name:asc"],
       ["Search", "search query param", "/api/employees?search=john"],
       ["Versioning", "URL prefix (future)", "/api/v1/employees"],
-      ["Nesting", "Sub-resources", "/api/tenants/{id}/users"],
+      ["Nesting", "Sub-resources", "/api/v1/tenants/{tenantId}/identity-providers"],
     ],
   },
 

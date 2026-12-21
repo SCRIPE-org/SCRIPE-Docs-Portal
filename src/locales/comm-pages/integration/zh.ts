@@ -105,7 +105,7 @@ export const zh = {
         "一个具有超高弹性的、异步的、事件驱动的 Webhook 调度程序，可实现与庞大外部 API 的安全、即时的数据同步。",
       eventsTitle: "全局广播的受支持事件",
       intro:
-        "现代企业系统必须能够相互通信。SCRIPE 包含一个原生、极其高效的传出 Webhook 调度程序，而不是强迫客户端积极地轮询 (polling) 您的 REST API。通过 HTTPS 将关键领域事件安全、即时地推送到任何外部系统。",
+        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       logsTitle: "法证级调度审计",
       managementTitle: "动态订阅管理",
       retryContent:

@@ -2772,7 +2772,7 @@ export const fr = {
       externalLoginTitle:
         "Sessions d'Authentification et Gestion des Jetons — ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin creates a polymorphic link between an external identity (any OAuth / OIDC / SAML provider) and an Admin or User. AdminId and UserId are mutually exclusive — an external login linked to an Admin cannot authenticate a User. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
+        "ExternalLogin relie une identité externe à un seul compte. Un seul champ est renseigné parmi AdminId et CustomerAccountId. IdentityProviderId vaut null pour les fournisseurs intégrés et identifie le fournisseur pour les configurations OIDC ou SAML personnalisées.",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },

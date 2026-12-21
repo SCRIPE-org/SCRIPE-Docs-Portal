@@ -369,7 +369,13 @@ public interface IRepository<TEntity> :
     headers: ["Entity", "Inherits", "Tenant-Scoped", "Module", "Repository"],
     rows: [
       ["Admin", "AuditableEntity", "✅ Yes", "Identity", "IAdminRepository"],
-      ["User", "AuditableEntity", "✅ Yes", "Identity", "IUserRepository"],
+      [
+        "CustomerAccount",
+        "AggregateRoot<Guid>",
+        "✅ Yes",
+        "Identity",
+        "ICustomerAccountRepository",
+      ],
       ["Role", "AuditableEntity", "✅ Yes", "Identity", "IRoleRepository"],
       ["Permission", "AuditableEntity", "❌ No", "Identity", "IPermissionRepository"],
       ["Tenant", "AuditableEntity", "❌ No (self-ref)", "Identity", "ITenantRepository"],

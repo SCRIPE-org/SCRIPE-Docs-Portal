@@ -343,9 +343,9 @@ export const es = {
       title: "Gestión de Usuarios",
       description:
         "Ciclo de vida completo de admins/usuarios con operaciones masivas, suplantación (impersonation) y reglas de protección.",
-      adminVsUserTitle: "Modelo de Admin vs Usuario",
+      adminVsUserTitle: "Administradores y cuentas de cliente",
       adminVsUserIntro:
-        "Separación estricta de cuentas: Administradores (gestionan la plataforma) frente a Usuarios (consumen la app del inquilino).",
+        "Un Admin gestiona la plataforma o una organización. Cada CustomerAccount pertenece a una sola organización y tiene acceso al autoservicio.",
       crudTitle: "Endpoints CRUD de Administradores",
       accountOpsTitle: "Operaciones de la Cuenta",
       roleMgmtTitle: "Gestión de Roles",

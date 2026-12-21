@@ -42,7 +42,7 @@ const sections: DocSection[] = [
       [
         "API Requests",
         "Method, URL, status code, IP, user agent, duration",
-        "POST /api/users → 201 (45ms)",
+        "GET /api/v1/customer-accounts → 200 (45ms)",
       ],
       [
         "Entity Changes",

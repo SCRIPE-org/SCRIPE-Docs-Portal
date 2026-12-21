@@ -246,7 +246,7 @@ const sections: DocSection[] = [
     "path": null,
     "order": 2,
     "children": [
-      { "id": "menu-3", "title": "Users", "path": "/users", "order": 1 },
+      { "id": "menu-3", "title": "Customer accounts", "path": "/customer-accounts", "order": 1 },
       { "id": "menu-4", "title": "Roles", "path": "/roles", "order": 2 }
     ]
   }

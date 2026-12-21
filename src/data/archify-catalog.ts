@@ -109,7 +109,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 42,
+    count: 43,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
@@ -156,6 +156,34 @@ export const ARCHIFY_MODE_META: Record<
 };
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
+  {
+    id: "customer-session",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "IDENTITY · SESSION RESTORATION",
+    title: "How does SCRIPE restore a customer session?",
+    subtitle: "Customer SSO, MFA and tenant checks",
+    description:
+      "Follow the customer profile request from the web client through authorization and the Identity query.",
+    htmlUrl: "/archify-hub/customer-session.html",
+    specUrl: "/archify-hub/specs/customer-session.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Backend",
+    repoCommit: "b223c70f142766ae0f58db785937eca4fed40f17",
+    sourceRevisions: {
+      "SCRIPE-Backend": "b223c70f142766ae0f58db785937eca4fed40f17",
+      "SCRIPE-Frontend": "420ce9f3c50e6a090edbc5526bfe86be244f9557",
+    },
+    highlights: [
+      "Trace the customer token through the current profile request.",
+      "Compare customer and admin routes for refresh and logout.",
+      "Verify tenant isolation and rejection of stale SAML handoffs.",
+    ],
+    keySources: [
+      "SCRIPE-Backend/src/Core/Core.Application/Authorization/DynamicPermissionPolicyProvider.cs",
+      "SCRIPE-Backend/src/Host/API/Controllers/Identity/CustomerAccountsController.cs",
+      "SCRIPE-Backend/src/Modules/Identity/Identity.Application/Queries/CustomerAccount/GetCurrentCustomerAccountQueryHandler.cs",
+    ],
+  },
   {
     id: "frontend-tanstack-migration",
     pillar: "frontend",

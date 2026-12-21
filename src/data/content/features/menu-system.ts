@@ -49,7 +49,7 @@ const sections: DocSection[] = [
     public string NameAr { get; set; }         // Arabic display name (RTL)
     
     [MaxLength(500)]
-    public string? Href { get; set; }          // Navigation URL e.g. "/admin/users"
+    public string? Href { get; set; }          // Navigation URL e.g. "/customer-accounts"
     
     [MaxLength(100)]
     public string? Icon { get; set; }          // Icon identifier e.g. "Users"

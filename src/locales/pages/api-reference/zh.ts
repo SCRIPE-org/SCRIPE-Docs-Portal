@@ -279,7 +279,7 @@ export const zh = {
       intro: "处理所有向外扩展（E-mail、外部接口）与向内触达（内部红点消息）的信息发布。",
       webhooksTitle: "Webhook 订阅钩子",
       webhooksIntro:
-        "平台将变成信息推送者。客户只需填入网址，遇到对应的事件即把 HMAC 签名的包裹发出去供三方响应。",
+        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "当前挂载订阅目录。",
       createWebhookDesc: "分配地址、钩住系统事件列表并产生初始鉴权防伪种子（HMAC Secret）。",
       updateWebhookDesc: "切换钩子有效状态、事件数组修改或目标地址转换。",

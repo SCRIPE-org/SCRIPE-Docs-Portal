@@ -106,7 +106,7 @@ export const ar = {
         "مُرسل Webhook هائل المرونة، وغير متزامن، ومدفوع بالأحداث، يتيح مزامنة بيانات آمنة وفورية مع واجهات برمجة التطبيقات (APIs) الخارجية الضخمة.",
       eventsTitle: "الأحداث المدعومة بالبث العالمي",
       intro:
-        "يجب أن تتواصل أنظمة المؤسسات الحديثة. بدلاً من إجبار العملاء على إجراء استعلامات (Polling) متكررة وعنيفة على واجهة REST الخاصة بك، تتضمن SCRIPE مرسل Webhook خارجياً أصلياً وعالي الكفاءة. ادفع أحداث المجال الهامة على الفور إلى أي نظام خارجي بأمان عبر HTTPS.",
+        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       logsTitle: "تدقيق جنائي للإرسال (Dispatch Auditing)",
       managementTitle: "إدارة الاشتراكات الديناميكية",
       retryContent:

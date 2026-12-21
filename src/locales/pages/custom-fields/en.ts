@@ -656,15 +656,14 @@ export const en = {
 
           whichTitle: "Entity Reference or User Reference",
           whichIntro:
-            'There are two reference value types and they are mechanically almost identical. The difference is entirely about what each one is allowed to point at, and therefore about how much you have to configure. Pick User Reference whenever the answer is "a person who logs in"; pick Entity Reference for everything else.',
+            "Choose User Reference for a customer account. Choose Entity Reference for other supported records, including administrators.",
           thAspect: "Aspect",
           thEntityRef: "Entity Reference",
           thUserRef: "User Reference",
           aspTargets: "What it may point at",
           entTargets:
             "Any kind of record the platform can currently answer for and you are allowed to view.",
-          usrTargets:
-            "Exactly one kind of record: a user account. Nothing else is accepted, ever, and that list is fixed by the platform rather than by configuration.",
+          usrTargets: "Customer account (identity.customer-account)",
           aspConfig: "What you configure",
           entConfig:
             "Optionally, a Target Entity Type on the definition. Leaving it unpinned is a real and permanently supported choice, not an unfinished one.",
@@ -673,12 +672,11 @@ export const en = {
           aspPicker: "What the person filling it in sees",
           entPicker:
             "On a pinned field, one searchable list of that kind of record. On an unpinned field, two controls: first the kind of record, then the record.",
-          usrPicker: "One searchable list of user accounts. There is never a type control.",
+          usrPicker: "A searchable list of customer accounts in the current tenant.",
           aspUse: "Reach for it when",
           entUse:
             "The answer is a business record — a staff member, a person, a facility — or when different records under the same field legitimately point at different kinds of thing.",
-          usrUse:
-            "The answer is an account: assigned to, reviewed by, account manager, approved by.",
+          usrUse: "Use it to identify the customer who approved a booking.",
           aspStorage: "How the answer is stored",
           entStorage: "The kind of record, plus that record's own identity. Both, always together.",
           usrStorage:
@@ -736,9 +734,8 @@ export const en = {
             "Every new answer must point at a record of that one kind. An answer of any other kind is refused with a message naming both what was expected and what arrived.",
           pickerPinned: "One control: the record. There is no type control at all.",
           stateUserRef: "A User Reference field",
-          meansUserRef:
-            "Permanently equivalent to being pinned to user accounts, decided by the platform. An attempt to pin it to anything else is refused at definition time, not at save time.",
-          pickerUserRef: "One control: the user account. There is never a type control.",
+          meansUserRef: "Customer account (identity.customer-account)",
+          pickerUserRef: "A searchable list of customer accounts in the current tenant.",
           pinRepoint:
             "The setting can be changed later, including on a field that already holds answers, and this is deliberate — refusing would mean a mis-pinned field could never be corrected without first destroying real data. What happens is worth stating exactly, because both halves matter: every answer already stored is left completely alone and still reads back correctly, because each answer carries its own kind of record. The next save of a record whose answer is of the old kind is refused, until somebody picks that answer again.",
           pinRepointDetail:
@@ -759,8 +756,8 @@ export const en = {
           ownerStaff: "The staff management module",
           showsStaff:
             "The person's name, with their job title beneath it as the disambiguator. Deliberately the job title rather than an email address: a picker needs to tell two people with the same name apart, and does not need their contact details to do it.",
-          typeUser: "User",
-          keyUser: "identity.user",
+          typeUser: "Customer account",
+          keyUser: "identity.customer-account",
           ownerUser: "The identity module",
           showsUser:
             "The account holder's name, with the username beneath it. An account whose sign-in is currently locked out is shown as inactive but stays selectable.",
@@ -1131,7 +1128,7 @@ export const en = {
           limNoAdminTarget:
             "User Reference still refuses an administrator, even though Entity Reference no longer does",
           limNoAdminTargetDetail:
-            "Not from the definition form and not from a request that bypasses it. User Reference's allowed target is exactly one thing, identity.user, by original design — an administrator's own record is a different kind of row, and pointing a User Reference field at one is refused regardless of which module the request came through. Entity Reference has offered administrators as a target since a later release added a lookup provider for them; this limit is User Reference's alone.",
+            "Not from the definition form and not from a request that bypasses it. User Reference's allowed target is exactly one thing, identity.customer-account, by original design — an administrator's own record is a different kind of row, and pointing a User Reference field at one is refused regardless of which module the request came through. Entity Reference has offered administrators as a target since a later release added a lookup provider for them; this limit is User Reference's alone.",
 
           nextTitle: "Where to go next",
           nextIntro: "The concepts behind these lookups are on the Reference Fields page.",

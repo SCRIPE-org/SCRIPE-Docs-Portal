@@ -111,7 +111,7 @@ const sections: DocSection[] = [
       [
         "PermissionCode",
         "string (max 100)",
-        "Permission resource code (e.g., 'admins', 'users', 'employees'). Matched case-insensitively during restriction merging",
+        "Permission resource code (e.g., 'admins', 'customer-accounts', 'employees'). Matched case-insensitively during restriction merging",
       ],
       [
         "RestrictedFieldsJson",
@@ -128,7 +128,7 @@ const sections: DocSection[] = [
 {
     public Guid UserGroupId { get; set; }
 
-    // Permission resource code (e.g., "admins", "users", "employees")
+    // Permission resource code (e.g., "admins", "customer-accounts", "employees")
     [MaxLength(100)]
     public string PermissionCode { get; set; } = null!;
 

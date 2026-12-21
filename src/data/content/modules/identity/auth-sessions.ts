@@ -23,8 +23,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["UserId", "Guid?", "FK → User. Mutually exclusive with AdminId"],
-      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with UserId"],
+      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with AdminId"],
+      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
       [
         "ImpersonatorAdminId",
         "Guid?",
@@ -51,7 +51,7 @@ const sections: DocSection[] = [
     filename: "Identity.Domain/Entities/RefreshToken.cs",
     code: `public class RefreshToken : AuditableEntity<Guid>
 {
-    public Guid? UserId { get; set; }
+    public Guid? CustomerAccountId { get; set; }
     public Guid? AdminId { get; set; }
 
     /// If set, this token represents an impersonation session.
@@ -99,7 +99,7 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["UserId", "Guid?", "FK → User. Set for user-facing OTP flows"],
+      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Set for customer account OTP flows"],
       ["AdminId", "Guid?", "FK → Admin. Set for admin-facing OTP flows"],
       [
         "Code",
@@ -214,11 +214,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["PrincipalType", "PasswordPrincipalType", "Admin or User principal discriminator"],
+      [
+        "PrincipalType",
+        "PasswordPrincipalType",
+        "Admin or CustomerAccount principal discriminator",
+      ],
       [
         "PrincipalId",
         "Guid",
-        "Owning Admin or User identifier (composite index with `RecordedAtUtc`)",
+        "Owning Admin or CustomerAccount identifier (composite index with `RecordedAtUtc`)",
       ],
       [
         "PasswordHash",
@@ -445,8 +449,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with UserId"],
-      ["UserId", "Guid?", "FK → User. Mutually exclusive with AdminId"],
+      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
+      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with AdminId"],
       [
         "ProviderName",
         "string (max 50)",
@@ -468,7 +472,11 @@ const sections: DocSection[] = [
         "Guid?",
         "FK → IdentityProvider config. Null for built-in social providers (Google, Facebook, Apple, Microsoft)",
       ],
-      ["LinkedAt", "DateTime", "When this external identity was linked to the Admin/User"],
+      [
+        "LinkedAt",
+        "DateTime",
+        "When this external identity was linked to the Admin or CustomerAccount",
+      ],
       ["LastUsedAt", "DateTime?", "When this external identity was last used to authenticate"],
     ],
   },

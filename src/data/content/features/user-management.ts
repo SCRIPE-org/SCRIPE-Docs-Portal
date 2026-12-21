@@ -15,11 +15,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Aspect", "Admin", "Customer account"],
     rows: [
-      ["Entity", "Admin (extends AuditableEntity)", "CustomerAccount (extends AuditableEntity)"],
-      ["Auth Prefix", "/api/auth/admin/*", "/api/v1/auth/customer-account/*"],
+      [
+        "Entity",
+        "Admin (extends AggregateRoot<Guid>)",
+        "CustomerAccount (extends AggregateRoot<Guid>)",
+      ],
+      ["Auth Prefix", "/api/v1/auth/admin/*", "/api/v1/auth/customer-account/*"],
       ["Permissions", "Full RBAC, assigned roles", "Limited, self-service"],
       ["Can Manage Others", "Yes (manage admins and customer accounts)", "No"],
-      ["Tenant Scoped", "Yes", "Yes"],
+      ["Tenant Scoped", "Tenant or platform", "Always"],
       ["Has Roles", "Yes (many-to-many AdminRole)", "No"],
       ["Protected Flag", "IsProtected on super admin", "No"],
       ["Controller", "AdminsController (27 endpoints)", "CustomerAccountsController"],

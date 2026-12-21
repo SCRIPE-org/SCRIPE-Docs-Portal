@@ -1793,7 +1793,7 @@ export const ar = {
         "يخزن حقل PublicKey المفتاح العام بترميز COSE (وليس شهادة PEM). لا تخلط بينه وبين شهادة TLS. المُصادقون ذوو Aaguid كلها أصفار يحافظون على الخصوصية — نموذج المُصادق لا يُكشف عمدًا.",
       externalLoginTitle: "كيان ExternalLogin",
       externalLoginIntro:
-        "ينشئ ExternalLogin رابطًا متعدد الأشكال بين هوية خارجية (أي مزود OAuth/OIDC/SAML) وAdmin أو User. AdminId وUserId حصريان متبادلان — تسجيل الدخول الخارجي المرتبط بـ Admin لا يمكنه مصادقة User. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
+        "يربط ExternalLogin هوية المزوّد بحساب واحد. يُحدّد أحد الحقلين AdminId أو CustomerAccountId فقط. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
       externalLoginNote:
         "يُشكّل ProviderKey (المطالبة 'sub' في OIDC) مع ProviderName هوية خارجية فريدة عالميًا. لا تعتمد على حقل Email وحده للمطابقة — يمكن أن تتغير رسائل البريد الإلكتروني لدى المزودين الخارجيين. استخدم دائمًا ProviderName + ProviderKey كهوية مستقرة.",
     },
@@ -1915,7 +1915,7 @@ export const ar = {
         "تربط سجلات UserSubscription مستخدمًا نهائيًا بـ TenantPlan. هذا هو المستوى الثاني من نموذج B2B2C في SCRIPE. اشتراكات المستخدمين غير قابلة للتغيير بعد الإنشاء: لا يوجد إجراء 'تعديل'. لتغيير خطة، يلغي المسؤول الاشتراك الحالي وينشئ اشتراكًا جديدًا (تدفق الإلغاء والاستبدال).",
       entityTitle: "كيان اشتراك المستخدم (UserSubscription)",
       entityIntro:
-        "يمثل كل UserSubscription اشتراكًا حاليًا أو تاريخيًا لمستخدم في TenantPlan. UserId هو Guid عادي (لا خاصية تنقل) للحفاظ على عزل حدود الوحدة — لا تستورد Entitlements كيانات Identity مباشرةً.",
+        "يربط UserSubscription حساب العميل CustomerAccount بخطة TenantPlan. يحتفظ الحقل التجاري UserId بمعرّف Identity.CustomerAccount.Id من نوع Guid دون مفتاح خارجي بين الوحدات.",
       statusTitle: "دورة حياة الحالة",
       statusIntro:
         "تتبع حالات UserSubscription رحلة دفع المستخدم وتجربته. نمط الإلغاء والاستبدال يعني أن الاشتراكات الملغاة نهائية — يُنشأ دائمًا سجل اشتراك جديد لتغييرات الخطة.",

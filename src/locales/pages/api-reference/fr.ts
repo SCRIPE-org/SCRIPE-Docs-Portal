@@ -375,7 +375,7 @@ export const fr = {
         "Ce compartiment assure que SCRIPE ne se fatigue pas de requêtes lentes, en externalisant tout le réseau distant sur les processus (Workers) en tche de fond Hangfire.",
       webhooksTitle: "Points de Terminaison Webhook",
       webhooksIntro:
-        "Inverser l'API : SCRIPE devient l'émetteur HTTP. Les systèmes externes (Serveurs de vos clients) consomment ces Post signés par sécurité cryptographique (HMAC) en cas d'événements de vie (Créations, Mises à jour, Activations).",
+        "SCRIPE envoie des requêtes HTTP POST signées aux points de terminaison abonnés. Utilisez ces noms d’événement pour les comptes clients. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "Consultation paginée.",
       createWebhookDesc:
         "Déclare la route distante, la clé secrète partagée, et la collection de mots clés d'événements déclencheurs désirés.",

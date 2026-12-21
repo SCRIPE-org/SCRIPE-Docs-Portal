@@ -107,7 +107,7 @@ export const fr = {
         "Un répartiteur de Webhooks massivement résilient, asynchrone et piloté par les événements, permettant une synchronisation des données sécurisée et instantanée avec d'immenses API externes.",
       eventsTitle: "Événements Diffusés Pris en Charge Globalement",
       intro:
-        "Les systèmes d'entreprise modernes doivent communiquer. Au lieu de forcer les clients à interroger (poller) agressivement votre API REST, SCRIPE inclut un répartiteur de Webhooks sortants natif et massivement efficace. Poussez instantanément les événements de domaine critiques vers tout système externe, et ce, de manière sécurisée via HTTPS.",
+        "SCRIPE envoie des requêtes HTTP POST signées aux points de terminaison abonnés. Utilisez ces noms d’événement pour les comptes clients. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       logsTitle: "Audit d'Expédition Forensique",
       managementTitle: "Gestion Dynamique des Abonnements",
       retryContent:

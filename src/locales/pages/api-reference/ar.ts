@@ -272,7 +272,8 @@ export const ar = {
       intro:
         "تعالج واجهة البريد وخطافات الويب (Webhooks) عمليات الاتصال مع الأنظمة والأشخاص خارج SCRIPE.",
       webhooksTitle: "خطافات الويب (Webhooks)",
-      webhooksIntro: "تسمح بإرسال الحزم والبيانات للأنظمة الخارجية كإشعار بالأحداث.",
+      webhooksIntro:
+        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
       listWebhooksDesc: "قائمة بالـ Webhooks التابعة للوحدة.",
       createWebhookDesc: "إنشاء Webhook جديد محمي بـ HMAC.",
       updateWebhookDesc: "تحديث المسار أو الأحداث للـ Webhook.",

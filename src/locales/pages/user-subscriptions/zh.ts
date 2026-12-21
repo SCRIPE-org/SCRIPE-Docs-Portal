@@ -5,13 +5,11 @@ export const zh = {
   modules: {
     userSubscriptions: {
       title: "User Subscriptions",
-      description:
-        "Tier 2 user-to-plan binding with full lifecycle management, feature resolution, reconciliation job, and self-service /me endpoint.",
-      intro:
-        "User Subscriptions bind end-users to TenantPlans. Each user can have one active subscription at a time. The system handles the full lifecycle from assignment through trial, active billing, past-due recovery, cancellation, expiry, and auto-renewal — mirroring the Tier 1 TenantSubscription lifecycle.",
+      description: "当前客户账户的订阅 · GET /api/v1/user-subscriptions/current",
+      intro: "客户可以订阅租户提供的套餐。订阅记录试用期、计费周期、续订和取消信息。",
       entityTitle: "UserSubscription Entity",
       entityIntro:
-        "A UserSubscription links a User to a TenantPlan. It captures the full lifecycle with optional billing fields, trial tracking, and auto-renewal configuration.",
+        "UserSubscription 将 CustomerAccount 与 TenantPlan 关联。商业字段 UserId 以 Guid 存储 Identity.CustomerAccount.Id，不使用跨模块外键。",
       statusTitle: "Subscription Status Lifecycle",
       statusIntro:
         "User subscriptions move through 6 states. Terminal states (Cancelled, Expired) cannot be reactivated — a new subscription must be created instead.",
@@ -23,16 +21,16 @@ export const zh = {
       statusExpired: "Expired — Subscription period ended without renewal",
       featureCheckerTitle: "UserFeatureCheckerService",
       featureCheckerIntro:
-        "The UserFeatureCheckerService resolves which features a user can access based on their active UserSubscription. For Active and Trial subscribers, features come from the TenantPlan's TenantPlanFeature records. For Free subscribers, features come from the Free plan if one exists.",
+        "UserFeatureCheckerService.GetFeatureValueAsync 根据客户账户、租户及功能键查询功能值。",
       reconciliationTitle: "UserSubscriptionReconciliationJob",
       reconciliationIntro:
         "A daily background job (5:00 AM UTC) handles automatic subscription transitions: Trial → Active (when trial ends and auto-renew is on), Active → Expired (when subscription period ends and auto-renew is off), and Auto-Renew (create a new subscription row for the next period). This mirrors the SubscriptionReconciliationJob for Tier 1.",
       immutableTitle: "Immutable Design (Cancel + Replace)",
       immutableIntro:
         "Following the 'New Row Pattern', renewals create a NEW UserSubscription row rather than updating the existing record. Cancellations mark the current subscription as Cancelled. This preserves a complete audit trail per billing cycle.",
-      selfServiceTitle: "Self-Service /me Endpoint",
+      selfServiceTitle: "当前客户账户的订阅",
       selfServiceIntro:
-        "Users can view their own subscription status via GET /api/v1/user-subscriptions/me. This endpoint resolves the current user's active subscription without needing an explicit subscription ID, making it suitable for client-facing applications.",
+        "GET /api/v1/user-subscriptions/current · 服务器通过访问令牌识别客户，并返回该客户在当前租户中的有效订阅。 (200 OK / 204 No Content)",
       eventsTitle: "Domain Events",
       eventsIntro:
         "The following domain events are fired by user subscription commands and can be consumed by webhook handlers or notification systems:",
@@ -43,15 +41,14 @@ export const zh = {
       contextIntro:
         "User Subscriptions require a valid tenant context. The menu item is gated by RequiresTenantContext = true. System admins must drill down into a tenant or use impersonation to access this page.",
       endpointsTitle: "API Endpoints",
-      endpointsIntro:
-        "The UserSubscriptionsController exposes 11 endpoints. All require the user_subscriptions.* permission:",
+      endpointsIntro: "管理操作需要相应权限。自助服务需要客户账户。",
       ep: {
         list: "List subscriptions (paginated, filterable by status/plan/user)",
         get: "Get subscription details by ID",
         create: "Assign a user to a plan (create subscription)",
         cancel: "Cancel a subscription",
         renew: "Renew a cancelled subscription (creates new row)",
-        me: "Get the current user's active subscription (self-service)",
+        me: "当前客户账户的订阅",
       },
     },
   },

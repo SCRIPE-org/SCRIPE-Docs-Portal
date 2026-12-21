@@ -106,7 +106,7 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Aspect", "Without ID Encryption", "With ID Encryption"],
     rows: [
-      ["URL example", "/api/users/42", "/api/users/aGVsbG8gd29ybGQ="],
+      ["URL example", "/api/v1/customer-accounts/42", "/api/v1/customer-accounts/aGVsbG8gd29ybGQ="],
       ["Parameter tampering", "Easy: change 42 to 43", "Impossible: encrypted"],
       ["Data enumeration", "Trivial: iterate 1, 2, 3...", "Prevented: non-sequential"],
       ["Information leakage", "Reveals total record count", "No count information"],

@@ -277,7 +277,7 @@ public class ServiceDiscoveryOptions
     headers: ["Interface", "Implementation", "Purpose"],
     rows: [
       ["IAdminRepository", "AdminRepository", "Admin CRUD operations"],
-      ["IUserRepository", "UserRepository", "User CRUD operations"],
+      ["ICustomerAccountRepository", "CustomerAccountRepository", "Customer account persistence"],
       ["IRoleRepository", "RoleRepository", "Role management"],
       ["IPermissionRepository", "PermissionRepository", "Permission queries"],
       ["ITenantRepository", "TenantRepository", "Tenant CRUD + hierarchy"],

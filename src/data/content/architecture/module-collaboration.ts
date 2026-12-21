@@ -98,7 +98,7 @@ const sections: DocSection[] = [
         "IOverflowResourceDeactivator",
         "Core.Application",
         "Identity.Infrastructure",
-        "Entitlements deactivates excess admins/users on quota reduce",
+        "Entitlements deactivates excess admins and customer accounts on quota reduce",
       ],
       [
         "ITenantProvisioner",
@@ -122,7 +122,7 @@ const sections: DocSection[] = [
         "IQuotaCounterService",
         "Core.Application",
         "Identity.Infrastructure",
-        "Real-time quota counting for admins/users per tenant",
+        "Real-time quota counting for admins and customer accounts per tenant",
       ],
     ],
   },
@@ -729,7 +729,7 @@ public class LoginCommandHandler : IRequestHandler<LoginCommand, Result<LoginRes
       [
         "Entitlements",
         "Identity",
-        "Deactivate excess admins/users on quota reduce",
+        "Deactivate excess admins and customer accounts on quota reduce",
         "IOverflowResourceDeactivator",
       ],
       ["Entitlements", "Identity", "Quota counting for enforcement", "IQuotaCounterService"],
