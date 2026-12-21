@@ -305,7 +305,7 @@ export const ru = {
         "Обеспечивает отображение только тех пунктов меню, к которым у пользователя есть доступ.",
       overrideTitle: "Ролевая видимость и удаленные переопределения",
       overrideNote:
-        "TenantMenuOverrides и /menus/overrides удалены в SCRIPE-834. Управление видимостью по ролям через PUT /menus/{id}/role-visibility остается активным.",
+        "TenantMenuOverrides и /menus/overrides удалены в SCRIPE-834. Управление видимостью по ролям через PUT /menus/role-visibility остается активным.",
       reorderTitle: "Сортировка Drag-and-Drop",
       customDomainTitle: "Поддержка Пользовательских Доменов в Меню",
       customDomainIntro:

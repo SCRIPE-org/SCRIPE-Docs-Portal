@@ -3158,7 +3158,7 @@ export const de = {
       resolutionFlowIntro:
         "Führt Basis-Menüs (MenuItem), Mandanten-Scoping, Berechtigungsfilter und RoleMenuItem zu einem performanten Baum zusammen.",
       resolutionNote:
-        "TenantMenuOverrides und MenuOverrideScope wurden in SCRIPE-834 entfernt. Die rollenbasierte Sichtbarkeit über PUT /menus/{id}/role-visibility bleibt aktiv.",
+        "TenantMenuOverrides und MenuOverrideScope wurden in SCRIPE-834 entfernt. Die rollenbasierte Sichtbarkeit über PUT /menus/role-visibility bleibt aktiv.",
     },
     identityTenantConfig: {
       title: "Mandanten-Systemkonfiguration",

@@ -208,7 +208,7 @@ const sections: DocSection[] = [
       },
       {
         method: "PUT",
-        path: "/api/v1/menus/{id}/role-visibility",
+        path: "/api/v1/menus/role-visibility",
         descriptionKey: "apiReference.systemApi.roleVisibilityDesc",
         auth: "menus.update",
       },

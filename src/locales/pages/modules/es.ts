@@ -3214,7 +3214,7 @@ export const es = {
       resolutionFlowIntro:
         "Compone el menú definitivo combinando MenuItem activos con el alcance del inquilino y las reglas RoleMenuItem.",
       resolutionNote:
-        "TenantMenuOverrides y MenuOverrideScope se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/{id}/role-visibility permanece activa.",
+        "TenantMenuOverrides y MenuOverrideScope se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/role-visibility permanece activa.",
     },
     identityTenantConfig: {
       title: "Configuración Avanzada de Inquilinos",

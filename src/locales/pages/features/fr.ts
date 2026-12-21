@@ -310,7 +310,7 @@ export const fr = {
         "S'assure que les administrateurs ne voient que les menus auxquels leur rôle et leur locataire leur donnent accès.",
       overrideTitle: "Visibilité par rôle et dérogations retirées",
       overrideNote:
-        "TenantMenuOverrides et /menus/overrides ont été retirés dans SCRIPE-834. La visibilité par rôle via PUT /menus/{id}/role-visibility reste active.",
+        "TenantMenuOverrides et /menus/overrides ont été retirés dans SCRIPE-834. La visibilité par rôle via PUT /menus/role-visibility reste active.",
       reorderTitle: "Réorganisation par Glisser-Déposer",
       customDomainTitle: "Prise en Charge des Domaines Dédiés dans les Menus",
       customDomainIntro:

@@ -3246,7 +3246,7 @@ export const fr = {
       resolutionFlowIntro:
         "Fusionne les éléments MenuItem actifs avec le filtrage par locataire et les règles RoleMenuItem pour générer le menu définitif.",
       resolutionNote:
-        "TenantMenuOverrides et MenuOverrideScope ont été retirés dans SCRIPE-834. La visibilité par rôle via PUT /menus/{id}/role-visibility reste active.",
+        "TenantMenuOverrides et MenuOverrideScope ont été retirés dans SCRIPE-834. La visibilité par rôle via PUT /menus/role-visibility reste active.",
     },
     identityTenantConfig: {
       title: "Configuration Avancée des Locataires",

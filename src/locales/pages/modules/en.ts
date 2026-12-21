@@ -1859,7 +1859,7 @@ export const en = {
       resolutionFlowIntro:
         "When building the final menu for a request, SCRIPE starts from active MenuItems and applies tenant scoping, resource permissions, and RoleMenuItem visibility rules.",
       resolutionNote:
-        "Per-tenant and personal MenuOverrideScope overrides (TenantMenuOverrides table) were retired in SCRIPE-834. Role-level visibility via PUT /menus/{id}/role-visibility remains the supported customization contract.",
+        "Per-tenant and personal MenuOverrideScope overrides (TenantMenuOverrides table) were retired in SCRIPE-834. Role-level visibility via PUT /menus/role-visibility remains the supported customization contract.",
     },
     identityTenantConfig: {
       title: "Tenant Configuration Entities",

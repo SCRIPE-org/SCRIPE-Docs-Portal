@@ -3143,7 +3143,7 @@ export const ru = {
       resolutionFlowIntro:
         "Объединяет активные MenuItem с фильтрами тенанта и правилами видимости RoleMenuItem для сборки финального меню.",
       resolutionNote:
-        "TenantMenuOverrides и MenuOverrideScope удалены в SCRIPE-834. Управление видимостью по ролям через PUT /menus/{id}/role-visibility остается активным.",
+        "TenantMenuOverrides и MenuOverrideScope удалены в SCRIPE-834. Управление видимостью по ролям через PUT /menus/role-visibility остается активным.",
     },
     identityTenantConfig: {
       title: "Конфигурация Параметров Организации",

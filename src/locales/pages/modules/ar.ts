@@ -1815,7 +1815,7 @@ export const ar = {
       resolutionFlowIntro:
         "يبني محرك القوائم القائمة النهائية من عناصر MenuItem النشطة بعد تطبيق نطاق المستأجر وصلاحيات الموارد وظهور RoleMenuItem.",
       resolutionNote:
-        "تم تقاعد تجاوزات MenuOverrideScope / TenantMenuOverrides في SCRIPE-834. يبقى التحكم في الظهور حسب الدور عبر PUT /menus/{id}/role-visibility هو العقد المعتمد.",
+        "تم تقاعد تجاوزات MenuOverrideScope / TenantMenuOverrides في SCRIPE-834. يبقى التحكم في الظهور حسب الدور عبر PUT /menus/role-visibility هو العقد المعتمد.",
     },
     identityTenantConfig: {
       title: "تكوين إعدادات المستأجرين المتقدمة",

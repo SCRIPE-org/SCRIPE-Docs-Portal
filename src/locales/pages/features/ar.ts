@@ -280,7 +280,7 @@ export const ar = {
       filteringIntro: "عند طلب القائمة، يطبق النظام 5 فلاتر متتالية لضمان الوصول الصحيح.",
       overrideTitle: "الظهور حسب الدور والتجاوزات المتقاعدة",
       overrideNote:
-        "تم تقاعد تجاوزات TenantMenuOverrides ونقاط نهاية /menus/overrides في SCRIPE-834. يبقى التحكم في الظهور حسب الدور عبر PUT /menus/{id}/role-visibility هو العقد النشط.",
+        "تم تقاعد تجاوزات TenantMenuOverrides ونقاط نهاية /menus/overrides في SCRIPE-834. يبقى التحكم في الظهور حسب الدور عبر PUT /menus/role-visibility هو العقد النشط.",
       reorderTitle: "إعادة الترتيب بالسحب والإفلات",
       customDomainTitle: "دعم النطاقات المخصصة في القوائم",
       customDomainIntro:

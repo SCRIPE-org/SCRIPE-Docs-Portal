@@ -283,7 +283,7 @@ export const de = {
       filteringIntro: "Sichert ab, dass Admins nur Menüs sehen, auf die sie Zugriff haben.",
       overrideTitle: "Rollensichtbarkeit & entfernte Overrides",
       overrideNote:
-        "TenantMenuOverrides und /menus/overrides wurden in SCRIPE-834 entfernt. Die rollenbasierte Sichtbarkeit über PUT /menus/{id}/role-visibility bleibt aktiv.",
+        "TenantMenuOverrides und /menus/overrides wurden in SCRIPE-834 entfernt. Die rollenbasierte Sichtbarkeit über PUT /menus/role-visibility bleibt aktiv.",
       reorderTitle: "Drag-Drop Neuordnung",
       customDomainTitle: "Unterstützung benutzerdefinierter Domänen im Menü",
       customDomainIntro:

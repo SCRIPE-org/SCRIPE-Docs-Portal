@@ -313,7 +313,7 @@ export const en = {
         "When an admin requests their menu (/menus/my), the system applies 5 sequential filters before building the tree structure. This ensures admins only see menu items they have access to.",
       overrideTitle: "Role Visibility & Retired Overrides",
       overrideNote:
-        "Personal and tenant MenuOverrideScope overrides (TenantMenuOverrides table and /menus/overrides endpoints) were retired in SCRIPE-834. Role-level visibility via PUT /menus/{id}/role-visibility remains the active contract.",
+        "Personal and tenant MenuOverrideScope overrides (TenantMenuOverrides table and /menus/overrides endpoints) were retired in SCRIPE-834. Role-level visibility via PUT /menus/role-visibility remains the active contract.",
       reorderTitle: "Drag-Drop Reorder",
       customDomainTitle: "Custom Domain & Subdomain Menu Scoping",
       customDomainIntro:

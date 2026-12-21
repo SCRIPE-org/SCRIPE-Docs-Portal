@@ -2838,7 +2838,7 @@ export const zh = {
       resolutionFlowIntro:
         "融合活跃 MenuItem、租户边界校验与 RoleMenuItem 可见性规则，生成最终导航树。",
       resolutionNote:
-        "TenantMenuOverrides 与 MenuOverrideScope 已在 SCRIPE-834 中退役；通过 PUT /menus/{id}/role-visibility 配置的角色可见性保持活跃。",
+        "TenantMenuOverrides 与 MenuOverrideScope 已在 SCRIPE-834 中退役；通过 PUT /menus/role-visibility 配置的角色可见性保持活跃。",
     },
     identityTenantConfig: {
       title: "企业租户系统高级配置中心",

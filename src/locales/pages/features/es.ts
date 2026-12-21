@@ -309,7 +309,7 @@ export const es = {
         "Al solicitar su menú (/menus/my), un usuario pasa por 5 filtros estrictos que aseguran que solo vea lo permitido por su rol.",
       overrideTitle: "Visibilidad por rol y anulaciones retiradas",
       overrideNote:
-        "TenantMenuOverrides y /menus/overrides se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/{id}/role-visibility permanece activa.",
+        "TenantMenuOverrides y /menus/overrides se retiraron en SCRIPE-834. La visibilidad por rol mediante PUT /menus/role-visibility permanece activa.",
       reorderTitle: "Reordenar con Arrastrar y Soltar (Drag & Drop)",
       customDomainTitle: "Compatibilidad con Dominios Personalizados en Menús",
       customDomainIntro:

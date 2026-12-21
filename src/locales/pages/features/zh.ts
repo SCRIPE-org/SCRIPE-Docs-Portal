@@ -276,7 +276,7 @@ export const zh = {
       filteringIntro: "请求 /menus/my 时，系统会顺序应用 5 个过滤器确保管理员仅看到授权的菜单。",
       overrideTitle: "角色可见性与已退役覆盖",
       overrideNote:
-        "TenantMenuOverrides 与 /menus/overrides 已在 SCRIPE-834 中退役；通过 PUT /menus/{id}/role-visibility 配置的角色可见性保持活跃。",
+        "TenantMenuOverrides 与 /menus/overrides 已在 SCRIPE-834 中退役；通过 PUT /menus/role-visibility 配置的角色可见性保持活跃。",
       reorderTitle: "拖拽重排序 (Drag-Drop)",
       customDomainTitle: "租户独立自定义域名菜单映射",
       customDomainIntro: "当用户通过企业专属二级域名访问时，系统动态重构所有导航路由及跳转锚点。",

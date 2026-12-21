@@ -120,10 +120,10 @@ const sections: DocSection[] = [
       },
       {
         method: "PUT",
-        path: "/menus/{id}/role-visibility",
+        path: "/menus/role-visibility",
         descriptionKey: "Set which roles can see this item",
         auth: "JWT",
-        permission: "menus.edit",
+        permission: "menus.update",
       },
     ],
   },
