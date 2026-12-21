@@ -1810,6 +1810,7 @@ a{color:inherit}
     const script = `<script>(()=>{
       // The page around this Viewer names the diagram, so the preset's standalone badges stay off.
       document.documentElement.dataset.hosted='explainer';
+      document.documentElement.dataset.readingLinkTemplate=${JSON.stringify(location.href.split('#')[0]+'#view={state}').replaceAll('<','\\u003c')};
       const token=${JSON.stringify(token)};
       let pending=null;
       const settle=data=>requestAnimationFrame(()=>{
@@ -1832,14 +1833,20 @@ a{color:inherit}
       addEventListener('message',event=>{
         const data=event.data;
         if(event.source!==parent||data?.kind!=='archify-explainer-host'||data.token!==token)return;
-        if(['light','dark'].includes(data.theme))document.documentElement.dataset.theme=data.theme;
+        if(['light','dark'].includes(data.theme)){
+          document.documentElement.dataset.theme=data.theme;
+          const themeBtn=document.getElementById('btn-theme');
+          if(themeBtn)themeBtn.setAttribute('aria-pressed',String(data.theme==='dark'));
+          const themeLabel=document.getElementById('theme-label');
+          if(themeLabel)themeLabel.textContent=data.theme==='dark'?'Dark':'Light';
+        }
         if(['classic','editorial'].includes(data.preset))window.Archify?.preset?.apply?.(data.preset);
         if(typeof data.hash!=='string'||!/^(?:|focus=[^&]+|route=[^&]+~[^&]+)$/.test(data.hash))return;
         pending=data;
         if(location.hash.slice(1)===data.hash)dispatchEvent(new HashChangeEvent('hashchange'));
         else location.hash=data.hash;
       });
-      addEventListener('keydown',event=>{if(event.key==='Escape')parent.postMessage({kind:'archify-explainer-escape',token},'*');},true);
+      addEventListener('keydown',event=>{if(!event.defaultPrevented&&event.key==='Escape')parent.postMessage({kind:'archify-explainer-escape',token},'*');},false);
       const ready=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>parent.postMessage({kind:'archify-explainer-ready',token},'*')));
       if(document.readyState==='complete')ready();else addEventListener('load',ready,{once:true});
     })();<\/script>`;
@@ -1863,6 +1870,19 @@ a{color:inherit}
   viewerDialog.addEventListener('close',()=>{ document.body.classList.remove('dialog-open'); viewerOpener?.focus({preventScroll:true}); });
   window.addEventListener('message',event=>{ if(!viewer || event.source !== viewer.frame.contentWindow || event.data?.token !== viewer.token) return; if(event.data.kind === 'archify-explainer-ready') {viewer.ready = true; viewerDialog.dataset.nativeReady = 'true'; viewerDialog.querySelector('.dialog-loading').hidden = true; sendViewer();} else if(event.data.kind === 'archify-explainer-focus-result') {viewerDialog.dataset.nativeFocus = JSON.stringify({nodes:event.data.nodes,edges:event.data.edges,active:event.data.active});} else if(event.data.kind === 'archify-explainer-escape') closeViewer(); });
   all('[data-open-diagram]').forEach(button=>button.addEventListener('click',()=>openViewer(button.dataset.openDiagram,'',button)));
+  function restoreEchartsDiagram() {
+    const raw = location.hash.slice(1);
+    let hash = raw;
+    if (raw.startsWith('view=')) {
+      try { hash = decodeURIComponent(raw.slice(5)); } catch { return; }
+    }
+    const trigger = document.querySelector('[data-open-diagram="echarts-delivery-flow"]');
+    if (trigger && hash && validHash(diagrams['echarts-delivery-flow'], hash)) {
+      openViewer('echarts-delivery-flow', hash, trigger);
+    }
+  }
+  window.addEventListener('hashchange', restoreEchartsDiagram);
+  window.addEventListener('load', restoreEchartsDiagram, {once:true});
   // A node clicked in the preview opens the interactive view focused on it, with its links.
   all('.diagram-preview').forEach(preview=>preview.addEventListener('click',event=>{
     const node = event.target.closest('[data-node-id]'), block = preview.closest('.block');
