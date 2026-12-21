@@ -457,10 +457,6 @@ registerPage({
   category: "features",
   order: 20,
   sections,
-  relatedSlugs: [
-    "features/dashboard-builder",
-    "features/audit-system",
-    "infrastructure/audit-trail",
-  ],
+  relatedSlugs: ["features/audit-system", "infrastructure/audit-trail"],
   lastUpdated: "2026-06-28",
 });

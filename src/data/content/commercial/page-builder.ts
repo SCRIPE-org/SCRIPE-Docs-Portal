@@ -251,6 +251,6 @@ registerPage({
   category: "commercial-enterprise",
   order: 9,
   sections,
-  relatedSlugs: ["commercial/login-customizer", "commercial/theme-marketplace"],
+  relatedSlugs: ["commercial/login-customizer"],
   lastUpdated: "2026-04-02",
 });

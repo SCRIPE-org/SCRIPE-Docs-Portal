@@ -125,7 +125,6 @@ registerPage({
   relatedSlugs: [
     "commercial/multi-tenancy",
     "commercial/authentication-security",
-    "commercial/theme-marketplace",
     "commercial/page-builder",
   ],
   lastUpdated: "2026-04-02",

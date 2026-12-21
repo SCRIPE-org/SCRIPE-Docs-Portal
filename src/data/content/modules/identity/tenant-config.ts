@@ -275,10 +275,6 @@ registerPage({
   category: "modules",
   order: 62,
   sections,
-  relatedSlugs: [
-    "features/multi-tenancy",
-    "features/login-customizer",
-    "features/dashboard-builder",
-  ],
+  relatedSlugs: ["features/multi-tenancy", "features/login-customizer"],
   lastUpdated: "2026-06-29",
 });

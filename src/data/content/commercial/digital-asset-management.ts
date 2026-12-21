@@ -72,10 +72,6 @@ registerPage({
   category: "commercial-modules",
   order: 16,
   sections,
-  relatedSlugs: [
-    "commercial/custom-fields",
-    "commercial/theme-marketplace",
-    "commercial/white-labeling",
-  ],
+  relatedSlugs: ["commercial/custom-fields", "commercial/white-labeling"],
   lastUpdated: "2026-10-03",
 });

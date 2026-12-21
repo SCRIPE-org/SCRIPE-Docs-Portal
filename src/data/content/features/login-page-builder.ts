@@ -544,10 +544,6 @@ registerPage({
   category: "features",
   order: 18,
   sections,
-  relatedSlugs: [
-    "features/login-customizer",
-    "features/theme-marketplace",
-    "features/multi-page-branding",
-  ],
+  relatedSlugs: ["features/login-customizer", "features/multi-page-branding"],
   lastUpdated: "2026-06-28",
 });

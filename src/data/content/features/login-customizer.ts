@@ -314,7 +314,6 @@ registerPage({
   relatedSlugs: [
     "features/multi-tenancy",
     "features/authentication",
-    "features/theme-marketplace",
     "features/multi-page-branding",
     "features/login-page-builder",
   ],

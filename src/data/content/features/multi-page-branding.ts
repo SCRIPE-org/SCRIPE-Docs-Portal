@@ -300,10 +300,6 @@ registerPage({
   category: "features",
   order: 17,
   sections,
-  relatedSlugs: [
-    "features/theme-marketplace",
-    "features/login-customizer",
-    "features/login-page-builder",
-  ],
+  relatedSlugs: ["features/login-customizer", "features/login-page-builder"],
   lastUpdated: "2026-04-02",
 });
