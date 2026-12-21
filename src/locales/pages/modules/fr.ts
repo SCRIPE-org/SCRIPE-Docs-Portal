@@ -3231,9 +3231,9 @@ export const fr = {
     identityMenuSystem: {
       title: "Système de Menus et Navigation d'Identité",
       description:
-        "Supervision des menus de navigation, dérogations par locataire et règles d'héritage par rôle.",
+        "Supervision de MenuItem et de la visibilité par rôle (RoleMenuItem). Les dérogations héritées TenantMenuOverrides ont été retirées dans SCRIPE-834.",
       intro:
-        "Adapte la navigation en temps réel en fonction des habilitations, du locataire actif et du profil utilisateur.",
+        "Adapte la navigation en temps réel selon les habilitations via MenuItem et RoleMenuItem. TenantMenuOverrides a été retiré dans SCRIPE-834.",
       menuItemTitle: "Modèle de Données des Menus",
       menuItemIntro:
         "Définit les cibles de liens, icônes, traductions et contraintes de contexte locataire.",
@@ -3242,19 +3242,11 @@ export const fr = {
         "Masque en amont côté serveur les accès non autorisés pour chaque catégorie d'utilisateur.",
       roleMenuItemNote:
         "Les rubriques non autorisées sont définitivement élaguées de l'arbre avant envoi au navigateur client.",
-      menuOverrideScopeTitle: "Portée des Dérogations de Menus",
-      menuOverrideScopeIntro:
-        "Permet de modifier l'intitulé, l'icône ou l'ordre des menus à l'échelle d'une organisation ou d'un rôle.",
-      menuOverrideScopeNote:
-        "Permet à chaque locataire d'harmoniser les libellés de la navigation avec son vocabulaire interne.",
-      tenantMenuOverrideTitle: "Personnalisation des Menus Locataire",
-      tenantMenuOverrideIntro:
-        "Navigation sur mesure par entité tout en préservant la compatibilité avec les mises à jour majeures.",
       resolutionFlowTitle: "Résolution de l'Arborescence",
       resolutionFlowIntro:
-        "Fusionne la configuration de base avec les personnalisations locales pour générer le menu définitif.",
+        "Fusionne les éléments MenuItem actifs avec le filtrage par locataire et les règles RoleMenuItem pour générer le menu définitif.",
       resolutionNote:
-        "La structure finale est mise en cache mémoire pour garantir un affichage fluide et immédiat des pages.",
+        "TenantMenuOverrides et MenuOverrideScope ont été retirés dans SCRIPE-834. La visibilité par rôle via PUT /menus/role-visibility reste active.",
     },
     identityTenantConfig: {
       title: "Configuration Avancée des Locataires",
@@ -3284,22 +3276,11 @@ export const fr = {
         "Les ajustements touchant aux domaines ou aux règles de sécurité sont classés comme événements sensibles.",
     },
     identityThemesWorkspace: {
-      title: "Personnalisation des Thèmes et Espaces",
+      title: "Entités des Espaces de Travail et Épinglage",
       description:
-        "Habillage graphique, écrans de connexion, favoris, espaces épinglés et modèles de tableaux de bord.",
+        "Documentation des entités actives Workspace et AdminWorkspacePin. Le catalogue de thèmes et les modèles hérités ont été retirés dans SCRIPE-834.",
       intro:
-        "Offre une personnalisation visuelle soignée pour sublimer votre image de marque et valoriser vos espaces de travail.",
-      loginThemePurchaseTitle: "Catalogue de Thèmes de Connexion",
-      loginThemePurchaseIntro:
-        "Sélection d'habillages modernes pour soigner l'accueil de vos clients sur leurs pages d'accès.",
-      loginThemePurchaseNote:
-        "Les chartes choisies sont immédiatement appliquées sur les domaines propres à chaque entité.",
-      tenantThemeFavoriteTitle: "Nuanciers Favoris de l'Organisation",
-      tenantThemeFavoriteIntro:
-        "Enregistrement de combinaisons de couleurs pour alterner aisément selon vos temps forts.",
-      themeApplyLogTitle: "Suivi des Évolutions Graphiques",
-      themeApplyLogIntro:
-        "Consignation des modifications de styles et de chartes visuelles effectuées sur la plateforme.",
+        "La navigation par espace repose sur Workspace et AdminWorkspacePin. LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog et DashboardPreset ont été retirés dans SCRIPE-834.",
       workspaceTitle: "Gestion des Espaces de Travail",
       workspaceIntro:
         "Disposition des outils, widgets et favoris pour optimiser la productivité quotidienne.",
@@ -3307,10 +3288,7 @@ export const fr = {
       adminWorkspacePinIntro:
         "Accès instantané aux entités fréquemment consultées directement depuis la barre d'outils.",
       adminWorkspacePinNote:
-        "Facilite grandement la navigation entre différentes filiales pour les équipes d'administration centrale.",
-      dashboardPresetTitle: "Modèles Prédéfinis de Tableaux de Bord",
-      dashboardPresetIntro:
-        "Enregistrement de dispositions d'indicateurs personnalisées à déployer auprès des équipes.",
+        "Facilite la navigation entre différentes filiales. L'épinglage automatique synthétique et BootstrapAdminPinsCommand ont été retirés (BE #254 / SCRIPE-834).",
     },
   },
 };

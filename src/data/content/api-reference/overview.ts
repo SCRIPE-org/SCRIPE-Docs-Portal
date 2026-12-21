@@ -319,13 +319,6 @@ const sections: DocSection[] = [
         auth: "audit.export",
       },
       { method: "GET", path: "/menus", descriptionKey: "Get menu tree", auth: "menus.read" },
-      { method: "POST", path: "/menus", descriptionKey: "Create menu item", auth: "menus.create" },
-      {
-        method: "PUT",
-        path: "/menus/reorder",
-        descriptionKey: "Reorder menu items",
-        auth: "menus.reorder",
-      },
       {
         method: "GET",
         path: "/notifications",

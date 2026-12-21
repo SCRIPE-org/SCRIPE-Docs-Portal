@@ -391,7 +391,6 @@ public interface IRepository<TEntity> :
       ["RolePermission", "AuditableEntity", "❌ No", "Identity", "IRolePermissionRepository"],
       ["RoleMenuItem", "Entity<Guid>", "❌ No", "Identity", "IRoleMenuItemRepository"],
       ["TenantPermission", "AuditableEntity", "✅ Yes", "Identity", "ITenantPermissionRepository"],
-      ["TenantMenuOverride", "Entity<Guid>", "✅ Yes", "Identity", "ITenantMenuOverrideRepository"],
     ],
   },
 

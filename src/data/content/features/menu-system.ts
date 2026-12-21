@@ -20,14 +20,12 @@ const sections: DocSection[] = [
       { id: "perm", label: "Permission Filtering", type: "success" },
       { id: "tenant", label: "Tenant Visibility", type: "warning" },
       { id: "rmi", label: "RoleMenuItem", type: "default" },
-      { id: "tmo", label: "TenantMenuOverride", type: "default" },
     ],
     connections: [
       { from: "mi", to: "tree", label: "ParentMenuItemId" },
       { from: "mi", to: "perm", label: "Resource field" },
       { from: "mi", to: "tenant", label: "TenantScopeJson" },
       { from: "rmi", to: "mi" },
-      { from: "tmo", to: "mi" },
     ],
   },
 
@@ -93,57 +91,11 @@ const sections: DocSection[] = [
         auth: "JWT",
       },
       {
-        method: "GET",
-        path: "/menus/my/overrides",
-        descriptionKey: "Get current admin's menu overrides",
-        auth: "JWT",
-      },
-      {
-        method: "POST",
-        path: "/menus",
-        descriptionKey: "Create new menu item",
-        auth: "JWT",
-        permission: "menus.create",
-      },
-      {
         method: "PUT",
-        path: "/menus/{id}",
-        descriptionKey: "Update menu item",
-        auth: "JWT",
-        permission: "menus.edit",
-      },
-      {
-        method: "DELETE",
-        path: "/menus/{id}",
-        descriptionKey: "Soft-delete menu item",
-        auth: "JWT",
-        permission: "menus.delete",
-      },
-      {
-        method: "PUT",
-        path: "/menus/reorder",
-        descriptionKey: "Drag-drop reorder (bulk update Order + ParentMenuItemId)",
-        auth: "JWT",
-        permission: "menus.edit",
-      },
-      {
-        method: "PUT",
-        path: "/menus/{id}/role-visibility",
+        path: "/menus/role-visibility",
         descriptionKey: "Set which roles can see this item",
         auth: "JWT",
-        permission: "menus.edit",
-      },
-      {
-        method: "POST",
-        path: "/menus/overrides",
-        descriptionKey: "Save personal/tenant override",
-        auth: "JWT",
-      },
-      {
-        method: "DELETE",
-        path: "/menus/overrides/{id}",
-        descriptionKey: "Delete override",
-        auth: "JWT",
+        permission: "menus.update",
       },
     ],
   },
@@ -161,7 +113,6 @@ const sections: DocSection[] = [
       { id: "tenant", label: "Filter: TenantScopeJson matches admin's tenant", type: "info" },
       { id: "perm", label: "Filter: Resource  admin has {resource}.view", type: "success" },
       { id: "role", label: "Filter: RoleMenuItem IsVisible for admin's roles", type: "success" },
-      { id: "override", label: "Apply: TenantMenuOverride", type: "warning" },
       { id: "tree", label: "Build: Tree structure", type: "primary" },
     ],
     connections: [
@@ -169,8 +120,7 @@ const sections: DocSection[] = [
       { from: "active", to: "tenant" },
       { from: "tenant", to: "perm" },
       { from: "perm", to: "role" },
-      { from: "role", to: "override" },
-      { from: "override", to: "tree" },
+      { from: "role", to: "tree" },
     ],
   },
 
@@ -209,29 +159,9 @@ const sections: DocSection[] = [
 }`,
   },
 
-  // € Override System
+  // € Role Visibility & Retired Overrides
   { type: "heading", level: 2, titleKey: "features.menuSystem.overrideTitle", id: "overrides" },
-  {
-    type: "table",
-    headers: ["Scope", "Who Sets It", "Effect"],
-    rows: [
-      ["MenuOverrideScope.Personal", "Individual admin", "Personal menu customization"],
-      ["MenuOverrideScope.Tenant", "Tenant super admin", "All admins in tenant see override"],
-    ],
-  },
   { type: "paragraph", contentKey: "features.menuSystem.overrideNote" },
-
-  //  Drag-Drop Reorder
-  { type: "heading", level: 2, titleKey: "features.menuSystem.reorderTitle", id: "reorder" },
-  {
-    type: "code",
-    language: "csharp",
-    filename: "MenusController.cs",
-    code: `// PUT /menus/reorder  batch update
-// Request body: [{ menuItemId, newOrder, newParentId }, ...]
-// Updates both Order AND ParentMenuItemId in a single transaction
-// Enables full tree restructuring via drag-drop UI`,
-  },
 ];
 
 registerPage({
@@ -242,5 +172,5 @@ registerPage({
   order: 8,
   sections,
   relatedSlugs: ["features/role-permissions", "features/user-management"],
-  lastUpdated: "2026-02-20",
+  lastUpdated: "2026-12-21",
 });

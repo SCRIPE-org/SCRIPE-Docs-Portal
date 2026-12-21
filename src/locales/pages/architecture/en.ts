@@ -644,7 +644,7 @@ export const en = {
         "SCRIPE-Frontend compiles on Vite 8 and TanStack Router while SCRIPE-Docs-Portal stays an isolated Next.js 16 documentation engine on port 3002.",
       mergedTitle: "Merged Modernization Slices on development",
       mergedIntro:
-        "Every slice lands behind an additive seam so protected Legacy Nexus (src/core/ui/layout/nexus/*) stays untouched for instant rollback.",
+        "Every slice lands behind an additive seam. FE #255 locked ScripeMainLayout as the single runtime shell while keeping frozen Legacy Nexus (src/core/ui/layout/nexus/*) untouched for release-pointer rollback; Hub runtime switching remains active.",
       openTitle: "Active Follow-Ups (Not Yet Merged)",
       openIntro:
         "Post-merge findings are tracked explicitly as follow-up PRs or branches until verified in CI and live unmocked Playwright QA.",

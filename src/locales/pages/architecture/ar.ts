@@ -624,7 +624,7 @@ export const ar = {
         "يتم بناء SCRIPE-Frontend باستخدام Vite 8 وTanStack Router بينما تبقى SCRIPE-Docs-Portal محرك توثيق معزول بـ Next.js 16 على المنفذ 3002.",
       mergedTitle: "شرائح التحديث المدمجة في فرع development",
       mergedIntro:
-        "تهبط كل شريحة خلف فاصل إضافي بحيث يبقى Legacy Nexus المحمي (src/core/ui/layout/nexus/*) دون تعديل لضمان التراجع الفوري.",
+        "تهبط كل شريحة خلف فاصل إضافي. ثبّت طلب السحب FE #255 واجهة ScripeMainLayout كإطار تشغيل وحيد مع بقاء Legacy Nexus المجمد (src/core/ui/layout/nexus/*) دون تعديل للتراجع عبر مؤشر الإصدار؛ ويبقى تبديل Hub أثناء التشغيل فعالاً.",
       openTitle: "طلبات المتابعة النشطة (غير مدمجة بعد)",
       openIntro:
         "تُتتبّع الملاحظات اللاحقة للدمج صراحةً كطلبات سحب أو فروع متابعة حتى يتم التحقق منها في CI واختبارات Playwright الحية غير المحاكاة.",

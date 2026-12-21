@@ -620,7 +620,7 @@ export const de = {
         "SCRIPE-Frontend nutzt Vite 8 und TanStack Router, während SCRIPE-Docs-Portal als isolierte Next.js-16-Dokumentations-Engine auf Port 3002 läuft.",
       mergedTitle: "Gemergte Modernisierungs-Slices auf development",
       mergedIntro:
-        "Jeder Slice liegt hinter einer additiven Nahtstelle, sodass Legacy Nexus (src/core/ui/layout/nexus/*) für sofortigen Rollback unberührt bleibt.",
+        "Jeder Slice liegt hinter einer additiven Nahtstelle. FE #255 legte ScripeMainLayout als einzige Laufzeit-Shell fest, während das eingefrorene Legacy Nexus (src/core/ui/layout/nexus/*) für Release-Pointer-Rollbacks unberührt bleibt; der Hub-Laufzeitwechsel bleibt aktiv.",
       openTitle: "Aktive Follow-ups (noch nicht gemergt)",
       openIntro:
         "Befunde nach dem Merge werden explizit als Follow-up-PRs oder Branches verfolgt, bis CI und Live-Playwright-QA abgeschlossen sind.",

@@ -2825,25 +2825,20 @@ export const zh = {
     },
     identityMenuSystem: {
       title: "身份与全局动态导航系统",
-      description: "全面管控系统菜单树、角色权限继承关系以及企业专属定制化导航规则。",
+      description:
+        "管控 MenuItem 导航树与 RoleMenuItem 角色可见性。旧版 TenantMenuOverrides 已在 SCRIPE-834 中退役。",
       intro:
-        "依据用户当前角色、分配特权及当前激活的租户边界，毫秒级动态拼装最为贴合的专属操作菜单。",
+        "通过 MenuItem 与 RoleMenuItem 动态拼装导航菜单。旧版 TenantMenuOverrides 表已在 SCRIPE-834 中退役。",
       menuItemTitle: "导航节点实体数据结构",
       menuItemIntro: "定义页面路由、专属图标、多语言本地化标签以及租户上下文前置校验卡口等属性。",
       roleMenuItemTitle: "基于 RBAC 角色的菜单权限管控",
       roleMenuItemIntro: "在后端服务层依据当前用户持有的权限列表，强行剔除未授权访问的菜单节点。",
       roleMenuItemNote: "未授权的受保护节点在下发至浏览器之前即被完全清理，杜绝前端越权探测风险。",
-      menuOverrideScopeTitle: "菜单定制化作用域与优先级",
-      menuOverrideScopeIntro:
-        "支持在企业租户级别或细分岗位级别自由覆写菜单显示名称、图标风格及排列次序。",
-      menuOverrideScopeNote: "助力企业客户将系统导航文案全面适配为其内部习惯使用的专业行业用语。",
-      tenantMenuOverrideTitle: "企业专属导航菜单覆写管理",
-      tenantMenuOverrideIntro:
-        "各企业可随心所欲定制自有机房菜单，同时完美兼容平台核心版本演进与热升级。",
       resolutionFlowTitle: "动态导航树实时解析渲染管线",
       resolutionFlowIntro:
-        "无缝融合平台基线树、租户级定制项与用户实时 Claims 凭据，即时生成权威导航树。",
-      resolutionNote: "解析完毕的导航树在内存中实施高效缓存，为终端操作带来近乎零等待的切换体验。",
+        "融合活跃 MenuItem、租户边界校验与 RoleMenuItem 可见性规则，生成最终导航树。",
+      resolutionNote:
+        "TenantMenuOverrides 与 MenuOverrideScope 已在 SCRIPE-834 中退役；通过 PUT /menus/role-visibility 配置的角色可见性保持活跃。",
     },
     identityTenantConfig: {
       title: "企业租户系统高级配置中心",
@@ -2868,18 +2863,11 @@ export const zh = {
         "任何针对关键网络域名或底层安全策略的修改均被标记为高危事件，接受重点监督。",
     },
     identityThemesWorkspace: {
-      title: "视觉主题与工作空间定制工作室",
-      description: "精细雕琢企业专属视觉外观、登录门户形象、收藏夹、桌面固定空间及仪表盘预设方案。",
+      title: "工作空间与固定实体",
+      description:
+        "记录活跃的 Workspace 与 AdminWorkspacePin 实体。旧版主题市场与仪表盘预设实体已在 SCRIPE-834 中退役。",
       intro:
-        "提供全方位无死角的高保真视觉定制套件，大幅强化企业专属白标体验，提升全员数字化办公认同感。",
-      loginThemePurchaseTitle: "专属登录门户主题风格市场",
-      loginThemePurchaseIntro: "随心选用经过专业视觉调校的现代登录界面布局，呈现顶级品牌形象。",
-      loginThemePurchaseNote: "选定的登录风格将即刻作用于企业独立解析域名下的全部公共访问页面。",
-      tenantThemeFavoriteTitle: "企业首选专属视觉调色盘",
-      tenantThemeFavoriteIntro:
-        "沉淀并收藏多套符合企业品牌 VI 规范的专属配色方案，支持随业务周期便捷切换。",
-      themeApplyLogTitle: "外观视觉方案应用轨迹日志",
-      themeApplyLogIntro: "客观记录企业历史视觉主题的每一次启用、调试与变更动作轨迹。",
+        "工作空间导航层由 Workspace 与 AdminWorkspacePin 组成。LoginTheme、LoginThemePurchase、TenantThemeFavorite、ThemeApplyLog 与 DashboardPreset 表已在 SCRIPE-834 中退役。",
       workspaceTitle: "工作空间多维布局规划治理",
       workspaceIntro:
         "自由排布业务看板、高频常用工具与快捷入口，最大化一线团队的日常协同流转能效。",
@@ -2887,10 +2875,7 @@ export const zh = {
       adminWorkspacePinIntro:
         "支持将重点监管的分校、子公司或特定项目空间一键常驻锁定于主导航顶栏。",
       adminWorkspacePinNote:
-        "极大赋能集团型多项目管理人员在不同独立组织实体之间进行秒级丝滑穿梭切换。",
-      dashboardPresetTitle: "业务仪表盘专属开箱预设模板",
-      dashboardPresetIntro:
-        "针对不同管理岗位预先定制并保存最契合的数据看板卡片组合，一键全员分发下发。",
+        "支持管理员跨组织高效切换。自动合成默认固定与废弃的 BootstrapAdminPinsCommand 已移除（BE #254 / SCRIPE-834）。",
     },
   },
 };

@@ -467,42 +467,6 @@ const sections: DocSection[] = [
     ],
   },
 
-  // ─── Bundle Marketplace ───────────────────────────────────
-  {
-    type: "heading",
-    level: 2,
-    titleKey: "features.loginPageBuilder.bundleTitle",
-    id: "bundles",
-  },
-  { type: "paragraph", contentKey: "features.loginPageBuilder.bundleIntro" },
-  {
-    type: "heading",
-    level: 3,
-    titleKey: "features.loginPageBuilder.bundleComponentsTitle",
-    id: "bundle-components",
-  },
-  { type: "paragraph", contentKey: "features.loginPageBuilder.bundleComponentsIntro" },
-  {
-    type: "heading",
-    level: 3,
-    titleKey: "features.loginPageBuilder.bundleTypesTitle",
-    id: "bundle-types",
-  },
-  { type: "paragraph", contentKey: "features.loginPageBuilder.bundleTypesIntro" },
-  {
-    type: "table",
-    headers: ["Bundle Type", "Includes", "Use Case"],
-    rows: [
-      ["Login", "Login theme + builder canvas + per-page overrides", "Auth-only branding"],
-      ["Dashboard", "Dashboard layout + color theme + mode", "Admin panel theming"],
-      [
-        "Complete",
-        "Everything: login + builder + dashboard + accessibility",
-        "Full platform rebrand",
-      ],
-    ],
-  },
-
   // ─── Architecture ─────────────────────────────────────────
   {
     type: "heading",
@@ -544,10 +508,6 @@ registerPage({
   category: "features",
   order: 18,
   sections,
-  relatedSlugs: [
-    "features/login-customizer",
-    "features/theme-marketplace",
-    "features/multi-page-branding",
-  ],
+  relatedSlugs: ["features/login-customizer", "features/multi-page-branding"],
   lastUpdated: "2026-06-28",
 });

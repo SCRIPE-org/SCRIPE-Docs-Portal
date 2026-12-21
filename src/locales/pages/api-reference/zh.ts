@@ -337,14 +337,7 @@ export const zh = {
       listMenusDesc: "拉取目前所有的挂载点并编排成深度的树状图结构。",
       myMenuDesc:
         "自动结合 JWT 访问者的身份标签，对系统大目录进行修剪以发还仅可访问的前端左侧滑栏结构。",
-      createMenuDesc: "热插拔菜单新增。不需要去 React 改代码重新打包即可拓展功能菜单。",
-      updateMenuDesc: "修正图标和外链路径。",
-      deleteMenuDesc: "消除整根树杈。系统将一并把下面的各个子页面链接隐藏消灭。",
-      reorderMenuDesc: "处理前端用户使用拖曳工具整理列表后抛回的矩阵，瞬间回写记录使顺序固定。",
       roleVisibilityDesc: "定义了哪个岗位的角色可以显示出此选项（控制菜单墙的根本）。",
-      tenantOverrideDesc:
-        "支持隔离自定义的覆盖机制，使得子公司 A 能把“产品”叫“车型”而其他公司依然还是显示为“产品”。",
-      myOverridesDesc: "向页面请求属于本公司在配置上的特殊词条篡改列表。",
       recycleBinTitle: "亡者回收重塑站",
       listDeletedDesc:
         "打破全局拦截器结界，直接读取打有软删除标记、留有存活时间的被丢弃的尸体记录。",

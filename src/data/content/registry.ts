@@ -103,10 +103,8 @@ import "./features/download-export";
 import "./features/message-templates";
 import "./features/sso-oauth";
 import "./features/login-customizer";
-import "./features/theme-marketplace";
 import "./features/multi-page-branding";
 import "./features/login-page-builder";
-import "./features/dashboard-builder";
 import "./features/dashboard-hub";
 import "./features/tenant-context-gate";
 import "./features/self-service-signup";
@@ -344,9 +342,7 @@ import "./commercial/real-time-capabilities";
 import "./commercial/localization-i18n";
 import "./commercial/message-templates";
 import "./commercial/login-customizer";
-import "./commercial/theme-marketplace";
 import "./commercial/page-builder";
-import "./commercial/dashboard-builder";
 
 // Security & Compliance
 import "./commercial/security-overview";
