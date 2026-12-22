@@ -318,13 +318,19 @@ export const ru = {
       emailTitle: "Система E-mail",
       emailIntro:
         "Встроенный почтовый движок с поддержкой массовых рассылок (Bulk), отложенной отправкой и очередями (Queue).",
-      listEmailsDesc: "Просмотр логов отправленных, в очереди и ошибочных (Failed) писем.",
-      sendEmailDesc: "Отправка одного письма на основе шаблона (Scriban Template).",
-      sendBulkDesc: "Массовая рассылка нескольким получателям.",
-      cancelEmailDesc: "Отмена письма, ожидающего в очереди (до отправки).",
-      resendEmailDesc: "Принудительная повторная отправка (Retry) неудачного письма.",
-      emailStatsDesc: "Статистика (успех, ошибки, bounce rate).",
-      searchRecipientsDesc: "Поиск получателей в базе данных.",
+      listEmailsDesc:
+        "Просмотр логов отправленных, в очереди и ошибочных (Failed) писем. Требуется разрешение emails.view.",
+      sendEmailDesc:
+        "Отправьте одно письмо. В поле recipientType укажите Admin, CustomerAccount или Custom. Требуется разрешение emails.create.",
+      sendBulkDesc:
+        "Отправьте письмо с одной темой и текстом на все адреса из recipientEmails. Требуется разрешение emails.create.",
+      cancelEmailDesc:
+        "Отмена письма, ожидающего в очереди (до отправки). Требуется разрешение emails.create.",
+      resendEmailDesc:
+        "Принудительная повторная отправка (Retry) неудачного письма. Требуется разрешение emails.create.",
+      emailStatsDesc: "Статистика (успех, ошибки, bounce rate). Требуется разрешение emails.view.",
+      searchRecipientsDesc:
+        "Поиск администраторов по логину. Введите не менее двух символов. Возвращается до десяти результатов. Требуется разрешение emails.view.",
       templatesTitle: "Шаблоны сообщений (Scriban)",
       templatesIntro: "Создание шаблонов с подстановкой переменных (Liquid-совместимый синтаксис).",
       listTemplatesDesc: "Каталог шаблонов.",

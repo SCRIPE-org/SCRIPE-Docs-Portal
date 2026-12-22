@@ -135,7 +135,7 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/emails",
+        path: "/api/v1/emails/sent",
         descriptionKey: "apiReference.webhookEmailApi.listEmailsDesc",
         auth: "emails.view",
       },
@@ -143,29 +143,29 @@ const sections: DocSection[] = [
         method: "POST",
         path: "/api/v1/emails/send",
         descriptionKey: "apiReference.webhookEmailApi.sendEmailDesc",
-        auth: "emails.send",
+        auth: "emails.create",
       },
       {
         method: "POST",
         path: "/api/v1/emails/send-bulk",
         descriptionKey: "apiReference.webhookEmailApi.sendBulkDesc",
-        auth: "emails.send",
+        auth: "emails.create",
       },
       {
         method: "DELETE",
-        path: "/api/v1/emails/{id}/cancel",
+        path: "/api/v1/emails/{id}",
         descriptionKey: "apiReference.webhookEmailApi.cancelEmailDesc",
-        auth: "emails.send",
+        auth: "emails.create",
       },
       {
         method: "POST",
         path: "/api/v1/emails/{id}/resend",
         descriptionKey: "apiReference.webhookEmailApi.resendEmailDesc",
-        auth: "emails.send",
+        auth: "emails.create",
       },
       {
         method: "GET",
-        path: "/api/v1/emails/stats",
+        path: "/api/v1/emails/statistics",
         descriptionKey: "apiReference.webhookEmailApi.emailStatsDesc",
         auth: "emails.view",
       },
@@ -173,7 +173,7 @@ const sections: DocSection[] = [
         method: "GET",
         path: "/api/v1/emails/search-recipients",
         descriptionKey: "apiReference.webhookEmailApi.searchRecipientsDesc",
-        auth: "emails.send",
+        auth: "emails.view",
       },
     ],
   },
@@ -185,16 +185,11 @@ const sections: DocSection[] = [
         language: "json",
         filename: "POST /emails/send — Request",
         code: `{
-  "to": "user@example.com",
-  "subject": "Welcome to SCRIPE",
-  "templateId": "template-uuid",
-  "variables": {
-    "name": "Alice Johnson",
-    "companyName": "Acme Corp",
-    "activationUrl": "https://app.scripe.dev/activate?token=..."
-  },
-  "priority": "high",
-  "scheduledAt": null
+  "recipientType": "CustomerAccount",
+  "recipientId": null,
+  "recipientEmail": "member@example.com",
+  "subject": "Training schedule",
+  "body": "Training starts at 10:00 UTC on Saturday."
 }`,
       },
       {
@@ -202,21 +197,12 @@ const sections: DocSection[] = [
         language: "json",
         filename: "POST /emails/send-bulk — Request",
         code: `{
-  "templateId": "template-uuid",
-  "recipients": [
-    {
-      "email": "user1@example.com",
-      "variables": { "name": "User 1" }
-    },
-    {
-      "email": "user2@example.com",
-      "variables": { "name": "User 2" }
-    }
+  "recipientEmails": [
+    "member@example.com",
+    "coach@example.com"
   ],
-  "filter": {
-    "roleId": "role-uuid",
-    "isActive": true
-  }
+  "subject": "Training schedule",
+  "body": "Training starts at 10:00 UTC on Saturday."
 }`,
       },
     ],
@@ -363,5 +349,5 @@ registerPage({
     "security/audit-compliance",
     "api-reference/admin-api",
   ],
-  lastUpdated: "2026-02-20",
+  lastUpdated: "2026-12-21",
 });

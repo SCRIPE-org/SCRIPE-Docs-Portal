@@ -389,19 +389,19 @@ export const fr = {
       emailIntro:
         "Plateforme robuste intégrée au serveur avec rétentions, annulations programmées, sondages d'échec d'envoi et file d'attente (Queue) robuste.",
       listEmailsDesc:
-        "Exploration des journaux : renvoie les rapports et compte-rendu SMTP (ex: Erreurs 500, Adresses Introuvables, Blocage Anti-Spam).",
+        "Exploration des journaux : renvoie les rapports et compte-rendu SMTP (ex: Erreurs 500, Adresses Introuvables, Blocage Anti-Spam). Autorisation requise emails.view.",
       sendEmailDesc:
-        "Remplissage instantané d'un modèle (Template) et injection dans la pile d'exécution d'envoi en une étape d'API.",
+        "Envoyez un e-mail avec recipientType défini sur Admin, CustomerAccount ou Custom. Autorisation requise emails.create.",
       sendBulkDesc:
-        "Envoie d'alertes groupées ; un array JSON d'e-mails cible une même matrice de gabarit pour générer une émission (Broadcast) massive sans ralentissement.",
+        "Envoyez le même objet et le même contenu aux adresses de recipientEmails. Autorisation requise emails.create.",
       cancelEmailDesc:
-        "Mécanisme de sauvetage qui peut attraper et anéantir un job e-mail encore en file d'attente (Pending) de la base de données avant sa phase de tir (Dispatch).",
+        "Mécanisme de sauvetage qui peut attraper et anéantir un job e-mail encore en file d'attente (Pending) de la base de données avant sa phase de tir (Dispatch). Autorisation requise emails.create.",
       resendEmailDesc:
-        "Commande de forçage qui attrape le rapport de crash et réintroduit l'envoi vers le moteur SMTP de façon impérative.",
+        "Commande de forçage qui attrape le rapport de crash et réintroduit l'envoi vers le moteur SMTP de façon impérative. Autorisation requise emails.create.",
       emailStatsDesc:
-        "Exploitation du log : crée des statistiques mathématiques (Échecs, Réussites, Taux d'Attente).",
+        "Exploitation du log : crée des statistiques mathématiques (Échecs, Réussites, Taux d'Attente). Autorisation requise emails.view.",
       searchRecipientsDesc:
-        "Point d'accroche pour les champs Autocomplete du Frontend permettant aux administrateurs de ne pas avoir à écrire de mémoire un contact.",
+        "Recherchez les administrateurs par identifiant avec au moins deux caractères. Dix résultats maximum. Autorisation requise emails.view.",
       templatesTitle: "Éditeur Logique de Gabarit (Scriban Templates)",
       templatesIntro:
         "Fini les chaînes de caractères brutes d'e-mails : conception de textes ou HTML structurés dotés du moteur de rendu Liquid / Scriban (variables, boucles intégrées de remplacement).",

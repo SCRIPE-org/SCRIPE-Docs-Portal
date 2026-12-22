@@ -346,13 +346,18 @@ export const en = {
       emailTitle: "Email System",
       emailIntro:
         "The email system supports individual and bulk email sending with template variable interpolation. Emails are queued via background services and processed asynchronously. The system supports scheduling, cancellation, and resending of failed emails.",
-      listEmailsDesc: "List sent/queued/failed emails with pagination and status filters.",
-      sendEmailDesc: "Send a single email using a template with variable substitution.",
-      sendBulkDesc: "Send bulk emails to multiple recipients or a filtered group.",
-      cancelEmailDesc: "Cancel a queued (not yet sent) email.",
-      resendEmailDesc: "Resend a failed email.",
-      emailStatsDesc: "Get email statistics (sent, failed, queued, bounce rate).",
-      searchRecipientsDesc: "Search for valid email recipients (admins/users) by name or email.",
+      listEmailsDesc:
+        "List sent/queued/failed emails with pagination and status filters. Requires emails.view.",
+      sendEmailDesc:
+        "Send one email. Set recipientType to Admin, CustomerAccount or Custom. Requires emails.create.",
+      sendBulkDesc:
+        "Send the same subject and body to the addresses in recipientEmails. Requires emails.create.",
+      cancelEmailDesc: "Cancel a queued (not yet sent) email. Requires emails.create.",
+      resendEmailDesc: "Resend a failed email. Requires emails.create.",
+      emailStatsDesc:
+        "Get email statistics (sent, failed, queued, bounce rate). Requires emails.view.",
+      searchRecipientsDesc:
+        "Search admin usernames with at least two characters. Returns up to ten admins. Requires emails.view.",
       templatesTitle: "Message Templates",
       templatesIntro:
         "Message templates use the Scriban engine (Liquid-compatible) for variable interpolation. Templates support HTML and plain-text bodies, with preview and render endpoints for testing before sending.",
