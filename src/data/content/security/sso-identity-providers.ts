@@ -170,7 +170,7 @@ const sections: DocSection[] = [
       ],
       [
         "Custom-Domain + Hybrid-2FA Post-MFA Bridge (#227/#228)",
-        "POST /api/v1/auth/admin|user/2fa/verify -> POST /api/v1/auth/sso/handoff",
+        "POST /api/v1/auth/admin|customer-account/2fa/verify -> POST /api/v1/auth/sso/handoff",
         "PostMfaHandoffHelper + TenantOriginOwnershipValidator + ssoTwoFactorBridge.ts mint a post-MFA 120s ExternalAuthHandoffTicket on auth.scripe.org/sso/continue and return cleanly to verified {ReturnOrigin}/sso/callback",
       ],
     ],
