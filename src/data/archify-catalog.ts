@@ -157,6 +157,29 @@ export const ARCHIFY_MODE_META: Record<
 
 export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
   {
+    id: "auth-design-directions",
+    pillar: "frontend",
+    mode: "explainer",
+    badge: "AUTH · DESIGN REVIEW",
+    title: "SCRIPE sign-in and workspace signup",
+    subtitle: "Three visual directions for returning users and new organizations",
+    description:
+      "Arabic review of the desktop and mobile experience, including sign-in methods, optional welcome content and workspace setup. Design selection is pending.",
+    htmlUrl: "/archify-hub/auth-design-directions.html",
+    specUrl: "/archify-hub/specs/auth-design-directions.archify.md",
+    repoName: "SCRIPE-org/SCRIPE-Frontend",
+    repoCommit: "7b85e7a51",
+    highlights: [
+      "Compare a brand-led layout, a compact form and a workspace preview.",
+      "Keep registration visible on mobile and useful when welcome content is unavailable.",
+    ],
+    keySources: [
+      "SCRIPE-Frontend/src/modules/shared/auth/signin/src/presentation/components/layouts/VaultLayout.tsx",
+      "SCRIPE-Frontend/src/modules/shared/auth/signup/src/presentation/components/welcome/WelcomeScreen.tsx",
+      "SCRIPE-Frontend/src/modules/shared/auth/signup/src/presentation/views/SignupWizard.tsx",
+    ],
+  },
+  {
     id: "echarts-option-a-migration-and-decisions",
     pillar: "fullstack",
     mode: "explainer",
