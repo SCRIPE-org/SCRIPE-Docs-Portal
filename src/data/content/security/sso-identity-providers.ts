@@ -189,8 +189,8 @@ const sections: DocSection[] = [
       },
       {
         method: "GET",
-        path: "/api/v1/auth/oidc/providers/user",
-        descriptionKey: "List SSO providers for user login",
+        path: "/api/v1/auth/oidc/providers/customer-account",
+        descriptionKey: "List SSO providers for customer account login",
         auth: "Public",
       },
       {
