@@ -10,7 +10,7 @@
  * Translation conventions used throughout this file:
  *
  * - Identifiers stay in Latin script exactly as in en.ts: field keys, entity-
- *   type registry keys such as party.person, error codes such as
+ *   type registry keys such as contacts.person, error codes such as
  *   VALIDATION_REQUIRED, JSON/wire property names such as entityTypeKey, and
  *   quoted literal example inputs that test an exact format (a malformed
  *   email, a hex colour, a phone number, an option list used as a literal
@@ -798,12 +798,12 @@ export const es = {
           showsUser:
             "El nombre del titular de la cuenta, con el nombre de usuario debajo. Una cuenta cuyo inicio de sesión está actualmente bloqueado se muestra como inactiva pero se puede seguir seleccionando.",
           typePerson: "Party Person",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "El módulo de terceros y relaciones",
           showsPerson:
             "Solo el nombre de la persona. El módulo propietario no aporta ninguna segunda línea, al considerar que cualquier cosa que pudiera añadir sería un dato personal que un selector no necesita.",
           typeAdmin: "Administrator",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "El módulo de identidad",
           showsAdmin:
             "El nombre del administrador, que recurre al nombre de usuario cuando ambas partes del nombre están vacías, con el nombre de usuario como segunda línea. Deliberadamente nunca la dirección de correo, el teléfono, los nombres de rol, ni si la fila es Super Admin: la más restringida de las tres filas de tipo persona de esta lista, porque un registro de administrador es lo más sensible a lo que puede apuntar este punto de conexión.",

@@ -28,9 +28,9 @@ export const fr = {
       jwtTitle: "Configuration des Jetons JWT",
       jwtIntro:
         "Le système utilise des jetons d'accès de courte durée (30 minutes par défaut via Jwt:ExpiryMinutes et SessionPolicyDto) associés à des jetons d'actualisation rotatifs plafonnés par AbsoluteExpiresAt (24 h standard, >= 30 jours StaySignedIn, 8 h en usurpation).",
-      dualAuthTitle: "Double Authentification (Admin et Utilisateur)",
+      dualAuthTitle: "Double Authentification (User et CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController gère l’inscription et la connexion des clients. AdminAuthController gère les accès opérationnels. Chaque type de compte dispose de son propre point de renouvellement.",
+        "CustomerAccountAuthController gère l’inscription et la connexion des clients. UserAuthController gère les accès opérationnels. Chaque type de compte dispose de son propre point de renouvellement.",
       adminEntityTitle: "Entité Admin (Sécurité)",
       adminEntityIntro:
         "L'entité Admin possède plusieurs champs critiques pour la sécurité qui contrôlent le comportement et la protection du compte.",
@@ -444,13 +444,13 @@ export const fr = {
         "Les groupes d'utilisateurs offrent un moyen évolutif d'assigner des rôles et des restrictions au niveau des champs à un grand nombre d'administrateurs. Au lieu d'assigner des rôles individuellement à chaque administrateur, vous créez un groupe, lui ajoutez des rôles et des restrictions, puis ajoutez des administrateurs en tant que membres. Tous les membres héritent automatiquement des rôles et des restrictions du groupe lors de leur prochaine connexion.",
       architectureTitle: "Architecture",
       architectureIntro:
-        "Chaque UserGroup appartient à un locataire (tenant) et possède des liens de jonction : AdminUserGroup pour les membres, UserGroupRole pour les rôles et UserGroupRestriction pour la sécurité au niveau des champs (FLS). Les relations sont configurées avec Cascade Delete du côté de UserGroup, ainsi la suppression d'un groupe supprime automatiquement les liens de membres, rôles et restrictions. Cependant, un Restrict Delete du côté de Tenant empêche la suppression d'un locataire contenant des groupes d'utilisateurs actifs.",
+        "Chaque UserGroup appartient à un locataire (tenant) et possède des liens de jonction : UserGroupMembership pour les membres, UserGroupRole pour les rôles et UserGroupRestriction pour la sécurité au niveau des champs (FLS). Les relations sont configurées avec Cascade Delete du côté de UserGroup, ainsi la suppression d'un groupe supprime automatiquement les liens de membres, rôles et restrictions. Cependant, un Restrict Delete du côté de Tenant empêche la suppression d'un locataire contenant des groupes d'utilisateurs actifs.",
       domainModelTitle: "Modèle de Domaine & Configurations",
       domainModelIntro:
-        "La fonctionnalité de groupes d'utilisateurs utilise quatre entités de domaine : UserGroup (racine d'agrégat), AdminUserGroup (jonction plusieurs-à-plusieurs), UserGroupRole (jonction plusieurs-à-plusieurs) et UserGroupRestriction (restrictions de champs). Les configurations de base de données imposent des index composites uniques sur {TenantId, Code} pour UserGroup, {AdminId, UserGroupId} pour AdminUserGroup, et {UserGroupId, RoleId} pour UserGroupRole afin d'éviter les mappages en double.",
+        "La fonctionnalité de groupes d'utilisateurs utilise quatre entités de domaine : UserGroup (racine d'agrégat), UserGroupMembership (jonction plusieurs-à-plusieurs), UserGroupRole (jonction plusieurs-à-plusieurs) et UserGroupRestriction (restrictions de champs). Les configurations de base de données imposent des index composites uniques sur {TenantId, Code} pour UserGroup, {UserId, UserGroupId} pour UserGroupMembership, et {UserGroupId, RoleId} pour UserGroupRole afin d'éviter les mappages en double.",
       howItWorksTitle: "Fonctionnement à la Connexion",
       howItWorksIntro:
-        "Lors de l'authentification, l'AdminRepository implémente un modèle de projection à requête unique (GetWithRolesAsync) pour récupérer les rôles et restrictions directs et hérités du groupe en un seul aller-retour de base de données. Les rôles hérités du groupe sont projetés dans des instances synthétiques d'AdminRole (avec Id = Guid.Empty) et ajoutés à la collection de rôles de l'administrateur. L'AdminSecurityService effectue ensuite une fusion additive d'union des restrictions de champs au niveau du rôle et du groupe (le principe 'le refus l'emporte' s'applique pour FLS).",
+        "Lors de l'authentification, l'UserRepository implémente un modèle de projection à requête unique (GetWithRolesAsync) pour récupérer les rôles et restrictions directs et hérités du groupe en un seul aller-retour de base de données. Les rôles hérités du groupe sont projetés dans des instances synthétiques d'UserRole (avec Id = Guid.Empty) et ajoutés à la collection de rôles de l'administrateur. L'AdminSecurityService effectue ensuite une fusion additive d'union des restrictions de champs au niveau du rôle et du groupe (le principe 'le refus l'emporte' s'applique pour FLS).",
       mergeNote:
         "Les rôles et restrictions de groupe sont additifs — ils ne peuvent qu'élargir les restrictions effectives d'un administrateur, sans jamais supprimer les affectations de rôles directes. Cela correspond au principe de sécurité 'le refus l'emporte' (Deny Wins).",
       memberManagementTitle: "Gestion des Membres",
@@ -464,7 +464,7 @@ export const fr = {
         "Les restrictions de groupe suivent le même modèle que les RestrictedFields au niveau du rôle. Chaque restriction cible un code d'autorisation spécifique et répertorie les champs à masquer. Lors de la connexion, le système effectue l'UNION de tous les champs restreints à travers les rôles directs et toutes les adhésions aux groupes — si une source restreint 'salary', il sera restreint quelles que soient les autres affectations.",
       cascadeTitle: "Opérations en Cascade",
       cascadeIntro:
-        "Les groupes d'utilisateurs prennent en charge les opérations en bloc (activer, désactiver, supprimer et leurs variantes -all basées sur des filtres). Si cascadeAdmins est activé, la désactivation ou la suppression logique (Soft Delete) se propage aux membres du groupe. Les opérations en cascade ignorent automatiquement les administrateurs protégés (comme le créateur du locataire). Si cascadeAdmins est false, tout administrateur orphelin qui perd toutes ses affectations de rôles est automatiquement transféré vers le rôle de secours SYSTEM_DEFAULT.",
+        "Les groupes d'utilisateurs prennent en charge les opérations en bloc (activer, désactiver, supprimer et leurs variantes -all basées sur des filtres). Si cascadeUsers est activé, la désactivation ou la suppression logique (Soft Delete) se propage aux membres du groupe. Les opérations en cascade ignorent automatiquement les administrateurs protégés (comme le créateur du locataire). Si cascadeUsers est false, tout administrateur orphelin qui perd toutes ses affectations de rôles est automatiquement transféré vers le rôle de secours SYSTEM_DEFAULT.",
       cascadeNote:
         "Les opérations en cascade ignorent automatiquement les administrateurs protégés (comme le créateur du locataire). Cela garantit qu'une suppression massive de groupe ne puisse pas effacer accidentellement le compte de récupération principal du locataire.",
       endpointsTitle: "Points de Terminaison API (18)",

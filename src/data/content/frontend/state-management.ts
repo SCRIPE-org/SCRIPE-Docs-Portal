@@ -203,9 +203,9 @@ export const queryClient = new QueryClient({
   user: User | null;
   isAuthenticated: boolean;
   permissions: PermissionCode[];
-  roles: AdminRole[];
+  roles: UserRole[];
   restrictedFields: Record<string, string[]>;
-  setAuth: (user: User, permissions: PermissionCode[], roles: AdminRole[], isFreshLogin?: boolean) => void;
+  setAuth: (user: User, permissions: PermissionCode[], roles: UserRole[], isFreshLogin?: boolean) => void;
   logout: () => void;
 
   // Must Change Password & Mandatory MFA Enrollment (mcp -> mfa_enroll wall order)

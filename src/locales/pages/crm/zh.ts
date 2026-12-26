@@ -13,13 +13,13 @@ export const zh = {
           "SCRIPE CRM 模块是专为体育组织、场馆运营方和职业俱乐部设计的核心商业运营引擎。它统筹端到端收入全生命周期：从多渠道线索沉淀与去重，到动态 1..N 阶段推进、高无障碍看板、2D 工作流图谱设计、多币种实时外汇评估，以及不可篡改的销售活动时间线追踪。",
         archTitle: "架构基石与系统边界",
         archIntro:
-          "基于 .NET 10 清洁架构、AstraFlow CQRS 和 React + Vite MVVM 构建，具备多数据库架构隔离（PostgreSQL 18、SQL Server、Oracle）。遵循 D5/B 核心不变式，模块间严禁物理外键，全部通过逻辑 GUID 与 PartyKernel、Identity 和 WorkManagement 协同交互。",
+          "基于 .NET 10 清洁架构、AstraFlow CQRS 和 React + Vite MVVM 构建，具备多数据库架构隔离（PostgreSQL 18、SQL Server、Oracle）。遵循 D5/B 核心不变式，模块间严禁物理外键，全部通过逻辑 GUID 与 Contacts、Identity 和 WorkManagement 协同交互。",
         featureAccounts: "企业客户 360",
         featureAccountsDesc:
-          "全方位商业客户档案，映射至 PartyKernel 组织实体，汇总商机金额与联系人树。",
+          "全方位商业客户档案，映射至 Contacts 组织实体，汇总商机金额与联系人树。",
         featureContacts: "联系人上下文与利益相关方",
         featureContactsDesc:
-          "基于角色的联系人画像，关联 PartyKernel 人员实体，标注关键联系人与决策权限。",
+          "基于角色的联系人画像，关联 Contacts 人员实体，标注关键联系人与决策权限。",
         featureLeads: "线索获取与双轨转化",
         featureLeadsDesc:
           "多渠道线索收集，支持 ABM 同事关联、每日速率限制及双轨转化路径（新建租户或商业商机），配备防回退锁定。",
@@ -57,10 +57,10 @@ export const zh = {
       },
       accounts: {
         title: "企业客户 360",
-        description: "统一的企业客户全景视图，无缝链接 PartyKernel 组织实体与财务分析指标。",
+        description: "统一的企业客户全景视图，无缝链接 Contacts 组织实体与财务分析指标。",
         intro: "企业客户代表与租户发生业务往来的法人实体、赞助商及合作俱乐部，杜绝组织数据冗余。",
-        conceptTitle: "PartyKernel 集成与通用主体架构",
-        conceptIntro: "PartyKernel 作为统一主体身份的事实来源，CRM 则专注管理商业关系与销售管道。",
+        conceptTitle: "Contacts 集成与通用主体架构",
+        conceptIntro: "Contacts 作为统一主体身份的事实来源，CRM 则专注管理商业关系与销售管道。",
         modelTitle: "CrmAccountPartyRef 实体与 360 投影",
         modelIntro: "将逻辑主体引用与商业元数据、客户生命周期价值计算和行级所有权授权深度结合。",
         securityTitle: "D4/B 行级安全与 FLS 财务脱敏",
@@ -70,11 +70,10 @@ export const zh = {
       },
       contacts: {
         title: "联系人上下文与利益相关方",
-        description: "利益相关方管理，将 PartyKernel 人员实体映射至商业客户并标注职权职责。",
+        description: "利益相关方管理，将 Contacts 人员实体映射至商业客户并标注职权职责。",
         intro: "使销售团队能够建立关键决策者、采购代表与商业客户之间的清晰层级关系。",
         conceptTitle: "规范人员引用与沟通上下文",
-        conceptIntro:
-          "人员身份在 PartyKernel 中保持唯一，商业角色与职权归属则归租户 CRM 本地管理。",
+        conceptIntro: "人员身份在 Contacts 中保持唯一，商业角色与职权归属则归租户 CRM 本地管理。",
         modelTitle: "CrmContactPartyRef 实体与关联规则",
         modelIntro: "强制每个客户仅有一个主要商业联系人，并在关联前严格验证人员实体的真实性。",
         apiTitle: "联系人 REST 端点与查询接口",

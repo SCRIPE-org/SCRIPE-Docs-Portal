@@ -121,7 +121,7 @@ export const zh = {
       forceChangePasswordDesc: "完成终端用户强制改密 (mcp=true) 并重新签发 TokenResponse。",
       summaryTitle: "接口分割要点",
       diffNote:
-        "客户账户使用 /api/v1/auth/customer-account/*，管理员使用 /api/v1/auth/admin/*。客户访问令牌必须包含 principal_type=customer_account。若缺少此声明，请重新登录。",
+        "客户账户使用 /api/v1/auth/customer-account/*，管理员使用 /api/v1/auth/user/*。客户访问令牌必须包含 principal_type=customer_account。若缺少此声明，请重新登录。",
       loginProviderDesc: "唤起并初始化基于外部第三方社交身份源或企业 SSO 的 OAuth2 授权登录流",
       sendEmailVerificationDesc: "向用户已登记的主注册电子邮箱下发账户激活与身份所有权验证凭证",
       sendPhoneVerificationDesc: "向用户已绑定的手机号码下发短信一次性动态安全验证码（OTP）",
@@ -134,7 +134,7 @@ export const zh = {
       title: "操作员管理 API (Admin Management)",
       description:
         "运维人员的维护与巡查通道：建立删除、批量行动和最高权限的临场借用 (Impersonation)。",
-      intro: "该模块管控租户内部的操作员。所有操作需要具备 admins.* 的专门权限。",
+      intro: "该模块管控租户内部的操作员。所有操作需要具备 users.* 的专门权限。",
       crudTitle: "核心增删改查端点",
       listDesc: "针对全租户或跨租户的管理员多维度列表探查与分页。",
       getByIdDesc: "获取某个管理员的精确历史、所属角色以及关联标识。",
@@ -251,10 +251,10 @@ export const zh = {
       createGroupMyTenantDesc: "创建新的用户组，并自动映射到 JWT 的 TenantId 上下文。",
       updateGroupDesc:
         "更新核心组元数据（名称、描述、状态），并对 RoleIds 进行完整的覆盖式同步（nuke-and-pave）。",
-      deleteGroupDesc: "软删除用户组（AdminAdminGroup 关联关系将自动取消绑定）。",
+      deleteGroupDesc: "软删除用户组（UserGroupMembership 关联关系将自动取消绑定）。",
       groupMembersTitle: "组成员",
       groupMembersIntro: "管理分配给特定用户组的管理员。",
-      addMembersDesc: "向组内添加一个或多个 AdminId。此操作是幂等的。",
+      addMembersDesc: "向组内添加一个或多个 UserId。此操作是幂等的。",
       removeMemberDesc: "断开管理员与用户组之间的关联。这不会影响该管理员直接分配的角色。",
       groupRolesRestrictionsTitle: "组角色与限制",
       groupRolesRestrictionsIntro: "管理该组内成员所继承的精确角色负载和字段级序列化限制块。",
@@ -266,9 +266,9 @@ export const zh = {
       bulkActivateDesc: "批量为多个用户组设置 IsActive=true。支持选择是否将启用级联应用至成员。",
       bulkDeactivateDesc: "批量为多个用户组设置 IsActive=false。支持选择是否将禁用级联应用至成员。",
       bulkDeleteDesc: "批量软删除多个用户组。支持选择是否将删除级联应用至成员。",
-      bulkActivateAllDesc: "批量启用符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
-      bulkDeactivateAllDesc: "批量禁用符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
-      bulkDeleteAllDesc: "批量软删除符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
+      bulkActivateAllDesc: "批量启用符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
+      bulkDeactivateAllDesc: "批量禁用符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
+      bulkDeleteAllDesc: "批量软删除符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
       cascadeWarningNode:
         "级联操作会自动避开受保护的管理员。如果您尝试对租户所有者执行级联删除，该用户组会被删除，但所有者账号会被完全保留。",
     },
@@ -290,7 +290,7 @@ export const zh = {
         "基于 Hangfire 列队运作的安全异步发送中心，处理所有的信件模板拼装、排队延时及补发。",
       listEmailsDesc: "查询系统所有的成功、排队或丢包废弃纪录列表。所需权限为 emails.view。",
       sendEmailDesc:
-        "发送单封邮件。将 recipientType 设为 Admin、CustomerAccount 或 Custom。所需权限为 emails.create。",
+        "发送单封邮件。将 recipientType 设为 User、CustomerAccount 或 Custom。所需权限为 emails.create。",
       sendBulkDesc:
         "向 recipientEmails 中的所有地址发送相同的主题和正文。所需权限为 emails.create。",
       cancelEmailDesc:

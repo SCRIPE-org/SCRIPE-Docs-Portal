@@ -762,12 +762,12 @@ export const en = {
           showsUser:
             "The account holder's name, with the username beneath it. An account whose sign-in is currently locked out is shown as inactive but stays selectable.",
           typePerson: "Party Person",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "The party and relationship module",
           showsPerson:
             "The person's name only. The owning module supplies no second line at all, having judged that anything it could add would be personal data a picker does not need.",
           typeAdmin: "Administrator",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "The identity module",
           showsAdmin:
             "The administrator's name, falling back to the username when both name parts are blank, with the username as the second line. Deliberately never the email address, phone number, role names, or whether the row is a Super Admin — the narrowest of the three person-like rows on this list, because an admin record is the most sensitive thing this seam can point at.",

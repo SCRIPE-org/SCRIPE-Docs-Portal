@@ -126,7 +126,7 @@ await _unitOfWork.ExecuteInTransactionAsync(async (cancellationToken) =>
     // 5. Create pre-activated Owner user
     var admin = new Admin
     {
-        Id = adminId,
+        Id = userId,
         Username = $"\\{tenantCode}_\\{resolvedUsername}",
         PasswordHash = _passwordHasher.Hash(request.Password),
         Email = email,
@@ -134,8 +134,8 @@ await _unitOfWork.ExecuteInTransactionAsync(async (cancellationToken) =>
         IsActive = true,
         IsAccountActivated = true // Pre-verified via OTP
     };
-    admin.AdminRoles.Add(new AdminRole { RoleId = superAdminRoleId, TenantId = tenantId });
-    await _adminRepository.AddAsync(admin, cancellationToken);
+    user.UserRoles.Add(new UserRole { RoleId = superAdminRoleId, TenantId = tenantId });
+    await _userRepository.AddAsync(user, cancellationToken);
 
     await _unitOfWork.SaveChangesAsync(cancellationToken);
 });`,

@@ -9,7 +9,7 @@
  * Translation conventions used throughout this file:
  *
  * - Identifiers stay in Latin script: field keys, entity-type keys such as
- *   party.person, permission strings, error codes such as VALIDATION_REQUIRED,
+ *   contacts.person, permission strings, error codes such as VALIDATION_REQUIRED,
  *   and quoted example inputs that a tester must type verbatim. Only the prose
  *   around them is translated.
  * - The twenty-two value-type names (Text, Select, EntityReference, File,
@@ -733,12 +733,12 @@ export const zh = {
           showsUser:
             "账号持有人的姓名，下方附带用户名。当前登录已被锁定的账号会显示为未激活，但仍可被选择。",
           typePerson: "关联人员",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "主体与关系模块",
           showsPerson:
             "只显示此人的姓名。该拥有模块完全不提供第二行信息，因为它判断任何可以补充的内容都属于选择器并不需要的个人数据。",
           typeAdmin: "管理员",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "身份认证模块",
           showsAdmin:
             "管理员的姓名；当姓和名都为空时，回退显示用户名，并将用户名作为第二行。刻意绝不显示邮箱地址、电话号码、角色名称，或者这一行是否为超级管理员——这是本名单三种“类人”记录中限制最严的一种，因为管理员记录是这个引用接口能够指向的最敏感的对象。",

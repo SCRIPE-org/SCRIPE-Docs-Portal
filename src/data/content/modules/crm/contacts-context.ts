@@ -61,7 +61,7 @@ const sections: DocSection[] = [
     public Guid? TenantId { get; set; }
     
     /// <summary>
-    /// Logical reference to PartyKernel Party aggregate (PartyType.Person).
+    /// Logical reference to Contacts Party aggregate (PartyType.Person).
     /// </summary>
     public Guid PartyId { get; set; }
     
@@ -109,7 +109,7 @@ const sections: DocSection[] = [
         "POST",
         "/api/v1/crm/contacts",
         "crm.contacts.create",
-        "Create and link a contact profile referencing a verified PartyKernel Person party",
+        "Create and link a contact profile referencing a verified Contacts Person party",
       ],
       [
         "PUT",

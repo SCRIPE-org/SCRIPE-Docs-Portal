@@ -313,7 +313,7 @@ if (permManager is NoOpTenantPermissionManager)
       { from: "request", to: "implements-check" },
       { from: "implements-check", to: "superadmin-bypass", label: "yes + system admin" },
       { from: "implements-check", to: "platform-bypass", label: "yes + superadmin" },
-      { from: "implements-check", to: "tenant-check", label: "yes + regular user" },
+      { from: "implements-check", to: "tenant-check", label: "yes + non-SuperAdmin user" },
       { from: "tenant-check", to: "feature-lookup", label: "tenant present" },
       { from: "feature-lookup", to: "enabled", label: "true" },
       { from: "feature-lookup", to: "disabled", label: "false" },
@@ -496,7 +496,7 @@ entity.AddDomainEvent(new SubscriptionChangedEvent(
     EditionName: edition.Name,
     EffectiveFeatures: effectiveFeatures,
     SubscriptionStatus: "Active",
-    AssignedByAdminId: _currentUser.AdminId!.Value,
+    AssignedByAdminId: _currentUser.UserId!.Value,
     BundleExpansions: bundleExpansions
 ));
 await _unitOfWork.SaveChangesAsync(ct);
@@ -926,9 +926,9 @@ public record BundleExpansionDto(
 /// </summary>
 public interface IAdminPermissionCache
 {
-    Task<AdminPermissionCacheEntry?> GetAsync(Guid adminId, CancellationToken ct = default);
-    Task SetAsync(Guid adminId, AdminPermissionCacheEntry entry, CancellationToken ct = default);
-    Task InvalidateAsync(Guid adminId, CancellationToken ct = default);
+    Task<AdminPermissionCacheEntry?> GetAsync(Guid userId, CancellationToken ct = default);
+    Task SetAsync(Guid userId, AdminPermissionCacheEntry entry, CancellationToken ct = default);
+    Task InvalidateAsync(Guid userId, CancellationToken ct = default);
     Task InvalidateAll(CancellationToken ct = default);  // Nuclear — used after bulk sync
 }
 
@@ -943,8 +943,8 @@ public record AdminPermissionCacheEntry(
     type: "table",
     headers: ["Cache Operation", "Trigger", "Scope"],
     rows: [
-      ["SetAsync(adminId, entry)", "First request after cache miss", "Single admin"],
-      ["InvalidateAsync(adminId)", "Admin role/permission changed", "Single admin"],
+      ["SetAsync(userId, entry)", "First request after cache miss", "Single admin"],
+      ["InvalidateAsync(userId)", "Admin role/permission changed", "Single admin"],
       ["InvalidateAll()", "SubscriptionChangedEvent processed", "All admins in tenant"],
       ["InvalidateAll()", "Edition changed for tenant", "All admins in tenant"],
       ["TTL expiry (Redis)", "Automatic after 15 minutes", "Single admin (lazy rebuild)"],
@@ -970,7 +970,7 @@ public record AdminPermissionCacheEntry(
 /// </summary>
 public interface ICurrentUser
 {
-    Guid? AdminId { get; }
+    Guid? UserId { get; }
     Guid? UserId { get; }
     Guid? TenantId { get; }
     string? Email { get; }

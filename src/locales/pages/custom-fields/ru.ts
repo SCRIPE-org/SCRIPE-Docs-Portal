@@ -20,7 +20,7 @@
  *   describing them is translated.
  * - Machine error codes (VALIDATION_REQUIRED, AUTH_FORBIDDEN, and so on),
  *   entity-type registry keys (hrms.staff-member, identity.customer-account,
- *   party.person), wire-format property names (entityTypeKey, entityId,
+ *   contacts.person), wire-format property names (entityTypeKey, entityId,
  *   html) and quoted example inputs that test an exact string match are
  *   reproduced character-for-character as in the English source.
  * - "Custom field(s)" — the subject of this whole section, not a specific
@@ -739,12 +739,12 @@ export const ru = {
           showsUser:
             "Имя владельца учётной записи, а под ним — имя пользователя. Учётная запись, вход в которую сейчас заблокирован, показывается как неактивная, но остаётся доступной для выбора.",
           typePerson: "Party Person",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "Модуль сторон и взаимоотношений",
           showsPerson:
             "Только имя человека. Модуль-владелец вообще не предоставляет вторую строку, посчитав, что всё, что он мог бы добавить, было бы персональными данными, не нужными селектору.",
           typeAdmin: "Administrator",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "Модуль идентификации",
           showsAdmin:
             "Имя администратора, а если обе части имени пусты — имя пользователя, показанное второй строкой. Здесь намеренно никогда не показываются адрес электронной почты, номер телефона, названия ролей или признак того, что это супер-администратор, — самая скупая из трёх «человеческих» строк в этом списке, ведь запись администратора — самое чувствительное, на что вообще может указывать этот механизм ссылок.",

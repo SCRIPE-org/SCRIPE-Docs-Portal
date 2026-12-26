@@ -28,9 +28,9 @@ export const es = {
       jwtTitle: "Configuración de Tokens JWT",
       jwtIntro:
         "El sistema utiliza tokens de acceso de corta duración (30 minutos por defecto vía Jwt:ExpiryMinutes y SessionPolicyDto) junto con tokens de refresco rotativos acotados por AbsoluteExpiresAt (24 h estándar, >= 30 días StaySignedIn y 8 h en suplantación).",
-      dualAuthTitle: "Autenticación Dual (Admin y Usuario)",
+      dualAuthTitle: "Autenticación Dual (User y CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController gestiona el registro y el inicio de sesión de clientes. AdminAuthController gestiona el acceso operativo. Cada tipo de cuenta tiene su propia ruta de renovación.",
+        "CustomerAccountAuthController gestiona el registro y el inicio de sesión de clientes. UserAuthController gestiona el acceso operativo. Cada tipo de cuenta tiene su propia ruta de renovación.",
       adminEntityTitle: "Entidad Admin (Características de Seguridad)",
       adminEntityIntro:
         "La entidad Admin tiene varios campos críticos de seguridad que controlan el comportamiento y la protección de la cuenta.",
@@ -356,7 +356,7 @@ export const es = {
         "Cada inquilino tiene un administrador de recuperación protegido contra borrados y bloqueos accidentales.",
       nukePaveTitle: "Patrón Nuke & Pave",
       nukePaveTip:
-        "Usar PUT /admins/{id}/roles/sync reemplaza todo de un golpe, eliminando problemas de sincronización de la base de datos con la UI de casillas de verificación.",
+        "Usar PUT /users/{id}/roles/sync reemplaza todo de un golpe, eliminando problemas de sincronización de la base de datos con la UI de casillas de verificación.",
       registerValidationTitle: "Validación Rigurosa de Registro",
       registerValidationIntro:
         "Comprobación de unicidad de cuentas, robustez de claves y políticas del inquilino antes del alta.",
@@ -445,13 +445,13 @@ export const es = {
         "Los grupos de usuarios proporcionan una forma escalable de asignar roles y restricciones a nivel de campo a una gran cantidad de administradores. En lugar de asignar roles individualmente a cada administrador, usted crea un grupo, le agrega roles y restricciones, y luego agrega administradores como miembros. Todos los miembros heredan automáticamente los roles y restricciones del grupo en su próximo inicio de sesión.",
       architectureTitle: "Arquitectura",
       architectureIntro:
-        "Cada UserGroup pertenece a un inquilino y tiene enlaces de unión: AdminUserGroup para miembros, UserGroupRole para roles y UserGroupRestriction para la seguridad a nivel de campo (FLS). Las relaciones están configuradas con Cascade Delete en el lado de UserGroup, por lo que eliminar un grupo elimina automáticamente los enlaces de miembros, roles y restricciones. Sin embargo, un Restrict Delete en el lado de Tenant evita la eliminación de un inquilino que contenga grupos de usuarios activos.",
+        "Cada UserGroup pertenece a un inquilino y tiene enlaces de unión: UserGroupMembership para miembros, UserGroupRole para roles y UserGroupRestriction para la seguridad a nivel de campo (FLS). Las relaciones están configuradas con Cascade Delete en el lado de UserGroup, por lo que eliminar un grupo elimina automáticamente los enlaces de miembros, roles y restricciones. Sin embargo, un Restrict Delete en el lado de Tenant evita la eliminación de un inquilino que contenga grupos de usuarios activos.",
       domainModelTitle: "Modelo de Dominio & Configuraciones",
       domainModelIntro:
-        "La funcionalidad de grupos de usuarios utiliza cuatro entidades de dominio: UserGroup (raíz agregada), AdminUserGroup (unión de muchos a muchos), UserGroupRole (unión de muchos a muchos) y UserGroupRestriction (restricciones de campo). Las configuraciones de la base de datos imponen índices compuestos únicos en {TenantId, Code} para UserGroup, {AdminId, UserGroupId} para AdminUserGroup y {UserGroupId, RoleId} para UserGroupRole para evitar mapeos duplicados.",
+        "La funcionalidad de grupos de usuarios utiliza cuatro entidades de dominio: UserGroup (raíz agregada), UserGroupMembership (unión de muchos a muchos), UserGroupRole (unión de muchos a muchos) y UserGroupRestriction (restricciones de campo). Las configuraciones de la base de datos imponen índices compuestos únicos en {TenantId, Code} para UserGroup, {UserId, UserGroupId} para UserGroupMembership y {UserGroupId, RoleId} para UserGroupRole para evitar mapeos duplicados.",
       howItWorksTitle: "Cómo Funciona al Iniciar Sesión",
       howItWorksIntro:
-        "Durante la autenticación, el AdminRepository implementa un patrón de proyección de consulta única (GetWithRolesAsync) para recuperar roles y restricciones directos y heredados de grupos en un solo viaje de ida y vuelta a la base de datos. Los roles heredados de grupos se proyectan en instancias sintéticas de AdminRole (con Id = Guid.Empty) y se añaden a la colección de roles del administrador. Luego, el AdminSecurityService realiza una fusión de unión aditiva de las restricciones de campo a nivel de rol y de grupo (donde 'el rechazo gana' para FLS).",
+        "Durante la autenticación, el UserRepository implementa un patrón de proyección de consulta única (GetWithRolesAsync) para recuperar roles y restricciones directos y heredados de grupos en un solo viaje de ida y vuelta a la base de datos. Los roles heredados de grupos se proyectan en instancias sintéticas de UserRole (con Id = Guid.Empty) y se añaden a la colección de roles del administrador. Luego, el AdminSecurityService realiza una fusión de unión aditiva de las restricciones de campo a nivel de rol y de grupo (donde 'el rechazo gana' para FLS).",
       mergeNote:
         "Los roles y restricciones de grupo son aditivos: solo pueden expandir las restricciones efectivas de un administrador, nunca eliminar las asignaciones de roles directas. Esto coincide con el principio de seguridad 'el rechazo gana' (Deny Wins).",
       memberManagementTitle: "Gestión de Miembros",
@@ -465,7 +465,7 @@ export const es = {
         "Las restricciones de grupo siguen el mismo modelo que RestrictedFields a nivel de rol. Cada restricción se dirige a un código de permiso específico y enumera los campos a ocultar. Al iniciar sesión, el sistema realiza la UNIÓN de todos los campos restringidos a través de los roles directos y todos los grupos miembros: si cualquier fuente restringe 'salary', se restringirá independientemente de otras asignaciones.",
       cascadeTitle: "Operaciones en Cascada",
       cascadeIntro:
-        "Los grupos de usuarios admiten operaciones masivas (activar, desactivar, eliminar y sus variantes -all basadas en filtros). Si cascadeAdmins está habilitado, la desactivación o eliminación lógica (Soft Delete) se extiende a los miembros del grupo. Las operaciones en cascada omiten automáticamente a los administradores protegidos (como el creador del inquilino). Si cascadeAdmins es false, cualquier administrador huérfano que pierda todas las asignaciones de roles se transfiere automáticamente al rol de respaldo SYSTEM_DEFAULT.",
+        "Los grupos de usuarios admiten operaciones masivas (activar, desactivar, eliminar y sus variantes -all basadas en filtros). Si cascadeUsers está habilitado, la desactivación o eliminación lógica (Soft Delete) se extiende a los miembros del grupo. Las operaciones en cascada omiten automáticamente a los administradores protegidos (como el creador del inquilino). Si cascadeUsers es false, cualquier administrador huérfano que pierda todas las asignaciones de roles se transfiere automáticamente al rol de respaldo SYSTEM_DEFAULT.",
       cascadeNote:
         "Las operaciones en cascada omiten automáticamente a los administradores protegidos (como el creador del inquilino). Esto garantiza que una eliminación masiva de grupos no pueda borrar accidentalmente la cuenta de recuperación principal del inquilino.",
       endpointsTitle: "Endpoints de la API (18)",

@@ -1245,9 +1245,10 @@ export const ru = {
         featureMergeDesc: "Идентифицирует дубликаты записей и облегчает их чистое объединение.",
         modelTitle: "Модель данных",
         modelIntro:
-          "Управляет такими сущностями, как Party, PartyPerson, PartyOrganization, PartyRole, PartyRelationship и ContactPoint.",
+          "Управляет такими сущностями, как Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship и ContactPoint.",
         permsTitle: "Разрешения",
-        permsIntro: "Защищено разрешениями party.view, party.create, party.update и party.delete.",
+        permsIntro:
+          "Защищено разрешениями contacts.view, contacts.create, contacts.update и contacts.delete.",
         archTitle: "Архитектура Реестра Субъектов",
         archIntro:
           "Рассчитана на масштабируемые графы связей, конфиденциальность данных и точное фонетическое слияние.",
@@ -1492,7 +1493,7 @@ export const ru = {
           "Модуль пользовательских полей позволяет каждому арендатору расширять записи платформы собственными типизированными полями — например, «размер футболки» у человека или «предпочитаемая нога» у игрока — без какой-либо миграции базы данных или изменения кода. Определения полей ограничены арендатором и привязываются к базовой сущности через межмодульный Реестр типов сущностей, а не через внешний ключ, поэтому модуль никогда не связывается со схемой другого модуля.",
         infoTitle: "Принцип проектирования",
         infoContent:
-          'Пользовательские поля привязываются по стабильному ключу типа сущности (например, "party.person"), проверяемому по Реестру типов сущностей, а не по внешнему ключу базы данных. Это сохраняет модуль полностью изолированным и безопасным для независимого развития.',
+          'Пользовательские поля привязываются по стабильному ключу типа сущности (например, "contacts.person"), проверяемому по Реестру типов сущностей, а не по внешнему ключу базы данных. Это сохраняет модуль полностью изолированным и безопасным для независимого развития.',
         whatIsTitle: "Что такое пользовательские поля?",
         whatIsIntro:
           "Пользовательское поле — это расширение существующей сущности, определяемое арендатором. Каждое определение содержит машинный ключ (уникальный для арендатора и типа сущности), двуязычные подписи, тип значения, необязательный флаг обязательности, необязательный список допустимых вариантов для полей выбора и порядок сортировки. Значения хранятся типизированно, а не в нетипизированном JSON-блоке.",
@@ -2641,17 +2642,17 @@ export const ru = {
     identityAuthSessions: {
       title: "Сессии Аутентификации, Восстановление и Управление Токенами",
       description:
-        "Подробный обзор сущностей сессий, восстановления и аутентификации: RefreshToken, OtpCode, PasswordResetToken, PasswordHistory, QrLoginSession, WebAuthnChallenge, AdminPasskey и ExternalLogin.",
+        "Подробный обзор сущностей сессий, восстановления и аутентификации: RefreshToken, OtpCode, PasswordResetToken, PasswordHistory, QrLoginSession, WebAuthnChallenge, UserPasskey и ExternalLogin.",
       intro:
-        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and AdminPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
+        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and UserPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
       refreshTokenTitle: "Сессии Аутентификации и Управление Токенами — RefreshToken Entity",
       refreshTokenIntro:
-        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorAdminId, enabling the StopImpersonation flow to restore the original admin's session.",
+        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorUserId, enabling the StopImpersonation flow to restore the original admin's session.",
       otpCodeTitle: "Сессии Аутентификации и Управление Токенами — OtpCode Entity",
       otpCodeIntro:
         "OtpCode stores time-limited one-time challenges using a keyed HMAC-SHA256 verifier derived from Verification:VerifierKey (never plaintext OTPs). Failed attempts increment up to MaxAttempts (default 5).",
       otpCodeNote:
-        "During password recovery, step 2 validates the OTP without burning it (`AdminVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
+        "During password recovery, step 2 validates the OTP without burning it (`UserVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
       passwordResetTokenTitle:
         "Сессии Аутентификации и Управление Токенами — PasswordResetToken Entity",
       passwordResetTokenIntro:
@@ -2668,33 +2669,33 @@ export const ru = {
         "Сессии Аутентификации и Управление Токенами — WebAuthnChallenge Entity",
       webAuthnChallengeIntro:
         "WebAuthnChallenge is a short-lived (5-minute) server-side nonce generated at the start of each WebAuthn ceremony (registration or authentication). The challenge is sent to the browser, signed by the authenticator, and verified on return. IsUsed = true prevents replay attacks. Origin binding prevents cross-origin ceremony hijacking.",
-      adminPasskeyTitle: "Сессии Аутентификации и Управление Токенами — AdminPasskey Entity",
+      adminPasskeyTitle: "Сессии Аутентификации и Управление Токенами — UserPasskey Entity",
       adminPasskeyIntro:
-        "AdminPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
+        "UserPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
       adminPasskeyNote:
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "Сессии Аутентификации и Управление Токенами — ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin связывает внешнюю идентификацию с одной учётной записью. Заполняется только одно из полей AdminId и CustomerAccountId. Для встроенных провайдеров IdentityProviderId имеет значение null. Для настроенных провайдеров OIDC и SAML поле содержит идентификатор провайдера.",
+        "ExternalLogin связывает внешнюю идентификацию с одной учётной записью. Заполняется только одно из полей UserId и CustomerAccountId. Для встроенных провайдеров IdentityProviderId имеет значение null. Для настроенных провайдеров OIDC и SAML поле содержит идентификатор провайдера.",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },
     identityAccessControlDeep: {
       title: "Глубокий Анализ Контроля Доступа",
       description:
-        "Документация уровня сущностей для AdminRole, AdminUserGroup и UserGroupRestriction с учетом изоляции тенантов.",
+        "Документация уровня сущностей для UserRole, UserGroupMembership и UserGroupRestriction с учетом изоляции тенантов.",
       intro:
-        "SCRIPE's access control system is built on three junction/restriction entities. AdminRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. AdminUserGroup links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
-      adminRoleTitle: "Глубокий Анализ Контроля Доступа — AdminRole Entity",
+        "SCRIPE's access control system is built on three junction/restriction entities. UserRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. UserGroupMembership links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
+      adminRoleTitle: "Глубокий Анализ Контроля Доступа — UserRole Entity",
       adminRoleIntro:
-        "AdminRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
+        "UserRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
       adminRoleNote:
-        "Expired AdminRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
-      adminUserGroupTitle: "Глубокий Анализ Контроля Доступа — AdminUserGroup Entity",
+        "Expired UserRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
+      adminUserGroupTitle: "Глубокий Анализ Контроля Доступа — UserGroupMembership Entity",
       adminUserGroupIntro:
-        "AdminUserGroup is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. AdminUserGroup is auditable via AuditableEntity.",
+        "UserGroupMembership is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. UserGroupMembership is auditable via AuditableEntity.",
       adminUserGroupNote:
-        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct AdminRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
+        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct UserRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
       userGroupRestrictionTitle: "Глубокий Анализ Контроля Доступа — UserGroupRestriction Entity",
       userGroupRestrictionIntro:
         "UserGroupRestriction defines field-level data restrictions for a user group. When an admin belongs to a group with restrictions, the listed fields are nullified in API responses for that resource. Restrictions are additive — group restrictions UNION with role-level restrictions, never override or reduce them. This means belonging to more groups can only increase restrictions, never decrease them.",
@@ -3175,9 +3176,9 @@ export const ru = {
     identityThemesWorkspace: {
       title: "Рабочие Пространства и Закрепление",
       description:
-        "Документация активных сущностей Workspace и AdminWorkspacePin. Каталог тем и шаблоны дашборда удалены в SCRIPE-834.",
+        "Документация активных сущностей Workspace и UserWorkspacePin. Каталог тем и шаблоны дашборда удалены в SCRIPE-834.",
       intro:
-        "Навигация рабочих пространств опирается на Workspace и AdminWorkspacePin. LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog и DashboardPreset удалены в SCRIPE-834.",
+        "Навигация рабочих пространств опирается на Workspace и UserWorkspacePin. LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog и DashboardPreset удалены в SCRIPE-834.",
       workspaceTitle: "Управление Рабочими Областями",
       workspaceIntro:
         "Индивидуальная компоновка инструментов, виджетов и ссылок для комфортной повседневной работы.",

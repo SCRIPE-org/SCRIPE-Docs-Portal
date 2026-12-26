@@ -12,7 +12,7 @@
  *   error codes (VALIDATION_REQUIRED, AUTH_FORBIDDEN, ...), the literal name
  *   of a value type when it is being used as a type identifier (Text, Select,
  *   EntityReference, File, Image, RichText, ...), entity-type registry keys
- *   (hrms.staff-member, party.person, identity.customer-account, media.file), JSON/wire
+ *   (hrms.staff-member, contacts.person, identity.customer-account, media.file), JSON/wire
  *   shapes ({ "html": "..." }, { entityTypeKey, entityId }), and quoted
  *   example inputs that a reader is meant to reproduce character for
  *   character (a malformed email, a phone number, a hex colour, "about 40").
@@ -803,12 +803,12 @@ export const fr = {
           showsUser:
             "Le nom du titulaire du compte, avec le nom d'utilisateur en dessous. Un compte dont la connexion est actuellement verrouillée s'affiche comme inactif mais reste sélectionnable.",
           typePerson: "Party Person",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "Le module de tiers et relations",
           showsPerson:
             "Le nom de la personne uniquement. Le module propriétaire ne fournit aucune seconde ligne, ayant jugé que tout ce qu'il pourrait ajouter serait une donnée personnelle dont un sélecteur n'a pas besoin.",
           typeAdmin: "Administrator",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "Le module d'identité",
           showsAdmin:
             "Le nom de l'administrateur, revenant au nom d'utilisateur lorsque les deux parties du nom sont vides, avec le nom d'utilisateur en seconde ligne. Délibérément jamais l'adresse e-mail, le numéro de téléphone, les noms de rôle, ni si la ligne est un Super Admin — la plus restreinte des trois lignes de type personne de cette liste, car un enregistrement d'administrateur est la chose la plus sensible que ce mécanisme de référence puisse cibler.",

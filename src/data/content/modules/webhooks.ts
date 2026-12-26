@@ -51,12 +51,12 @@ const sections: DocSection[] = [
     filename: "Webhook Payload Envelope",
     code: `{
   "id": "evt_01HXZ8FQ2N4JMKRV9C3T6S7YBW",
-  "type": "admin.created",
+  "type": "user.created",
   "timestamp": "2026-06-28T14:30:00.000Z",
   "tenantId": "enc_a1b2c3d4e5",
   "data": {
     "id": "enc_f6g7h8i9j0",
-    "email": "admin@company.com",
+    "email": "user@company.com",
     "name": "Alice Johnson",
     "createdAt": "2026-06-28T14:30:00.000Z"
   }
@@ -150,5 +150,5 @@ registerPage({
     "modules/marketplace",
     "architecture/domain-events",
   ],
-  lastUpdated: "2026-06-28",
+  lastUpdated: "2026-12-26",
 });

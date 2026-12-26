@@ -110,7 +110,7 @@ const sections: DocSection[] = [
 // Response (201 Created)
 {
   "tenantId": "new-tenant-uuid",
-  "adminId": "new-admin-uuid",
+  "userId": "new-user-uuid",
   "adminUsername": "eastadmin",
   "adminEmail": "east-admin@acme.com",
   "accountSetupUrl": "https://scripe.com/setup-account?token=setup-token-uuid",
@@ -148,7 +148,7 @@ const sections: DocSection[] = [
         method: "GET",
         path: "/api/v1/Tenants/myTenantAndChildren",
         descriptionKey: "apiReference.tenantApi.myTenantAndChildrenDesc",
-        auth: "admins.transfer",
+        auth: "users.transfer",
       },
       {
         method: "GET",

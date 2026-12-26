@@ -299,19 +299,34 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
     headers: ["Subscribable Event Type", "Payload Attributes", "Trigger Point Description"],
     rows: [
       [
-        "admin.created",
-        "Admin ID, Username, Email, TenantId context",
-        "Triggered when a new administrator is registered",
+        "user.created",
+        "Event-specific payload (User ID, Email, TenantId context)",
+        "Triggered when a new operational user is registered",
       ],
       [
-        "admin.updated",
-        "Modified property changes, old and new values",
-        "Triggered when administrator profile changes are saved",
+        "user.updated",
+        "Event-specific payload (modified property changes)",
+        "Triggered when operational user profile changes are saved",
       ],
       [
-        "admin.deleted",
-        "Admin ID, Soft-delete timestamp, DeletedBy user",
-        "Triggered when administrator account is soft-deleted",
+        "user.deleted",
+        "Event-specific payload (User ID, Soft-delete timestamp)",
+        "Triggered when an operational user account is soft-deleted",
+      ],
+      [
+        "user.blocked",
+        "Event-specific payload",
+        "Triggered when an operational user account is blocked",
+      ],
+      [
+        "user.unblocked",
+        "Event-specific payload",
+        "Triggered when an operational user account is unblocked",
+      ],
+      [
+        "user.invited",
+        "Event-specific payload",
+        "Triggered when an operational user is invited to the platform",
       ],
       [
         "tenant.created",

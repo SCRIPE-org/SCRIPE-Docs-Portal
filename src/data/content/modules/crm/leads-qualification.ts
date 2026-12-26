@@ -126,7 +126,7 @@ const sections: DocSection[] = [
     language: "csharp",
     filename:
       "src/Modules/CRM/CRM.Application/Leads/Commands/ConvertLeadToOpportunityCommandHandler.cs",
-    code: `// Lead to Opportunity Conversion with PartyKernel Linkage
+    code: `// Lead to Opportunity Conversion with Contacts Linkage
 public async Task<Result<Guid>> Handle(ConvertLeadToOpportunityCommand request, CancellationToken ct)
 {
     var lead = await _db.Leads.FirstOrDefaultAsync(l => l.Id == request.LeadId, ct);

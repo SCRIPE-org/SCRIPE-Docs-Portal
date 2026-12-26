@@ -429,7 +429,7 @@ export const zh = {
       description:
         "打通分散的会员档案，直观展现家庭与监护人关系拓扑，配合智能去重引擎彻底净化客户数据。",
       intro:
-        "终结数据割裂：Party-Kernel 借助统一的多态数据模型，将学员、家长、企业赞助商及供货商纳于同一图谱。",
+        "终结数据割裂：Contacts 借助统一的多态数据模型，将学员、家长、企业赞助商及供货商纳于同一图谱。",
       statDuplication: "客户档案重复率",
       statProfileTime: "客户主页检索耗时",
       statRelations: "支持的社交关系类别",

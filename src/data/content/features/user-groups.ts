@@ -20,7 +20,7 @@ const sections: DocSection[] = [
     nodes: [
       { id: "tenant", label: "Tenant Entity", type: "primary" },
       { id: "group", label: "UserGroup (Aggregate Root)", type: "info" },
-      { id: "junction_member", label: "AdminUserGroup Junction", type: "default" },
+      { id: "junction_member", label: "UserGroupMembership Junction", type: "default" },
       { id: "admin", label: "Admin User", type: "success" },
       { id: "junction_role", label: "UserGroupRole Junction", type: "default" },
       { id: "role", label: "Role Entity", type: "primary" },
@@ -66,10 +66,10 @@ const sections: DocSection[] = [
         "Tenant: Restrict (cannot delete Tenant if active groups exist).",
       ],
       [
-        "AdminUserGroup",
+        "UserGroupMembership",
         "Links an Admin to a UserGroup (enrollment junction).",
-        "AdminUserGroups",
-        "PK: Id, Unique Composite: { AdminId, UserGroupId }, Indexes: AdminId, UserGroupId, IsDeleted",
+        "UserGroupMemberships",
+        "PK: Id, Unique Composite: { UserId, UserGroupId }, Indexes: UserId, UserGroupId, IsDeleted",
         "Admin: Cascade, UserGroup: Cascade (junction deleted if either side is removed).",
       ],
       [
@@ -121,7 +121,7 @@ const sections: DocSection[] = [
 
     // Navigation Properties
     public virtual Tenant? Tenant { get; set; }
-    public virtual ICollection<AdminUserGroup> AdminUserGroups { get; set; } = [];
+    public virtual ICollection<UserGroupMembership> UserGroupMemberships { get; set; } = [];
     public virtual ICollection<UserGroupRole> UserGroupRoles { get; set; } = [];
     public virtual ICollection<UserGroupRestriction> UserGroupRestrictions { get; set; } = [];
 }`,
@@ -175,10 +175,10 @@ const sections: DocSection[] = [
     direction: "horizontal",
     nodes: [
       { id: "login", label: "Admin Auth Trigger", type: "primary" },
-      { id: "repo", label: "AdminRepository Single-Query", type: "info" },
+      { id: "repo", label: "UserRepository Single-Query", type: "info" },
       { id: "direct_roles", label: "Direct Roles", type: "default" },
       { id: "group_roles", label: "Group-Inherited Roles", type: "default" },
-      { id: "synthetic", label: "Synthetic AdminRoles (Guid.Empty)", type: "warning" },
+      { id: "synthetic", label: "Synthetic UserRoles (Guid.Empty)", type: "warning" },
       { id: "restrictions", label: "Union-Merge FLS", type: "danger" },
       { id: "claims", label: "JWT Token & Claims", type: "success" },
     ],
@@ -231,7 +231,7 @@ const sections: DocSection[] = [
     filename: "UserGroupRestriction Configuration Example",
     code: `// Group-level field restriction stored in UserGroupRestrictions table
 {
-  "permissionCode": "admins.view",
+  "permissionCode": "users.view",
   "restrictedFieldsJson": "[\\"salary\\", \\"bankAccount\\", \\"ssn\\"]"
 }
 
@@ -256,7 +256,7 @@ const sections: DocSection[] = [
     direction: "vertical",
     nodes: [
       { id: "request", label: "UserGroup Operation (Delete/Deactivate)", type: "primary" },
-      { id: "cascade_check", label: "Is cascadeAdmins == true?", type: "info" },
+      { id: "cascade_check", label: "Is cascadeUsers == true?", type: "info" },
       { id: "group_op", label: "Update/Soft-Delete UserGroup", type: "warning" },
       { id: "find_members", label: "Query Enrolled Members", type: "default" },
       { id: "admin_check", label: "Is Admin Protected (Tenant Creator)?", type: "info" },
@@ -334,7 +334,7 @@ const sections: DocSection[] = [
       {
         method: "DELETE",
         path: "/api/v1/UserGroups/{id}",
-        descriptionKey: "Soft-delete User Group (supports cascadeAdmins query param)",
+        descriptionKey: "Soft-delete User Group (supports cascadeUsers query param)",
         auth: "user_groups.delete",
       },
       {
@@ -345,8 +345,8 @@ const sections: DocSection[] = [
       },
       {
         method: "DELETE",
-        path: "/api/v1/UserGroups/{groupId}/members/{adminId}",
-        descriptionKey: "Remove member admin from a group",
+        path: "/api/v1/UserGroups/{groupId}/members/{userId}",
+        descriptionKey: "Remove member user from a group",
         auth: "user_groups.update",
       },
       {
@@ -364,37 +364,37 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/activate",
-        descriptionKey: "Bulk activate groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk activate groups (supports cascadeUsers body property)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/deactivate",
-        descriptionKey: "Bulk deactivate groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk deactivate groups (supports cascadeUsers body property)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/delete",
-        descriptionKey: "Bulk soft-delete groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk soft-delete groups (supports cascadeUsers body property)",
         auth: "user_groups.delete",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/activate-all",
-        descriptionKey: "Bulk activate all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk activate all matching filter (supports cascadeUsers)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/deactivate-all",
-        descriptionKey: "Bulk deactivate all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk deactivate all matching filter (supports cascadeUsers)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/delete-all",
-        descriptionKey: "Bulk soft-delete all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk soft-delete all matching filter (supports cascadeUsers)",
         auth: "user_groups.delete",
       },
     ],

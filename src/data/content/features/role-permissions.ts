@@ -20,7 +20,7 @@ const sections: DocSection[] = [
       { id: "super", label: "System Protected Admin (Full Access)", type: "danger" },
       { id: "admin", label: "Tenant Super Admin", type: "warning" },
       { id: "manager", label: "Custom Tenant Roles", type: "info" },
-      { id: "user", label: "Default / Regular User Roles", type: "default" },
+      { id: "user", label: "Default Operational User Roles", type: "default" },
     ],
     connections: [
       { from: "super", to: "admin", label: "Spawns" },
@@ -44,7 +44,7 @@ const sections: DocSection[] = [
       [
         "Admin Management",
         "Create, Read, Update, Delete, Block, Impersonate, Transfer",
-        "admins.view, admins.create, admins.impersonate, admins.transfer",
+        "users.view, users.create, users.impersonate, users.transfer",
       ],
       [
         "Role Management",
@@ -151,13 +151,13 @@ const sections: DocSection[] = [
     code: `// Route-level and pipeline authorization attributes
 
 // 1. Dynamic RBAC verification with dynamic policy generation
-[PermissionRequired("admins.view")]
+[PermissionRequired("users.view")]
 
 // 2. Requires active administrator token
 [AdminOnly]
 
 // 3. Requires standard client/user token
-[UserOnly]
+[CustomerAccountOnly]
 
 // 4. Rate limiting policies applied per-user or at auth endpoints
 [EnableRateLimiting("per-user")]
@@ -212,7 +212,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "json",
     filename: "RestrictedFieldsJson Example",
-    code: `// RolePermission for role "HR_VIEWER" on permission "admins.view"
+    code: `// RolePermission for role "HR_VIEWER" on permission "users.view"
 {
   "scopeOverride": "own_tenant",
   "restrictedFieldsJson": "["salary", "ssn", "bankAccount", "nationalId"]"
@@ -375,7 +375,7 @@ const sections: DocSection[] = [
       ["IsDeletable", "bool", "System roles are protected from deletion"],
       ["IsPermissionLocked", "bool", "Super admin roles  permissions cannot be changed"],
       ["IsTenantSuperAdmin", "bool", "Exactly one per tenant, gets all tenant permissions"],
-      ["IsDefaultRole", "bool", "Automatically assigned to new users/admins"],
+      ["IsDefaultRole", "bool", "Automatically assigned to new operational users"],
       ["Priority", "int", "Lower = higher priority. Controls role hierarchy."],
     ],
   },
@@ -404,8 +404,8 @@ const sections: DocSection[] = [
       },
       {
         method: "GET",
-        path: "/api/v1/roles/{id}/admin-count",
-        descriptionKey: "Count admins with this role (delete warning)",
+        path: "/api/v1/roles/{id}/user-count",
+        descriptionKey: "Count operational users with this role (delete warning)",
         auth: "roles.view",
       },
       {

@@ -124,7 +124,7 @@ export const de = {
         "Erzwungenen Passwortwechsel (mcp=true) abschließen und TokenResponse neu ausstellen.",
       summaryTitle: "Zusammenfassung der Endpunkte",
       diffNote:
-        "Kundenkonten verwenden /api/v1/auth/customer-account/* und Administratoren /api/v1/auth/admin/*. Zugriffstoken für Kunden erfordern principal_type=customer_account. Melden Sie sich erneut an, falls diese Angabe fehlt.",
+        "Kundenkonten verwenden /api/v1/auth/customer-account/* und Administratoren /api/v1/auth/user/*. Zugriffstoken für Kunden erfordern principal_type=customer_account. Melden Sie sich erneut an, falls diese Angabe fehlt.",
       loginProviderDesc:
         "SSO- oder OAuth2-Anmeldevorgang über externen Identitätsanbieter starten.",
       sendEmailVerificationDesc:
@@ -275,11 +275,11 @@ export const de = {
       bulkDeactivateDesc: "Massendeaktivierung von Gruppen.",
       bulkDeleteDesc: "Massenlöschung von Gruppen.",
       bulkActivateAllDesc:
-        "Aktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Aktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Deaktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Deaktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       bulkDeleteAllDesc:
-        "Löscht alle Benutzergruppen massenhaft soft (Soft-Delete), die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Löscht alle Benutzergruppen massenhaft soft (Soft-Delete), die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       cascadeWarningNode:
         "Cascade-Operationen überspringen geschützte Admins (Tenant Owner) zur Sicherheit.",
     },
@@ -301,7 +301,7 @@ export const de = {
       listEmailsDesc:
         "Listet E-Mails (gesendet, in Warteschlange, fehlgeschlagen). Erforderliche Berechtigung emails.view.",
       sendEmailDesc:
-        "Eine E-Mail senden. Für recipientType sind Admin, CustomerAccount und Custom zulässig. Erforderliche Berechtigung emails.create.",
+        "Eine E-Mail senden. Für recipientType sind User, CustomerAccount und Custom zulässig. Erforderliche Berechtigung emails.create.",
       sendBulkDesc:
         "Denselben Betreff und Text an alle Adressen in recipientEmails senden. Erforderliche Berechtigung emails.create.",
       cancelEmailDesc:

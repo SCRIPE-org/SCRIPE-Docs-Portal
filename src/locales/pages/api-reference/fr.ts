@@ -148,7 +148,7 @@ export const fr = {
         "Finaliser le changement obligatoire de mot de passe (mcp=true) et réémettre TokenResponse.",
       summaryTitle: "Résumé des Interfaces de Sécurité",
       diffNote:
-        "Les comptes clients utilisent /api/v1/auth/customer-account/* et les administrateurs /api/v1/auth/admin/*. Les jetons clients exigent principal_type=customer_account. Si cet attribut manque, reconnectez-vous.",
+        "Les comptes clients utilisent /api/v1/auth/customer-account/* et les administrateurs /api/v1/auth/user/*. Les jetons clients exigent principal_type=customer_account. Si cet attribut manque, reconnectez-vous.",
       loginProviderDesc:
         "Initier le parcours d'authentification SSO ou OAuth2 avec un fournisseur externe.",
       sendEmailVerificationDesc:
@@ -359,11 +359,11 @@ export const fr = {
       bulkDeleteDesc:
         "Hécatombe de bases de données gérée en Soft Delete. L'ordre raye de la carte les groupes donnés avec la possibilité que la Cascade réduise aussi en suppression logique chaque opérateur lié.",
       bulkActivateAllDesc:
-        "Activer en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Activer en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Désactiver en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Désactiver en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       bulkDeleteAllDesc:
-        "Supprimer en masse (soft-delete) tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Supprimer en masse (soft-delete) tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       cascadeWarningNode:
         "Alerte Automatisée d'Exclusion : le pare-feu du script de Cascade détectera tout membre détenant la balise de Protect System Owner et la contournera pour éviter d'effacer le propriétaire légitime de l'entreprise lors d'un massacre massif de base de données.",
     },
@@ -391,7 +391,7 @@ export const fr = {
       listEmailsDesc:
         "Exploration des journaux : renvoie les rapports et compte-rendu SMTP (ex: Erreurs 500, Adresses Introuvables, Blocage Anti-Spam). Autorisation requise emails.view.",
       sendEmailDesc:
-        "Envoyez un e-mail avec recipientType défini sur Admin, CustomerAccount ou Custom. Autorisation requise emails.create.",
+        "Envoyez un e-mail avec recipientType défini sur User, CustomerAccount ou Custom. Autorisation requise emails.create.",
       sendBulkDesc:
         "Envoyez le même objet et le même contenu aux adresses de recipientEmails. Autorisation requise emails.create.",
       cancelEmailDesc:

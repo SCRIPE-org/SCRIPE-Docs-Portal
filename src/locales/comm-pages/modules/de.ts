@@ -498,11 +498,11 @@ export const de = {
         "Echtzeit-Synchronisierung von Dienstplänen und Aufgaben direkt auf die Mobilgeräte des Trainerstabs.",
     },
     customer360: {
-      title: "Kunden-360 & Party-Kernel",
+      title: "Kunden-360 & Contacts",
       description:
         "Konsolidierte Stammkundenprofile, flexible Familien- und Betreuerverknüpfungen und KI-gestützte Duplikaterkennung.",
       intro:
-        "Verabschieden Sie sich von zersplitterten Kundendaten: Der Party-Kernel vereint Sportler, Eltern, Sponsoren und Lieferanten in einem sauberen Beziehungsnetz.",
+        "Verabschieden Sie sich von zersplitterten Kundendaten: Der Contacts vereint Sportler, Eltern, Sponsoren und Lieferanten in einem sauberen Beziehungsnetz.",
       statDuplication: "Duplikat-Quote im Stamm",
       statProfileTime: "Profilabruf-Latenz",
       statRelations: "Unterstützte Beziehungsarten",

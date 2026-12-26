@@ -144,7 +144,7 @@ export const es = {
         "Completar rotación obligatoria de contraseña (mcp=true) y reemitir TokenResponse.",
       summaryTitle: "Aclaratoria de Rutas",
       diffNote:
-        "Las cuentas de clientes usan /api/v1/auth/customer-account/* y los administradores usan /api/v1/auth/admin/*. Los tokens de clientes requieren principal_type=customer_account. Si falta este atributo, vuelva a iniciar sesión.",
+        "Las cuentas de clientes usan /api/v1/auth/customer-account/* y los administradores usan /api/v1/auth/user/*. Los tokens de clientes requieren principal_type=customer_account. Si falta este atributo, vuelva a iniciar sesión.",
       loginProviderDesc:
         "Iniciar flujo de autenticación SSO o OAuth2 con proveedor externo de identidad.",
       sendEmailVerificationDesc:
@@ -342,11 +342,11 @@ export const es = {
       bulkDeleteDesc:
         "Eliminación paralela al basurero con modo optativo en cascada arrasador a operarios.",
       bulkActivateAllDesc:
-        "Activar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Activar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Desactivar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Desactivar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       bulkDeleteAllDesc:
-        "Eliminar de forma masiva (soft-delete) todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Eliminar de forma masiva (soft-delete) todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       cascadeWarningNode:
         "Aviso de Seguridad en Pipeline: Si decides arrastrar cascada destructiva a Admins, el sistema buscará el atributo Protected (isProtectedFlag=True del SystemOwner) y se brincará silenciosamente el comando hacia este humano salvando su cuenta y aniquilando al resto del grupo.",
     },
@@ -373,7 +373,7 @@ export const es = {
       listEmailsDesc:
         "Histórico general log de operaciones que fallaron (Bad Request, SMTP Error, Spam filter). Permiso necesario emails.view.",
       sendEmailDesc:
-        "Envía un correo con el valor Admin, CustomerAccount o Custom en recipientType. Permiso necesario emails.create.",
+        "Envía un correo con el valor User, CustomerAccount o Custom en recipientType. Permiso necesario emails.create.",
       sendBulkDesc:
         "Envía el mismo asunto y contenido a las direcciones de recipientEmails. Permiso necesario emails.create.",
       cancelEmailDesc:

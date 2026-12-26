@@ -19,7 +19,7 @@ export const ar = {
           "وفقاً لثوابت SCRIPE المعمارية، تفصل وحدة DataTransfer كيانات النطاق وعقود CQRS والمحولات المُولَّدة وقت الترجمة والبنية التحتية عبر ثلاثة مشاريع معزولة بمخطط datatransfer مستقل وجداول Outbox/Inbox.",
         featArchitecture: "عزل معماري صارم من 3 طبقات",
         featArchitectureDesc:
-          "لا تحوي مشاريع DataTransfer.*.csproj أي إشارة لمشاريع CRM أو Identity أو PartyKernel. تمثّل DataTransfer.Domain كيانات DataTransferJob (مُطلقةً حدث DataExchangeJobCompletedEvent إلى datatransfer.outbox_messages) و SavedMappingPreset و ExternalLegacyKeyMap؛ وتنفّذ DataTransfer.Application 16 طلباً عبر AstraFlow و [AstraGenerateMapping] DataTransferMaps؛ وتدير DataTransfer.Infrastructure مخطط datatransfer عبر SQL Server و PostgreSQL و Oracle.",
+          "لا تحوي مشاريع DataTransfer.*.csproj أي إشارة لمشاريع CRM أو Identity أو Contacts. تمثّل DataTransfer.Domain كيانات DataTransferJob (مُطلقةً حدث DataExchangeJobCompletedEvent إلى datatransfer.outbox_messages) و SavedMappingPreset و ExternalLegacyKeyMap؛ وتنفّذ DataTransfer.Application 16 طلباً عبر AstraFlow و [AstraGenerateMapping] DataTransferMaps؛ وتدير DataTransfer.Infrastructure مخطط datatransfer عبر SQL Server و PostgreSQL و Oracle.",
         featSmartTemplates: "قوالب ClosedXML الذكية ودليل الحقول ثنائي اللغة",
         featSmartTemplatesDesc:
           "ينتج ملفات .xlsx و .csv و .tsv مُوطَّنة بتنسيق نصي @ (OOXML NumberFormatId 49) لحماية الأصفار البادئة وأرقام الهواتف، وقوائم تحقق منسدلة أصلية في Excel (حتى الصف 5,000)، وورقة Field Guide ثنائية اللغة، وورقة _scripe_meta المخفية جداً لتخزين بصمة SHA-256 للمخطط والتحقق من انحرافها عند الرفع.",
@@ -31,7 +31,7 @@ export const ar = {
           "تحاكي قواعد المخطط والكيانات والحقول المخصصة وحدود الترخيص دون أي كتابة في قاعدة البيانات. وقبل التنفيذ، يحجز TryReserveSlotsAsync حصة علائقية ذرية لمدة ساعتين (مع إغلاق آمن في EnsureCounterAsync عبر الكيانات الستة المقيدة بحصة) وتتم تسويتها عبر ReconcileReservationLeaseAsync عند الاكتمال أو الفشل أو الإلغاء.",
         featTopologicalDag: "الترتيب الطوبولوجي متعدد الأوراق والربط الذاتي بمرحلتين",
         featTopologicalDagDesc:
-          "يكتشف ComputeRelatedMultiSheetEntityKeys مجموعات الأوراق المتعددة المصرح بها تلقائياً (5 أوراق لـ CRM، و3 لـ PartyKernel؛ مع بقاء كيانات Identity مستقلة) ويفعّل الترحيل متعدد الأوراق تلقائياً في شريط الأدوات وكتالوج الكيانات مع ترتيب TopologicalSortSheets وربط Pass 2 الذاتي.",
+          "يكتشف ComputeRelatedMultiSheetEntityKeys مجموعات الأوراق المتعددة المصرح بها تلقائياً (5 أوراق لـ CRM، و3 لـ Contacts؛ مع بقاء كيانات Identity مستقلة) ويفعّل الترحيل متعدد الأوراق تلقائياً في شريط الأدوات وكتالوج الكيانات مع ترتيب TopologicalSortSheets وربط Pass 2 الذاتي.",
         featOwaspFls: "دفاعات OWASP وتنقيح أمان الحقول (FLS) وتشفير BYOK",
         featOwaspFlsDesc:
           "يفرض OwaspSpreadsheetSecurityValidator حد 25 ميجابايت للرفع، وسقف 100 ميجابايت فك الضغط / 1,000 عنصر / نسبة ضغط 100x، وحظر الماكرو و DTD/XXE وتطهير HTML وحماية CsvFormulaGuard بالتكامل مع [AstraSensitive] و IRestrictedFieldsResolver وتشفير/فك تشفير الحقول السرية المخصصة BYOK.",

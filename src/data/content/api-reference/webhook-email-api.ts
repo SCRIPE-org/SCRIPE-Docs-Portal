@@ -59,9 +59,12 @@ const sections: DocSection[] = [
   "url": "https://api.example.com/webhooks/scripe",
   "secret": "whsec_a1b2c3d4e5f6...",
   "events": [
-    "admin.created",
-    "admin.updated",
-    "admin.deleted",
+    "user.created",
+    "user.updated",
+    "user.deleted",
+    "user.blocked",
+    "user.unblocked",
+    "user.invited",
     "customer_account.created",
     "customer_account.updated",
     "customer_account.deleted",
@@ -71,7 +74,7 @@ const sections: DocSection[] = [
     "tenant.settings_changed"
   ],
   "isActive": true,
-  "description": "Sync admin changes to external system"
+  "description": "Sync user changes to external system"
 }`,
       },
       {
@@ -81,12 +84,12 @@ const sections: DocSection[] = [
         code: `// POST to subscriber URL
 {
   "id": "event-uuid",
-  "type": "admin.created",
+  "type": "user.created",
   "timestamp": "2026-02-20T15:30:00Z",
   "tenantId": "tenant-uuid",
   "data": {
-    "adminId": "admin-uuid",
-    "email": "new-admin@acme.com",
+    "userId": "user-uuid",
+    "email": "new-user@acme.com",
     "firstName": "John",
     "role": "Manager"
   },
@@ -104,10 +107,12 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Data Fields"],
     rows: [
-      ["admin.created", "New admin registered", "adminId, email, role, tenantId"],
-      ["admin.updated", "Admin profile changed", "adminId, changedFields"],
-      ["admin.deleted", "Admin soft-deleted", "adminId, deletedBy"],
-      ["admin.blocked", "Admin account blocked", "adminId, blockedBy, reason"],
+      ["user.created", "New operational user registered", "Event-specific payload"],
+      ["user.updated", "Operational user profile changed", "Event-specific payload"],
+      ["user.deleted", "Operational user soft-deleted", "Event-specific payload"],
+      ["user.blocked", "Operational user account blocked", "Event-specific payload"],
+      ["user.unblocked", "Operational user account unblocked", "Event-specific payload"],
+      ["user.invited", "Operational user invitation", "Event-specific payload"],
       ["customer_account.created", "Customer account registered", "Event-specific payload"],
       ["customer_account.updated", "Customer account profile updated", "Event-specific payload"],
       ["customer_account.deleted", "Customer account soft-deleted", "Event-specific payload"],
@@ -349,5 +354,5 @@ registerPage({
     "security/audit-compliance",
     "api-reference/admin-api",
   ],
-  lastUpdated: "2026-12-21",
+  lastUpdated: "2026-12-26",
 });

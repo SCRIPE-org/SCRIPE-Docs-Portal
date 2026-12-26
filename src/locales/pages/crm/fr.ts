@@ -13,13 +13,13 @@ export const fr = {
           "Le module SCRIPE CRM est le moteur commercial central destiné aux organisations sportives, exploitants de sites et clubs professionnels. Il orchestre l'ensemble du cycle de revenus, de l'acquisition multicanale des prospects et la déduplication jusqu'à la progression dynamique en 1..N étapes, le Kanban accessible, la modélisation graphique 2D, l'évaluation multi-devises et le journal d'activités immuable.",
         archTitle: "Fondations Architecturales & Périmètres du Système",
         archIntro:
-          "Conçu selon la Clean Architecture .NET 10, AstraFlow CQRS et React + Vite MVVM avec isolation multi-DB (moteur PostgreSQL 18, SQL Server, Oracle). Conformément à l'invariante D5/B, aucun lien physique de clé étrangère n'existe entre modules ; les dépendances reposent sur des GUID logiques avec PartyKernel, Identity et WorkManagement.",
+          "Conçu selon la Clean Architecture .NET 10, AstraFlow CQRS et React + Vite MVVM avec isolation multi-DB (moteur PostgreSQL 18, SQL Server, Oracle). Conformément à l'invariante D5/B, aucun lien physique de clé étrangère n'existe entre modules ; les dépendances reposent sur des GUID logiques avec Contacts, Identity et WorkManagement.",
         featureAccounts: "Comptes Commerciaux 360",
         featureAccountsDesc:
-          "Profils clients holistiques reliés aux organisations de PartyKernel avec cumul des valeurs d'opportunités et arborescence des contacts.",
+          "Profils clients holistiques reliés aux organisations de Contacts avec cumul des valeurs d'opportunités et arborescence des contacts.",
         featureContacts: "Contexte des Contacts & Parties Prenantes",
         featureContactsDesc:
-          "Fiches de contacts associées aux personnes de PartyKernel avec identification du contact principal et autorités décisionnelles.",
+          "Fiches de contacts associées aux personnes de Contacts avec identification du contact principal et autorités décisionnelles.",
         featureLeads: "Acquisition & Double Conversion des Prospects",
         featureLeadsDesc:
           "Entrée multicanale avec liaison ABM, plafonds quotidiens et deux parcours de conversion avec verrouillage de rétrogradation.",
@@ -59,12 +59,12 @@ export const fr = {
       accounts: {
         title: "Comptes Commerciaux 360",
         description:
-          "Vision client unifiée 360, liaison aux organisations PartyKernel et indicateurs financiers.",
+          "Vision client unifiée 360, liaison aux organisations Contacts et indicateurs financiers.",
         intro:
           "Les comptes commerciaux représentent les entités légales, partenaires et sponsors sans duplication de métadonnées.",
-        conceptTitle: "Intégration PartyKernel & Architecture Universelle des Parties",
+        conceptTitle: "Intégration Contacts & Architecture Universelle des Parties",
         conceptIntro:
-          "PartyKernel sert de référentiel unique pour l'identité, tandis que CRM gère la relation commerciale.",
+          "Contacts sert de référentiel unique pour l'identité, tandis que CRM gère la relation commerciale.",
         modelTitle: "Entité CrmAccountPartyRef & Projections 360",
         modelIntro:
           "Associe des références logiques de parties aux calculs de valeur client et aux droits d'accès.",
@@ -78,15 +78,15 @@ export const fr = {
       contacts: {
         title: "Contexte des Contacts & Parties Prenantes",
         description:
-          "Gestion des parties prenantes reliant les personnes de PartyKernel aux comptes commerciaux.",
+          "Gestion des parties prenantes reliant les personnes de Contacts aux comptes commerciaux.",
         intro:
           "Permet aux équipes commerciales d'associer décideurs et interlocuteurs clés aux comptes clients.",
         conceptTitle: "Références Canoniques de Personnes & Communication",
         conceptIntro:
-          "L'identité de la personne reste unifiée dans PartyKernel tandis que son rôle commercial est propre au locataire.",
+          "L'identité de la personne reste unifiée dans Contacts tandis que son rôle commercial est propre au locataire.",
         modelTitle: "Entité CrmContactPartyRef & Règles d'Association",
         modelIntro:
-          "Exige un contact principal unique par compte et vérifie l'existence de la personne dans PartyKernel.",
+          "Exige un contact principal unique par compte et vérifie l'existence de la personne dans Contacts.",
         apiTitle: "Points de Terminaison REST Contacts",
         apiIntro:
           "Gestion complète pour la création, la liaison de comptes et l'accès aux canaux de communication.",

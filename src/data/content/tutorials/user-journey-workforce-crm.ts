@@ -48,7 +48,7 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "json",
-    filename: "Party Creation (POST /api/v1/parties)",
+    filename: "Party Creation (POST /api/v1/contacts)",
     code: `{
   "type": "Person",
   "displayName": "Alexander Hamilton",

@@ -11,7 +11,7 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "PartyKernel.Domain/Entities",
+    filename: "Contacts.Domain/Entities",
     code: `// Party.Type is assigned at creation and is immutable through ordinary updates.
 public class Party : AuditableEntity<Guid>, ITenantAwareEntity
 {
@@ -22,7 +22,7 @@ public class Party : AuditableEntity<Guid>, ITenantAwareEntity
 
 // Person names preserve the entered full name. Structured parts are optional;
 // legacy FirstName/LastName fields are retained without manufacturing a split.
-public class PartyPerson : AggregateRoot<Guid>, ITenantAwareEntity
+public class PersonProfile : AggregateRoot<Guid>, ITenantAwareEntity
 {
     public Guid PartyId { get; init; }
     public string? FullName { get; set; }
@@ -33,7 +33,7 @@ public class PartyPerson : AggregateRoot<Guid>, ITenantAwareEntity
     public string? LastName { get; set; }
 }
 
-public class PartyOrganization : AuditableEntity<Guid>, ITenantAwareEntity
+public class OrganizationProfile : AuditableEntity<Guid>, ITenantAwareEntity
 {
     public Guid PartyId { get; init; }
     public string LegalName { get; set; }
@@ -51,13 +51,13 @@ public class PartyOrganization : AuditableEntity<Guid>, ITenantAwareEntity
     language: "http",
     filename: "Tenant-scoped profile and lookup routes",
     code: `# Profile uses the encrypted Party ID and a safe typed projection.
-GET /api/v1/Parties/{encryptedPartyId}/profile
-# Requires parties.view and party-people.view or party-organizations.view.
+GET /api/v1/contacts/{encryptedContactId}/profile
+# Requires contacts.view and person-profiles.view or organization-profiles.view.
 
 # Selector results expose encrypted Party IDs and safe summary fields only.
-GET /api/v1/Parties/people/lookup?page=1&pageSize=20&search=...
-GET /api/v1/Parties/organizations/lookup?page=1&pageSize=20&search=...
-# Requires parties.view and the matching party-people.view / party-organizations.view.
+GET /api/v1/contacts/people/lookup?page=1&pageSize=20&search=...
+GET /api/v1/contacts/organizations/lookup?page=1&pageSize=20&search=...
+# Requires contacts.view and the matching person-profiles.view / organization-profiles.view.
 # The server derives tenant scope from the authenticated caller; request tenant IDs are ignored.`,
   },
 ];

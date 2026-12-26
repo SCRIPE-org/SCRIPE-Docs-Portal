@@ -17,7 +17,7 @@ const sections: DocSection[] = [
     title: "Login & Workspace Routing Flow",
     direction: "vertical",
     nodes: [
-      { id: "login_start", label: "POST /api/v1/auth/admin/login", type: "default" },
+      { id: "login_start", label: "POST /api/v1/auth/user/login", type: "default" },
       {
         id: "check_lockout",
         label: "Is Account Locked Out? (LockoutEnd > UtcNow)",
@@ -78,7 +78,7 @@ const sections: DocSection[] = [
       },
       { id: "check_2fa", label: "Is 2FA enabled on Admin?", type: "info" },
       { id: "temp_token", label: "Issue Temporary 2FA Token", type: "info" },
-      { id: "verify_2fa", label: "POST /api/v1/auth/admin/2fa/verify", type: "default" },
+      { id: "verify_2fa", label: "POST /api/v1/auth/user/2fa/verify", type: "default" },
       { id: "anti_replay", label: "Check 60s Window & SHA256 Code Match", type: "danger" },
       { id: "replay_reject", label: "Reject: 2FA Code Already Used", type: "danger" },
       { id: "backup_code", label: "Backup Code Used? Consume One-Time Code", type: "warning" },
@@ -310,7 +310,7 @@ public async Task InvokeAsync(HttpContext context)
 }`,
   },
 
-  // — Dual Authentication (Admin & User)
+  // — Dual Authentication (User & CustomerAccount)
   {
     type: "heading",
     level: 2,
@@ -322,9 +322,9 @@ public async Task InvokeAsync(HttpContext context)
     type: "table",
     headers: ["Dimension", "Admin Authentication", "Customer Account Authentication"],
     rows: [
-      ["API Route Prefix", "/api/v1/auth/admin", "/api/v1/auth/customer-account"],
-      ["Controller File", "AdminAuthController.cs", "CustomerAccountAuthController.cs"],
-      ["Primary Command", "AdminLoginCommand", "CustomerAccountLoginCommand"],
+      ["API Route Prefix", "/api/v1/auth/user", "/api/v1/auth/customer-account"],
+      ["Controller File", "UserAuthController.cs", "CustomerAccountAuthController.cs"],
+      ["Primary Command", "UserLoginCommand", "CustomerAccountLoginCommand"],
       ["Domain Entity", "Admin", "CustomerAccount"],
       [
         "Token Claims",
@@ -440,99 +440,99 @@ public async Task InvokeAsync(HttpContext context)
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/login",
+        path: "/api/v1/auth/user/login",
         descriptionKey: "Username + password login with discovery option",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/refresh",
+        path: "/api/v1/auth/user/refresh",
         descriptionKey: "Rotate refresh token and issue new JWT",
         auth: "Refresh Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/discover-workspaces",
+        path: "/api/v1/auth/user/discover-workspaces",
         descriptionKey: "Discover all workspaces associated with email",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/logout",
+        path: "/api/v1/auth/user/logout",
         descriptionKey:
           "Revoke current refresh token and clear session cookies; logoutScope: 'app' (default) preserves scr.oidc.session, 'central' clears it (204)",
         auth: "Public ([AllowAnonymous])",
       },
       {
         method: "GET",
-        path: "/api/v1/auth/admin/sessions",
+        path: "/api/v1/auth/user/sessions",
         descriptionKey: "List all active sessions for current admin",
         auth: "JWT",
       },
       {
         method: "DELETE",
-        path: "/api/v1/auth/admin/sessions/{tokenId}",
+        path: "/api/v1/auth/user/sessions/{tokenId}",
         descriptionKey: "Revoke specific active session by ID",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/sessions/revoke-all",
+        path: "/api/v1/auth/user/sessions/revoke-all",
         descriptionKey:
           "Blacklist sibling session JTIs (BlacklistSessionJtisAsync) while preserving caller's active refresh session",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/enable",
+        path: "/api/v1/auth/user/2fa/enable",
         descriptionKey: "Generate TOTP secret and QR code for activation",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/confirm",
+        path: "/api/v1/auth/user/2fa/confirm",
         descriptionKey: "Confirm 2FA setup by verifying code from authenticator",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/verify",
+        path: "/api/v1/auth/user/2fa/verify",
         descriptionKey: "Verify 2FA code during login process",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/disable",
+        path: "/api/v1/auth/user/2fa/disable",
         descriptionKey: "Disable 2FA for the account",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/backup-codes/regenerate",
+        path: "/api/v1/auth/user/2fa/backup-codes/regenerate",
         descriptionKey: "Regenerate a new set of backup codes",
         auth: "JWT",
       },
       {
         method: "GET",
-        path: "/api/v1/auth/admin/password-policy",
+        path: "/api/v1/auth/user/password-policy",
         descriptionKey: "Retrieve anonymous tenant-aware password policy rules before reset/setup",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/force-change-password",
+        path: "/api/v1/auth/user/force-change-password",
         descriptionKey: "Rotate expired/mandatory password (mcp=true) and reissue TokenResponse",
         auth: "JWT",
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/{id}/change-password",
+        path: "/api/v1/users/{id}/change-password",
         descriptionKey: "Self-service password change returning rotated 200 OK TokenResponse",
         auth: "JWT",
       },
       {
         method: "GET",
-        path: "/api/v1/auth/admin/security-log",
+        path: "/api/v1/auth/user/security-log",
         descriptionKey: "Get security activity log for the current admin",
         auth: "JWT",
       },

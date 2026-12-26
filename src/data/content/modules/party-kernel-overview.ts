@@ -11,10 +11,10 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "http",
-    filename: "PartyKernel C1 API contract",
+    filename: "Contacts C1 API contract",
     code: `# Create a Person and its Party identity in one request.
-# Requires parties.create and party-people.create.
-POST /api/v1/Parties/people
+# Requires contacts.create and person-profiles.create.
+POST /api/v1/contacts/people
 Authorization: Bearer <access-token>
 Idempotency-Key: <stable-request-key>
 Content-Type: application/json
@@ -28,8 +28,8 @@ Content-Type: application/json
 }
 
 # Create an Organization and its Party identity in one request.
-# Requires parties.create and party-organizations.create.
-POST /api/v1/Parties/organizations
+# Requires contacts.create and organization-profiles.create.
+POST /api/v1/contacts/organizations
 Authorization: Bearer <access-token>
 Idempotency-Key: <stable-request-key>
 Content-Type: application/json
@@ -40,10 +40,10 @@ Content-Type: application/json
 }
 
 # Read a safe typed profile or tenant-scoped selector results.
-# Profile requires parties.view plus the matching subtype .view permission.
-GET /api/v1/Parties/{encryptedPartyId}/profile
-GET /api/v1/Parties/people/lookup?page=1&pageSize=20&search=...
-GET /api/v1/Parties/organizations/lookup?page=1&pageSize=20&search=...`,
+# Profile requires contacts.view plus the matching subtype .view permission.
+GET /api/v1/contacts/{encryptedContactId}/profile
+GET /api/v1/contacts/people/lookup?page=1&pageSize=20&search=...
+GET /api/v1/contacts/organizations/lookup?page=1&pageSize=20&search=...`,
   },
 ];
 

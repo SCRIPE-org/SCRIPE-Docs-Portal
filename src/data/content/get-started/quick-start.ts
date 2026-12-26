@@ -88,7 +88,7 @@ VITE_APP_NAME=SCRIPE`,
     rows: [
       ["Super Admin", "admin@scripe.com", "Admin@123", "Full system access, all modules"],
       ["Tenant Admin", "tenant@scripe.com", "Tenant@123", "Scoped to tenant, manage users"],
-      ["Regular User", "user@scripe.com", "User@123", "Read-only, limited actions"],
+      ["Standard User", "user@scripe.com", "User@123", "Read-only, limited actions"],
     ],
   },
   {

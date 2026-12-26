@@ -10,7 +10,7 @@
  * Translation conventions used throughout this file:
  *
  * - Identifiers stay in Latin script: field keys, entity-type keys such as
- *   party.person, permission strings such as custom-fields.view, error codes
+ *   contacts.person, permission strings such as custom-fields.view, error codes
  *   such as VALIDATION_REQUIRED, regular expressions, and example inputs.
  *   Only the prose around them is translated.
  * - Control names are given as they appear in the ARABIC interface, matching the
@@ -749,12 +749,12 @@ export const ar = {
           showsUser:
             "اسم صاحب الحساب، وتحته اسم المستخدم. والحساب المقفل حاليًا يُعرَض كغير نشط ويبقى قابلًا للاختيار.",
           typePerson: "شخص طرف",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "وحدة الأطراف والعلاقات",
           showsPerson:
             "اسم الشخص فقط. فالوحدة المالكة لا توفّر أي سطر ثانٍ، بعد أن رأت أن أي شيء تضيفه سيكون بيانات شخصية لا يحتاجها المنتقي.",
           typeAdmin: "مسؤول",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "وحدة الهوية",
           showsAdmin:
             "اسم المسؤول، مع الرجوع إلى اسم المستخدم عندما يكون جزآ الاسم فارغين معًا، واسم المستخدم كسطر ثانٍ. ولا يظهر أبدًا، بشكل مقصود، البريد الإلكتروني ولا رقم الهاتف ولا أسماء الأدوار ولا ما إذا كان الصف مسؤول منصة عامًا (Super Admin) — فهذا أضيق الصفوف الثلاثة الشبيهة بالأشخاص في هذه القائمة، لأن سجل المسؤول أشد ما يمكن أن تشير إليه هذه الفتحة حساسيةً.",
@@ -1108,7 +1108,7 @@ export const ar = {
             'أي الأعمدة يطابقها المرشّح النصي الحر هو اختيار الوحدة المالكة، ولا توجد مرشّحات إضافية — لا "النشط فقط"، ولا ترشيح بمجموعة.',
           limNoAdminTarget: "لا يمكن الإشارة إلى سجلات المسؤولين",
           limNoAdminTargetDetail:
-            "يقبل مرجع المستخدم حساب العميل فقط (identity.customer-account). للإشارة إلى حساب مسؤول (identity.admin)، استخدم مرجع الكيان.",
+            "يقبل مرجع المستخدم حساب العميل فقط (identity.customer-account). للإشارة إلى حساب مستخدم (identity.user)، استخدم مرجع الكيان.",
 
           nextTitle: "إلى أين تذهب بعد ذلك",
           nextIntro: "المفاهيم التي تخدمها عمليات البحث هذه في صفحة الحقول المرجعية.",

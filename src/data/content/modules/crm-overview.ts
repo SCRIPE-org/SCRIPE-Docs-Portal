@@ -128,7 +128,7 @@ const sections: DocSection[] = [
       [
         "Contacts",
         "crm.contacts.read, create, update, delete",
-        "Linked to canonical PartyKernel Person identities",
+        "Linked to canonical Contacts Person identities",
       ],
       [
         "Leads",

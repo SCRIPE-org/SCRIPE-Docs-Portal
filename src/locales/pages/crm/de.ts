@@ -13,13 +13,13 @@ export const de = {
           "Das SCRIPE CRM-Modul ist die zentrale kommerzielle Betriebsengine für Sportorganisationen, Sportstättenbetreiber und Proficlubs. Es steuert den gesamten Vertriebszyklus von der mehrkanaligen Lead-Erfassung über die dynamische 1..N-Phasen-Progression, WCAG-konformes Kanban, 2D-Workflow-Modellierung bis hin zur revisionssicheren Aktivitätschronik.",
         archTitle: "Architekturfundamente & Systemgrenzen",
         archIntro:
-          "Basiert auf Clean Architecture .NET 10, AstraFlow CQRS und React + Vite MVVM mit Multi-DB-Isolation (PostgreSQL 18, SQL Server, Oracle). Gemäß Invariante D5/B existieren keine physischen Fremdschlüssel zwischen Modulen; die Kopplung erfolgt über logische GUIDs mit PartyKernel, Identity und WorkManagement.",
+          "Basiert auf Clean Architecture .NET 10, AstraFlow CQRS und React + Vite MVVM mit Multi-DB-Isolation (PostgreSQL 18, SQL Server, Oracle). Gemäß Invariante D5/B existieren keine physischen Fremdschlüssel zwischen Modulen; die Kopplung erfolgt über logische GUIDs mit Contacts, Identity und WorkManagement.",
         featureAccounts: "Kommerzielle Accounts 360",
         featureAccountsDesc:
-          "Ganzheitliche Kundenprofile mit Anbindung an PartyKernel-Organisationen, aggregiertem Pipeline-Wert und Kontakthierarchien.",
+          "Ganzheitliche Kundenprofile mit Anbindung an Contacts-Organisationen, aggregiertem Pipeline-Wert und Kontakthierarchien.",
         featureContacts: "Kontaktkontext & Stakeholder",
         featureContactsDesc:
-          "Rollenbasierte Kontakte, verknüpft mit PartyKernel-Personen, inklusive primärer Ansprechpartner und Entscheidungsbefugnissen.",
+          "Rollenbasierte Kontakte, verknüpft mit Contacts-Personen, inklusive primärer Ansprechpartner und Entscheidungsbefugnissen.",
         featureLeads: "Lead-Erfassung & Duale Konvertierung",
         featureLeadsDesc:
           "Mehrkanaliger Eingang mit ABM-Verknüpfung, Tageslimits und zwei Konvertierungspfaden inklusive Rückstufungssperre.",
@@ -59,12 +59,12 @@ export const de = {
       accounts: {
         title: "Kommerzielle Accounts 360",
         description:
-          "Einheitliche 360-Grad-Kundenansicht, PartyKernel-Organisationsanbindung und Finanzkennzahlen.",
+          "Einheitliche 360-Grad-Kundenansicht, Contacts-Organisationsanbindung und Finanzkennzahlen.",
         intro:
           "Accounts repräsentieren juristische Geschäftspartner, Sponsoren und Vereine ohne redundante Datenhaltung.",
-        conceptTitle: "PartyKernel-Integration & Universelle Parteiarchitektur",
+        conceptTitle: "Contacts-Integration & Universelle Parteiarchitektur",
         conceptIntro:
-          "PartyKernel fungiert als führendes System für Identitäten, während CRM die kommerzielle Beziehungsebene verwaltet.",
+          "Contacts fungiert als führendes System für Identitäten, während CRM die kommerzielle Beziehungsebene verwaltet.",
         modelTitle: "CrmAccountPartyRef-Entität & 360-Projektionen",
         modelIntro:
           "Verknüpft logische Parteireferenzen mit Metadaten, Lifetime-Value-Berechnungen und Besitzrechten.",
@@ -78,12 +78,12 @@ export const de = {
       contacts: {
         title: "Kontaktkontext & Stakeholder",
         description:
-          "Stakeholder-Management zur Zuordnung von PartyKernel-Personen zu kommerziellen Accounts.",
+          "Stakeholder-Management zur Zuordnung von Contacts-Personen zu kommerziellen Accounts.",
         intro:
           "Ermöglicht Vertriebsteams die Abbildung von Entscheidungsträgern und Ansprechpartnern auf Unternehmensebene.",
         conceptTitle: "Kanonische Personenreferenzen & Kommunikation",
         conceptIntro:
-          "Trennung der universellen Personenidentität in PartyKernel vom mandantenspezifischen geschäftlichen Kontext.",
+          "Trennung der universellen Personenidentität in Contacts vom mandantenspezifischen geschäftlichen Kontext.",
         modelTitle: "CrmContactPartyRef-Entität & Zuordnungsregeln",
         modelIntro:
           "Erzwingt genau einen primären Kontakt pro Account und validiert Identitäten vor der Verknüpfung.",

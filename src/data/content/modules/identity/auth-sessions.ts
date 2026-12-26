@@ -23,10 +23,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with AdminId"],
-      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
+      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with UserId"],
+      ["UserId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
       [
-        "ImpersonatorAdminId",
+        "ImpersonatorUserId",
         "Guid?",
         "Set when this token represents an impersonation session; points to the admin who initiated it",
       ],
@@ -52,11 +52,11 @@ const sections: DocSection[] = [
     code: `public class RefreshToken : AuditableEntity<Guid>
 {
     public Guid? CustomerAccountId { get; set; }
-    public Guid? AdminId { get; set; }
+    public Guid? UserId { get; set; }
 
     /// If set, this token represents an impersonation session.
     /// Points to the admin who initiated the impersonation.
-    public Guid? ImpersonatorAdminId { get; set; }
+    public Guid? ImpersonatorUserId { get; set; }
 
     [MaxLength(500)]
     public string Token { get; set; } = null!;
@@ -100,7 +100,7 @@ const sections: DocSection[] = [
     headers: ["Field", "Type", "Notes"],
     rows: [
       ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Set for customer account OTP flows"],
-      ["AdminId", "Guid?", "FK → Admin. Set for admin-facing OTP flows"],
+      ["UserId", "Guid?", "FK → Admin. Set for admin-facing OTP flows"],
       [
         "Code",
         "string (max 10)",
@@ -340,7 +340,7 @@ const sections: DocSection[] = [
         "Cryptographically random bytes (base64url) sent to the authenticator",
       ],
       [
-        "AdminId",
+        "UserId",
         "Guid?",
         "Admin performing the ceremony. Null during discoverable (usernameless) authentication",
       ],
@@ -359,7 +359,7 @@ const sections: DocSection[] = [
     ],
   },
 
-  // ── AdminPasskey ──────────────────────────────────────────────────────────────
+  // ── UserPasskey ──────────────────────────────────────────────────────────────
   {
     type: "heading",
     level: 2,
@@ -374,7 +374,7 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid", "FK → Admin who owns this passkey"],
+      ["UserId", "Guid", "FK → Admin who owns this passkey"],
       [
         "CredentialId",
         "string (max 1024)",
@@ -449,8 +449,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
-      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with AdminId"],
+      ["UserId", "Guid?", "FK → Admin. Mutually exclusive with CustomerAccountId"],
+      ["CustomerAccountId", "Guid?", "FK → CustomerAccount. Mutually exclusive with UserId"],
       [
         "ProviderName",
         "string (max 50)",

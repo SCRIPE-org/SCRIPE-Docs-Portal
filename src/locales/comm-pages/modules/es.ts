@@ -501,11 +501,11 @@ export const es = {
         "Transmisión en tiempo real de cuadrantes, horarios y tareas directamente a los dispositivos móviles de campo.",
     },
     customer360: {
-      title: "Visión 360° del Cliente y Party-Kernel",
+      title: "Visión 360° del Cliente y Contacts",
       description:
         "Perfiles consolidados de deportistas, relaciones dinámicas familiares y de tutores, y deduplicación inteligente.",
       intro:
-        "Ponga fin a la dispersión de datos: el Party-Kernel reúne a jugadores, tutores, empresas patrocinadoras y proveedores en una base única y limpia.",
+        "Ponga fin a la dispersión de datos: el Contacts reúne a jugadores, tutores, empresas patrocinadoras y proveedores en una base única y limpia.",
       statDuplication: "Tasa de Duplicados en Clientes",
       statProfileTime: "Tiempo de Acceso al Expediente",
       statRelations: "Tipos de Vínculos Soportados",

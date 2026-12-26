@@ -67,8 +67,9 @@ describe("manual email recipient contract", () => {
     "documents each supported recipient type in translation %#",
     (locale) => {
       const text = locale.apiReference.webhookEmailApi.sendEmailDesc;
-      for (const value of ["Admin", "CustomerAccount", "Custom"])
+      for (const value of ["User", "CustomerAccount", "Custom"])
         expect(text).toMatch(new RegExp("\\b" + value + "\\b"));
+      expect(text).not.toMatch(/\bAdmin\b/);
       const labels = locale.apiReference.webhookEmailApi;
       for (const description of [
         labels.searchRecipientsDesc,

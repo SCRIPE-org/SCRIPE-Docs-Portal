@@ -40,17 +40,17 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/party-kernel/merge-candidates",
+        path: "/api/v1/merge-candidates",
         descriptionKey: "modules.partyKernel.dedup.apiCandidates",
         auth: "Bearer JWT",
-        permission: "parties.merge.view",
+        permission: "contacts.merge.view",
       },
       {
         method: "POST",
-        path: "/api/v1/party-kernel/merge-candidates/{id}/merge",
+        path: "/api/v1/merge-candidates/{id}/merge",
         descriptionKey: "modules.partyKernel.dedup.apiExecuteMerge",
         auth: "Bearer JWT",
-        permission: "parties.merge.execute",
+        permission: "contacts.merge.execute",
       },
     ],
   },
