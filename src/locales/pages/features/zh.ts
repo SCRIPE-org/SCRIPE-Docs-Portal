@@ -16,7 +16,7 @@ export const zh = {
         "系统使用短期访问令牌（默认 30 分钟，由 Jwt:ExpiryMinutes 与 SessionPolicyDto 控制）及单次轮换刷新令牌，并受 AbsoluteExpiresAt 绝对上限约束（标准 24 小时、StaySignedIn >=30 天、代管模拟 8 小时）。",
       dualAuthTitle: "双重身份验证系统 (User 与 CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController 处理客户注册和登录，AdminAuthController 处理运营人员登录。两类账户分别使用独立的令牌刷新端点。",
+        "CustomerAccountAuthController 处理客户注册和登录，UserAuthController 处理运营人员登录。两类账户分别使用独立的令牌刷新端点。",
       adminEntityTitle: "管理员实体 (安全特性)",
       adminEntityIntro: "Admin 实体具有多个关键安全字段，控制着帐户的行为与保护机制。",
       twoFactorTitle: "双因素身份验证 (2FA)",

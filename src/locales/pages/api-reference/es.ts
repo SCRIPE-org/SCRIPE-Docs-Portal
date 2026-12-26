@@ -144,7 +144,7 @@ export const es = {
         "Completar rotación obligatoria de contraseña (mcp=true) y reemitir TokenResponse.",
       summaryTitle: "Aclaratoria de Rutas",
       diffNote:
-        "Las cuentas de clientes usan /api/v1/auth/customer-account/* y los administradores usan /api/v1/auth/admin/*. Los tokens de clientes requieren principal_type=customer_account. Si falta este atributo, vuelva a iniciar sesión.",
+        "Las cuentas de clientes usan /api/v1/auth/customer-account/* y los administradores usan /api/v1/auth/user/*. Los tokens de clientes requieren principal_type=customer_account. Si falta este atributo, vuelva a iniciar sesión.",
       loginProviderDesc:
         "Iniciar flujo de autenticación SSO o OAuth2 con proveedor externo de identidad.",
       sendEmailVerificationDesc:

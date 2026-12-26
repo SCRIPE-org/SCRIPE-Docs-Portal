@@ -148,7 +148,7 @@ export const fr = {
         "Finaliser le changement obligatoire de mot de passe (mcp=true) et réémettre TokenResponse.",
       summaryTitle: "Résumé des Interfaces de Sécurité",
       diffNote:
-        "Les comptes clients utilisent /api/v1/auth/customer-account/* et les administrateurs /api/v1/auth/admin/*. Les jetons clients exigent principal_type=customer_account. Si cet attribut manque, reconnectez-vous.",
+        "Les comptes clients utilisent /api/v1/auth/customer-account/* et les administrateurs /api/v1/auth/user/*. Les jetons clients exigent principal_type=customer_account. Si cet attribut manque, reconnectez-vous.",
       loginProviderDesc:
         "Initier le parcours d'authentification SSO ou OAuth2 avec un fournisseur externe.",
       sendEmailVerificationDesc:

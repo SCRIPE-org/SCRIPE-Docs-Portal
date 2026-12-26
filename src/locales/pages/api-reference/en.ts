@@ -141,7 +141,7 @@ export const en = {
         "Complete mandatory password rotation (mcp=true) for end users and reissue TokenResponse.",
       summaryTitle: "Endpoint Summary",
       diffNote:
-        "Customer accounts use /api/v1/auth/customer-account/* and administrators use /api/v1/auth/admin/*. Customer access tokens require principal_type=customer_account. Sign in again if your token lacks this claim.",
+        "Customer accounts use /api/v1/auth/customer-account/* and administrators use /api/v1/auth/user/*. Customer access tokens require principal_type=customer_account. Sign in again if your token lacks this claim.",
       loginProviderDesc:
         "Initiate SSO or OAuth2 authentication flow with an external identity provider.",
       sendEmailVerificationDesc:
@@ -159,7 +159,7 @@ export const en = {
       description:
         "Full CRUD, account actions, bulk operations, impersonation, and query parameters for admin user management.",
       intro:
-        "The Admin Management API provides full lifecycle management for admin accounts within a tenant. All endpoints require Bearer token authentication and appropriate permissions from the admins.* permission group.",
+        "The Admin Management API provides full lifecycle management for admin accounts within a tenant. All endpoints require Bearer token authentication and appropriate permissions from the users.* permission group.",
       crudTitle: "Admin CRUD Endpoints",
       listDesc: "List admins with pagination, search, sorting, and role/status filters.",
       getByIdDesc: "Get a single admin by ID, including role details and last login.",
@@ -299,10 +299,10 @@ export const en = {
       updateGroupDesc:
         "Update core group metadata (Name, Description, Status) and perform a full nuke-and-pave synchronization of RoleIds.",
       deleteGroupDesc:
-        "Soft-delete a User Group (AdminAdminGroup relations are automatically orphaned).",
+        "Soft-delete a User Group (UserGroupMembership relations are automatically orphaned).",
       groupMembersTitle: "Group Members",
       groupMembersIntro: "Manage the administrators assigned to a specific User Group.",
-      addMembersDesc: "Append one or more AdminIds to the group. This operation is idempotent.",
+      addMembersDesc: "Append one or more UserIds to the group. This operation is idempotent.",
       removeMemberDesc:
         "Sever the link between an Admin and the Group. Does not affect the Admin's directly assigned roles.",
       groupRolesRestrictionsTitle: "Group Roles & Restrictions",

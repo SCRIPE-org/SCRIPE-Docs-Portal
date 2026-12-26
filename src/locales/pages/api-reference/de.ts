@@ -124,7 +124,7 @@ export const de = {
         "Erzwungenen Passwortwechsel (mcp=true) abschließen und TokenResponse neu ausstellen.",
       summaryTitle: "Zusammenfassung der Endpunkte",
       diffNote:
-        "Kundenkonten verwenden /api/v1/auth/customer-account/* und Administratoren /api/v1/auth/admin/*. Zugriffstoken für Kunden erfordern principal_type=customer_account. Melden Sie sich erneut an, falls diese Angabe fehlt.",
+        "Kundenkonten verwenden /api/v1/auth/customer-account/* und Administratoren /api/v1/auth/user/*. Zugriffstoken für Kunden erfordern principal_type=customer_account. Melden Sie sich erneut an, falls diese Angabe fehlt.",
       loginProviderDesc:
         "SSO- oder OAuth2-Anmeldevorgang über externen Identitätsanbieter starten.",
       sendEmailVerificationDesc:

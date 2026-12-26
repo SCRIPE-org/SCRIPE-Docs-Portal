@@ -137,7 +137,7 @@ export const ru = {
         "Обязательная смена пароля (mcp=true) для пользователя с перевыпуском TokenResponse.",
       summaryTitle: "Резюме по эндпоинтам",
       diffNote:
-        "Для клиентов используется /api/v1/auth/customer-account/*, для администраторов — /api/v1/auth/admin/*. Токены клиентов должны содержать principal_type=customer_account. Если атрибут отсутствует, войдите снова.",
+        "Для клиентов используется /api/v1/auth/customer-account/*, для администраторов — /api/v1/auth/user/*. Токены клиентов должны содержать principal_type=customer_account. Если атрибут отсутствует, войдите снова.",
       loginProviderDesc: "Инициация процесса входа через внешний SSO или OAuth2 провайдер.",
       sendEmailVerificationDesc:
         "Отправка проверочного токена на основной подтвержденный email пользователя.",

@@ -350,7 +350,7 @@ export const en = {
       adminVsUserTitle: "Administrator and customer accounts",
       adminVsUserIntro:
         "An Admin manages the platform or a tenant. A CustomerAccount belongs to one tenant and has self-service access.",
-      crudTitle: "AdminsController  CRUD Endpoints",
+      crudTitle: "UsersController  CRUD Endpoints",
       accountOpsTitle: "Account Operations",
       roleMgmtTitle: "Role Management Endpoints",
       bulkOpsTitle: "Bulk Operations",
@@ -360,7 +360,7 @@ export const en = {
         "Each tenant has exactly one protected admin  the super admin who created the tenant. The protected flag prevents accidental deletion or deactivation of the tenant's primary administrator.",
       nukePaveTitle: "Nuke & Pave Pattern",
       nukePaveTip:
-        "Use Nuke & Pave (PUT /admins/{id}/roles/sync) instead of individual add/remove when assigning roles from a UI checklist. It eliminates race conditions and ensures the database always matches the UI state exactly.",
+        "Use Nuke & Pave (PUT /users/{id}/roles/sync) instead of individual add/remove when assigning roles from a UI checklist. It eliminates race conditions and ensures the database always matches the UI state exactly.",
       registerValidationTitle: "Self-Service Registration Validation Pipeline",
       registerValidationIntro:
         "User registration undergoes strict validation: unique email verification across the tenant partition, password strength scoring, and tenant-scoped invitation token binding.",
@@ -449,13 +449,13 @@ export const en = {
         "User Groups provide a scalable way to assign roles and field-level restrictions to large numbers of administrators. Instead of assigning roles individually to each admin, you create a group, add roles and restrictions to it, then add admins as members. All members automatically inherit the group's roles and restrictions on their next login.",
       architectureTitle: "Architecture",
       architectureIntro:
-        "Each UserGroup belongs to a tenant and has junction links: AdminUserGroup for members, UserGroupRole for roles, and UserGroupRestriction for field-level security. Relations are configured with Cascade Delete on the UserGroup side, so deleting a group automatically removes member links, roles, and restrictions, but Restrict Delete on the Tenant side prevents removing a Tenant with active groups.",
+        "Each UserGroup belongs to a tenant and has junction links: UserGroupMembership for members, UserGroupRole for roles, and UserGroupRestriction for field-level security. Relations are configured with Cascade Delete on the UserGroup side, so deleting a group automatically removes member links, roles, and restrictions, but Restrict Delete on the Tenant side prevents removing a Tenant with active groups.",
       domainModelTitle: "Domain Model & Configurations",
       domainModelIntro:
-        "The User Groups feature utilizes four domain entities: UserGroup (aggregate root), AdminUserGroup (many-to-many junction), UserGroupRole (many-to-many junction), and UserGroupRestriction (field restrictions). Database configurations enforce unique composite indexes on {TenantId, Code} for UserGroup, {AdminId, UserGroupId} for AdminUserGroup, and {UserGroupId, RoleId} for UserGroupRole to prevent duplicate mappings.",
+        "The User Groups feature utilizes four domain entities: UserGroup (aggregate root), UserGroupMembership (many-to-many junction), UserGroupRole (many-to-many junction), and UserGroupRestriction (field restrictions). Database configurations enforce unique composite indexes on {TenantId, Code} for UserGroup, {UserId, UserGroupId} for UserGroupMembership, and {UserGroupId, RoleId} for UserGroupRole to prevent duplicate mappings.",
       howItWorksTitle: "How It Works at Login",
       howItWorksIntro:
-        "At authentication, the AdminRepository implements a single-query projection pattern (GetWithRolesAsync) to fetch direct and group-inherited roles and restrictions in one database round-trip. Group-inherited roles are projected into synthetic AdminRole instances (with Id = Guid.Empty) and appended to the admin's Roles collection. AdminSecurityService then performs an additive union merge of role-level and group-level field restrictions (where 'deny wins' for FLS).",
+        "At authentication, the UserRepository implements a single-query projection pattern (GetWithRolesAsync) to fetch direct and group-inherited roles and restrictions in one database round-trip. Group-inherited roles are projected into synthetic UserRole instances (with Id = Guid.Empty) and appended to the admin's Roles collection. AdminSecurityService then performs an additive union merge of role-level and group-level field restrictions (where 'deny wins' for FLS).",
       mergeNote:
         "Group roles and restrictions are additive — they can only expand an admin's effective restrictions, never remove direct role assignments. This matches the 'deny wins' security principle.",
       memberManagementTitle: "Member Management",

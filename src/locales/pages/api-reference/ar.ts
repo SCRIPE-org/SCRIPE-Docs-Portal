@@ -122,7 +122,7 @@ export const ar = {
         "إتمام تغيير كلمة المرور الإلزامي (mcp=true) للمستخدم وإعادة إصدار الرموز.",
       summaryTitle: "ملخص الـ API",
       diffNote:
-        "تستخدم حسابات العملاء /api/v1/auth/customer-account/* ويستخدم المسؤولون /api/v1/auth/admin/*. يجب أن يتضمن رمز وصول العميل principal_type=customer_account. سجّل الدخول مجددًا إذا غابت هذه السمة.",
+        "تستخدم حسابات العملاء /api/v1/auth/customer-account/* ويستخدم المسؤولون /api/v1/auth/user/*. يجب أن يتضمن رمز وصول العميل principal_type=customer_account. سجّل الدخول مجددًا إذا غابت هذه السمة.",
       loginProviderDesc: "بدء مسار مصادقة SSO أو OAuth2 عبر مزود هوية خارجي.",
       sendEmailVerificationDesc: "إرسال رمز تحقق إلكتروني إلى البريد الأساسي المسجل للمستخدم.",
       sendPhoneVerificationDesc:

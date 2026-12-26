@@ -30,7 +30,7 @@ export const de = {
         "Das System verwendet kurzlebige Access-Tokens (Standard: 30 Minuten über Jwt:ExpiryMinutes und SessionPolicyDto) sowie rotierende Refresh-Tokens mit AbsoluteExpiresAt-Obergrenzen (24 Std. Standard, >= 30 Tage bei StaySignedIn, 8 Std. bei Impersonation).",
       dualAuthTitle: "Duale Authentifizierung (User & CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController verwaltet Anmeldung und Registrierung von Kunden. AdminAuthController verwaltet den betrieblichen Zugriff. Beide Kontotypen haben eigene Endpunkte für die Token-Erneuerung.",
+        "CustomerAccountAuthController verwaltet Anmeldung und Registrierung von Kunden. UserAuthController verwaltet den betrieblichen Zugriff. Beide Kontotypen haben eigene Endpunkte für die Token-Erneuerung.",
       adminEntityTitle: "Admin-Entität (Sicherheitsfunktionen)",
       adminEntityIntro:
         "Die Admin-Entität verfügt über mehrere sicherheitskritische Felder, die das Kontoverhalten und den Schutz steuern.",
@@ -318,7 +318,7 @@ export const de = {
       adminVsUserTitle: "Administratoren und Kundenkonten",
       adminVsUserIntro:
         "Ein Admin verwaltet die Plattform oder einen Mandanten. Ein CustomerAccount gehört zu einem Mandanten und hat Zugriff auf den Selfservice.",
-      crudTitle: "AdminsController CRUD-Endpunkte",
+      crudTitle: "UsersController CRUD-Endpunkte",
       accountOpsTitle: "Konto-Operationen",
       roleMgmtTitle: "Rollen-Verwaltungs-Endpunkte",
       bulkOpsTitle: "Bulk-Operationen",
@@ -410,13 +410,13 @@ export const de = {
         "Benutzergruppen bieten eine skalierbare Methode zur Zuweisung von Rollen und Feldeinschränkungen für eine große Anzahl von Administratoren. Anstatt jedem Admin einzeln Rollen zuzuweisen, erstellen Sie eine Gruppe, fügen ihr Rollen und Einschränkungen hinzu und tragen Admins als Mitglieder ein. Alle Mitglieder erben automatisch die Rollen und Einschränkungen der Gruppe bei ihrem nächsten Login.",
       architectureTitle: "Architektur",
       architectureIntro:
-        "Jede UserGroup gehört zu einem Mandanten und besitzt Junction-Verbindungen: AdminUserGroup für Mitglieder, UserGroupRole für Rollen und UserGroupRestriction für Feldeinschränkungen (FLS). Die Beziehungen sind auf der UserGroup-Seite mit Cascade Delete konfiguriert, sodass das Löschen einer Gruppe automatisch Mitgliedschaften, Rollen und Einschränkungen entfernt. Ein Restrict Delete auf der Tenant-Seite verhindert jedoch das Löschen eines Mandanten mit aktiven Benutzergruppen.",
+        "Jede UserGroup gehört zu einem Mandanten und besitzt Junction-Verbindungen: UserGroupMembership für Mitglieder, UserGroupRole für Rollen und UserGroupRestriction für Feldeinschränkungen (FLS). Die Beziehungen sind auf der UserGroup-Seite mit Cascade Delete konfiguriert, sodass das Löschen einer Gruppe automatisch Mitgliedschaften, Rollen und Einschränkungen entfernt. Ein Restrict Delete auf der Tenant-Seite verhindert jedoch das Löschen eines Mandanten mit aktiven Benutzergruppen.",
       domainModelTitle: "Domain-Modell & Konfigurationen",
       domainModelIntro:
-        "Das Benutzergruppen-Feature nutzt vier Domain-Entitäten: UserGroup (Aggregate Root), AdminUserGroup (n:m Junction), UserGroupRole (n:m Junction) und UserGroupRestriction (Feldeinschränkungen). Datenbankkonfigurationen erzwingen eindeutige zusammengesetzte Indizes auf {TenantId, Code} für UserGroup, {AdminId, UserGroupId} für AdminUserGroup und {UserGroupId, RoleId} für UserGroupRole, um doppelte Mappings zu verhindern.",
+        "Das Benutzergruppen-Feature nutzt vier Domain-Entitäten: UserGroup (Aggregate Root), UserGroupMembership (n:m Junction), UserGroupRole (n:m Junction) und UserGroupRestriction (Feldeinschränkungen). Datenbankkonfigurationen erzwingen eindeutige zusammengesetzte Indizes auf {TenantId, Code} für UserGroup, {UserId, UserGroupId} für UserGroupMembership und {UserGroupId, RoleId} für UserGroupRole, um doppelte Mappings zu verhindern.",
       howItWorksTitle: "Funktionsweise beim Login",
       howItWorksIntro:
-        "Bei der Authentifizierung nutzt das AdminRepository ein Single-Query-Projektionsmuster (GetWithRolesAsync), um direkte sowie gruppenvererbte Rollen und Einschränkungen in einem einzigen Datenbank-Roundtrip abzurufen. Gruppenvererbte Rollen werden als synthetische AdminRole-Instanzen (mit Id = Guid.Empty) im Speicher abgebildet und an die Rollen-Sammlung des Admins angehängt. Der AdminSecurityService führt anschließend einen additiven Union-Merge von Rollen- und Gruppeneinschränkungen durch (wobei 'Deny Wins' für FLS gilt).",
+        "Bei der Authentifizierung nutzt das UserRepository ein Single-Query-Projektionsmuster (GetWithRolesAsync), um direkte sowie gruppenvererbte Rollen und Einschränkungen in einem einzigen Datenbank-Roundtrip abzurufen. Gruppenvererbte Rollen werden als synthetische UserRole-Instanzen (mit Id = Guid.Empty) im Speicher abgebildet und an die Rollen-Sammlung des Admins angehängt. Der AdminSecurityService führt anschließend einen additiven Union-Merge von Rollen- und Gruppeneinschränkungen durch (wobei 'Deny Wins' für FLS gilt).",
       mergeNote:
         "Gruppenrollen und -einschränkungen sind additiv – sie können die effektiven Einschränkungen eines Admins nur erweitern, niemals direkte Rollenzuweisungen entfernen. Dies entspricht dem Sicherheitsprinzip 'Deny Wins'.",
       memberManagementTitle: "Mitgliederverwaltung",
