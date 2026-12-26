@@ -40,14 +40,14 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/party-kernel/relationships",
+        path: "/api/v1/contact-relationships",
         descriptionKey: "modules.partyKernel.relationships.apiList",
         auth: "Bearer JWT",
         permission: "contacts.relationships.view",
       },
       {
         method: "POST",
-        path: "/api/v1/party-kernel/relationships",
+        path: "/api/v1/contact-relationships",
         descriptionKey: "modules.partyKernel.relationships.apiCreate",
         auth: "Bearer JWT",
         permission: "contacts.relationships.manage",

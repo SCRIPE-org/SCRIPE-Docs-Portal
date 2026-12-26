@@ -176,7 +176,7 @@ app.Run();`,
     headers: ["Controller", "Base Route", "Endpoints", "Auth Required"],
     rows: [
       ["AuthController", "/api/v1/auth", "Login, Refresh, Logout, Verify2FA", "Partial"],
-      ["AdminController", "/api/v1/admin", "CRUD + Block + Impersonate", "Yes"],
+      ["UsersController", "/api/v1/users", "CRUD + Block + Impersonate", "Yes"],
       [
         "CustomerAccountsController",
         "/api/v1/customer-accounts",

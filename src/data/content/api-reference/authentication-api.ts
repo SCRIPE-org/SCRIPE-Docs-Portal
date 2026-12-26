@@ -17,7 +17,11 @@ const sections: DocSection[] = [
     headers: ["Setting", "Value", "Description"],
     rows: [
       ["Base URL", "/api/v1/auth/user", "All admin auth endpoints base path"],
-      ["Profile Base URL", "/api/v1/Admins", "Admin self-service profile and password endpoints"],
+      [
+        "Profile Base URL",
+        "/api/v1/users",
+        "Operational user self-service profile and password endpoints",
+      ],
       [
         "Auth Required",
         "Partial",
@@ -657,31 +661,31 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/Admins/me",
+        path: "/api/v1/users/me",
         descriptionKey: "apiReference.authApi.meDesc",
         auth: "Bearer Token",
       },
       {
         method: "PUT",
-        path: "/api/v1/Admins/me",
+        path: "/api/v1/users/me",
         descriptionKey: "apiReference.authApi.updateProfileDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/{id}/change-password",
+        path: "/api/v1/users/{id}/change-password",
         descriptionKey: "apiReference.authApi.changePasswordDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/me/avatar",
+        path: "/api/v1/users/me/avatar",
         descriptionKey: "apiReference.authApi.uploadAvatarDesc",
         auth: "Bearer Token",
       },
       {
         method: "DELETE",
-        path: "/api/v1/Admins/me/avatar",
+        path: "/api/v1/users/me/avatar",
         descriptionKey: "apiReference.authApi.removeAvatarDesc",
         auth: "Bearer Token",
       },
@@ -693,7 +697,7 @@ const sections: DocSection[] = [
       {
         label: "GET /me Response",
         language: "json",
-        filename: "GET /api/v1/Admins/me — Response",
+        filename: "GET /api/v1/users/me — Response",
         code: `{
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "email": "admin@example.com",
@@ -713,7 +717,7 @@ const sections: DocSection[] = [
       {
         label: "PUT /me Request",
         language: "json",
-        filename: "PUT /api/v1/Admins/me — Request",
+        filename: "PUT /api/v1/users/me — Request",
         code: `{
   "firstName": "Johnny",
   "lastName": "Doel",

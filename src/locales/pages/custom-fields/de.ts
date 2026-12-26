@@ -10,7 +10,7 @@
  * Translation conventions used throughout this file:
  *
  * - Identifiers stay in Latin script and untranslated: entity-type registry
- *   keys such as hrms.staff-member, party.person, identity.customer-account, media.file;
+ *   keys such as hrms.staff-member, contacts.person, identity.customer-account, media.file;
  *   machine error codes such as VALIDATION_REQUIRED, AUTH_FORBIDDEN,
  *   ENTITY_INVALID_ID; JSON/wire-shape property names such as entityTypeKey
  *   and entityId; and quoted literal example inputs that test an exact string
@@ -805,12 +805,12 @@ export const de = {
           showsUser:
             "Den Namen des Kontoinhabers, mit dem Benutzernamen darunter. Ein Konto, dessen Anmeldung derzeit gesperrt ist, wird als inaktiv angezeigt, bleibt aber auswählbar.",
           typePerson: "Party Person",
-          keyPerson: "party.person",
+          keyPerson: "contacts.person",
           ownerPerson: "Dem Modul für Parteien und Beziehungen",
           showsPerson:
             "Nur den Namen der Person. Das besitzende Modul liefert überhaupt keine zweite Zeile, da es beurteilt hat, dass alles, was es hinzufügen könnte, personenbezogene Daten wären, die eine Auswahlkomponente nicht braucht.",
           typeAdmin: "Administrator",
-          keyAdmin: "identity.admin",
+          keyAdmin: "identity.user",
           ownerAdmin: "Dem Identitätsmodul",
           showsAdmin:
             "Den Namen des Administrators, mit Rückgriff auf den Benutzernamen, wenn beide Namensteile leer sind, und dem Benutzernamen als zweiter Zeile. Bewusst nie die E-Mail-Adresse, die Telefonnummer, Rollennamen oder ob die Zeile ein Super Admin ist — die schmalste der drei personenähnlichen Zeilen auf dieser Liste, weil ein Administrator-Datensatz das Sensibelste ist, worauf diese Schnittstelle zeigen kann.",

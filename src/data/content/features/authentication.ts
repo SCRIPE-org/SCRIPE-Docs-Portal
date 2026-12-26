@@ -526,7 +526,7 @@ public async Task InvokeAsync(HttpContext context)
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/{id}/change-password",
+        path: "/api/v1/users/{id}/change-password",
         descriptionKey: "Self-service password change returning rotated 200 OK TokenResponse",
         auth: "JWT",
       },

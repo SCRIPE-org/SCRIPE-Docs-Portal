@@ -199,10 +199,10 @@ public sealed partial class CustomerAccountDataExchangeProvider(
         "5-sheet CRM DAG cluster; Insert-only; defers on parent cascade error",
       ],
       [
-        "identity.admin",
+        "identity.user",
         "Identity",
         "-",
-        "Standalone Identity entity (relatedMultiSheetEntityKeys: []); QuotaResourceTypes.Admin",
+        "Standalone Identity entity (relatedMultiSheetEntityKeys: []); QuotaResourceTypes.User",
       ],
       [
         "identity.customer-account",
@@ -214,16 +214,16 @@ public sealed partial class CustomerAccountDataExchangeProvider(
         "contacts.organization",
         "Contacts",
         "-",
-        "3-sheet Contacts cluster (shared QuotaResourceTypes.Party -> contact-point)",
+        "3-sheet Contacts cluster (shared QuotaResourceTypes.Contact -> contact-point)",
       ],
       [
         "contacts.person",
         "Contacts",
         "-",
-        "3-sheet Contacts cluster (shared QuotaResourceTypes.Party); MENA Arabic & E.164 normalization",
+        "3-sheet Contacts cluster (shared QuotaResourceTypes.Contact); MENA Arabic & E.164 normalization",
       ],
       [
-        "party.contact-point",
+        "contacts.contact-point",
         "Contacts",
         "contacts.person, contacts.organization",
         "3-sheet Contacts cluster; multi-parent lookup",
