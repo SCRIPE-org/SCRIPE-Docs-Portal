@@ -2494,7 +2494,7 @@ export const en = {
           "How duplicate customer entries from disparate booking and import channels are reconciled into a single source of truth:",
         apiTitle: "Primary API Endpoints",
         apiIntro:
-          "Key endpoints exposed by PartyKernelControllers for directory queries, profile creation, and record deduplication.",
+          "Key endpoints exposed by Contacts controllers for directory queries, profile creation, and record deduplication.",
         permsTitle: "Permissions",
         permsIntro:
           "Protected by contacts.view, contacts.create, contacts.update, and contacts.delete.",
