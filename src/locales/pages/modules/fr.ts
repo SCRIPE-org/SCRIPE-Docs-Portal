@@ -1309,7 +1309,7 @@ export const fr = {
         featureMergeDesc: "Identifie les enregistrements en double et facilite leur fusion propre.",
         modelTitle: "Modèle de Données",
         modelIntro:
-          "Régit des entités telles que Party, PartyPerson, PartyOrganization, PartyRole, PartyRelationship et ContactPoint.",
+          "Régit des entités telles que Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship et ContactPoint.",
         permsTitle: "Autorisations",
         permsIntro: "Protégé par party.view, party.create, party.update et party.delete.",
         archTitle: "Architecture du Répertoire des Acteurs",
@@ -1563,7 +1563,7 @@ export const fr = {
           "Le module des Champs Personnalisés permet à chaque locataire d'étendre les enregistrements de la plateforme avec ses propres champs typés — par exemple une « taille de maillot » sur une personne ou un « pied préféré » sur un joueur — sans aucune migration de base de données ni modification de code. Les définitions de champ sont propres à chaque locataire et se rattachent à une entité hôte via le Registre des Types d'Entité, partagé entre modules, plutôt que via une clé étrangère, de sorte que le module ne se couple jamais au schéma d'un autre module.",
         infoTitle: "Principe de Conception",
         infoContent:
-          "Les champs personnalisés sont rattachés via une clé de type d'entité stable (par ex. \"party.person\"), validée par rapport au Registre des Types d'Entité, et non via une clé étrangère de base de données. Cela maintient le module entièrement découplé et sûr à faire évoluer de manière indépendante.",
+          "Les champs personnalisés sont rattachés via une clé de type d'entité stable (par ex. \"contacts.person\"), validée par rapport au Registre des Types d'Entité, et non via une clé étrangère de base de données. Cela maintient le module entièrement découplé et sûr à faire évoluer de manière indépendante.",
         whatIsTitle: "Que sont les Champs Personnalisés ?",
         whatIsIntro:
           "Un champ personnalisé est une extension définie par le locataire sur une entité existante. Chaque définition porte une clé machine (unique par locataire et par type d'entité), des libellés bilingues, un type de valeur, un indicateur facultatif d'obligation, une liste facultative d'options autorisées pour les champs de sélection, ainsi qu'un ordre de tri. Les valeurs sont stockées de façon typée plutôt que dans un bloc JSON non typé.",

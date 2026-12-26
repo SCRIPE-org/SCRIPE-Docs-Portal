@@ -19,7 +19,7 @@ export const en = {
           "In accordance with SCRIPE backend invariants, DataTransfer isolates domain entities, CQRS contracts/compile-time mappers, and multi-DB infrastructure across three strictly decoupled projects with dedicated datatransfer schema isolation and transactional Outbox/Inbox support.",
         featArchitecture: "Strict 3-Layer Modular Isolation",
         featArchitectureDesc:
-          "DataTransfer.*.csproj carry zero project references to CRM, Identity, or PartyKernel. DataTransfer.Domain models DataTransferJob (emitting DataExchangeJobCompletedEvent to datatransfer.outbox_messages), SavedMappingPreset, and ExternalLegacyKeyMap; DataTransfer.Application dispatches 16 AstraFlow CQRS requests using [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure persists to datatransfer across SQL Server, PostgreSQL, and Oracle.",
+          "DataTransfer.*.csproj carry zero project references to CRM, Identity, or Contacts. DataTransfer.Domain models DataTransferJob (emitting DataExchangeJobCompletedEvent to datatransfer.outbox_messages), SavedMappingPreset, and ExternalLegacyKeyMap; DataTransfer.Application dispatches 16 AstraFlow CQRS requests using [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure persists to datatransfer across SQL Server, PostgreSQL, and Oracle.",
         featSmartTemplates: "ClosedXML Smart Templates & Field Guide",
         featSmartTemplatesDesc:
           "Generates localized .xlsx, .csv, and .tsv workbooks with @ Text formatting (OOXML NumberFormatId 49) to protect leading zeros and phone numbers, native Excel in-cell validation dropdowns (up to row 5,000), a bilingual Field Guide sheet, and a VeryHidden _scripe_meta sheet storing a SHA-256 SchemaFingerprint verified against drift on upload.",
@@ -31,7 +31,7 @@ export const en = {
           "Simulates schema, domain rules, Custom Fields, and license limits without writing a row. Before execution, TryReserveSlotsAsync acquires a 2-hour atomic relational quota lease (fail-closed finite EnsureCounterAsync across all 6 quota-bound entities) that ReconcileReservationLeaseAsync settles dynamically on completion, failure, or cancellation.",
         featTopologicalDag: "Topological Multi-Sheet DAG & 2-Pass Self-FK",
         featTopologicalDagDesc:
-          "ComputeRelatedMultiSheetEntityKeys dynamically discovers caller-authorized multi-sheet DAG clusters (CRM 5-sheet, PartyKernel 3-sheet; Identity entities standalone) and enables Multi-Sheet Migration automatically in DataExchangeToolbarActions and EntitiesCatalogView. TopologicalSortSheets orders parent-child tabs, ExternalLegacyKeyMap resolves legacy keys per chunk, and 2-pass self-FK resolution connects in-sheet hierarchies.",
+          "ComputeRelatedMultiSheetEntityKeys dynamically discovers caller-authorized multi-sheet DAG clusters (CRM 5-sheet, Contacts 3-sheet; Identity entities standalone) and enables Multi-Sheet Migration automatically in DataExchangeToolbarActions and EntitiesCatalogView. TopologicalSortSheets orders parent-child tabs, ExternalLegacyKeyMap resolves legacy keys per chunk, and 2-pass self-FK resolution connects in-sheet hierarchies.",
         featOwaspFls: "OWASP Upload Defense, FLS Redaction & BYOK",
         featOwaspFlsDesc:
           "OwaspSpreadsheetSecurityValidator enforces 25 MB uploads, 100 MB uncompressed / 1,000-entry / 100x ZIP bounds, macro blocking, DTD prohibition, HTML sanitization, and CsvFormulaGuard apostrophe neutralization alongside [AstraSensitive], IRestrictedFieldsResolver filtering, and confidential cf:* tenant BYOK encryption/decryption.",
@@ -55,7 +55,7 @@ export const en = {
           "Imports <= 250 rows synchronously (unless RunInBackground is set or OneTimeAutoPassword <= 100 applies) and queues larger batches with orphaned Running job lease recovery. Each 250-row chunk isolates failures, persists ExternalLegacyKeyMaps (guarded by a unique composite index and pre-commit EXTERNAL_KEY_CONFLICT check), and exports rejected rows with _RowNumber, _ErrorCode, _ErrorColumn, _ErrorMessage, and _CascadeParentRef (24h TTL).",
         entitiesTitle: "Registered Entity Providers & Extensibility",
         entitiesIntro:
-          "Ten domain providers ship out of the box across CRM, Identity, and PartyKernel, and any new module can join the Studio by implementing IEntityDataExchangeProvider directly (the legacy EfCoreEntityDataExchangeProviderBase helper is deprecated/unused by production providers).",
+          "Ten domain providers ship out of the box across CRM, Identity, and Contacts, and any new module can join the Studio by implementing IEntityDataExchangeProvider directly (the legacy EfCoreEntityDataExchangeProviderBase helper is deprecated/unused by production providers).",
         normalizationTitle: "Declarative 17-Rule Transform Contract",
         normalizationIntro:
           "Every DataExchangeColumnMapping optionally carries a DataExchangeTransformRule record executed cleanly in linear time prior to strict type parsing and validation.",

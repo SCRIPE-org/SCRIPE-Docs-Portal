@@ -1114,7 +1114,7 @@ export const zh = {
         featureMergeDesc: "根据姓名/邮箱/电话匹配识别重复记录，并干净地合并它们。",
         modelTitle: "数据模型",
         modelIntro:
-          "管理 Party, PartyPerson, PartyOrganization, PartyRole, PartyRelationship, ContactPoint 等实体。",
+          "管理 Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship, ContactPoint 等实体。",
         permsTitle: "权限",
         permsIntro: "受 party.view, party.create, party.update 和 party.delete 权限保护。",
         archTitle: "统一客户与主体核心目录架构",
@@ -1137,7 +1137,7 @@ export const zh = {
           "详述如何将来源于线上自主报名、线下前台登记以及第三方导入的冗余客户记录平滑融合为单一权威主档案：",
         apiTitle: "主体核心目录关键 API 接口",
         apiIntro:
-          "由 PartyKernel 控制器层暴露的关键服务，涵盖主目录全文检索、全要素档案构建及主体排重合并。",
+          "由 Contacts 控制器层暴露的关键服务，涵盖主目录全文检索、全要素档案构建及主体排重合并。",
       },
       polymorphic: {
         title: "多态参与者模型与全渠道联系人管理",
@@ -1319,7 +1319,7 @@ export const zh = {
           "自定义字段模块允许每个租户使用自己的类型化字段扩展平台的记录——例如在「人员」上添加「衬衫尺码」字段，或在「球员」上添加「惯用脚」字段——无需任何数据库迁移或代码更改。字段定义按租户划分范围，并通过跨模块的实体类型注册表关联到宿主实体，而不是通过外键，因此该模块永远不会与其他模块的架构耦合。",
         infoTitle: "设计原则",
         infoContent:
-          '自定义字段通过稳定的实体类型键（例如 "party.person"）关联，并根据实体类型注册表进行校验，而不是通过数据库外键。这使模块保持完全解耦，并可安全地独立演进。',
+          '自定义字段通过稳定的实体类型键（例如 "contacts.person"）关联，并根据实体类型注册表进行校验，而不是通过数据库外键。这使模块保持完全解耦，并可安全地独立演进。',
         whatIsTitle: "什么是自定义字段？",
         whatIsIntro:
           "自定义字段是租户为现有实体定义的扩展。每个定义包含一个机器键（在同一租户和实体类型下唯一）、双语标签、一个值类型、一个可选的必填标志、供选择型字段使用的可选允许选项列表，以及一个排序顺序。值以类型化方式存储，而不是存储在无类型的 JSON 块中。",

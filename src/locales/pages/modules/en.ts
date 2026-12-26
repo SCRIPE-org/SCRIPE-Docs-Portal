@@ -53,7 +53,7 @@ export const en = {
           "The Custom Fields module lets each tenant extend the platform's records with their own typed fields — for example a 'shirt size' on a person or a 'preferred foot' on a player — without any database migration or code change. Field definitions are tenant-scoped and attach to a host entity through the cross-module Entity-Type Registry rather than a foreign key, so the module never couples to another module's schema.",
         infoTitle: "Design Principle",
         infoContent:
-          'Custom fields are attached by stable entity-type key (e.g. "party.person"), validated against the Entity-Type Registry, not by a database foreign key. This keeps the module fully decoupled and safe to evolve independently.',
+          'Custom fields are attached by stable entity-type key (e.g. "contacts.person"), validated against the Entity-Type Registry, not by a database foreign key. This keeps the module fully decoupled and safe to evolve independently.',
         whatIsTitle: "What Are Custom Fields?",
         whatIsIntro:
           "A custom field is a tenant-defined extension to an existing entity. Each definition carries a machine key (unique per tenant and entity type), bilingual labels, a value type, an optional required flag, an optional list of allowed options for Select fields, and a sort order. Values are stored typed rather than in an untyped JSON blob.",
@@ -92,7 +92,7 @@ export const en = {
         description:
           "Tenant-scoped work items (tasks) that any module can attach to one of its entities by stable entity-type key — polymorphic, never coupled by a foreign key.",
         intro:
-          'The Work Management module provides a generic, tenant-scoped unit of work — a task — that any other module can attach to one of its own records. A work item references its owner polymorphically through the cross-module Entity-Type Registry (a stable key such as "party.person" or "hrms.staff-member") plus the owner\'s id, never a database foreign key, so Work Management stays fully decoupled from every other module\'s schema.',
+          'The Work Management module provides a generic, tenant-scoped unit of work — a task — that any other module can attach to one of its own records. A work item references its owner polymorphically through the cross-module Entity-Type Registry (a stable key such as "contacts.person" or "hrms.staff-member") plus the owner\'s id, never a database foreign key, so Work Management stays fully decoupled from every other module\'s schema.',
         infoTitle: "Design Principle",
         infoContent:
           "A work item points at its owning entity by stable entity-type key plus id, validated against the Entity-Type Registry — not by a foreign key. The assignee is an Identity actor id reference, also not an FK. This keeps the module independent and safe to evolve.",
@@ -2464,13 +2464,13 @@ export const en = {
           "The Party Kernel module is the shared business directory for the entire SCRIPE platform. By modeling persons and organizations through a unified, polymorphic Party abstraction, it powers athlete profiles, guardian contacts, corporate partners, and suppliers with unified contact management, dynamic role assignment, and intelligent deduplication.",
         infoTitle: "Polymorphic Party Model",
         infoContent:
-          "Instead of fracturing customer data across separate 'Athletes', 'Parents', and 'Vendors' tables, Party Kernel uses a unified schema with dynamic PartyRoles and PartyRelationships, keeping business identities singular and clean.",
+          "Instead of fracturing customer data across separate 'Athletes', 'Parents', and 'Vendors' tables, Party Kernel uses a unified schema with dynamic ContactRoles and ContactRelationships, keeping business identities singular and clean.",
         archTitle: "Directory Architecture",
         archIntro:
           "Built for massive relational graphs, privacy-compliant multi-tenancy, and high-precision phonetic deduplication.",
         featureParties: "Polymorphic Parties",
         featurePartiesDesc:
-          "Seamless representation of individuals (PartyPerson) and corporate legal entities (PartyOrganization) under a shared aggregate root.",
+          "Seamless representation of individuals (PersonProfile) and corporate legal entities (OrganizationProfile) under a shared aggregate root.",
         featureRelationships: "Relational Entity Graph",
         featureRelationshipsDesc:
           "Directional relationships such as Parent-Child, Guardian-Athlete, Company-Subsidiary, and Employer-Employee.",

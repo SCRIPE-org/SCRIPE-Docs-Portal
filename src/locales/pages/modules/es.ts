@@ -1293,7 +1293,7 @@ export const es = {
         featureMergeDesc: "Identifica registros duplicados y facilita su fusión limpia.",
         modelTitle: "Modelo de Datos",
         modelIntro:
-          "Rige entidades como Party, PartyPerson, PartyOrganization, PartyRole, PartyRelationship y ContactPoint.",
+          "Rige entidades como Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship y ContactPoint.",
         permsTitle: "Permisos",
         permsIntro: "Protegido por party.view, party.create, party.update y party.delete.",
         archTitle: "Arquitectura del Repositorio de Actores",
@@ -1543,7 +1543,7 @@ export const es = {
           "El módulo de Campos Personalizados permite que cada inquilino amplíe los registros de la plataforma con sus propios campos tipados — por ejemplo, una «talla de camiseta» en una persona o un «pie preferido» en un jugador — sin ninguna migración de base de datos ni cambio de código. Las definiciones de campo están delimitadas por inquilino y se adjuntan a una entidad anfitriona a través del Registro de Tipos de Entidad, compartido entre módulos, en lugar de una clave foránea, de modo que el módulo nunca se acopla al esquema de otro módulo.",
         infoTitle: "Principio de Diseño",
         infoContent:
-          'Los campos personalizados se adjuntan mediante una clave de tipo de entidad estable (p. ej., "party.person"), validada contra el Registro de Tipos de Entidad, no mediante una clave foránea de base de datos. Esto mantiene el módulo completamente desacoplado y seguro para evolucionar de forma independiente.',
+          'Los campos personalizados se adjuntan mediante una clave de tipo de entidad estable (p. ej., "contacts.person"), validada contra el Registro de Tipos de Entidad, no mediante una clave foránea de base de datos. Esto mantiene el módulo completamente desacoplado y seguro para evolucionar de forma independiente.',
         whatIsTitle: "¿Qué son los Campos Personalizados?",
         whatIsIntro:
           "Un campo personalizado es una extensión definida por el inquilino sobre una entidad existente. Cada definición lleva una clave de máquina (única por inquilino y tipo de entidad), etiquetas bilingües, un tipo de valor, un indicador opcional de obligatoriedad, una lista opcional de opciones permitidas para campos de selección y un orden de clasificación. Los valores se almacenan tipados en lugar de en un bloque JSON sin tipo.",

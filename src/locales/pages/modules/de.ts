@@ -1240,11 +1240,11 @@ export const de = {
     },
     partyKernel: {
       overview: {
-        title: "Party-Kernel-Modul",
+        title: "Contacts-Modul",
         description:
           "Das zentrale Geschäftsverzeichnis zur Verwaltung von Personen, Organisationen, Kontaktpunkten, Beziehungen und Zusammenführungskandidaten.",
         intro:
-          "Das Party-Kernel-Modul ist das primäre Register für Geschäftsentitäten wie Personen und Organisationen, deren Kontaktdaten und Beziehungen.",
+          "Das Contacts-Modul ist das primäre Register für Geschäftsentitäten wie Personen und Organisationen, deren Kontaktdaten und Beziehungen.",
         infoTitle: "Designprinzip",
         infoContent:
           "Party Kernel verwendet ein neutrales Schema, das alle Geschäftsakteure (Kunden, Vormünder, Mitarbeiter) als generische Parteien darstellt.",
@@ -1258,7 +1258,7 @@ export const de = {
           "Identifiziert doppelte Datensätze und erleichtert deren saubere Zusammenführung.",
         modelTitle: "Datenmodell",
         modelIntro:
-          "Verwaltet Entitäten wie Party, PartyPerson, PartyOrganization, PartyRole, PartyRelationship und ContactPoint.",
+          "Verwaltet Entitäten wie Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship und ContactPoint.",
         permsTitle: "Berechtigungen",
         permsIntro: "Geschützt durch party.view, party.create, party.update und party.delete.",
         archTitle: "Akteurs- & Adressbuch-Architektur",
@@ -1279,7 +1279,7 @@ export const de = {
         mergeFlowTitle: "Dublettenabgleich & Konsolidierung",
         mergeFlowIntro:
           "Zusammenführung redundanter Kundendatensätze aus Buchungen und Importen zu einem Master-Profil:",
-        apiTitle: "Party-Kernel-API-Endpunkte",
+        apiTitle: "Contacts-API-Endpunkte",
         apiIntro:
           "Zentrale Endpunkte für Stammdatenabfragen, Profilerstellung und Personenbereinigung.",
       },
@@ -1509,7 +1509,7 @@ export const de = {
           'Das Modul für benutzerdefinierte Felder ermöglicht es jedem Mandanten, die Datensätze der Plattform um eigene typisierte Felder zu erweitern — zum Beispiel eine „Konfektionsgröße" bei einer Person oder einen „bevorzugten Fuß" bei einem Spieler — ganz ohne Datenbankmigration oder Codeänderung. Feldefinitionen sind mandantenbezogen und werden über das modulübergreifende Entitätstyp-Register an eine Basis-Entität angehängt, nicht über einen Fremdschlüssel, sodass sich das Modul niemals an das Schema eines anderen Moduls koppelt.',
         infoTitle: "Designprinzip",
         infoContent:
-          'Benutzerdefinierte Felder werden über einen stabilen Entitätstyp-Schlüssel angehängt (z. B. "party.person") und gegen das Entitätstyp-Register validiert, nicht über einen Datenbank-Fremdschlüssel. Das hält das Modul vollständig entkoppelt und sicher unabhängig weiterentwickelbar.',
+          'Benutzerdefinierte Felder werden über einen stabilen Entitätstyp-Schlüssel angehängt (z. B. "contacts.person") und gegen das Entitätstyp-Register validiert, nicht über einen Datenbank-Fremdschlüssel. Das hält das Modul vollständig entkoppelt und sicher unabhängig weiterentwickelbar.',
         whatIsTitle: "Was sind benutzerdefinierte Felder?",
         whatIsIntro:
           "Ein benutzerdefiniertes Feld ist eine vom Mandanten definierte Erweiterung einer bestehenden Entität. Jede Definition trägt einen maschinellen Schlüssel (eindeutig je Mandant und Entitätstyp), zweisprachige Beschriftungen, einen Werttyp, ein optionales Pflichtfeld-Flag, eine optionale Liste zulässiger Optionen für Auswahlfelder sowie eine Sortierreihenfolge. Werte werden typisiert gespeichert statt in einem untypisierten JSON-Blob.",

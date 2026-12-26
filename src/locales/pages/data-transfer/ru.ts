@@ -19,7 +19,7 @@ export const ru = {
           "В соответствии с инвариантами SCRIPE модуль DataTransfer разделяет доменные сущности, контракты CQRS с компилируемыми мапперами и инфраструктуру БД на три проекта с отдельной схемой datatransfer и поддержкой Outbox/Inbox.",
         featArchitecture: "Строгая 3-слойная модульная изоляция",
         featArchitectureDesc:
-          "Проекты DataTransfer.*.csproj не имеют ссылок на CRM, Identity или PartyKernel. DataTransfer.Domain описывает DataTransferJob (публикующий DataExchangeJobCompletedEvent в datatransfer.outbox_messages), SavedMappingPreset и ExternalLegacyKeyMap; DataTransfer.Application выполняет 16 запросов AstraFlow через [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure работает со схемой datatransfer на SQL Server, PostgreSQL и Oracle.",
+          "Проекты DataTransfer.*.csproj не имеют ссылок на CRM, Identity или Contacts. DataTransfer.Domain описывает DataTransferJob (публикующий DataExchangeJobCompletedEvent в datatransfer.outbox_messages), SavedMappingPreset и ExternalLegacyKeyMap; DataTransfer.Application выполняет 16 запросов AstraFlow через [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure работает со схемой datatransfer на SQL Server, PostgreSQL и Oracle.",
         featSmartTemplates: "Умные шаблоны ClosedXML и справочник полей",
         featSmartTemplatesDesc:
           "Создает локализованные книги .xlsx, .csv и .tsv с текстовым форматом @ (OOXML NumberFormatId 49) для защиты ведущих нулей и телефонов, выпадающими списками Excel (до 5 000 строк), двуязычным листом Field Guide и скрытым листом _scripe_meta с SHA-256 отпечатком SchemaFingerprint для проверки дрейфа при загрузке.",
@@ -31,7 +31,7 @@ export const ru = {
           "Моделирует проверки схемы, домена, пользовательских полей и лицензионных лимитов без записи в БД. Перед запуском TryReserveSlotsAsync берет атомарную реляционную бронь на 2 часа (с fail-closed инициализацией EnsureCounterAsync для всех 6 квотируемых сущностей), выравниваемую ReconcileReservationLeaseAsync.",
         featTopologicalDag: "Топологический DAG листов и 2-проходный Self-FK",
         featTopologicalDagDesc:
-          "ComputeRelatedMultiSheetEntityKeys динамически определяет доступные многолистовые DAG-кластеры (CRM — 5 листов, PartyKernel — 3 листа; сущности Identity автономны) и автоматически включает Multi-Sheet Migration в DataExchangeToolbarActions и EntitiesCatalogView вместе с TopologicalSortSheets и 2-проходным Self-FK.",
+          "ComputeRelatedMultiSheetEntityKeys динамически определяет доступные многолистовые DAG-кластеры (CRM — 5 листов, Contacts — 3 листа; сущности Identity автономны) и автоматически включает Multi-Sheet Migration в DataExchangeToolbarActions и EntitiesCatalogView вместе с TopologicalSortSheets и 2-проходным Self-FK.",
         featOwaspFls: "Защита OWASP, маскирование FLS и шифрование BYOK",
         featOwaspFlsDesc:
           "OwaspSpreadsheetSecurityValidator ограничивает загрузку 25 МБ, 100 МБ распаковки / 1 000 файлов / коэффициентом 100x, запрещает макросы и DTD/XXE, очищает HTML и применяет CsvFormulaGuard наряду с [AstraSensitive], IRestrictedFieldsResolver и BYOK-шифрованием конфиденциальных полей cf:*.",
@@ -55,7 +55,7 @@ export const ru = {
           "До 250 строк выполняются синхронно (кроме RunInBackground или лимита <= 100 для OneTimeAutoPassword), крупные пакеты уходят в фон с восстановлением зависших задач. Пакеты по 250 строк изолируют сбои, сохраняют ExternalLegacyKeyMaps (с уникальным составным индексом и проверкой EXTERNAL_KEY_CONFLICT) и формируют .xlsx с _RowNumber, _ErrorCode, _ErrorColumn, _ErrorMessage и _CascadeParentRef (TTL 24 ч).",
         entitiesTitle: "Зарегистрированные провайдеры и расширяемость",
         entitiesIntro:
-          "Из коробки доступны десять сущностей модулей CRM, Identity и PartyKernel, а новые модули напрямую реализуют IEntityDataExchangeProvider (устаревший базовый класс EfCoreEntityDataExchangeProviderBase не используется в продакшене).",
+          "Из коробки доступны десять сущностей модулей CRM, Identity и Contacts, а новые модули напрямую реализуют IEntityDataExchangeProvider (устаревший базовый класс EfCoreEntityDataExchangeProviderBase не используется в продакшене).",
         normalizationTitle: "Декларативный контракт 17 правил трансформации",
         normalizationIntro:
           "Каждое правило DataExchangeColumnMapping может содержать запись DataExchangeTransformRule, выполняемую за линейное время до строгой типизации.",

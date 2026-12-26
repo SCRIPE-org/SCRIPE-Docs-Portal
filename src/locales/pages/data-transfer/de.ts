@@ -19,7 +19,7 @@ export const de = {
           "Gemäß den SCRIPE-Backend-Invarianten trennt DataTransfer Domänenentitäten, CQRS-Verträge mit Compile-Time-Mappern und Multi-DB-Infrastruktur strikt auf drei Projekte mit eigenem Schema datatransfer und transaktionalem Outbox/Inbox.",
         featArchitecture: "Strikte 3-Schichten-Modultrennung",
         featArchitectureDesc:
-          "DataTransfer.*.csproj halten null Projektreferenzen auf CRM, Identity oder PartyKernel. DataTransfer.Domain modelliert DataTransferJob (emittiert DataExchangeJobCompletedEvent an datatransfer.outbox_messages), SavedMappingPreset und ExternalLegacyKeyMap; DataTransfer.Application verarbeitet 16 AstraFlow-Anfragen per [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure persistiert in datatransfer auf SQL Server, PostgreSQL und Oracle.",
+          "DataTransfer.*.csproj halten null Projektreferenzen auf CRM, Identity oder Contacts. DataTransfer.Domain modelliert DataTransferJob (emittiert DataExchangeJobCompletedEvent an datatransfer.outbox_messages), SavedMappingPreset und ExternalLegacyKeyMap; DataTransfer.Application verarbeitet 16 AstraFlow-Anfragen per [AstraGenerateMapping] DataTransferMaps; DataTransfer.Infrastructure persistiert in datatransfer auf SQL Server, PostgreSQL und Oracle.",
         featSmartTemplates: "ClosedXML Smart Templates & Field Guide",
         featSmartTemplatesDesc:
           "Erzeugt lokalisierte .xlsx-, .csv- und .tsv-Arbeitsmappen mit Textformat @ (OOXML NumberFormatId 49) zum Schutz führender Nullen und Rufnummern, nativen Excel-Dropdown-Listen (bis Zeile 5.000), zweisprachigem Field Guide und dem versteckten Arbeitsblatt _scripe_meta mit SHA-256 SchemaFingerprint gegen Schema-Drift.",
@@ -31,7 +31,7 @@ export const de = {
           "Simuliert Schema, Domänenregeln, Custom Fields und Lizenzlimits ohne Schreibvorgang. Vor der Ausführung reserviert TryReserveSlotsAsync ein atomares 2-Stunden-Lease (Fail-Closed-Erstellung in EnsureCounterAsync für alle 6 kontingentierten Entitäten), das ReconcileReservationLeaseAsync dynamisch abgleicht.",
         featTopologicalDag: "Topologischer Multi-Sheet-DAG & 2-Pass-Self-FK",
         featTopologicalDagDesc:
-          "ComputeRelatedMultiSheetEntityKeys erkennt automatisch berechtigte Multi-Sheet-DAG-Cluster (CRM 5 Blätter, PartyKernel 3 Blätter; Identity-Entitäten eigenständig) und aktiviert die Multi-Sheet-Migration automatisch in DataExchangeToolbarActions und EntitiesCatalogView samt TopologicalSortSheets und 2-Pass-Self-FK.",
+          "ComputeRelatedMultiSheetEntityKeys erkennt automatisch berechtigte Multi-Sheet-DAG-Cluster (CRM 5 Blätter, Contacts 3 Blätter; Identity-Entitäten eigenständig) und aktiviert die Multi-Sheet-Migration automatisch in DataExchangeToolbarActions und EntitiesCatalogView samt TopologicalSortSheets und 2-Pass-Self-FK.",
         featOwaspFls: "OWASP-Upload-Schutz, FLS-Schwärzung & BYOK",
         featOwaspFlsDesc:
           "OwaspSpreadsheetSecurityValidator erzwingt max. 25 MB Upload, 100 MB entpackt / 1.000 Einträge / 100x Kompressionsfaktor, Makro-Blockade, DTD-Verbot, HTML-Bereinigung, CsvFormulaGuard, [AstraSensitive], IRestrictedFieldsResolver sowie mandantenbasierte BYOK-Verschlüsselung vertraulicher cf:*-Felder.",
@@ -55,7 +55,7 @@ export const de = {
           "Importiert <= 250 Zeilen synchron (sofern nicht RunInBackground aktiv oder OneTimeAutoPassword > 100) und reiht größere Batches samt Orphan-Recovery in den Worker ein. Jede 250er-Chunk-Einheit isoliert Fehler, persistiert ExternalLegacyKeyMaps (gesichert durch eindeutigen Index und EXTERNAL_KEY_CONFLICT-Vorprüfung) und exportiert _RowNumber, _ErrorCode, _ErrorColumn, _ErrorMessage und _CascadeParentRef (24h TTL).",
         entitiesTitle: "Registrierte Entitäts-Provider & Erweiterbarkeit",
         entitiesIntro:
-          "Zehn Domänen-Provider sind für CRM, Identity und PartyKernel integriert; weitere Module implementieren direkt IEntityDataExchangeProvider (der ältere EfCoreEntityDataExchangeProviderBase-Helper ist in Produktion ungenutzt).",
+          "Zehn Domänen-Provider sind für CRM, Identity und Contacts integriert; weitere Module implementieren direkt IEntityDataExchangeProvider (der ältere EfCoreEntityDataExchangeProviderBase-Helper ist in Produktion ungenutzt).",
         normalizationTitle: "Deklarativer 17-Regel-Transformationsvertrag",
         normalizationIntro:
           "Jede DataExchangeColumnMapping kann eine DataExchangeTransformRule enthalten, die vor der strikten Typvalidierung in linearer Zeit ausgeführt wird.",
