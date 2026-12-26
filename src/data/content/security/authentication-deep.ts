@@ -196,7 +196,7 @@ const sections: DocSection[] = [
         'Unique token ID (Guid "N") for CSRF binding & Redis revocation denylist',
         "JwtService",
       ],
-      ["nameidentifier (sub)", "Principal ID (AdminId or CustomerAccountId Guid)", "JwtService"],
+      ["nameidentifier (sub)", "Principal ID (UserId or CustomerAccountId Guid)", "JwtService"],
       ["name", "Username", "JwtService"],
       ["principal_type", "Required account family, admin or customer_account", "JwtService"],
       [
@@ -216,7 +216,7 @@ const sections: DocSection[] = [
       ],
       [
         "imp",
-        "Original impersonator AdminId checked fail-closed against revocation cache",
+        "Original impersonator UserId checked fail-closed against revocation cache",
         "ImpersonateCommand",
       ],
       [
@@ -351,7 +351,7 @@ public bool Verify(string password, string hash) =>
       ],
       ["Lockout on First Failure", "No", "—"],
       ["Reset Counter on Success", "Yes (automatic)", "—"],
-      ["Admin Can Unlock", "Yes (POST /api/v1/admins/{id}/unlock)", "—"],
+      ["Admin Can Unlock", "Yes (POST /api/v1/users/{id}/unlock)", "—"],
     ],
   },
 
@@ -581,7 +581,7 @@ public record ExternalUserInfo(
 // OtpService binds each 6-digit code with HMAC-SHA256(Verification:VerifierKey):
 //   • Normalized email (.Trim().ToLowerInvariant()) across generate/peek/consume
 //   • Lookback window clamped safely against VerificationSettings.ResendWindowMinutes
-//   • Step 2 (AdminVerifyResetOtp) peeks OTP without consuming it and mints a
+//   • Step 2 (UserVerifyResetOtp) peeks OTP without consuming it and mints a
 //     single-use PasswordResetToken (Purpose = "reset-grant", MaxVerificationAttempts = 5)
 //   • Step 3 (AdminResetPasswordWithOtp) validates TenantPasswordValidator + Breached + History
 //     FIRST so HTTP 422 never burns the OTP, then atomically consumes grant + OtpCode
@@ -602,7 +602,7 @@ public record ExternalUserInfo(
     direction: "horizontal",
     nodes: [
       { id: "super", label: "SuperAdmin", type: "primary" },
-      { id: "impersonate", label: "POST /auth/admin/impersonate/{id}", type: "warning" },
+      { id: "impersonate", label: "POST /auth/user/impersonate/{id}", type: "warning" },
       {
         id: "check",
         label: "Security, Sudo & Lockout",
@@ -617,7 +617,7 @@ public record ExternalUserInfo(
         description: "Target claims + imp claim; non-extendable 8h ceiling",
       },
       { id: "act", label: "Act as Target Admin", type: "info" },
-      { id: "stop", label: "POST /auth/admin/stop-impersonation", type: "primary" },
+      { id: "stop", label: "POST /auth/user/stop-impersonation", type: "primary" },
       {
         id: "restore",
         label: "Revocation Check & Restore",
@@ -685,7 +685,7 @@ public record ExternalUserInfo(
         "Sudo Step-Up Ticket",
         "X-Sudo-Token / scripe_sudo_token HMAC + Distributed Lock (ISovereignSudoProtectedCommand)",
         "15 minutes (900s)",
-        "Bound to (AdminId, SessionIdHash, Method); FE <SudoVerificationModal /> expands 403 retry across SudoRevokedOrExpired / SudoPolicyDowngradeRefused / SudoTokenInvalid",
+        "Bound to (UserId, SessionIdHash, Method); FE <SudoVerificationModal /> expands 403 retry across SudoRevokedOrExpired / SudoPolicyDowngradeRefused / SudoTokenInvalid",
       ],
       [
         "Split Logout & OIDC Session",

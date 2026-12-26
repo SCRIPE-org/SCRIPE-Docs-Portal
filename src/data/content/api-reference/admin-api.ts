@@ -10,9 +10,9 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Setting", "Value"],
     rows: [
-      ["Base URL", "/api/v1/admins"],
+      ["Base URL", "/api/v1/users"],
       ["Auth Required", "Yes — Bearer Token + AdminOnly"],
-      ["Permission Prefix", "admins.*"],
+      ["Permission Prefix", "users.*"],
       ["Rate Limit", "global (100 req/min)"],
     ],
   },
@@ -29,33 +29,33 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/admins",
+        path: "/api/v1/users",
         descriptionKey: "apiReference.adminApi.listDesc",
-        auth: "admins.view",
+        auth: "users.view",
       },
       {
         method: "GET",
-        path: "/api/v1/admins/{id}",
+        path: "/api/v1/users/{id}",
         descriptionKey: "apiReference.adminApi.getByIdDesc",
-        auth: "admins.view",
+        auth: "users.view",
       },
       {
         method: "POST",
-        path: "/api/v1/admins",
+        path: "/api/v1/users",
         descriptionKey: "apiReference.adminApi.createDesc",
-        auth: "admins.create",
+        auth: "users.create",
       },
       {
         method: "PUT",
-        path: "/api/v1/admins/{id}",
+        path: "/api/v1/users/{id}",
         descriptionKey: "apiReference.adminApi.updateDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "DELETE",
-        path: "/api/v1/admins/{id}",
+        path: "/api/v1/users/{id}",
         descriptionKey: "apiReference.adminApi.deleteDesc",
-        auth: "admins.delete",
+        auth: "users.delete",
       },
     ],
   },
@@ -65,11 +65,11 @@ const sections: DocSection[] = [
       {
         label: "List (GET)",
         language: "json",
-        filename: "GET /admins?page=1&pageSize=10&search=john",
+        filename: "GET /users?page=1&pageSize=10&search=john",
         code: `{
   "items": [
     {
-      "id": "admin-uuid",
+      "id": "user-uuid",
       "email": "admin@acme.com",
       "firstName": "John",
       "lastName": "Doe",
@@ -89,9 +89,9 @@ const sections: DocSection[] = [
       {
         label: "Create (POST)",
         language: "json",
-        filename: "POST /admins — Request",
+        filename: "POST /users — Request",
         code: `{
-  "email": "newadmin@acme.com",
+  "email": "newuser@acme.com",
   "firstName": "Jane",
   "lastName": "Smith",
   "password": "AdminP@ss123!",
@@ -103,7 +103,7 @@ const sections: DocSection[] = [
       {
         label: "Update (PUT)",
         language: "json",
-        filename: "PUT /admins/{id} — Request",
+        filename: "PUT /users/{id} — Request",
         code: `{
   "firstName": "Janet",
   "lastName": "Smith-Jones",
@@ -127,39 +127,39 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/activate",
+        path: "/api/v1/users/{id}/activate",
         descriptionKey: "apiReference.adminApi.activateDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/deactivate",
+        path: "/api/v1/users/{id}/deactivate",
         descriptionKey: "apiReference.adminApi.deactivateDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/block",
+        path: "/api/v1/users/{id}/block",
         descriptionKey: "apiReference.adminApi.blockDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/unblock",
+        path: "/api/v1/users/{id}/unblock",
         descriptionKey: "apiReference.adminApi.unblockDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/unlock",
+        path: "/api/v1/users/{id}/unlock",
         descriptionKey: "apiReference.adminApi.unlockDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/reset-password",
+        path: "/api/v1/users/{id}/reset-password",
         descriptionKey: "apiReference.adminApi.resetPasswordDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
     ],
   },
@@ -177,27 +177,27 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/admins/bulk-activate",
+        path: "/api/v1/users/bulk-activate",
         descriptionKey: "apiReference.adminApi.bulkActivateDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/bulk-deactivate",
+        path: "/api/v1/users/bulk-deactivate",
         descriptionKey: "apiReference.adminApi.bulkDeactivateDesc",
-        auth: "admins.update",
+        auth: "users.update",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/bulk-delete",
+        path: "/api/v1/users/bulk-delete",
         descriptionKey: "apiReference.adminApi.bulkDeleteDesc",
-        auth: "admins.delete",
+        auth: "users.delete",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/bulk-delete-all",
+        path: "/api/v1/users/bulk-delete-all",
         descriptionKey: "apiReference.adminApi.bulkDeleteAllDesc",
-        auth: "admins.delete",
+        auth: "users.delete",
       },
     ],
   },
@@ -207,12 +207,12 @@ const sections: DocSection[] = [
       {
         label: "Bulk by IDs",
         language: "json",
-        filename: "POST /admins/bulk-delete — By ID Selection",
+        filename: "POST /users/bulk-delete — By ID Selection",
         code: `{
   "ids": [
-    "admin-uuid-1",
-    "admin-uuid-2",
-    "admin-uuid-3"
+    "user-uuid-1",
+    "user-uuid-2",
+    "user-uuid-3"
   ]
 }
 
@@ -222,7 +222,7 @@ const sections: DocSection[] = [
       {
         label: "Bulk All (Filtered)",
         language: "json",
-        filename: "POST /admins/bulk-delete-all — Filter-Based",
+        filename: "POST /users/bulk-delete-all — Filter-Based",
         code: `// Deletes ALL matching the current filter (scoped to tenant)
 {
   "filter": {
@@ -230,7 +230,7 @@ const sections: DocSection[] = [
     "isActive": false,
     "roleId": "role-uuid"
   },
-  "excludeIds": ["protected-admin-uuid"]
+  "excludeIds": ["protected-user-uuid"]
 }
 
 // Response (200)
@@ -251,25 +251,25 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/impersonate/{id}",
+        path: "/api/v1/auth/user/impersonate/{id}",
         descriptionKey: "apiReference.adminApi.impersonateDesc",
-        auth: "SuperAdmin only (admins.impersonate + X-Sudo-Token)",
+        auth: "SuperAdmin only (users.impersonate + X-Sudo-Token)",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/stop-impersonation",
+        path: "/api/v1/auth/user/stop-impersonation",
         descriptionKey: "apiReference.adminApi.stopImpersonateDesc",
         auth: "Impersonating admin",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/transfer",
+        path: "/api/v1/users/{id}/transfer",
         descriptionKey: "apiReference.adminApi.transferDesc",
         auth: "SuperAdmin only",
       },
       {
         method: "POST",
-        path: "/api/v1/admins/{id}/protect",
+        path: "/api/v1/users/{id}/protect",
         descriptionKey: "apiReference.adminApi.protectDesc",
         auth: "SuperAdmin only",
       },

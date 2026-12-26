@@ -69,7 +69,7 @@ const sections: DocSection[] = [
   "permissions": [
     {
       "id": "perm-uuid",
-      "name": "admins.view",
+      "name": "users.view",
       "category": "Admin Management",
       "restrictedFields": ["email", "phoneNumber"]
     }
@@ -90,7 +90,7 @@ const sections: DocSection[] = [
   "permissionIds": ["perm-uuid-1", "perm-uuid-2"],
   "menuItemIds": ["menu-uuid-1", "menu-uuid-2"],
   "restrictedFields": {
-    "admins.view": ["phoneNumber", "lastLoginAt"],
+    "users.view": ["phoneNumber", "lastLoginAt"],
     "customer-accounts.view": ["email", "phoneNumber"]
   }
 }`,
@@ -232,10 +232,10 @@ const sections: DocSection[] = [
     "name": "Admin Management",
     "slug": "admins",
     "permissions": [
-      { "id": "p1", "name": "admins.view", "description": "View admin list" },
-      { "id": "p2", "name": "admins.create", "description": "Create new admins" },
-      { "id": "p3", "name": "admins.update", "description": "Update admin details" },
-      { "id": "p4", "name": "admins.delete", "description": "Delete admins" }
+      { "id": "p1", "name": "users.view", "description": "View admin list" },
+      { "id": "p2", "name": "users.create", "description": "Create new admins" },
+      { "id": "p3", "name": "users.update", "description": "Update admin details" },
+      { "id": "p4", "name": "users.delete", "description": "Delete admins" }
     ]
   },
   {

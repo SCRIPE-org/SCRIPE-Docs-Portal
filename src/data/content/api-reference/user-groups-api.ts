@@ -83,7 +83,7 @@ const sections: DocSection[] = [
   "isActive": true,
   "members": [
     {
-      "adminId": "ENCRYPTED_ADMIN_ID",
+      "userId": "ENCRYPTED_USER_ID",
       "firstName": "John",
       "lastName": "Doe",
       "username": "johndoe",
@@ -102,7 +102,7 @@ const sections: DocSection[] = [
   ],
   "restrictions": [
     {
-      "permissionCode": "admins.view",
+      "permissionCode": "users.view",
       "restrictedFields": ["salary", "ssn", "bankAccount"]
     }
   ]
@@ -168,9 +168,9 @@ const sections: DocSection[] = [
     language: "json",
     filename: "POST /api/v1/UserGroups/{groupId}/members — Request",
     code: `{
-  "adminIds": [
-    "ENCRYPTED_ADMIN_ID_1",
-    "ENCRYPTED_ADMIN_ID_2"
+  "userIds": [
+    "ENCRYPTED_USER_ID_1",
+    "ENCRYPTED_USER_ID_2"
   ]
 }`,
   },
@@ -221,7 +221,7 @@ const sections: DocSection[] = [
         code: `{
   "restrictions": [
     {
-      "permissionCode": "admins.view",
+      "permissionCode": "users.view",
       "restrictedFields": ["salary", "bankAccount", "ssn"]
     },
     {
