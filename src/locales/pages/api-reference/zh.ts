@@ -290,7 +290,7 @@ export const zh = {
         "基于 Hangfire 列队运作的安全异步发送中心，处理所有的信件模板拼装、排队延时及补发。",
       listEmailsDesc: "查询系统所有的成功、排队或丢包废弃纪录列表。所需权限为 emails.view。",
       sendEmailDesc:
-        "发送单封邮件。将 recipientType 设为 Admin、CustomerAccount 或 Custom。所需权限为 emails.create。",
+        "发送单封邮件。将 recipientType 设为 User、CustomerAccount 或 Custom。所需权限为 emails.create。",
       sendBulkDesc:
         "向 recipientEmails 中的所有地址发送相同的主题和正文。所需权限为 emails.create。",
       cancelEmailDesc:

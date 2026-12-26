@@ -349,7 +349,7 @@ export const en = {
       listEmailsDesc:
         "List sent/queued/failed emails with pagination and status filters. Requires emails.view.",
       sendEmailDesc:
-        "Send one email. Set recipientType to Admin, CustomerAccount or Custom. Requires emails.create.",
+        "Send one email. Set recipientType to User, CustomerAccount or Custom. Requires emails.create.",
       sendBulkDesc:
         "Send the same subject and body to the addresses in recipientEmails. Requires emails.create.",
       cancelEmailDesc: "Cancel a queued (not yet sent) email. Requires emails.create.",

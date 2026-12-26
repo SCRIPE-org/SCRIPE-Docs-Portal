@@ -373,7 +373,7 @@ export const es = {
       listEmailsDesc:
         "Histórico general log de operaciones que fallaron (Bad Request, SMTP Error, Spam filter). Permiso necesario emails.view.",
       sendEmailDesc:
-        "Envía un correo con el valor Admin, CustomerAccount o Custom en recipientType. Permiso necesario emails.create.",
+        "Envía un correo con el valor User, CustomerAccount o Custom en recipientType. Permiso necesario emails.create.",
       sendBulkDesc:
         "Envía el mismo asunto y contenido a las direcciones de recipientEmails. Permiso necesario emails.create.",
       cancelEmailDesc:

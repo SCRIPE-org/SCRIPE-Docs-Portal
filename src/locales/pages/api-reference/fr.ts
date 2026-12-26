@@ -391,7 +391,7 @@ export const fr = {
       listEmailsDesc:
         "Exploration des journaux : renvoie les rapports et compte-rendu SMTP (ex: Erreurs 500, Adresses Introuvables, Blocage Anti-Spam). Autorisation requise emails.view.",
       sendEmailDesc:
-        "Envoyez un e-mail avec recipientType défini sur Admin, CustomerAccount ou Custom. Autorisation requise emails.create.",
+        "Envoyez un e-mail avec recipientType défini sur User, CustomerAccount ou Custom. Autorisation requise emails.create.",
       sendBulkDesc:
         "Envoyez le même objet et le même contenu aux adresses de recipientEmails. Autorisation requise emails.create.",
       cancelEmailDesc:

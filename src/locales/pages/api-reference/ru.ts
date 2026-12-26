@@ -321,7 +321,7 @@ export const ru = {
       listEmailsDesc:
         "Просмотр логов отправленных, в очереди и ошибочных (Failed) писем. Требуется разрешение emails.view.",
       sendEmailDesc:
-        "Отправьте одно письмо. В поле recipientType укажите Admin, CustomerAccount или Custom. Требуется разрешение emails.create.",
+        "Отправьте одно письмо. В поле recipientType укажите User, CustomerAccount или Custom. Требуется разрешение emails.create.",
       sendBulkDesc:
         "Отправьте письмо с одной темой и текстом на все адреса из recipientEmails. Требуется разрешение emails.create.",
       cancelEmailDesc:

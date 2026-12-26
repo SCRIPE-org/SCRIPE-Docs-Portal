@@ -301,7 +301,7 @@ export const de = {
       listEmailsDesc:
         "Listet E-Mails (gesendet, in Warteschlange, fehlgeschlagen). Erforderliche Berechtigung emails.view.",
       sendEmailDesc:
-        "Eine E-Mail senden. Für recipientType sind Admin, CustomerAccount und Custom zulässig. Erforderliche Berechtigung emails.create.",
+        "Eine E-Mail senden. Für recipientType sind User, CustomerAccount und Custom zulässig. Erforderliche Berechtigung emails.create.",
       sendBulkDesc:
         "Denselben Betreff und Text an alle Adressen in recipientEmails senden. Erforderliche Berechtigung emails.create.",
       cancelEmailDesc:

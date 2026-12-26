@@ -283,7 +283,7 @@ export const ar = {
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
       listEmailsDesc: "سجل البريد المُرسل والمخفق. يتطلب الإذن emails.view.",
       sendEmailDesc:
-        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام Admin أو CustomerAccount أو Custom. يتطلب الإذن emails.create.",
+        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام User أو CustomerAccount أو Custom. يتطلب الإذن emails.create.",
       sendBulkDesc:
         "أرسل الرسالة نفسها بالعنوان والمحتوى ذاتهما إلى العناوين المدرجة في recipientEmails. يتطلب الإذن emails.create.",
       cancelEmailDesc: "إلغاء الإرسال للبريد في الطابور المجدول. يتطلب الإذن emails.create.",
