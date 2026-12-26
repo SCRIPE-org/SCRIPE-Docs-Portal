@@ -73,7 +73,7 @@ export const es = {
         "Las sesiones de espacios de trabajo y dominios personalizados emplean cookies HttpOnly Secure SameSite=Lax (__Host-scripe_refresh_token vía micro-relay HMAC) para permitir redirecciones SSO de primer nivel y bloquear subpeticiones entre sitios.",
       federationControlsTitle: "Gobernanza WebAuthn Dual-RP y Elevación Sudo",
       federationControlsContent:
-        "Bajo la Federación Central, el inicio nativo de administradores y passkeys WebAuthn permanecen fijados en admin.scripe.org y *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) con WebAuthn:UserVerification = 'required', PasskeyAuthLimit = 12 (15 min) y paridad de migraciones --idempotent sin errores en PostgreSQL 18, SQL Server 2025 y Oracle 21c XE en vivo (esquema IDENTITY). AdminPasskey.RpId (varchar(253)) y AllowedRpIds se validan en Fido2PasskeyService, mientras ISovereignSudoProtectedCommand exige X-Sudo-Token de 15 minutos con reintento automático en <SudoVerificationModal />.",
+        "Bajo la Federación Central, el inicio nativo de administradores y passkeys WebAuthn permanecen fijados en admin.scripe.org y *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) con WebAuthn:UserVerification = 'required', PasskeyAuthLimit = 12 (15 min) y paridad de migraciones --idempotent sin errores en PostgreSQL 18, SQL Server 2025 y Oracle 21c XE en vivo (esquema IDENTITY). UserPasskey.RpId (varchar(253)) y AllowedRpIds se validan en Fido2PasskeyService, mientras ISovereignSudoProtectedCommand exige X-Sudo-Token de 15 minutos con reintento automático en <SudoVerificationModal />.",
       workspaceRoutingTitle: "Enrutamiento de Acceso Multi-Espacio",
       workspaceRoutingIntro:
         "Al iniciar sesión en el dominio global sin inquilino predeterminado, el gestor aplica un algoritmo de 3 casos: acceso acotado por tenantId, acceso directo para administrador de plataforma (isPlatformAdmin) y descubrimiento de espacios por correo electrónico.",
@@ -115,7 +115,7 @@ export const es = {
         "SCRIPE uses the Authorization Code Flow with PKCE (Proof Key for Code Exchange) for SSO. This is the most secure OAuth2 flow, recommended by the OAuth 2.1 specification for all client types.",
       step1Title: "1. Descubrimiento de Proveedores",
       step1Content:
-        "La interfaz de acceso en https://auth.scripe.org obtiene los proveedores activos mediante GET /api/v1/auth/oidc/providers/admin según Tenancy:AuthBaseUrl y OriginRouting.",
+        "La interfaz de acceso en https://auth.scripe.org obtiene los proveedores activos mediante GET /api/v1/auth/oidc/providers/user según Tenancy:AuthBaseUrl y OriginRouting.",
       step2Title: "2. Reto PKCE y Ticket de Estado en Servidor",
       step2Content:
         "Al pulsar un proveedor SSO, el frontend invoca POST /api/v1/auth/oidc/challenge. El backend guarda code_verifier, nonce, state y returnOrigin validado dentro de ExternalAuthStateTicket en servidor (nunca en sessionStorage del navegador).",
@@ -135,7 +135,7 @@ export const es = {
       entityModelContent:
         "The IdentityProvider entity stores all OIDC configuration for an external IdP. Each provider is optionally scoped to a tenant (TenantId = null means system-wide).",
       linkingContent:
-        "Vincular una cuenta autenticada exige elevación Sudo (X-Sudo-Token) vía POST /api/v1/auth/admin/external-logins/initiate-link (la ruta directa /external-logins/link devuelve 410 Gone) y concluye mediante el callback central y handoff.",
+        "Vincular una cuenta autenticada exige elevación Sudo (X-Sudo-Token) vía POST /api/v1/auth/user/external-logins/initiate-link (la ruta directa /external-logins/link devuelve 410 Gone) y concluye mediante el callback central y handoff.",
       centralRelayTitle: "Micro-Relay HMAC de Sesión en Dominio Personalizado y CORS Dinámico",
       centralRelayContent:
         "Los dominios propios verificados no comparten cookies entre sitios con api.scripe.org; por ello Node.js BFF expone /api/auth/session/establish, /refresh y /logout protegidos con Sec-Fetch-Site/Origin y firma HMAC-SHA256 (X-Scripe-Session-Relay-*, ventana 30s, nonce 60s, partición de límite de tasa por X-Scripe-Session-Relay-Client-Ip y X-Scripe-Relay-Refresh-MaxAge: 0 para staySignedIn=false) emitiendo __Host-scripe_refresh_token local. Cuando SSO en auth.scripe.org/sso/continue requiere 2FA, PostMfaHandoffHelper, TenantOriginOwnershipValidator y ssoTwoFactorBridge.ts emiten un ticket post-MFA hacia {ReturnOrigin}/sso/callback, respaldado en producción por Cloudflare X-Scripe-Origin-Verify, ForwardedHeaders ForwardLimit=2, claims email+xms_edov en Entra, scopes user:email read:user en GitHub y configuración SAML ACS en 2 pasos.",

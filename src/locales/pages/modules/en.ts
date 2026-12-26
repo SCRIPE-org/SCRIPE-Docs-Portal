@@ -1805,17 +1805,17 @@ export const en = {
     identityAuthSessions: {
       title: "Auth Sessions, Recovery Credentials & Token Management",
       description:
-        "Deep-dive into Identity authentication, recovery, and credential entities: RefreshToken, OtpCode, PasswordResetToken, PasswordHistory, QrLoginSession, WebAuthnChallenge, AdminPasskey, and ExternalLogin.",
+        "Deep-dive into Identity authentication, recovery, and credential entities: RefreshToken, OtpCode, PasswordResetToken, PasswordHistory, QrLoginSession, WebAuthnChallenge, UserPasskey, and ExternalLogin.",
       intro:
-        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and AdminPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
+        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and UserPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
       refreshTokenTitle: "RefreshToken Entity",
       refreshTokenIntro:
-        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorAdminId, enabling the StopImpersonation flow to restore the original admin's session.",
+        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorUserId, enabling the StopImpersonation flow to restore the original admin's session.",
       otpCodeTitle: "OtpCode Entity",
       otpCodeIntro:
         "OtpCode stores time-limited one-time challenges for users and customer accounts without persisting plaintext passcodes: the Code column holds an HMAC-SHA256 verifier computed with Verification:VerifierKey. Failed submissions increment Attempts up to MaxAttempts (default 5) before invalidation.",
       otpCodeNote:
-        "Never store or log plaintext OTP digits. Password reset verifies the OTP without burning it in step 2 (`AdminVerifyResetOtp`), then consumes both the ResetGrantToken and the originating OtpCode inside one `ExecuteInTransactionAsync` unit of work after password complexity, breached-denylist, and history validation succeed.",
+        "Never store or log plaintext OTP digits. Password reset verifies the OTP without burning it in step 2 (`UserVerifyResetOtp`), then consumes both the ResetGrantToken and the originating OtpCode inside one `ExecuteInTransactionAsync` unit of work after password complexity, breached-denylist, and history validation succeed.",
       passwordResetTokenTitle: "PasswordResetToken Entity",
       passwordResetTokenIntro:
         "PasswordResetToken replaces untyped cache recovery strings with durable, pre-auth multi-tenant recovery records stored without global query filters. It backs email magic links (`PurposeMagicLink`), single-use step-3 reset grants (`PurposeResetGrant`) carrying `AllowedTenantIdsJson` and `SourceCredentialId`, and OTP tenant scope bindings, enforcing a 5-attempt cap (`MaxVerificationAttempts = 5`) and atomic single-use consumption.",
@@ -1830,14 +1830,14 @@ export const en = {
       webAuthnChallengeTitle: "WebAuthnChallenge Entity",
       webAuthnChallengeIntro:
         "WebAuthnChallenge is a short-lived (5-minute) server-side nonce generated at the start of each WebAuthn ceremony (registration or authentication). The challenge is sent to the browser, signed by the authenticator, and verified on return. IsUsed = true prevents replay attacks. Origin binding prevents cross-origin ceremony hijacking.",
-      adminPasskeyTitle: "AdminPasskey Entity",
+      adminPasskeyTitle: "UserPasskey Entity",
       adminPasskeyIntro:
-        "AdminPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
+        "UserPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
       adminPasskeyNote:
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin links a provider identity to one account. Exactly one of AdminId and CustomerAccountId is set. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
+        "ExternalLogin links a provider identity to one account. Exactly one of UserId and CustomerAccountId is set. IdentityProviderId is null for built-in social providers (Google, Facebook, Apple, Microsoft) and set for custom OIDC/SAML providers configured per-tenant.",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },
@@ -1891,34 +1891,34 @@ export const en = {
     identityThemesWorkspace: {
       title: "Workspaces & Pinning Entities",
       description:
-        "Entity-level documentation for SCRIPE's workspace system (Workspace and AdminWorkspacePin). Legacy theme marketplace and dashboard preset entities were retired in SCRIPE-834.",
+        "Entity-level documentation for SCRIPE's workspace system (Workspace and UserWorkspacePin). Legacy theme marketplace and dashboard preset entities were retired in SCRIPE-834.",
       intro:
-        "SCRIPE's workspace navigation layer is powered by two active entities: Workspace defines top-level navigation contexts, and AdminWorkspacePin stores per-admin pinned workspaces. Legacy LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog, and DashboardPreset tables were retired in SCRIPE-834.",
+        "SCRIPE's workspace navigation layer is powered by two active entities: Workspace defines top-level navigation contexts, and UserWorkspacePin stores per-admin pinned workspaces. Legacy LoginTheme, LoginThemePurchase, TenantThemeFavorite, ThemeApplyLog, and DashboardPreset tables were retired in SCRIPE-834.",
       workspaceTitle: "Workspace Entity",
       workspaceIntro:
         "Workspace is the top-level navigation container in SCRIPE's dual-rail workspace model. The primary rail shows workspace icons; clicking one switches the secondary rail to that workspace's menu tree. System workspaces are seeded by IModuleMenuProvider at startup (smart-sync by Key). The Key field is an immutable stable identifier — changing it would break all FK references in MenuItem.",
-      adminWorkspacePinTitle: "AdminWorkspacePin Entity",
+      adminWorkspacePinTitle: "UserWorkspacePin Entity",
       adminWorkspacePinIntro:
-        "AdminWorkspacePin stores an admin's pinned workspaces in the primary rail. Pins are context-scoped: platform-level pins (TenantId = null) are shown when the admin has no tenant selected; tenant-level pins (TenantId = GUID) are shown when that tenant is active. This entity intentionally does NOT use soft delete — unpinning permanently removes the row (pins are ephemeral preferences, not business data).",
+        "UserWorkspacePin stores an admin's pinned workspaces in the primary rail. Pins are context-scoped: platform-level pins (TenantId = null) are shown when the admin has no tenant selected; tenant-level pins (TenantId = GUID) are shown when that tenant is active. This entity intentionally does NOT use soft delete — unpinning permanently removes the row (pins are ephemeral preferences, not business data).",
       adminWorkspacePinNote:
-        "AdminWorkspacePin uses a factory method (AdminWorkspacePin.Create) and private setters to enforce invariants. The entity is immutable after creation except for SortOrder via SetSortOrder(). Synthetic default workspace auto-pinning was retired alongside dead BootstrapAdminPinsCommand code (BE #254 / SCRIPE-834).",
+        "UserWorkspacePin uses a factory method (UserWorkspacePin.Create) and private setters to enforce invariants. The entity is immutable after creation except for SortOrder via SetSortOrder(). Synthetic default workspace auto-pinning was retired alongside dead BootstrapAdminPinsCommand code (BE #254 / SCRIPE-834).",
     },
     identityAccessControlDeep: {
       title: "Access Control Deep Dive",
       description:
-        "Entity-level documentation for AdminRole (role assignment junction with tenant scoping and expiry), AdminUserGroup (group membership), and UserGroupRestriction (additive field-level restrictions for group members).",
+        "Entity-level documentation for UserRole (role assignment junction with tenant scoping and expiry), UserGroupMembership (group membership), and UserGroupRestriction (additive field-level restrictions for group members).",
       intro:
-        "SCRIPE's access control system is built on three junction/restriction entities. AdminRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. AdminUserGroup links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
-      adminRoleTitle: "AdminRole Entity",
+        "SCRIPE's access control system is built on three junction/restriction entities. UserRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. UserGroupMembership links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
+      adminRoleTitle: "UserRole Entity",
       adminRoleIntro:
-        "AdminRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
+        "UserRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
       adminRoleNote:
-        "Expired AdminRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
-      adminUserGroupTitle: "AdminUserGroup Entity",
+        "Expired UserRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
+      adminUserGroupTitle: "UserGroupMembership Entity",
       adminUserGroupIntro:
-        "AdminUserGroup is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. AdminUserGroup is auditable via AuditableEntity.",
+        "UserGroupMembership is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. UserGroupMembership is auditable via AuditableEntity.",
       adminUserGroupNote:
-        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct AdminRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
+        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct UserRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
       userGroupRestrictionTitle: "UserGroupRestriction Entity",
       userGroupRestrictionIntro:
         "UserGroupRestriction defines field-level data restrictions for a user group. When an admin belongs to a group with restrictions, the listed fields are nullified in API responses for that resource. Restrictions are additive — group restrictions UNION with role-level restrictions, never override or reduce them. This means belonging to more groups can only increase restrictions, never decrease them.",

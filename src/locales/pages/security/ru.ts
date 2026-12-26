@@ -69,7 +69,7 @@ export const ru = {
         "Рабочие и кастомные домены используют cookies HttpOnly Secure SameSite=Lax (__Host-scripe_refresh_token через HMAC micro-relay), обеспечивая SSO-редиректы верхнего уровня и блокируя межсайтовые подзапросы.",
       federationControlsTitle: "Управление Dual-RP WebAuthn и Sudo Step-Up",
       federationControlsContent:
-        "В режиме Central Federation нативный вход администраторов и passkeys WebAuthn закреплены на admin.scripe.org и *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) с WebAuthn:UserVerification = 'required', PasskeyAuthLimit = 12 (15 мин) и паритетом --idempotent миграций без ошибок на PostgreSQL 18, SQL Server 2025 и live Oracle 21c XE (схема IDENTITY). AdminPasskey.RpId (varchar(253)) и AllowedRpIds проверяются в Fido2PasskeyService, а команды ISovereignSudoProtectedCommand требуют 15-минутный HMAC X-Sudo-Token с автоповтором через <SudoVerificationModal />.",
+        "В режиме Central Federation нативный вход администраторов и passkeys WebAuthn закреплены на admin.scripe.org и *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) с WebAuthn:UserVerification = 'required', PasskeyAuthLimit = 12 (15 мин) и паритетом --idempotent миграций без ошибок на PostgreSQL 18, SQL Server 2025 и live Oracle 21c XE (схема IDENTITY). UserPasskey.RpId (varchar(253)) и AllowedRpIds проверяются в Fido2PasskeyService, а команды ISovereignSudoProtectedCommand требуют 15-минутный HMAC X-Sudo-Token с автоповтором через <SudoVerificationModal />.",
       workspaceRoutingTitle: "Маршрутизация Входа в Несколько Рабочих Пространств",
       workspaceRoutingIntro:
         "При авторизации на платформенном домене без предзаданного тенанта алгоритм проверяет 3 сценария: вход по ID тенанта, прямой вход платформенного администратора (флаг isPlatformAdmin) и поиск организаций по почте с отображением селектора.",
@@ -120,7 +120,7 @@ export const ru = {
         "SCRIPE uses the Authorization Code Flow with PKCE (Proof Key for Code Exchange) for SSO. This is the most secure OAuth2 flow, recommended by the OAuth 2.1 specification for all client types.",
       step1Title: "1. Обнаружение провайдеров",
       step1Content:
-        "Страница входа на https://auth.scripe.org загружает активных провайдеров через GET /api/v1/auth/oidc/providers/admin согласно Tenancy:AuthBaseUrl и OriginRouting.",
+        "Страница входа на https://auth.scripe.org загружает активных провайдеров через GET /api/v1/auth/oidc/providers/user согласно Tenancy:AuthBaseUrl и OriginRouting.",
       step2Title: "2. Серверный PKCE и State Ticket",
       step2Content:
         "При выборе SSO-провайдера фронтенд вызывает POST /api/v1/auth/oidc/challenge. Бэкенд сохраняет code_verifier, nonce, state и проверенный returnOrigin в серверном ExternalAuthStateTicket (без browser sessionStorage).",
@@ -140,7 +140,7 @@ export const ru = {
       entityModelContent:
         "The IdentityProvider entity stores all OIDC configuration for an external IdP. Each provider is optionally scoped to a tenant (TenantId = null means system-wide).",
       linkingContent:
-        "Привязка внешней учетной записи требует Sudo-подтверждения (X-Sudo-Token) через POST /api/v1/auth/admin/external-logins/initiate-link (прямой /external-logins/link возвращает 410 Gone) и завершается через центральный callback и handoff.",
+        "Привязка внешней учетной записи требует Sudo-подтверждения (X-Sudo-Token) через POST /api/v1/auth/user/external-logins/initiate-link (прямой /external-logins/link возвращает 410 Gone) и завершается через центральный callback и handoff.",
       centralRelayTitle: "First-Party HMAC Session Micro-Relay и динамический CORS",
       centralRelayContent:
         "Проверенные кастомные домены не разделяют cookies с api.scripe.org, поэтому Node.js BFF предоставляет маршруты /api/auth/session/establish, /refresh и /logout с проверкой Sec-Fetch-Site/Origin и HMAC-SHA256 (X-Scripe-Session-Relay-*, окно 30с, nonce 60с, разделение rate-limit по X-Scripe-Session-Relay-Client-Ip и X-Scripe-Relay-Refresh-MaxAge: 0 для staySignedIn=false), выдавая локальный __Host-scripe_refresh_token. При Hybrid-2FA на auth.scripe.org/sso/continue PostMfaHandoffHelper, TenantOriginOwnershipValidator и ssoTwoFactorBridge.ts выпускают post-MFA тикет обратно на {ReturnOrigin}/sso/callback, а продакшен использует Cloudflare X-Scripe-Origin-Verify, ForwardedHeaders ForwardLimit=2, клеймы Entra email+xms_edov, скоупы GitHub user:email read:user и 2-шаговую настройку SAML ACS.",

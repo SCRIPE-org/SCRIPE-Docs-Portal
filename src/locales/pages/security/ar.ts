@@ -75,7 +75,7 @@ export const ar = {
         "تستخدم جلسات مساحات العمل والنطاقات المخصصة ملفات تعريف ارتباط HttpOnly Secure SameSite=Lax (__Host-scripe_refresh_token عبر مرحّل HMAC) لدعم إعادة توجيه SSO الآمنة مع منع الطلبات الفرعية العابرة للمواقع.",
       federationControlsTitle: "حوكمة مفاتيح المرور ثنائية النطاق (Dual-RP) والتحقق التصعيدي Sudo",
       federationControlsContent:
-        "تحت نظام الاتحاد المركزي، تبقى مصادقة المسؤولين الأصلية ومفاتيح المرور محصورة في admin.scripe.org و *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) مع فرض WebAuthn:UserVerification = 'required' و PasskeyAuthLimit = 12 (لكل 15 دقيقة) وتكافؤ مخطط قاعدة البيانات (--idempotent) دون أخطاء عبر PostgreSQL 18 و SQL Server 2025 و Oracle 21c XE (مخطط IDENTITY). يتحقق Fido2PasskeyService من AdminPasskey.RpId و AllowedRpIds، بينما تفرض أوامر ISovereignSudoProtectedCommand رمز X-Sudo-Token لـ 15 دقيقة مع نافذة <SudoVerificationModal /> التلقائية.",
+        "تحت نظام الاتحاد المركزي، تبقى مصادقة المسؤولين الأصلية ومفاتيح المرور محصورة في admin.scripe.org و *.admin.scripe.org (EnableCentralNativeAndPasskeyMigration = false) مع فرض WebAuthn:UserVerification = 'required' و PasskeyAuthLimit = 12 (لكل 15 دقيقة) وتكافؤ مخطط قاعدة البيانات (--idempotent) دون أخطاء عبر PostgreSQL 18 و SQL Server 2025 و Oracle 21c XE (مخطط IDENTITY). يتحقق Fido2PasskeyService من UserPasskey.RpId و AllowedRpIds، بينما تفرض أوامر ISovereignSudoProtectedCommand رمز X-Sudo-Token لـ 15 دقيقة مع نافذة <SudoVerificationModal /> التلقائية.",
       ssoSuspensionTitle: "بوابة تعليق SSO للوحدة",
       ssoSuspensionIntro:
         "يتضمن معالج المصادقة الخارجية (ExternalLoginCommandHandler) الآن بوابة أمان لتعليق الوحدة. قبل إصدار رمز JWT بعد مصادقة SSO/OIDC، يتحقق المعالج من حالة وحدة المستخدم. إذا كان الوحدة مُعلَّقاً أو مُلغى، يُرفض تسجيل الدخول برسالة خطأ مُترجمة — مما يمنع المستخدمين المُعطَّلين من تجاوز فحوصات تسجيل الدخول القياسية عبر SSO.",
@@ -247,7 +247,7 @@ export const ar = {
         "SCRIPE uses the Authorization Code Flow with PKCE (Proof Key for Code Exchange) for SSO. This is the most secure OAuth2 flow, recommended by the OAuth 2.1 specification for all client types.",
       step1Title: "1. اكتشاف الموفر",
       step1Content:
-        "تجلب صفحة الدخول في https://auth.scripe.org الموفرين المتاحين عبر GET /api/v1/auth/oidc/providers/admin وفق Tenancy:AuthBaseUrl و OriginRouting.",
+        "تجلب صفحة الدخول في https://auth.scripe.org الموفرين المتاحين عبر GET /api/v1/auth/oidc/providers/user وفق Tenancy:AuthBaseUrl و OriginRouting.",
       step2Title: "2. تذكرة الحالة و PKCE على الخادم",
       step2Content:
         "عند اختيار موفر SSO، يستدعي العميل POST /api/v1/auth/oidc/challenge ليُنشئ الخادم code_verifier و nonce و state و returnOrigin الموثق داخل ExternalAuthStateTicket على الخادم (دون sessionStorage في المتصفح).",
@@ -267,7 +267,7 @@ export const ar = {
       entityModelContent:
         "The IdentityProvider entity stores all OIDC configuration for an external IdP. Each provider is optionally scoped to a tenant (TenantId = null means system-wide).",
       linkingContent:
-        "يتطلب ربط الحساب المصادق عليه تصعيد Sudo (X-Sudo-Token) عبر POST /api/v1/auth/admin/external-logins/initiate-link (تم إيقاف المسار المباشر /external-logins/link برمز 410 Gone)، ويكتمل الربط عبر الاستدعاء المركزي وتذكرة التسليم.",
+        "يتطلب ربط الحساب المصادق عليه تصعيد Sudo (X-Sudo-Token) عبر POST /api/v1/auth/user/external-logins/initiate-link (تم إيقاف المسار المباشر /external-logins/link برمز 410 Gone)، ويكتمل الربط عبر الاستدعاء المركزي وتذكرة التسليم.",
       centralRelayTitle: "مرحل جلسات النطاقات المخصصة (HMAC Micro-Relay) و CORS الديناميكي",
       centralRelayContent:
         "لأن النطاقات المخصصة لا تشارك ملفات تعريف الارتباط مع api.scripe.org، يوفر Node.js BFF مسارات /api/auth/session/establish و /refresh و /logout المحمية بفحص Sec-Fetch-Site/Origin وتوقيع HMAC-SHA256 (رؤوس X-Scripe-Session-Relay-* بمهلة 30ث وقفل Nonce 60ث وتقسيم حد المعدل عبر X-Scripe-Session-Relay-Client-Ip ودعم X-Scripe-Relay-Refresh-MaxAge: 0 للجلسات المؤقتة staySignedIn=false) لإصدار __Host-scripe_refresh_token محلي. وعندما يتطلب SSO على auth.scripe.org/sso/continue تحقق 2FA، يصدر PostMfaHandoffHelper و TenantOriginOwnershipValidator و ssoTwoFactorBridge.ts تذكرة تسليم بعد MFA للعودة إلى {ReturnOrigin}/sso/callback، مع إعداد Cloudflare X-Scripe-Origin-Verify و ForwardedHeaders ForwardLimit=2 ومطالبات Entra (email+xms_edov) ونطاقات GitHub (user:email read:user) وإعداد SAML ACS ذي الخطوتين.",

@@ -2346,17 +2346,17 @@ export const zh = {
     identityAuthSessions: {
       title: "身份认证会话、密码恢复与令牌管理",
       description:
-        "深入解析会话、恢复与认证核心实体：RefreshToken、OtpCode、PasswordResetToken、PasswordHistory、QrLoginSession、WebAuthnChallenge、AdminPasskey 与 ExternalLogin。",
+        "深入解析会话、恢复与认证核心实体：RefreshToken、OtpCode、PasswordResetToken、PasswordHistory、QrLoginSession、WebAuthnChallenge、UserPasskey 与 ExternalLogin。",
       intro:
-        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and AdminPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
+        "SCRIPE supports multiple concurrent authentication and recovery mechanisms in the Identity module. RefreshToken manages rotating session families, OtpCode stores keyed HMAC-SHA256 verification tags, PasswordResetToken secures magic-link and single-use reset grants across tenants without global query filters, PasswordHistory prevents credential reuse, QrLoginSession enables atomic cross-device QR login, WebAuthnChallenge and UserPasskey power FIDO2 passkeys, and ExternalLogin links federated IdPs.",
       refreshTokenTitle: "身份认证会话与令牌管理 — RefreshToken Entity",
       refreshTokenIntro:
-        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorAdminId, enabling the StopImpersonation flow to restore the original admin's session.",
+        "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorUserId, enabling the StopImpersonation flow to restore the original admin's session.",
       otpCodeTitle: "身份认证会话与令牌管理 — OtpCode Entity",
       otpCodeIntro:
         "OtpCode stores time-limited one-time challenges using a keyed HMAC-SHA256 verifier derived from Verification:VerifierKey (never plaintext OTPs). Failed attempts increment up to MaxAttempts (default 5).",
       otpCodeNote:
-        "During password recovery, step 2 validates the OTP without burning it (`AdminVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
+        "During password recovery, step 2 validates the OTP without burning it (`UserVerifyResetOtp`), and step 3 consumes both the ResetGrantToken and the originating OtpCode atomically inside one database transaction.",
       passwordResetTokenTitle: "身份认证会话与令牌管理 — PasswordResetToken Entity",
       passwordResetTokenIntro:
         "PasswordResetToken persists pre-auth magic-link hashes, single-use step-3 reset grants (`AllowedTenantIdsJson`, `SourceCredentialId`), and OTP tenant scope bindings without global tenant filters (`MaxVerificationAttempts = 5`).",
@@ -2371,33 +2371,33 @@ export const zh = {
       webAuthnChallengeTitle: "身份认证会话与令牌管理 — WebAuthnChallenge Entity",
       webAuthnChallengeIntro:
         "WebAuthnChallenge is a short-lived (5-minute) server-side nonce generated at the start of each WebAuthn ceremony (registration or authentication). The challenge is sent to the browser, signed by the authenticator, and verified on return. IsUsed = true prevents replay attacks. Origin binding prevents cross-origin ceremony hijacking.",
-      adminPasskeyTitle: "身份认证会话与令牌管理 — AdminPasskey Entity",
+      adminPasskeyTitle: "身份认证会话与令牌管理 — UserPasskey Entity",
       adminPasskeyIntro:
-        "AdminPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
+        "UserPasskey stores a registered FIDO2/WebAuthn credential for an admin. Each admin can have multiple passkeys (Touch ID, YubiKey, Windows Hello, etc.). The SignatureCounter is incremented by the authenticator on each use — a counter that goes backwards indicates a cloned credential. IsDiscoverable = true enables true passwordless login (no username entry required).",
       adminPasskeyNote:
         "The PublicKey field stores the COSE-encoded public key (not a PEM certificate). Never confuse it with a TLS certificate. Authenticators with Aaguid all-zeros (00000000-0000-0000-0000-000000000000) are privacy-preserving — the authenticator model is deliberately not disclosed.",
       externalLoginTitle: "身份认证会话与令牌管理 — ExternalLogin Entity",
       externalLoginIntro:
-        "ExternalLogin 将外部身份关联到一个账户。AdminId 与 CustomerAccountId 只能设置其中一个。 内置提供商的 IdentityProviderId 为 null。自定义 OIDC 或 SAML 配置使用该字段标识提供商。",
+        "ExternalLogin 将外部身份关联到一个账户。UserId 与 CustomerAccountId 只能设置其中一个。 内置提供商的 IdentityProviderId 为 null。自定义 OIDC 或 SAML 配置使用该字段标识提供商。",
       externalLoginNote:
         "The ProviderKey (the OIDC 'sub' claim) combined with ProviderName forms a globally unique external identity. Never rely on the Email field alone for matching — emails can change in external providers. Always use ProviderName + ProviderKey as the stable identity.",
     },
     identityAccessControlDeep: {
       title: "访问控制深度解析",
       description:
-        "实体级访问控制模型深度解析：AdminRole 角色分配、AdminUserGroup 用户组体系与 UserGroupRestriction 字段级限制。",
+        "实体级访问控制模型深度解析：UserRole 角色分配、UserGroupMembership 用户组体系与 UserGroupRestriction 字段级限制。",
       intro:
-        "SCRIPE's access control system is built on three junction/restriction entities. AdminRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. AdminUserGroup links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
-      adminRoleTitle: "访问控制深度解析 — AdminRole Entity",
+        "SCRIPE's access control system is built on three junction/restriction entities. UserRole links an admin to a role, optionally scoped to a specific tenant with an optional expiry date. UserGroupMembership links an admin to a user group, granting all roles inherited by that group. UserGroupRestriction defines field-level restrictions that are applied additively (UNION) to all group members' API responses. These three entities work together to produce a fine-grained, auditable access control model.",
+      adminRoleTitle: "访问控制深度解析 — UserRole Entity",
       adminRoleIntro:
-        "AdminRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
+        "UserRole is the junction entity between Admin and Role. TenantId scoping enables a single admin to have different roles across different tenants — a common pattern where a platform admin has SuperAdmin at platform level but only ReadOnly when drilling into a specific tenant. InheritToChildren cascades the role to all child tenants in a hierarchy. ExpiresAt enables time-limited role grants for contractors or temporary access.",
       adminRoleNote:
-        "Expired AdminRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
-      adminUserGroupTitle: "访问控制深度解析 — AdminUserGroup Entity",
+        "Expired UserRole records (ExpiresAt < UtcNow) are treated as inactive by the AuthorizationBehavior pipeline without requiring deletion. A daily cleanup job removes expired records after a grace period. AssignedBy is kept alongside AuditableEntity.CreatedBy for explicit tracking in permission audit reports.",
+      adminUserGroupTitle: "访问控制深度解析 — UserGroupMembership Entity",
       adminUserGroupIntro:
-        "AdminUserGroup is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. AdminUserGroup is auditable via AuditableEntity.",
+        "UserGroupMembership is the membership junction between Admin and UserGroup. An admin inherits all roles assigned to a group via RolePermission records. Groups simplify bulk role management — instead of assigning roles individually, assign them to a group and add admins to that group. UserGroupMembership is auditable via AuditableEntity.",
       adminUserGroupNote:
-        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct AdminRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
+        "Role inheritance through groups is additive: an admin's effective permissions are the UNION of their direct UserRole assignments and all roles inherited through every group they belong to. Removing an admin from a group immediately revokes group-inherited permissions.",
       userGroupRestrictionTitle: "访问控制深度解析 — UserGroupRestriction Entity",
       userGroupRestrictionIntro:
         "UserGroupRestriction defines field-level data restrictions for a user group. When an admin belongs to a group with restrictions, the listed fields are nullified in API responses for that resource. Restrictions are additive — group restrictions UNION with role-level restrictions, never override or reduce them. This means belonging to more groups can only increase restrictions, never decrease them.",
@@ -2865,9 +2865,9 @@ export const zh = {
     identityThemesWorkspace: {
       title: "工作空间与固定实体",
       description:
-        "记录活跃的 Workspace 与 AdminWorkspacePin 实体。旧版主题市场与仪表盘预设实体已在 SCRIPE-834 中退役。",
+        "记录活跃的 Workspace 与 UserWorkspacePin 实体。旧版主题市场与仪表盘预设实体已在 SCRIPE-834 中退役。",
       intro:
-        "工作空间导航层由 Workspace 与 AdminWorkspacePin 组成。LoginTheme、LoginThemePurchase、TenantThemeFavorite、ThemeApplyLog 与 DashboardPreset 表已在 SCRIPE-834 中退役。",
+        "工作空间导航层由 Workspace 与 UserWorkspacePin 组成。LoginTheme、LoginThemePurchase、TenantThemeFavorite、ThemeApplyLog 与 DashboardPreset 表已在 SCRIPE-834 中退役。",
       workspaceTitle: "工作空间多维布局规划治理",
       workspaceIntro:
         "自由排布业务看板、高频常用工具与快捷入口，最大化一线团队的日常协同流转能效。",

@@ -1766,7 +1766,7 @@ export const ar = {
         "يدعم SCRIPE آليات مصادقة واستعادة متعددة في وحدة Identity. يدير RefreshToken عائلات الجلسات المتجددة، ويخزن OtpCode مُتحققات HMAC-SHA256 بدون نص صريح، ويدير PasswordResetToken روابط السحر ومنح إعادة التعيين أحادية الاستخدام عبر المستأجرين، ويمنع PasswordHistory إعادة استخدام كلمات المرور، بينما تدعم QrLoginSession وWebAuthnChallenge وAdminPasskey وExternalLogin تسجيل الدخول المتقدم والاتحاد.",
       refreshTokenTitle: "كيان RefreshToken",
       refreshTokenIntro:
-        "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorAdminId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
+        "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorUserId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
       otpCodeTitle: "كيان OtpCode",
       otpCodeIntro:
         "يخزن OtpCode تحديات التحقق محدودة الوقت للمستخدمين التشغيليين وحسابات العملاء دون حفظ الرمز الصريح: يحفظ حقل Code مُتحقّق HMAC-SHA256 محسوبًا عبر Verification:VerifierKey، وتزداد Attempts حتى MaxAttempts (الافتراضي 5) قبل الإلغاء.",
@@ -1786,14 +1786,14 @@ export const ar = {
       webAuthnChallengeTitle: "كيان WebAuthnChallenge",
       webAuthnChallengeIntro:
         "WebAuthnChallenge هو nonce قصير العمر (5 دقائق) يُنشأ من طرف الخادم في بداية كل مراسم WebAuthn (تسجيل أو مصادقة). يُرسل التحدي إلى المتصفح، يوقعه المُصادق ويُتحقق منه عند العودة. IsUsed = true يمنع هجمات الإعادة. ربط Origin يمنع اختطاف المراسم عبر الأصول.",
-      adminPasskeyTitle: "كيان AdminPasskey",
+      adminPasskeyTitle: "كيان UserPasskey",
       adminPasskeyIntro:
-        "يخزن AdminPasskey بيانات اعتماد FIDO2/WebAuthn مسجلة للمسؤول. يمكن لكل مسؤول امتلاك passkeys متعددة (Touch ID، YubiKey، Windows Hello، إلخ). تزداد SignatureCounter بالمُصادق عند كل استخدام — العداد المتراجع يشير إلى بيانات اعتماد مستنسخة. IsDiscoverable = true يتيح تسجيل الدخول بلا كلمة مرور حقيقية (لا حاجة لإدخال اسم المستخدم).",
+        "يخزن UserPasskey بيانات اعتماد FIDO2/WebAuthn مسجلة للمسؤول. يمكن لكل مسؤول امتلاك passkeys متعددة (Touch ID، YubiKey، Windows Hello، إلخ). تزداد SignatureCounter بالمُصادق عند كل استخدام — العداد المتراجع يشير إلى بيانات اعتماد مستنسخة. IsDiscoverable = true يتيح تسجيل الدخول بلا كلمة مرور حقيقية (لا حاجة لإدخال اسم المستخدم).",
       adminPasskeyNote:
         "يخزن حقل PublicKey المفتاح العام بترميز COSE (وليس شهادة PEM). لا تخلط بينه وبين شهادة TLS. المُصادقون ذوو Aaguid كلها أصفار يحافظون على الخصوصية — نموذج المُصادق لا يُكشف عمدًا.",
       externalLoginTitle: "كيان ExternalLogin",
       externalLoginIntro:
-        "يربط ExternalLogin هوية المزوّد بحساب واحد. يُحدّد أحد الحقلين AdminId أو CustomerAccountId فقط. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
+        "يربط ExternalLogin هوية المزوّد بحساب واحد. يُحدّد أحد الحقلين UserId أو CustomerAccountId فقط. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
       externalLoginNote:
         "يُشكّل ProviderKey (المطالبة 'sub' في OIDC) مع ProviderName هوية خارجية فريدة عالميًا. لا تعتمد على حقل Email وحده للمطابقة — يمكن أن تتغير رسائل البريد الإلكتروني لدى المزودين الخارجيين. استخدم دائمًا ProviderName + ProviderKey كهوية مستقرة.",
     },
@@ -1856,24 +1856,24 @@ export const ar = {
       adminWorkspacePinIntro:
         "تثبيت المساحات الأكثر استخداماً في شريط الأدوات للوصول السريع والتنقل السلس.",
       adminWorkspacePinNote:
-        "يعتمد AdminWorkspacePin على دالة الإنشاء المقيدة دون حذف مؤقت. تم تقاعد التثبيت التلقائي الاصطناعي وأمر BootstrapAdminPinsCommand الميت (BE #254 / SCRIPE-834).",
+        "يعتمد UserWorkspacePin على دالة الإنشاء المقيدة دون حذف مؤقت. تم تقاعد التثبيت التلقائي الاصطناعي وأمر BootstrapAdminPinsCommand الميت (BE #254 / SCRIPE-834).",
     },
     identityAccessControlDeep: {
       title: "التعمق في التحكم بالوصول",
       description:
-        "توثيق على مستوى الكيان لـ AdminRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وAdminUserGroup (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
+        "توثيق على مستوى الكيان لـ UserRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وAdminUserGroup (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
       intro:
-        "يُبنى نظام التحكم بالوصول في SCRIPE على ثلاثة كيانات تقاطع/قيود. يربط AdminRole مسؤولًا بدور، اختياريًا محدد النطاق بمستأجر معين مع تاريخ انتهاء اختياري. يربط AdminUserGroup مسؤولًا بمجموعة مستخدمين، منحًا جميع الأدوار التي ترثها المجموعة. يعرّف UserGroupRestriction قيودًا على مستوى الحقول تُطبَّق بشكل تراكمي (UNION) على استجابات API لجميع أعضاء المجموعة.",
-      adminRoleTitle: "كيان AdminRole",
+        "يُبنى نظام التحكم بالوصول في SCRIPE على ثلاثة كيانات تقاطع/قيود. يربط UserRole مسؤولًا بدور، اختياريًا محدد النطاق بمستأجر معين مع تاريخ انتهاء اختياري. يربط UserGroupMembership مسؤولًا بمجموعة مستخدمين، منحًا جميع الأدوار التي ترثها المجموعة. يعرّف UserGroupRestriction قيودًا على مستوى الحقول تُطبَّق بشكل تراكمي (UNION) على استجابات API لجميع أعضاء المجموعة.",
+      adminRoleTitle: "كيان UserRole",
       adminRoleIntro:
-        "AdminRole هو كيان التقاطع بين Admin وRole. يمكّن نطاق TenantId مسؤولًا واحدًا من امتلاك أدوار مختلفة عبر مستأجرين مختلفين. InheritToChildren يتتالى الدور لجميع المستأجرين الفرعيين في التسلسل الهرمي. ExpiresAt يتيح منح الدور محدود الوقت للمقاولين أو الوصول المؤقت.",
+        "UserRole هو كيان التقاطع بين Admin وRole. يمكّن نطاق TenantId مسؤولًا واحدًا من امتلاك أدوار مختلفة عبر مستأجرين مختلفين. InheritToChildren يتتالى الدور لجميع المستأجرين الفرعيين في التسلسل الهرمي. ExpiresAt يتيح منح الدور محدود الوقت للمقاولين أو الوصول المؤقت.",
       adminRoleNote:
-        "سجلات AdminRole منتهية الصلاحية (ExpiresAt < UtcNow) تُعامَل كغير نشطة بواسطة خط أنابيب AuthorizationBehavior دون الحاجة للحذف. مهمة يومية تزيل السجلات منتهية الصلاحية بعد فترة سماح. يُحتفظ بـ AssignedBy جنبًا إلى جنب مع AuditableEntity.CreatedBy للتتبع الصريح في تقارير تدقيق الأذونات.",
-      adminUserGroupTitle: "كيان AdminUserGroup",
+        "سجلات UserRole منتهية الصلاحية (ExpiresAt < UtcNow) تُعامَل كغير نشطة بواسطة خط أنابيب AuthorizationBehavior دون الحاجة للحذف. مهمة يومية تزيل السجلات منتهية الصلاحية بعد فترة سماح. يُحتفظ بـ AssignedBy جنبًا إلى جنب مع AuditableEntity.CreatedBy للتتبع الصريح في تقارير تدقيق الأذونات.",
+      adminUserGroupTitle: "كيان UserGroupMembership",
       adminUserGroupIntro:
-        "AdminUserGroup هو تقاطع العضوية بين Admin وUserGroup. يرث المسؤول جميع الأدوار المعينة لمجموعة عبر سجلات RolePermission. تبسّط المجموعات إدارة الأدوار الجماعية — بدلًا من تعيين الأدوار بشكل فردي، عيّنها لمجموعة وأضف المسؤولين إليها. AdminUserGroup قابل للتدقيق عبر AuditableEntity.",
+        "UserGroupMembership هو تقاطع العضوية بين Admin وUserGroup. يرث المسؤول جميع الأدوار المعينة لمجموعة عبر سجلات RolePermission. تبسّط المجموعات إدارة الأدوار الجماعية — بدلًا من تعيين الأدوار بشكل فردي، عيّنها لمجموعة وأضف المسؤولين إليها. UserGroupMembership قابل للتدقيق عبر AuditableEntity.",
       adminUserGroupNote:
-        "وراثة الدور عبر المجموعات تراكمية: الأذونات الفعلية للمسؤول هي UNION لتعيينات AdminRole المباشرة وجميع الأدوار الموروثة عبر كل مجموعة ينتمي إليها. إزالة مسؤول من مجموعة تلغي فورًا الأذونات الموروثة من المجموعة.",
+        "وراثة الدور عبر المجموعات تراكمية: الأذونات الفعلية للمسؤول هي UNION لتعيينات UserRole المباشرة وجميع الأدوار الموروثة عبر كل مجموعة ينتمي إليها. إزالة مسؤول من مجموعة تلغي فورًا الأذونات الموروثة من المجموعة.",
       userGroupRestrictionTitle: "كيان UserGroupRestriction",
       userGroupRestrictionIntro:
         "يعرّف UserGroupRestriction قيودًا على بيانات مستوى الحقول لمجموعة مستخدمين. عندما ينتمي مسؤول لمجموعة بقيود، تُلغى الحقول المدرجة في استجابات API لذلك المورد. القيود تراكمية — قيود المجموعة UNION مع قيود مستوى الدور، لا تتجاوزها أو تقللها. هذا يعني الانتماء لمزيد من المجموعات يمكن فقط زيادة القيود وليس تقليلها.",
