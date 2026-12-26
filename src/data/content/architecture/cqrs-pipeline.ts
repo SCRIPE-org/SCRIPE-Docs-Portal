@@ -91,7 +91,7 @@ const sections: DocSection[] = [
           "Trigger domain events",
           "Invalidate caches",
           "Logged with full request body",
-          "Example: CreateAdminCommand, DeleteUserCommand",
+          "Example: CreateUserCommand, DeleteUserCommand",
         ],
       },
       {
@@ -104,7 +104,7 @@ const sections: DocSection[] = [
           "No side effects",
           "May use IDataScopeService for tenant filtering",
           "Optimized with AsNoTracking()",
-          "Example: GetAdminsQuery, GetTenantByIdQuery",
+          "Example: GetUsersQuery, GetTenantByIdQuery",
         ],
       },
     ],
@@ -158,7 +158,7 @@ public record AppError(
     code: `[HttpGet("{id}")]
 public async Task<IActionResult> GetAdmin(string id)
 {
-    var result = await _sender.Send(new GetAdminByIdQuery(id));
+    var result = await _sender.Send(new GetUserByIdQuery(id));
 
     return result.IsSuccess
         ? Ok(result.Value)         // 200 with data
@@ -241,9 +241,9 @@ public class ValidationBehavior<TRequest, TResponse>
         language: "csharp",
         filename: "CreateAdminCommandValidator.cs",
         code: `public class CreateAdminCommandValidator
-    : AbstractValidator<CreateAdminCommand>
+    : AbstractValidator<CreateUserCommand>
 {
-    public CreateAdminCommandValidator(IAdminRepository repo)
+    public CreateAdminCommandValidator(IUserRepository repo)
     {
         RuleFor(x => x.Email)
             .NotEmpty().WithMessage("Email is required")
@@ -271,7 +271,7 @@ public class ValidationBehavior<TRequest, TResponse>
         language: "csharp",
         filename: "AdminLoginCommandValidator.cs",
         code: `public class AdminLoginCommandValidator
-    : AbstractValidator<AdminLoginCommand>
+    : AbstractValidator<UserLoginCommand>
 {
     public AdminLoginCommandValidator()
     {

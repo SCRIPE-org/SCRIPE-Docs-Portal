@@ -20,7 +20,7 @@ const sections: DocSection[] = [
     nodes: [
       { id: "tenant", label: "Tenant Entity", type: "primary" },
       { id: "group", label: "UserGroup (Aggregate Root)", type: "info" },
-      { id: "junction_member", label: "AdminUserGroup Junction", type: "default" },
+      { id: "junction_member", label: "UserGroupMembership Junction", type: "default" },
       { id: "admin", label: "Admin User", type: "success" },
       { id: "junction_role", label: "UserGroupRole Junction", type: "default" },
       { id: "role", label: "Role Entity", type: "primary" },
@@ -66,10 +66,10 @@ const sections: DocSection[] = [
         "Tenant: Restrict (cannot delete Tenant if active groups exist).",
       ],
       [
-        "AdminUserGroup",
+        "UserGroupMembership",
         "Links an Admin to a UserGroup (enrollment junction).",
-        "AdminUserGroups",
-        "PK: Id, Unique Composite: { AdminId, UserGroupId }, Indexes: AdminId, UserGroupId, IsDeleted",
+        "UserGroupMemberships",
+        "PK: Id, Unique Composite: { UserId, UserGroupId }, Indexes: UserId, UserGroupId, IsDeleted",
         "Admin: Cascade, UserGroup: Cascade (junction deleted if either side is removed).",
       ],
       [
@@ -121,7 +121,7 @@ const sections: DocSection[] = [
 
     // Navigation Properties
     public virtual Tenant? Tenant { get; set; }
-    public virtual ICollection<AdminUserGroup> AdminUserGroups { get; set; } = [];
+    public virtual ICollection<UserGroupMembership> UserGroupMemberships { get; set; } = [];
     public virtual ICollection<UserGroupRole> UserGroupRoles { get; set; } = [];
     public virtual ICollection<UserGroupRestriction> UserGroupRestrictions { get; set; } = [];
 }`,
@@ -175,10 +175,10 @@ const sections: DocSection[] = [
     direction: "horizontal",
     nodes: [
       { id: "login", label: "Admin Auth Trigger", type: "primary" },
-      { id: "repo", label: "AdminRepository Single-Query", type: "info" },
+      { id: "repo", label: "UserRepository Single-Query", type: "info" },
       { id: "direct_roles", label: "Direct Roles", type: "default" },
       { id: "group_roles", label: "Group-Inherited Roles", type: "default" },
-      { id: "synthetic", label: "Synthetic AdminRoles (Guid.Empty)", type: "warning" },
+      { id: "synthetic", label: "Synthetic UserRoles (Guid.Empty)", type: "warning" },
       { id: "restrictions", label: "Union-Merge FLS", type: "danger" },
       { id: "claims", label: "JWT Token & Claims", type: "success" },
     ],
@@ -231,7 +231,7 @@ const sections: DocSection[] = [
     filename: "UserGroupRestriction Configuration Example",
     code: `// Group-level field restriction stored in UserGroupRestrictions table
 {
-  "permissionCode": "admins.view",
+  "permissionCode": "users.view",
   "restrictedFieldsJson": "[\\"salary\\", \\"bankAccount\\", \\"ssn\\"]"
 }
 

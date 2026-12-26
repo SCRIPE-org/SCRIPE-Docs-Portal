@@ -44,7 +44,7 @@ const sections: DocSection[] = [
       [
         "Admin Management",
         "Create, Read, Update, Delete, Block, Impersonate, Transfer",
-        "admins.view, admins.create, admins.impersonate, admins.transfer",
+        "users.view, users.create, users.impersonate, users.transfer",
       ],
       [
         "Role Management",
@@ -151,7 +151,7 @@ const sections: DocSection[] = [
     code: `// Route-level and pipeline authorization attributes
 
 // 1. Dynamic RBAC verification with dynamic policy generation
-[PermissionRequired("admins.view")]
+[PermissionRequired("users.view")]
 
 // 2. Requires active administrator token
 [AdminOnly]
@@ -212,7 +212,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "json",
     filename: "RestrictedFieldsJson Example",
-    code: `// RolePermission for role "HR_VIEWER" on permission "admins.view"
+    code: `// RolePermission for role "HR_VIEWER" on permission "users.view"
 {
   "scopeOverride": "own_tenant",
   "restrictedFieldsJson": "["salary", "ssn", "bankAccount", "nationalId"]"

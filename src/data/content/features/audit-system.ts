@@ -121,13 +121,13 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["LoginSuccess", "Successful login", "IP, UserAgent, AdminId"],
+      ["LoginSuccess", "Successful login", "IP, UserAgent, UserId"],
       ["LoginFailed", "Wrong credentials", "IP, UserAgent, Username"],
-      ["Logout", "Token revocation", "AdminId, SessionId"],
-      ["TokenRefreshed", "Refresh token rotation", "AdminId, TokenId"],
-      ["PasswordChanged", "Admin changes password", "AdminId, ChangedBy"],
-      ["PasswordReset", "Admin/OTP password reset", "AdminId, Method"],
-      ["AccountLocked", "Exceeded failed login attempts", "AdminId, Duration"],
+      ["Logout", "Token revocation", "UserId, SessionId"],
+      ["TokenRefreshed", "Refresh token rotation", "UserId, TokenId"],
+      ["PasswordChanged", "Admin changes password", "UserId, ChangedBy"],
+      ["PasswordReset", "Admin/OTP password reset", "UserId, Method"],
+      ["AccountLocked", "Exceeded failed login attempts", "UserId, Duration"],
     ],
   },
 
@@ -142,15 +142,15 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["RoleAssigned", "Role assigned to admin", "AdminId, RoleId, AssignedBy"],
-      ["RoleUnassigned", "Role removed from admin", "AdminId, RoleId, RemovedBy"],
+      ["RoleAssigned", "Role assigned to admin", "UserId, RoleId, AssignedBy"],
+      ["RoleUnassigned", "Role removed from admin", "UserId, RoleId, RemovedBy"],
       ["PermissionGranted", "Permission added to role", "RoleId, PermissionId, Scope"],
       ["PermissionRevoked", "Permission removed from role", "RoleId, PermissionId"],
       ["ScopeChanged", "Scope override modified", "RolePermissionId, OldScope, NewScope"],
       [
         "PrivilegeEscalationAttempt",
         "Admin tried to exceed permissions",
-        "AdminId, AttemptedAction, TargetPermission",
+        "UserId, AttemptedAction, TargetPermission",
       ],
     ],
   },
@@ -166,11 +166,11 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["TwoFactorEnabled", "Admin enables 2FA", "AdminId"],
-      ["TwoFactorDisabled", "Admin disables 2FA", "AdminId, DisabledBy"],
-      ["TwoFactorVerified", "Successful 2FA code entry", "AdminId"],
-      ["BackupCodeUsed", "Backup code consumed", "AdminId, CodesRemaining"],
-      ["BackupCodesRegenerated", "New backup codes generated", "AdminId"],
+      ["TwoFactorEnabled", "Admin enables 2FA", "UserId"],
+      ["TwoFactorDisabled", "Admin disables 2FA", "UserId, DisabledBy"],
+      ["TwoFactorVerified", "Successful 2FA code entry", "UserId"],
+      ["BackupCodeUsed", "Backup code consumed", "UserId, CodesRemaining"],
+      ["BackupCodesRegenerated", "New backup codes generated", "UserId"],
     ],
   },
 
@@ -185,8 +185,8 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["SessionRevoked", "Single session termination", "AdminId, SessionId, RevokedBy"],
-      ["AllSessionsRevoked", "All sessions terminated", "AdminId, SessionCount"],
+      ["SessionRevoked", "Single session termination", "UserId, SessionId, RevokedBy"],
+      ["AllSessionsRevoked", "All sessions terminated", "UserId, SessionCount"],
     ],
   },
 
@@ -201,17 +201,13 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["AdminCreated", "New admin account", "AdminId, CreatedBy, TenantId"],
-      ["AdminUpdated", "Profile modification", "AdminId, ChangedFields"],
-      ["AdminDeleted", "Soft-deleted", "AdminId, DeletedBy"],
+      ["AdminCreated", "New admin account", "UserId, CreatedBy, TenantId"],
+      ["AdminUpdated", "Profile modification", "UserId, ChangedFields"],
+      ["AdminDeleted", "Soft-deleted", "UserId, DeletedBy"],
       ["AdminImpersonation", "Admin impersonated another", "ImpersonatorId, TargetAdminId"],
-      ["AdminStatusChanged", "Activated/Deactivated", "AdminId, NewStatus, ChangedBy"],
-      ["ProfileUpdated", "Self-profile update", "AdminId, ChangedFields"],
-      [
-        "AdminTransferred",
-        "Admin transferred between tenants",
-        "AdminId, OldTenantId, NewTenantId",
-      ],
+      ["AdminStatusChanged", "Activated/Deactivated", "UserId, NewStatus, ChangedBy"],
+      ["ProfileUpdated", "Self-profile update", "UserId, ChangedFields"],
+      ["AdminTransferred", "Admin transferred between tenants", "UserId, OldTenantId, NewTenantId"],
     ],
   },
 
@@ -226,10 +222,10 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Event Type", "Trigger", "Metadata"],
     rows: [
-      ["BulkAdminDelete", "POST /admins/bulk/delete-all", "TenantId, Count, ExecutedBy"],
+      ["BulkAdminDelete", "POST /users/bulk/delete-all", "TenantId, Count, ExecutedBy"],
       [
         "BulkAdminStatusUpdate",
-        "POST /admins/bulk/activate-all or deactivate-all",
+        "POST /users/bulk/activate-all or deactivate-all",
         "TenantId, Count, NewStatus",
       ],
       [

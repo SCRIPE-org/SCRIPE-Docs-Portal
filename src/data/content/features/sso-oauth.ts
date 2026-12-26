@@ -91,7 +91,7 @@ const sections: DocSection[] = [
     type: "list",
     variant: "ordered",
     items: [
-      "User visits https://auth.scripe.org (or tenant login origin) — OriginRouting and Tenancy:AuthBaseUrl discover enabled SSO providers via GET /api/v1/auth/oidc/providers/admin",
+      "User visits https://auth.scripe.org (or tenant login origin) — OriginRouting and Tenancy:AuthBaseUrl discover enabled SSO providers via GET /api/v1/auth/oidc/providers/user",
       "User clicks a provider button → frontend calls POST /api/v1/auth/oidc/challenge → backend stores code_verifier, nonce, state, and validated returnOrigin in server-side ExternalAuthStateTicket (never sessionStorage)",
       "Browser redirects to the external IdP (Azure AD, Google, Okta, etc.) with redirect_uri pinned to central https://api.scripe.org/api/v1/auth/oidc/callback (or /api/v1/auth/saml/acs/{providerId})",
       "IdP returns authorization code / SAML assertion centrally to api.scripe.org; backend exchanges code server-side using the stored code_verifier and validates tenant status + HybridMfaPolicy",

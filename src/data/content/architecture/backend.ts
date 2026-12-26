@@ -106,7 +106,7 @@ app.Run();`,
       ],
       ["IEmailService", "SmtpEmailService", "Scoped", "CoreInfrastructure"],
       ["IBlobStorageService", "LocalBlobStorage / AzureBlobStorage", "Singleton", "BlobStorage"],
-      ["IAdminRepository", "AdminRepository", "Scoped", "IdentityModule"],
+      ["IUserRepository", "UserRepository", "Scoped", "IdentityModule"],
       ["ICustomerAccountRepository", "CustomerAccountRepository", "Scoped", "IdentityModule"],
       ["IRoleRepository", "RoleRepository", "Scoped", "IdentityModule"],
       ["ITenantRepository", "TenantRepository", "Scoped", "IdentityModule"],
@@ -149,7 +149,7 @@ app.Run();`,
         });
 
         // 2. Repository registrations
-        services.AddScoped<IAdminRepository, AdminRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<ICustomerAccountRepository, CustomerAccountRepository>();
         services.AddScoped<IRoleRepository, RoleRepository>();
 

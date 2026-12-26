@@ -20,13 +20,13 @@ const sections: DocSection[] = [
         "Admin (extends AggregateRoot<Guid>)",
         "CustomerAccount (extends AggregateRoot<Guid>)",
       ],
-      ["Auth Prefix", "/api/v1/auth/admin/*", "/api/v1/auth/customer-account/*"],
+      ["Auth Prefix", "/api/v1/auth/user/*", "/api/v1/auth/customer-account/*"],
       ["Permissions", "Full RBAC, assigned roles", "Limited, self-service"],
       ["Can Manage Others", "Yes (manage admins and customer accounts)", "No"],
       ["Tenant Scoped", "Tenant or platform", "Always"],
-      ["Has Roles", "Yes (many-to-many AdminRole)", "No"],
+      ["Has Roles", "Yes (many-to-many UserRole)", "No"],
       ["Protected Flag", "IsProtected on super admin", "No"],
-      ["Controller", "AdminsController (27 endpoints)", "CustomerAccountsController"],
+      ["Controller", "UsersController (27 endpoints)", "CustomerAccountsController"],
     ],
   },
 
@@ -77,7 +77,7 @@ const sections: DocSection[] = [
     nodes: [
       {
         id: "invite",
-        label: "Admin Invites User (CreateAdminCommand, SendSetupEmail=true)",
+        label: "Admin Invites User (CreateUserCommand, SendSetupEmail=true)",
         type: "default",
       },
       {
@@ -111,7 +111,7 @@ const sections: DocSection[] = [
     ],
   },
 
-  // € AdminsController CRUD
+  // € UsersController CRUD
   { type: "heading", level: 2, titleKey: "features.userManagement.crudTitle", id: "crud" },
   {
     type: "api-table",
@@ -121,56 +121,56 @@ const sections: DocSection[] = [
         path: "/admins",
         descriptionKey: "Paginated list (data-scope aware)",
         auth: "JWT",
-        permission: "admins.view",
+        permission: "users.view",
       },
       {
         method: "GET",
         path: "/admins/{id}",
         descriptionKey: "Single admin detail",
         auth: "JWT",
-        permission: "admins.view",
+        permission: "users.view",
       },
       {
         method: "GET",
         path: "/admins/tenant/{tenantId}",
         descriptionKey: "Admins by specific tenant",
         auth: "JWT",
-        permission: "admins.view",
+        permission: "users.view",
       },
       {
         method: "GET",
         path: "/admins/my-tenant",
         descriptionKey: "Admins in caller's tenant",
         auth: "JWT",
-        permission: "admins.view",
+        permission: "users.view",
       },
       {
         method: "POST",
         path: "/admins",
         descriptionKey: "Create with explicit TenantId",
         auth: "JWT",
-        permission: "admins.create",
+        permission: "users.create",
       },
       {
         method: "POST",
         path: "/admins/my-tenant",
         descriptionKey: "Create for caller's tenant (from JWT)",
         auth: "JWT",
-        permission: "admins.create",
+        permission: "users.create",
       },
       {
         method: "PUT",
         path: "/admins/{id}",
         descriptionKey: "Update admin",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "DELETE",
         path: "/admins/{id}",
         descriptionKey: "Soft delete admin",
         auth: "JWT",
-        permission: "admins.delete",
+        permission: "users.delete",
       },
     ],
   },
@@ -190,7 +190,7 @@ const sections: DocSection[] = [
         path: "/admins/{id}/active",
         descriptionKey: "Activate/deactivate",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "PUT",
@@ -203,7 +203,7 @@ const sections: DocSection[] = [
         path: "/admins/{id}/reset-password",
         descriptionKey: "Super admin resets password",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
     ],
   },
@@ -218,28 +218,28 @@ const sections: DocSection[] = [
         path: "/admins/{id}/roles",
         descriptionKey: "Get assigned roles",
         auth: "JWT",
-        permission: "admins.view",
+        permission: "users.view",
       },
       {
         method: "POST",
         path: "/admins/{id}/roles/{roleId}",
         descriptionKey: "Assign single role",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "DELETE",
         path: "/admins/{id}/roles/{roleId}",
         descriptionKey: "Remove single role",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "PUT",
         path: "/admins/{id}/roles/sync",
         descriptionKey: "Nuke & Pave  replace all roles",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
     ],
   },
@@ -254,42 +254,42 @@ const sections: DocSection[] = [
         path: "/admins/bulk/activate",
         descriptionKey: "Activate selected IDs",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "POST",
         path: "/admins/bulk/deactivate",
         descriptionKey: "Deactivate selected IDs",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "POST",
         path: "/admins/bulk/delete",
         descriptionKey: "Delete selected IDs",
         auth: "JWT",
-        permission: "admins.delete",
+        permission: "users.delete",
       },
       {
         method: "POST",
         path: "/admins/bulk/activate-all",
         descriptionKey: "Activate ALL matching filter",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "POST",
         path: "/admins/bulk/deactivate-all",
         descriptionKey: "Deactivate ALL matching filter",
         auth: "JWT",
-        permission: "admins.edit",
+        permission: "users.update",
       },
       {
         method: "POST",
         path: "/admins/bulk/delete-all",
         descriptionKey: "Delete ALL matching filter",
         auth: "JWT",
-        permission: "admins.delete",
+        permission: "users.delete",
       },
     ],
   },
@@ -308,7 +308,7 @@ const sections: DocSection[] = [
         method: "POST",
         path: "/auth/admin/impersonate/{id}",
         descriptionKey: "Impersonate another admin",
-        auth: "Super admin (admins.impersonate + X-Sudo-Token)",
+        auth: "Super admin (users.impersonate + X-Sudo-Token)",
       },
       {
         method: "POST",
@@ -368,15 +368,15 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "AdminsController.cs",
-    code: `// PUT /admins/{id}/roles/sync
+    filename: "UsersController.cs",
+    code: `// PUT /users/{id}/roles/sync
 // Replaces ALL existing roles with the provided list
 // This is safer than individual add/remove in concurrent scenarios
 
 [HttpPut("{id}/roles/sync")]
 public async Task<IActionResult> SyncRoles(string id, [FromBody] SyncRolesCommand command)
 {
-    // Deletes all AdminRole entries for this admin
+    // Deletes all UserRole entries for this admin
     // Re-creates entries for each role in the request
     // Single transaction  no partial states
 }`,
