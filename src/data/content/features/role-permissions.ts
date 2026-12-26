@@ -20,7 +20,7 @@ const sections: DocSection[] = [
       { id: "super", label: "System Protected Admin (Full Access)", type: "danger" },
       { id: "admin", label: "Tenant Super Admin", type: "warning" },
       { id: "manager", label: "Custom Tenant Roles", type: "info" },
-      { id: "user", label: "Default / Regular User Roles", type: "default" },
+      { id: "user", label: "Default Operational User Roles", type: "default" },
     ],
     connections: [
       { from: "super", to: "admin", label: "Spawns" },
@@ -157,7 +157,7 @@ const sections: DocSection[] = [
 [AdminOnly]
 
 // 3. Requires standard client/user token
-[UserOnly]
+[CustomerAccountOnly]
 
 // 4. Rate limiting policies applied per-user or at auth endpoints
 [EnableRateLimiting("per-user")]
@@ -375,7 +375,7 @@ const sections: DocSection[] = [
       ["IsDeletable", "bool", "System roles are protected from deletion"],
       ["IsPermissionLocked", "bool", "Super admin roles  permissions cannot be changed"],
       ["IsTenantSuperAdmin", "bool", "Exactly one per tenant, gets all tenant permissions"],
-      ["IsDefaultRole", "bool", "Automatically assigned to new users/admins"],
+      ["IsDefaultRole", "bool", "Automatically assigned to new operational users"],
       ["Priority", "int", "Lower = higher priority. Controls role hierarchy."],
     ],
   },

@@ -203,7 +203,8 @@ export const en = {
       getByIdDesc: "Get full tenant details including settings, statistics, and hierarchy info.",
       createDesc: "Create a new child tenant under the current admin's tenant.",
       updateDesc: "Update tenant name, slug, and basic information.",
-      deleteDesc: "Soft-delete a tenant. Active admins and users are deactivated.",
+      deleteDesc:
+        "Soft-delete a tenant. Active operational users and customer accounts are deactivated.",
       hierarchyTitle: "Hierarchy & Statistics",
       hierarchyIntro:
         "Tenants form a tree hierarchy where parent tenants can see and manage their children. The hierarchy endpoint returns the full tree structure, while other endpoints provide tenant-specific statistics and resource listings.",
@@ -374,7 +375,8 @@ export const en = {
       markReadDesc: "Mark a single notification as read.",
       markAllReadDesc: "Mark all notifications as read.",
       deleteNotifDesc: "Delete a notification.",
-      searchTargetsDesc: "Search for notification targets (users/admins) by name or email.",
+      searchTargetsDesc:
+        "Search for notification targets (users and customer accounts) by name or email.",
       signalrTip:
         "Real-time notifications are delivered via SignalR WebSocket at /hubs/notification. The client receives instant push notifications without polling. Connect with your JWT token for authenticated real-time updates.",
     },
@@ -389,7 +391,7 @@ export const en = {
       dashboardIntro:
         "The dashboard endpoints provide real-time KPI summaries, login activity trends, security event monitoring, and audit event distribution. All data is tenant-scoped based on the authenticated admin's context.",
       summaryDesc:
-        "Get KPI summary with admin/user/tenant counts, today's logins, and storage usage.",
+        "Get KPI summary with user/customer-account/tenant counts, today's logins, and storage usage.",
       loginActivityDesc: "Get login activity over time (successful vs failed logins per day).",
       recentChangesDesc: "Get recent entity changes across the system (creates, updates, deletes).",
       eventDistDesc: "Get audit event type distribution for pie/bar charts.",

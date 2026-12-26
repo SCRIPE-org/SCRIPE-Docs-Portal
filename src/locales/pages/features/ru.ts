@@ -28,7 +28,7 @@ export const ru = {
       jwtTitle: "Конфигурация JWT",
       jwtIntro:
         "Используются access-токены (по умолчанию 30 минут через Jwt:ExpiryMinutes и SessionPolicyDto) и одноразовые refresh-токены с ротацией и верхним пределом AbsoluteExpiresAt (24 ч стандарт, >= 30 дн. при StaySignedIn, 8 ч при имперсонации).",
-      dualAuthTitle: "Двойная аутентификация (Админ и Пользователь)",
+      dualAuthTitle: "Двойная аутентификация (User и CustomerAccount)",
       dualAuthIntro:
         "CustomerAccountAuthController отвечает за регистрацию и вход клиентов. AdminAuthController управляет доступом сотрудников. Для каждого типа учётной записи используется отдельный маршрут обновления токена.",
       adminEntityTitle: "Сущность Admin (Особенности безопасности)",

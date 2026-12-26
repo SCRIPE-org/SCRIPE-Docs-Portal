@@ -28,7 +28,7 @@ export const es = {
       jwtTitle: "Configuración de Tokens JWT",
       jwtIntro:
         "El sistema utiliza tokens de acceso de corta duración (30 minutos por defecto vía Jwt:ExpiryMinutes y SessionPolicyDto) junto con tokens de refresco rotativos acotados por AbsoluteExpiresAt (24 h estándar, >= 30 días StaySignedIn y 8 h en suplantación).",
-      dualAuthTitle: "Autenticación Dual (Admin y Usuario)",
+      dualAuthTitle: "Autenticación Dual (User y CustomerAccount)",
       dualAuthIntro:
         "CustomerAccountAuthController gestiona el registro y el inicio de sesión de clientes. AdminAuthController gestiona el acceso operativo. Cada tipo de cuenta tiene su propia ruta de renovación.",
       adminEntityTitle: "Entidad Admin (Características de Seguridad)",

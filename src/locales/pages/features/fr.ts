@@ -28,7 +28,7 @@ export const fr = {
       jwtTitle: "Configuration des Jetons JWT",
       jwtIntro:
         "Le système utilise des jetons d'accès de courte durée (30 minutes par défaut via Jwt:ExpiryMinutes et SessionPolicyDto) associés à des jetons d'actualisation rotatifs plafonnés par AbsoluteExpiresAt (24 h standard, >= 30 jours StaySignedIn, 8 h en usurpation).",
-      dualAuthTitle: "Double Authentification (Admin et Utilisateur)",
+      dualAuthTitle: "Double Authentification (User et CustomerAccount)",
       dualAuthIntro:
         "CustomerAccountAuthController gère l’inscription et la connexion des clients. AdminAuthController gère les accès opérationnels. Chaque type de compte dispose de son propre point de renouvellement.",
       adminEntityTitle: "Entité Admin (Sécurité)",

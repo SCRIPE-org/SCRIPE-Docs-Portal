@@ -313,7 +313,7 @@ if (permManager is NoOpTenantPermissionManager)
       { from: "request", to: "implements-check" },
       { from: "implements-check", to: "superadmin-bypass", label: "yes + system admin" },
       { from: "implements-check", to: "platform-bypass", label: "yes + superadmin" },
-      { from: "implements-check", to: "tenant-check", label: "yes + regular user" },
+      { from: "implements-check", to: "tenant-check", label: "yes + non-SuperAdmin user" },
       { from: "tenant-check", to: "feature-lookup", label: "tenant present" },
       { from: "feature-lookup", to: "enabled", label: "true" },
       { from: "feature-lookup", to: "disabled", label: "false" },

@@ -28,7 +28,7 @@ export const ar = {
       jwtTitle: "تكوين رموز JWT",
       jwtIntro:
         "يستخدم النظام رموز وصول قصيرة العمر (30 دقيقة افتراضياً عبر Jwt:ExpiryMinutes وبما يتوافق مع SessionPolicyDto) مع رموز تحديث محددة بسقف AbsoluteExpiresAt (24 ساعة قياسياً، >=30 يوماً عند البقاء متصلاً، و8 ساعات لانتحال الشخصية) وتُدوَّر عند كل استخدام.",
-      dualAuthTitle: "المصادقة المزدوجة (المستخدم والمستخدم)",
+      dualAuthTitle: "المصادقة المزدوجة (المستخدم التشغيلي وحساب العميل)",
       dualAuthIntro:
         "يتولى CustomerAccountAuthController تسجيل العملاء ودخولهم، ويتولى AdminAuthController دخول المسؤولين. لكل نوع حساب مسار منفصل لتجديد الرمز.",
       adminEntityTitle: "كيان المستخدم (ميزات الأمان)",

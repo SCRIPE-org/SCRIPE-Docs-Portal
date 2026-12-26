@@ -14,7 +14,7 @@ export const zh = {
       jwtTitle: "JWT 令牌配置",
       jwtIntro:
         "系统使用短期访问令牌（默认 30 分钟，由 Jwt:ExpiryMinutes 与 SessionPolicyDto 控制）及单次轮换刷新令牌，并受 AbsoluteExpiresAt 绝对上限约束（标准 24 小时、StaySignedIn >=30 天、代管模拟 8 小时）。",
-      dualAuthTitle: "双重身份验证系统 (管理员与用户)",
+      dualAuthTitle: "双重身份验证系统 (User 与 CustomerAccount)",
       dualAuthIntro:
         "CustomerAccountAuthController 处理客户注册和登录，AdminAuthController 处理运营人员登录。两类账户分别使用独立的令牌刷新端点。",
       adminEntityTitle: "管理员实体 (安全特性)",

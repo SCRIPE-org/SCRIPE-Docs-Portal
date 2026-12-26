@@ -10,7 +10,7 @@ export const de = {
       description:
         "Duale Authentifizierung (Admin + User), Multi-Workspace-Routing, JWT-Tokens, 2FA mit Backup-Codes, Durchsetzung des Passwortablaufs, SSO-Sperrgatter und mandantenspezifische Passwortrichtlinien.",
       intro:
-        "SCRIPE bietet ein sichere Authentifizierungssystem mit JWT-Access-Tokens, Refresh-Token-Rotation, optionaler Zwei-Faktor-Authentifizierung, Multi-Workspace-Anmeldeerkennung, Passwortablaufdurchsetzung und umfassendem Rate-Limiting. Das System unterstützt separate Admin- und User-Authentifizierungspipelines mit unterschiedlichen JWT-Claims und Berechtigungen.",
+        "SCRIPE bietet ein sicheres Authentifizierungssystem mit JWT-Access-Tokens, Refresh-Token-Rotation, optionaler Zwei-Faktor-Authentifizierung, Multi-Workspace-Anmeldeerkennung, Passwortablaufdurchsetzung und umfassendem Rate-Limiting. Das System unterstützt separate User- und CustomerAccount-Authentifizierungspipelines mit unterschiedlichen JWT-Claims und Berechtigungen.",
       flowTitle: "Authentifizierungs-Ablauf",
       workspaceTitle: "Multi-Workspace-Erkennung beim Login",
       workspaceIntro:
@@ -28,7 +28,7 @@ export const de = {
       jwtTitle: "JWT-Token Konfiguration",
       jwtIntro:
         "Das System verwendet kurzlebige Access-Tokens (Standard: 30 Minuten über Jwt:ExpiryMinutes und SessionPolicyDto) sowie rotierende Refresh-Tokens mit AbsoluteExpiresAt-Obergrenzen (24 Std. Standard, >= 30 Tage bei StaySignedIn, 8 Std. bei Impersonation).",
-      dualAuthTitle: "Duale Authentifizierung (Admin & User)",
+      dualAuthTitle: "Duale Authentifizierung (User & CustomerAccount)",
       dualAuthIntro:
         "CustomerAccountAuthController verwaltet Anmeldung und Registrierung von Kunden. AdminAuthController verwaltet den betrieblichen Zugriff. Beide Kontotypen haben eigene Endpunkte für die Token-Erneuerung.",
       adminEntityTitle: "Admin-Entität (Sicherheitsfunktionen)",
@@ -314,7 +314,7 @@ export const de = {
     userManagement: {
       title: "Benutzerverwaltung",
       description:
-        "Vollständiger Admin/User-Lebenszyklus, Bulk-Operationen und geschützte Admin-Regeln.",
+        "Vollständiger User/CustomerAccount-Lebenszyklus, Bulk-Operationen und geschützte Administrator-Regeln.",
       adminVsUserTitle: "Administratoren und Kundenkonten",
       adminVsUserIntro:
         "Ein Admin verwaltet die Plattform oder einen Mandanten. Ein CustomerAccount gehört zu einem Mandanten und hat Zugriff auf den Selfservice.",

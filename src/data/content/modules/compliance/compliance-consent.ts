@@ -261,7 +261,7 @@ RuleFor(x => x.SortOrder)
         method: "GET",
         path: "/api/v1/compliance/consent/me",
         descriptionKey: "modules.compliance.consent.epGetMy",
-        auth: "UserOnly",
+        auth: "CustomerAccountOnly",
         permission: "compliance_consent.view_self",
       },
       {

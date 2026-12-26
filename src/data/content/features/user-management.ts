@@ -3,7 +3,7 @@ import { registerPage } from "../../repositories/DocsRepository";
 import type { DocSection } from "../../../domain/entities/DocSection";
 
 const sections: DocSection[] = [
-  //  Admin vs User
+  // User vs CustomerAccount
   {
     type: "heading",
     level: 2,

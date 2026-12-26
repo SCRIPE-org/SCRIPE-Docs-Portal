@@ -1769,7 +1769,7 @@ export const ar = {
         "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorAdminId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
       otpCodeTitle: "كيان OtpCode",
       otpCodeIntro:
-        "يخزن OtpCode تحديات التحقق محدودة الوقت للمستخدمين والمشرفين دون حفظ الرمز الصريح: يحفظ حقل Code مُتحقّق HMAC-SHA256 محسوبًا عبر Verification:VerifierKey، وتزداد Attempts حتى MaxAttempts (الافتراضي 5) قبل الإلغاء.",
+        "يخزن OtpCode تحديات التحقق محدودة الوقت للمستخدمين التشغيليين وحسابات العملاء دون حفظ الرمز الصريح: يحفظ حقل Code مُتحقّق HMAC-SHA256 محسوبًا عبر Verification:VerifierKey، وتزداد Attempts حتى MaxAttempts (الافتراضي 5) قبل الإلغاء.",
       otpCodeNote:
         "لا يتم تخزين رموز OTP النصية مطلقًا. في تدفق الاستعادة، يتحقق الخادم من الرمز دون حرقه في الخطوة الثانية ثم يستهلك ResetGrantToken وOtpCode معًا ذريًا داخل معاملة ExecuteInTransactionAsync بعد اجتياز سياسة كلمة المرور.",
       passwordResetTokenTitle: "كيان PasswordResetToken",

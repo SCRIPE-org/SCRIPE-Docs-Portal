@@ -1813,7 +1813,7 @@ export const en = {
         "RefreshToken stores a long-lived opaque token issued alongside a JWT access token. Tokens are rotated on each use — the old token is revoked with a ReplacedByToken pointer, and a new token is issued. Impersonation sessions are tracked via ImpersonatorAdminId, enabling the StopImpersonation flow to restore the original admin's session.",
       otpCodeTitle: "OtpCode Entity",
       otpCodeIntro:
-        "OtpCode stores time-limited one-time challenges for users and admins without persisting plaintext passcodes: the Code column holds an HMAC-SHA256 verifier computed with Verification:VerifierKey. Failed submissions increment Attempts up to MaxAttempts (default 5) before invalidation.",
+        "OtpCode stores time-limited one-time challenges for users and customer accounts without persisting plaintext passcodes: the Code column holds an HMAC-SHA256 verifier computed with Verification:VerifierKey. Failed submissions increment Attempts up to MaxAttempts (default 5) before invalidation.",
       otpCodeNote:
         "Never store or log plaintext OTP digits. Password reset verifies the OTP without burning it in step 2 (`AdminVerifyResetOtp`), then consumes both the ResetGrantToken and the originating OtpCode inside one `ExecuteInTransactionAsync` unit of work after password complexity, breached-denylist, and history validation succeed.",
       passwordResetTokenTitle: "PasswordResetToken Entity",

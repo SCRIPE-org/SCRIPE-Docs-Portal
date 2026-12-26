@@ -604,7 +604,7 @@ public class FeatureCache : IFeatureCache
         "—",
       ],
       [
-        "2FA (Admin & User)",
+        "2FA (User & CustomerAccount)",
         "Enable2FA, Confirm2FA, Disable2FA, RegenerateBackupCodes",
         "— (part of auth flow)",
         "—",

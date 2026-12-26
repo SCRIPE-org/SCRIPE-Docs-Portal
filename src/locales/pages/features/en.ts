@@ -10,7 +10,7 @@ export const en = {
       description:
         "Dual auth (Admin + User), multi-workspace routing, JWT tokens, 2FA with backup codes, password expiry enforcement, SSO suspension gate, and tenant-scoped password policy.",
       intro:
-        "SCRIPE provides a secure authentication system with JWT access tokens, refresh token rotation, optional two-factor authentication, multi-workspace login discovery, password expiry enforcement, and comprehensive rate limiting. The system supports separate Admin and User authentication flows with different JWT claims and permissions.",
+        "SCRIPE provides a secure authentication system with JWT access tokens, refresh token rotation, optional two-factor authentication, multi-workspace login discovery, password expiry enforcement, and comprehensive rate limiting. The system supports separate operational User and CustomerAccount authentication flows with different JWT claims and permissions.",
       flowTitle: "Authentication Flow",
       workspaceTitle: "Multi-Workspace Login Discovery",
       workspaceIntro:
@@ -28,9 +28,9 @@ export const en = {
       jwtTitle: "JWT Token Configuration",
       jwtIntro:
         "The system uses short-lived access tokens (30 minutes default via Jwt:ExpiryMinutes, reconciled with SessionPolicyDto) paired with rolling refresh tokens capped by AbsoluteExpiresAt (24 hours standard, >= 30 days StaySignedIn, 8 hours impersonation). Refresh tokens rotate on every use.",
-      dualAuthTitle: "Dual Authentication (Admin & User)",
+      dualAuthTitle: "Dual Authentication (User & CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController handles customer sign-in and registration. AdminAuthController handles operational access. The two account types use separate refresh endpoints.",
+        "CustomerAccountAuthController handles customer sign-in and registration. UserAuthController handles operational access. The two account types use separate refresh endpoints.",
       adminEntityTitle: "Admin Entity (Security Features)",
       adminEntityIntro:
         "The Admin entity has several security-critical fields that control account behavior and protection.",
@@ -517,10 +517,10 @@ export const en = {
         "Navigate to `/settings/identity-providers`. Enter the Discovery/Authority URL, Client ID, and Secret from Azure AD or Google. You can mark this provider as 'Global' (all tenants) or bind it to your specific Tenant.",
       config2Title: "2. Automatic Claim Mapping",
       config2Content:
-        "Configure requested scopes (openid, profile, email). SCRIPE automatically maps external JWT claims (like `preferred_username`, `picture`, `given_name`) to internal Admin/User profiles, enabling Just-In-Time (JIT) provisioning instantly.",
+        "Configure requested scopes (openid, profile, email). SCRIPE automatically maps external JWT claims (like `preferred_username`, `picture`, `given_name`) to internal User or CustomerAccount profiles, enabling Just-In-Time (JIT) provisioning instantly.",
       config3Title: "3. Enforce IAM Policies",
       config3Content:
-        "Decide whether the provider is for Admins (back-office) or Users (front-office). Identity bindings are strictly typed—preventing an external User from escalating into an Admin session.",
+        "Decide whether the provider is for operational Users (back-office) or CustomerAccounts (front-office). Identity bindings are strictly typed—preventing a CustomerAccount from escalating into an operational User session.",
       config4Title: "4. Register Third-Party Apps (Server Mode)",
       config4Content:
         "Navigate to `/settings/oauth-apps` to make SCRIPE the SSO provider for external software (e.g., your custom mobile app). Define Public (SPA) or Confidential (Backend) profiles entirely via the UI.",

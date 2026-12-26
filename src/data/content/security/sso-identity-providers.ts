@@ -56,7 +56,7 @@ const sections: DocSection[] = [
       ["Scopes", "string(1000)", "OAuth2 scopes (default: openid profile email)"],
       ["ClaimMappingJson", "string(2000)", "JSON mapping external claims to SCRIPE claims"],
       ["EnabledForAdmins", "bool", "Show on admin login page"],
-      ["EnabledForUsers", "bool", "Show on user login page"],
+      ["EnabledForCustomerAccounts", "bool", "Show on customer account login page"],
       ["ButtonColor", "string(50)", "CSS color for branded login button"],
       ["ButtonLabel", "string(200)", "Custom button text"],
       ["DisplayOrder", "int", "Sort order on the login page"],

@@ -310,7 +310,7 @@ public async Task InvokeAsync(HttpContext context)
 }`,
   },
 
-  // — Dual Authentication (Admin & User)
+  // — Dual Authentication (User & CustomerAccount)
   {
     type: "heading",
     level: 2,
