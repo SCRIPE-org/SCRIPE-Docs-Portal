@@ -1761,9 +1761,9 @@ export const ar = {
     identityAuthSessions: {
       title: "جلسات المصادقة وبيانات الاستعادة وإدارة الرموز",
       description:
-        "تعمق في كيانات الجلسة والمصادقة والاستعادة: RefreshToken وOtpCode وPasswordResetToken وPasswordHistory وQrLoginSession وWebAuthnChallenge وAdminPasskey وExternalLogin.",
+        "تعمق في كيانات الجلسة والمصادقة والاستعادة: RefreshToken وOtpCode وPasswordResetToken وPasswordHistory وQrLoginSession وWebAuthnChallenge وUserPasskey وExternalLogin.",
       intro:
-        "يدعم SCRIPE آليات مصادقة واستعادة متعددة في وحدة Identity. يدير RefreshToken عائلات الجلسات المتجددة، ويخزن OtpCode مُتحققات HMAC-SHA256 بدون نص صريح، ويدير PasswordResetToken روابط السحر ومنح إعادة التعيين أحادية الاستخدام عبر المستأجرين، ويمنع PasswordHistory إعادة استخدام كلمات المرور، بينما تدعم QrLoginSession وWebAuthnChallenge وAdminPasskey وExternalLogin تسجيل الدخول المتقدم والاتحاد.",
+        "يدعم SCRIPE آليات مصادقة واستعادة متعددة في وحدة Identity. يدير RefreshToken عائلات الجلسات المتجددة، ويخزن OtpCode مُتحققات HMAC-SHA256 بدون نص صريح، ويدير PasswordResetToken روابط السحر ومنح إعادة التعيين أحادية الاستخدام عبر المستأجرين، ويمنع PasswordHistory إعادة استخدام كلمات المرور، بينما تدعم QrLoginSession وWebAuthnChallenge وUserPasskey وExternalLogin تسجيل الدخول المتقدم والاتحاد.",
       refreshTokenTitle: "كيان RefreshToken",
       refreshTokenIntro:
         "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorUserId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
@@ -1846,9 +1846,9 @@ export const ar = {
     identityThemesWorkspace: {
       title: "كيانات مساحات العمل والتثبيت",
       description:
-        "توثيق كيانات Workspace وAdminWorkspacePin النشطة. تم تقاعد كيانات سوق السمات وقوالب لوحة التحكم القديمة في SCRIPE-834.",
+        "توثيق كيانات Workspace وUserWorkspacePin النشطة. تم تقاعد كيانات سوق السمات وقوالب لوحة التحكم القديمة في SCRIPE-834.",
       intro:
-        "تعتمد طبقة مساحات العمل النشطة في SCRIPE على كيانَي Workspace وAdminWorkspacePin. تم تقاعد جداول LoginTheme وLoginThemePurchase وTenantThemeFavorite وThemeApplyLog وDashboardPreset في SCRIPE-834.",
+        "تعتمد طبقة مساحات العمل النشطة في SCRIPE على كيانَي Workspace وUserWorkspacePin. تم تقاعد جداول LoginTheme وLoginThemePurchase وTenantThemeFavorite وThemeApplyLog وDashboardPreset في SCRIPE-834.",
       workspaceTitle: "إدارة وتخصيص مساحات العمل",
       workspaceIntro:
         "تنظيم فضاء العمل، والأدوات المصغرة، والروابط السريعة بما يحقق أعلى كفاءة تشغيلية للمستخدمين.",
@@ -1861,7 +1861,7 @@ export const ar = {
     identityAccessControlDeep: {
       title: "التعمق في التحكم بالوصول",
       description:
-        "توثيق على مستوى الكيان لـ UserRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وAdminUserGroup (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
+        "توثيق على مستوى الكيان لـ UserRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وUserGroupMembership (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
       intro:
         "يُبنى نظام التحكم بالوصول في SCRIPE على ثلاثة كيانات تقاطع/قيود. يربط UserRole مسؤولًا بدور، اختياريًا محدد النطاق بمستأجر معين مع تاريخ انتهاء اختياري. يربط UserGroupMembership مسؤولًا بمجموعة مستخدمين، منحًا جميع الأدوار التي ترثها المجموعة. يعرّف UserGroupRestriction قيودًا على مستوى الحقول تُطبَّق بشكل تراكمي (UNION) على استجابات API لجميع أعضاء المجموعة.",
       adminRoleTitle: "كيان UserRole",
@@ -2424,9 +2424,10 @@ export const ar = {
           "تحديد السجلات المكررة بناءً على تطابق الاسم/البريد/الهاتف وتسهيل دمجها بشكل نظيف.",
         modelTitle: "نموذج البيانات",
         modelIntro:
-          "تحكم كيانات مثل Party، وPartyPerson، وPartyOrganization، وPartyRole، وPartyRelationship، وContactPoint.",
+          "تحكم كيانات مثل Contact، وPersonProfile، وOrganizationProfile، وContactRole، وContactRelationship، وContactPoint.",
         permsTitle: "الأذونات",
-        permsIntro: "محمية بواسطة أذونات party.view، وparty.create، وparty.update، وparty.delete.",
+        permsIntro:
+          "محمية بواسطة أذونات contacts.view، وcontacts.create، وcontacts.update، وcontacts.delete.",
         archTitle: "بنية سجل الأطراف المركزي (Party Directory)",
         archIntro:
           "بُنيت للتعامل مع المخططات العلاقية الضخمة، وعزل البيانات المتوافق مع الخصوصية، ومطابقة السجلات بدقة صوتية عالية.",
