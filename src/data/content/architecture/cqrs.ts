@@ -119,18 +119,18 @@ const sections: DocSection[] = [
       {
         label: "Command",
         language: "csharp",
-        code: `public record CreateAdminCommand(
+        code: `public record CreateUserCommand(
     string Name,
     string Email,
     string Password,
     Guid? TenantId
-) : ICommand<AdminResponse>;`,
+) : ICommand<UserResponse>;`,
       },
       {
         label: "Validator",
         language: "csharp",
         code: `public class CreateAdminCommandValidator
-    : AbstractValidator<CreateAdminCommand>
+    : AbstractValidator<CreateUserCommand>
 {
     public CreateAdminCommandValidator()
     {
@@ -155,19 +155,19 @@ const sections: DocSection[] = [
         label: "Handler",
         language: "csharp",
         code: `public class CreateAdminCommandHandler
-    : ICommandHandler<CreateAdminCommand, AdminResponse>
+    : ICommandHandler<CreateUserCommand, UserResponse>
 {
-    private readonly IAdminRepository _repo;
+    private readonly IUserRepository _repo;
     private readonly IPasswordHasher _hasher;
     private readonly AstraFlow.Mapper.IMapper _mapper;
 
-    public async Task<Result<AdminResponse>> Handle(
-        CreateAdminCommand request, CancellationToken ct)
+    public async Task<Result<UserResponse>> Handle(
+        CreateUserCommand request, CancellationToken ct)
     {
         // 1. Check for duplicates
         var existing = await _repo.GetByEmailAsync(request.Email);
         if (existing != null)
-            return Result<AdminResponse>.Failure("Email already exists");
+            return Result<UserResponse>.Failure("Email already exists");
 
         // 2. Create domain entity
         var admin = Admin.Create(
@@ -180,8 +180,8 @@ const sections: DocSection[] = [
         await _repo.AddAsync(admin, ct);
 
         // 4. Map & return
-        return Result<AdminResponse>.Success(
-            _mapper.Map<AdminResponse>(admin));
+        return Result<UserResponse>.Success(
+            _mapper.Map<UserResponse>(admin));
     }
 }`,
       },
@@ -196,20 +196,20 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "GetAdminByIdQuery + Handler",
+    filename: "GetUserByIdQuery + Handler",
     code: `// Query
-public record GetAdminByIdQuery(Guid Id) : IQuery<AdminDetailResponse>;
+public record GetUserByIdQuery(Guid Id) : IQuery<AdminDetailResponse>;
 
 // Handler
 public class GetAdminByIdQueryHandler
-    : IQueryHandler<GetAdminByIdQuery, AdminDetailResponse>
+    : IQueryHandler<GetUserByIdQuery, AdminDetailResponse>
 {
-    private readonly IAdminRepository _repo;
+    private readonly IUserRepository _repo;
     private readonly AstraFlow.Mapper.IMapper _mapper;
     private readonly ICacheService _cache;
 
     public async Task<Result<AdminDetailResponse>> Handle(
-        GetAdminByIdQuery request, CancellationToken ct)
+        GetUserByIdQuery request, CancellationToken ct)
     {
         var cacheKey = $"admin:{request.Id}";
         var cached = await _cache.GetAsync<AdminDetailResponse>(cacheKey);

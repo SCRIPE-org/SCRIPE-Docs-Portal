@@ -368,7 +368,7 @@ public interface IRepository<TEntity> :
     type: "table",
     headers: ["Entity", "Inherits", "Tenant-Scoped", "Module", "Repository"],
     rows: [
-      ["Admin", "AuditableEntity", "✅ Yes", "Identity", "IAdminRepository"],
+      ["Admin", "AuditableEntity", "✅ Yes", "Identity", "IUserRepository"],
       [
         "CustomerAccount",
         "AggregateRoot<Guid>",

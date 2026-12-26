@@ -84,7 +84,7 @@ const sections: DocSection[] = [
             .SetProperty(u => u.DeletedAt, (DateTime?)null)
             .SetProperty(u => u.DeletedBy, (string?)null), ct);
 
-    // Same for Roles, RolePermissions, AdminRoles...
+    // Same for Roles, RolePermissions, UserRoles...
 }`,
   },
 
@@ -147,7 +147,7 @@ const sections: DocSection[] = [
       { id: "check_group", label: "Is Entity a UserGroup?", type: "info" },
       {
         id: "cascade_group",
-        label: "Restore AdminUserGroup mappings & group admins (optional)",
+        label: "Restore UserGroupMembership mappings & group admins (optional)",
         type: "warning",
       },
       { id: "cache", label: "Invalidate Admin Permission Cache & Role Cache", type: "danger" },
@@ -196,14 +196,14 @@ const sections: DocSection[] = [
       },
       {
         method: "GET",
-        path: "/api/recycle-bin/admins",
+        path: "/api/recycle-bin/users",
         descriptionKey: "List deleted admins",
         auth: "JWT",
         permission: "recycle-bin.view",
       },
       {
         method: "POST",
-        path: "/api/recycle-bin/admins/{id}/restore",
+        path: "/api/recycle-bin/users/{id}/restore",
         descriptionKey: "Restore admin",
         auth: "JWT",
         permission: "recycle-bin.restore",

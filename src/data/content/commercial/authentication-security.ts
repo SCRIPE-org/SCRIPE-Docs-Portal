@@ -96,51 +96,51 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/login",
+        path: "/api/v1/auth/user/login",
         descriptionKey:
           "Authenticate principal (returns TokenResponse or TwoFactorPendingToken challenge)",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/refresh",
+        path: "/api/v1/auth/user/refresh",
         descriptionKey: "Rotate refresh token cookie / payload and issue new JWT pair",
         auth: "Refresh Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/logout",
+        path: "/api/v1/auth/user/logout",
         descriptionKey: "Revoke refresh token and clear session cookies (204 No Content)",
         auth: "Public ([AllowAnonymous])",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/enable",
+        path: "/api/v1/auth/user/2fa/enable",
         descriptionKey: "Enable TOTP two-factor authentication (Sudo / Bearer required)",
         auth: "Required",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/verify",
+        path: "/api/v1/auth/user/2fa/verify",
         descriptionKey: "Verify 2FA code via password or single-use TwoFactorPendingToken",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/request-password-reset",
+        path: "/api/v1/auth/user/request-password-reset",
         descriptionKey: "Request password recovery challenge (202 Accepted)",
         auth: "Public",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/reset-password",
+        path: "/api/v1/auth/user/reset-password",
         descriptionKey:
           "Complete password reset via ResetGrantToken (204 No Content, no auto-login)",
         auth: "Public",
       },
       {
         method: "GET",
-        path: "/api/v1/auth/admin/sessions",
+        path: "/api/v1/auth/user/sessions",
         descriptionKey: "List active sessions with device, IP, and absolute expiry",
         auth: "Required",
       },

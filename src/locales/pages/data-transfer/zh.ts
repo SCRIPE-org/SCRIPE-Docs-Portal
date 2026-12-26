@@ -19,7 +19,7 @@ export const zh = {
           "遵循 SCRIPE 后端架构不变量，DataTransfer 将领域实体、CQRS 契约/编译期映射器及多数据库基础设施严格拆分为三个解耦项目，并独占 datatransfer 数据库模式与事务性 Outbox/Inbox 表。",
         featArchitecture: "严格的三层模块化隔离",
         featArchitectureDesc:
-          "DataTransfer.*.csproj 对 CRM、Identity、PartyKernel 保持零项目引用。DataTransfer.Domain 定义 DataTransferJob（完成时向 datatransfer.outbox_messages 写入 DataExchangeJobCompletedEvent）、SavedMappingPreset 与 ExternalLegacyKeyMap；DataTransfer.Application 借助 [AstraGenerateMapping] DataTransferMaps 零反射调度 16 个 AstraFlow 请求；DataTransfer.Infrastructure 持久化至 SQL Server、PostgreSQL 与 Oracle 的 datatransfer 模式。",
+          "DataTransfer.*.csproj 对 CRM、Identity、Contacts 保持零项目引用。DataTransfer.Domain 定义 DataTransferJob（完成时向 datatransfer.outbox_messages 写入 DataExchangeJobCompletedEvent）、SavedMappingPreset 与 ExternalLegacyKeyMap；DataTransfer.Application 借助 [AstraGenerateMapping] DataTransferMaps 零反射调度 16 个 AstraFlow 请求；DataTransfer.Infrastructure 持久化至 SQL Server、PostgreSQL 与 Oracle 的 datatransfer 模式。",
         featSmartTemplates: "ClosedXML 智能模板与双语字段指南",
         featSmartTemplatesDesc:
           "生成本地化 .xlsx、.csv 与 .tsv 工作簿，通过 @ 文本格式 (OOXML NumberFormatId 49) 保护前导零与电话号码，内置 Excel 原生下拉校验 (最多 5,000 行)、双语 Field Guide 工作表以及用于上传时 SHA-256 SchemaFingerprint 漂移检测的极隐蔽 _scripe_meta 表。",
@@ -31,7 +31,7 @@ export const zh = {
           "在不写入数据库的情况下模拟模式、业务规则、自定义字段和许可证上限。正式执行前由 TryReserveSlotsAsync 在关系事务内原子获取 2 小时配额租约（对全部 6 个受配额实体执行失效闭合的 EnsureCounterAsync 初始化），并在完成、失败或取消时通过 ReconcileReservationLeaseAsync 动态清算。",
         featTopologicalDag: "多工作表拓扑 DAG 与两遍式自引用外键解析",
         featTopologicalDagDesc:
-          "ComputeRelatedMultiSheetEntityKeys 动态发现调用方授权的多表 DAG 集群（CRM 5 表、PartyKernel 3 表；Identity 实体独立运行），并在 DataExchangeToolbarActions 与 EntitiesCatalogView 中自动启用多表迁移，配合 TopologicalSortSheets 与两遍式自引用外键解析。",
+          "ComputeRelatedMultiSheetEntityKeys 动态发现调用方授权的多表 DAG 集群（CRM 5 表、Contacts 3 表；Identity 实体独立运行），并在 DataExchangeToolbarActions 与 EntitiesCatalogView 中自动启用多表迁移，配合 TopologicalSortSheets 与两遍式自引用外键解析。",
         featOwaspFls: "OWASP 上传防御、FLS 脱敏与 BYOK 加密",
         featOwaspFlsDesc:
           "OwaspSpreadsheetSecurityValidator 强制限制 25 MB 上传上限、100 MB 解压上限 / 1,000 条目 / 100 倍压缩比、宏拦截、禁止 DTD/XXE、HTML 清洗及 CsvFormulaGuard 公式中和，并与 [AstraSensitive]、IRestrictedFieldsResolver 及机密自定义字段 cf:* BYOK 加解密协同生效。",
@@ -55,7 +55,7 @@ export const zh = {
           "不超过 250 行时同步提交（除非指定 RunInBackground 或启用不超过 100 行的 OneTimeAutoPassword），更大批量自动转入后台并支持孤立 Running 作业租约恢复。每 250 行分块故障隔离，持久保存 ExternalLegacyKeyMaps（受唯一复合索引及提交前 EXTERNAL_KEY_CONFLICT 校验保护），并生成包含 _RowNumber、_ErrorCode、_ErrorColumn、_ErrorMessage 和 _CascadeParentRef 的 .xlsx 拒收簿（24 小时有效期）。",
         entitiesTitle: "已注册实体提供程序与扩展机制",
         entitiesIntro:
-          "开箱即用支持 CRM、Identity 与 PartyKernel 的 10 个核心实体，新模块只需直接实现 IEntityDataExchangeProvider 即可接入（旧版 EfCoreEntityDataExchangeProviderBase 辅助类已弃用且未在生产提供程序中使用）。",
+          "开箱即用支持 CRM、Identity 与 Contacts 的 10 个核心实体，新模块只需直接实现 IEntityDataExchangeProvider 即可接入（旧版 EfCoreEntityDataExchangeProviderBase 辅助类已弃用且未在生产提供程序中使用）。",
         normalizationTitle: "声明式 17 项转换规则契约",
         normalizationIntro:
           "每个 DataExchangeColumnMapping 均可携带 DataExchangeTransformRule 记录，在严格类型校验前按线性时间执行。",

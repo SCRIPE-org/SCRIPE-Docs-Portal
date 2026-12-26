@@ -157,7 +157,7 @@ public class BelongsToModuleAttribute : Attribute
 
 // Usage on controllers:
 // [BelongsToModule("Identity")]
-// public class AdminsController : ControllerBase { }`,
+// public class UsersController : ControllerBase { }`,
     highlightLines: [16, 17, 19, 20],
   },
 
@@ -276,7 +276,7 @@ public class ServiceDiscoveryOptions
     type: "table",
     headers: ["Interface", "Implementation", "Purpose"],
     rows: [
-      ["IAdminRepository", "AdminRepository", "Admin CRUD operations"],
+      ["IUserRepository", "UserRepository", "Admin CRUD operations"],
       ["ICustomerAccountRepository", "CustomerAccountRepository", "Customer account persistence"],
       ["IRoleRepository", "RoleRepository", "Role management"],
       ["IPermissionRepository", "PermissionRepository", "Permission queries"],
@@ -331,7 +331,7 @@ public class ServiceDiscoveryOptions
           "Use for: repositories, DbContext, current user",
           "Automatically disposed at end of request",
           "Can inject other Scoped and Singleton services",
-          "Example: IAdminRepository, ICurrentUser, IAuditService",
+          "Example: IUserRepository, ICurrentUser, IAuditService",
         ],
       },
     ],
@@ -387,7 +387,7 @@ public static class GatewayConfiguration
       },
       "admin-route": {
         "ClusterId": "identity-cluster",
-        "Match": { "Path": "/api/v1/admins/{**catch-all}" }
+        "Match": { "Path": "/api/v1/users/{**catch-all}" }
       }
     },
     "Clusters": {

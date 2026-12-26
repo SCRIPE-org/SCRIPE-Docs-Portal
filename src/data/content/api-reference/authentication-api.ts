@@ -16,8 +16,12 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Setting", "Value", "Description"],
     rows: [
-      ["Base URL", "/api/v1/auth/admin", "All admin auth endpoints base path"],
-      ["Profile Base URL", "/api/v1/Admins", "Admin self-service profile and password endpoints"],
+      ["Base URL", "/api/v1/auth/user", "All admin auth endpoints base path"],
+      [
+        "Profile Base URL",
+        "/api/v1/users",
+        "Operational user self-service profile and password endpoints",
+      ],
       [
         "Auth Required",
         "Partial",
@@ -48,25 +52,25 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/login",
+        path: "/api/v1/auth/user/login",
         descriptionKey: "apiReference.authApi.loginDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/refresh",
+        path: "/api/v1/auth/user/refresh",
         descriptionKey: "apiReference.authApi.refreshDesc",
         auth: "None (uses refresh token)",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/discover-workspaces",
+        path: "/api/v1/auth/user/discover-workspaces",
         descriptionKey: "apiReference.authApi.discoverWorkspacesDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/logout",
+        path: "/api/v1/auth/user/logout",
         descriptionKey: "apiReference.authApi.logoutDesc",
         auth: "None (revokes refresh token)",
       },
@@ -78,7 +82,7 @@ const sections: DocSection[] = [
       {
         label: "POST /login Request",
         language: "json",
-        filename: "POST /api/v1/auth/admin/login — Request Body",
+        filename: "POST /api/v1/auth/user/login — Request Body",
         code: `{
   "identifier": "admin@example.com",
   "password": "P@ssw0rd123!",
@@ -108,7 +112,7 @@ const sections: DocSection[] = [
     "lastName": "Doe",
     "isSuperAdmin": true,
     "tenantId": "encrypted-tenant-id",
-    "permissions": ["admins.view", "tenants.view", "roles.manage"]
+    "permissions": ["users.view", "tenants.view", "roles.manage"]
   }
 }`,
       },
@@ -156,19 +160,19 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/admin/sessions",
+        path: "/api/v1/auth/user/sessions",
         descriptionKey: "apiReference.authApi.sessionsDesc",
         auth: "Bearer Token",
       },
       {
         method: "DELETE",
-        path: "/api/v1/auth/admin/sessions/{tokenId}",
+        path: "/api/v1/auth/user/sessions/{tokenId}",
         descriptionKey: "apiReference.authApi.revokeSessionDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/sessions/revoke-all",
+        path: "/api/v1/auth/user/sessions/revoke-all",
         descriptionKey: "apiReference.authApi.revokeAllSessionsDesc",
         auth: "Bearer Token",
       },
@@ -180,7 +184,7 @@ const sections: DocSection[] = [
       {
         label: "GET /sessions Response",
         language: "json",
-        filename: "GET /api/v1/auth/admin/sessions — Response",
+        filename: "GET /api/v1/auth/user/sessions — Response",
         code: `[
   {
     "tokenId": "session-token-uuid-1",
@@ -203,7 +207,7 @@ const sections: DocSection[] = [
       {
         label: "POST /logout (Split Scope)",
         language: "json",
-        filename: "POST /api/v1/auth/admin/logout — Request & Response (204 No Content)",
+        filename: "POST /api/v1/auth/user/logout — Request & Response (204 No Content)",
         code: `// Request Body — 'app' preserves scr.oidc.session; 'central' revokes central SSO session too
 {
   "refreshToken": "optional-when-sent-via-httponly-cookie",
@@ -213,7 +217,7 @@ const sections: DocSection[] = [
       {
         label: "POST /sessions/revoke-all",
         language: "json",
-        filename: "POST /api/v1/auth/admin/sessions/revoke-all — Request & Response",
+        filename: "POST /api/v1/auth/user/sessions/revoke-all — Request & Response",
         code: `// Request Body (current caller session is preserved; sibling session JTIs are blacklisted)
 {
   "refreshToken": "optional-when-sent-via-httponly-cookie"
@@ -240,31 +244,31 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/enable",
+        path: "/api/v1/auth/user/2fa/enable",
         descriptionKey: "apiReference.authApi.tfaEnableDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/confirm",
+        path: "/api/v1/auth/user/2fa/confirm",
         descriptionKey: "apiReference.authApi.tfaConfirmDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/verify",
+        path: "/api/v1/auth/user/2fa/verify",
         descriptionKey: "apiReference.authApi.tfaVerifyDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/disable",
+        path: "/api/v1/auth/user/2fa/disable",
         descriptionKey: "apiReference.authApi.tfaDisableDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/2fa/backup-codes/regenerate",
+        path: "/api/v1/auth/user/2fa/backup-codes/regenerate",
         descriptionKey: "apiReference.authApi.tfaBackupDesc",
         auth: "Bearer Token",
       },
@@ -352,14 +356,14 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "POST",
-        path: "/api/v1/auth/admin/impersonate/{id}",
+        path: "/api/v1/auth/user/impersonate/{id}",
         descriptionKey: "apiReference.adminApi.impersonateDesc",
         auth: "Bearer Token + X-Sudo-Token",
-        permission: "admins.impersonate",
+        permission: "users.impersonate",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/stop-impersonation",
+        path: "/api/v1/auth/user/stop-impersonation",
         descriptionKey: "apiReference.adminApi.stopImpersonateDesc",
         auth: "Bearer Token",
       },
@@ -417,25 +421,25 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/admin/external-logins",
+        path: "/api/v1/auth/user/external-logins",
         descriptionKey: "apiReference.authApi.getExternalLoginsDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/external-logins/initiate-link",
+        path: "/api/v1/auth/user/external-logins/initiate-link",
         descriptionKey: "apiReference.authApi.linkExternalLoginDesc",
         auth: "Bearer Token + X-Sudo-Token",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/external-logins/link",
+        path: "/api/v1/auth/user/external-logins/link",
         descriptionKey: "Removed direct link endpoint (returns 410 Gone; use initiate-link)",
         auth: "Removed (410 Gone)",
       },
       {
         method: "DELETE",
-        path: "/api/v1/auth/admin/external-logins/{externalLoginId}",
+        path: "/api/v1/auth/user/external-logins/{externalLoginId}",
         descriptionKey: "apiReference.authApi.unlinkExternalLoginDesc",
         auth: "Bearer Token + X-Sudo-Token",
       },
@@ -543,31 +547,31 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/admin/password-policy",
+        path: "/api/v1/auth/user/password-policy",
         descriptionKey: "apiReference.authApi.passwordPolicyDesc",
         auth: "None ([AllowAnonymous])",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/request-password-reset",
+        path: "/api/v1/auth/user/request-password-reset",
         descriptionKey: "apiReference.authApi.requestPasswordResetDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/verify-reset-otp",
+        path: "/api/v1/auth/user/verify-reset-otp",
         descriptionKey: "apiReference.authApi.verifyResetOtpDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/reset-password",
+        path: "/api/v1/auth/user/reset-password",
         descriptionKey: "apiReference.authApi.resetPasswordDesc",
         auth: "None",
       },
       {
         method: "POST",
-        path: "/api/v1/auth/admin/force-change-password",
+        path: "/api/v1/auth/user/force-change-password",
         descriptionKey: "apiReference.authApi.forceChangePasswordDesc",
         auth: "Bearer Token",
       },
@@ -657,31 +661,31 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/Admins/me",
+        path: "/api/v1/users/me",
         descriptionKey: "apiReference.authApi.meDesc",
         auth: "Bearer Token",
       },
       {
         method: "PUT",
-        path: "/api/v1/Admins/me",
+        path: "/api/v1/users/me",
         descriptionKey: "apiReference.authApi.updateProfileDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/{id}/change-password",
+        path: "/api/v1/users/{id}/change-password",
         descriptionKey: "apiReference.authApi.changePasswordDesc",
         auth: "Bearer Token",
       },
       {
         method: "POST",
-        path: "/api/v1/Admins/me/avatar",
+        path: "/api/v1/users/me/avatar",
         descriptionKey: "apiReference.authApi.uploadAvatarDesc",
         auth: "Bearer Token",
       },
       {
         method: "DELETE",
-        path: "/api/v1/Admins/me/avatar",
+        path: "/api/v1/users/me/avatar",
         descriptionKey: "apiReference.authApi.removeAvatarDesc",
         auth: "Bearer Token",
       },
@@ -693,7 +697,7 @@ const sections: DocSection[] = [
       {
         label: "GET /me Response",
         language: "json",
-        filename: "GET /api/v1/Admins/me — Response",
+        filename: "GET /api/v1/users/me — Response",
         code: `{
   "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "email": "admin@example.com",
@@ -713,7 +717,7 @@ const sections: DocSection[] = [
       {
         label: "PUT /me Request",
         language: "json",
-        filename: "PUT /api/v1/Admins/me — Request",
+        filename: "PUT /api/v1/users/me — Request",
         code: `{
   "firstName": "Johnny",
   "lastName": "Doel",
@@ -735,7 +739,7 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/admin/security-log",
+        path: "/api/v1/auth/user/security-log",
         descriptionKey: "apiReference.authApi.securityLogDesc",
         auth: "Bearer Token",
       },

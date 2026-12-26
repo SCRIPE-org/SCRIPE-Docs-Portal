@@ -508,11 +508,11 @@ export const fr = {
         "Synchronisation instantanée des emplois du temps et missions directement sur les smartphones des encadrants.",
     },
     customer360: {
-      title: "Vision Client 360° et Party-Kernel",
+      title: "Vision Client 360° et Contacts",
       description:
         "Fiches uniques pour adhérents, liens de parenté dynamiques et déduplication intelligente des coordonnées.",
       intro:
-        "Dites adieu aux annuaires éparpillés : le Party-Kernel rassemble sportifs, parents tuteurs, entreprises partenaires et fournisseurs dans un graphe relationnel cohérent.",
+        "Dites adieu aux annuaires éparpillés : le Contacts rassemble sportifs, parents tuteurs, entreprises partenaires et fournisseurs dans un graphe relationnel cohérent.",
       statDuplication: "Taux de Doublons dans l'Annuaire",
       statProfileTime: "Temps d'Affichage du Profil",
       statRelations: "Types de Relations Prises en Charge",

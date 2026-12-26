@@ -433,7 +433,7 @@ public class OutboxCleanupJob : RecurringJobBase
         contentKey: "architecture.domainEvents.step1Content",
         code: `// 1. Define the event
 public record AdminCreatedEvent(
-    Guid AdminId,
+    Guid UserId,
     string Email,
     string TenantId
 ) : IDomainEvent;`,
@@ -444,9 +444,9 @@ public record AdminCreatedEvent(
         titleKey: "architecture.domainEvents.step2Title",
         contentKey: "architecture.domainEvents.step2Content",
         code: `// 2. Raise the event from entity/command handler
-public class CreateAdminCommandHandler : ICommandHandler<CreateAdminCommand, Guid>
+public class CreateAdminCommandHandler : ICommandHandler<CreateUserCommand, Guid>
 {
-    public async Task<Result<Guid>> Handle(CreateAdminCommand command, CancellationToken ct)
+    public async Task<Result<Guid>> Handle(CreateUserCommand command, CancellationToken ct)
     {
         var admin = new Admin { /* ... */ };
         await _repository.AddAsync(admin, ct);

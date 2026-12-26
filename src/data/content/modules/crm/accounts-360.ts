@@ -22,13 +22,13 @@ const sections: DocSection[] = [
     rows: [
       [
         "Party Identity (PartyId)",
-        "PartyKernel (Party)",
+        "Contacts (Party)",
         "Logical GUID reference; immutable organization identity.",
       ],
       [
         "Legal Name & Registration",
-        "PartyKernel (PartyOrganization)",
-        "PartyKernel owns company registration, legal names, and tax identifiers.",
+        "Contacts (OrganizationProfile)",
+        "Contacts owns company registration, legal names, and tax identifiers.",
       ],
       [
         "Account Classification",
@@ -71,7 +71,7 @@ const sections: DocSection[] = [
     public Guid? TenantId { get; set; }
     
     /// <summary>
-    /// Logical reference to PartyKernel Party aggregate (PartyType.Organization).
+    /// Logical reference to Contacts Party aggregate (PartyType.Organization).
     /// </summary>
     public Guid PartyId { get; set; }
     
@@ -126,7 +126,7 @@ const sections: DocSection[] = [
         "POST",
         "/api/v1/crm/accounts",
         "crm.accounts.create",
-        "Register a new commercial account referencing an existing PartyKernel organization",
+        "Register a new commercial account referencing an existing Contacts organization",
       ],
       [
         "PUT",

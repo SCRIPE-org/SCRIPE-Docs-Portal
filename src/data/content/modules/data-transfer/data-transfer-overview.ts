@@ -199,10 +199,10 @@ public sealed partial class CustomerAccountDataExchangeProvider(
         "5-sheet CRM DAG cluster; Insert-only; defers on parent cascade error",
       ],
       [
-        "identity.admin",
+        "identity.user",
         "Identity",
         "-",
-        "Standalone Identity entity (relatedMultiSheetEntityKeys: []); QuotaResourceTypes.Admin",
+        "Standalone Identity entity (relatedMultiSheetEntityKeys: []); QuotaResourceTypes.User",
       ],
       [
         "identity.customer-account",
@@ -211,22 +211,22 @@ public sealed partial class CustomerAccountDataExchangeProvider(
         "Standalone Identity entity (relatedMultiSheetEntityKeys: []); 3 onboarding modes (StagedPendingInvite default)",
       ],
       [
-        "party.organization",
-        "PartyKernel",
+        "contacts.organization",
+        "Contacts",
         "-",
-        "3-sheet PartyKernel cluster (shared QuotaResourceTypes.Party -> contact-point)",
+        "3-sheet Contacts cluster (shared QuotaResourceTypes.Contact -> contact-point)",
       ],
       [
-        "party.person",
-        "PartyKernel",
+        "contacts.person",
+        "Contacts",
         "-",
-        "3-sheet PartyKernel cluster (shared QuotaResourceTypes.Party); MENA Arabic & E.164 normalization",
+        "3-sheet Contacts cluster (shared QuotaResourceTypes.Contact); MENA Arabic & E.164 normalization",
       ],
       [
-        "party.contact-point",
-        "PartyKernel",
-        "party.person, party.organization",
-        "3-sheet PartyKernel cluster; multi-parent lookup",
+        "contacts.contact-point",
+        "Contacts",
+        "contacts.person, contacts.organization",
+        "3-sheet Contacts cluster; multi-parent lookup",
       ],
     ],
   },
@@ -425,7 +425,7 @@ public sealed partial class CustomerAccountDataExchangeProvider(
       [
         "Frontend Operation Isolation",
         "@core/data-exchange (GenericCrudView entityTypeKey -> DataExchangeToolbarActions + StudioOverlay)",
-        "Feature modules (CRM, Identity, PartyKernel) never import @modules/data-transfer",
+        "Feature modules (CRM, Identity, Contacts) never import @modules/data-transfer",
       ],
     ],
   },
@@ -475,8 +475,8 @@ public sealed partial class CustomerAccountDataExchangeProvider(
     rows: [
       [
         "Scope & Dependency Graph",
-        "1 entity sheet (e.g., only crm.lead or only party.person)",
-        "Connected cluster ordered by ParentEntityKeys or shared quota resource/feature: CRM 5-sheet, PartyKernel 3-sheet (Identity entities standalone)",
+        "1 entity sheet (e.g., only crm.lead or only contacts.person)",
+        "Connected cluster ordered by ParentEntityKeys or shared quota resource/feature: CRM 5-sheet, Contacts 3-sheet (Identity entities standalone)",
       ],
       [
         "UI Discovery Gates (4/4 Required)",

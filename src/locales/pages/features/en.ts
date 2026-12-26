@@ -10,7 +10,7 @@ export const en = {
       description:
         "Dual auth (Admin + User), multi-workspace routing, JWT tokens, 2FA with backup codes, password expiry enforcement, SSO suspension gate, and tenant-scoped password policy.",
       intro:
-        "SCRIPE provides a secure authentication system with JWT access tokens, refresh token rotation, optional two-factor authentication, multi-workspace login discovery, password expiry enforcement, and comprehensive rate limiting. The system supports separate Admin and User authentication flows with different JWT claims and permissions.",
+        "SCRIPE provides a secure authentication system with JWT access tokens, refresh token rotation, optional two-factor authentication, multi-workspace login discovery, password expiry enforcement, and comprehensive rate limiting. The system supports separate operational User and CustomerAccount authentication flows with different JWT claims and permissions.",
       flowTitle: "Authentication Flow",
       workspaceTitle: "Multi-Workspace Login Discovery",
       workspaceIntro:
@@ -28,9 +28,9 @@ export const en = {
       jwtTitle: "JWT Token Configuration",
       jwtIntro:
         "The system uses short-lived access tokens (30 minutes default via Jwt:ExpiryMinutes, reconciled with SessionPolicyDto) paired with rolling refresh tokens capped by AbsoluteExpiresAt (24 hours standard, >= 30 days StaySignedIn, 8 hours impersonation). Refresh tokens rotate on every use.",
-      dualAuthTitle: "Dual Authentication (Admin & User)",
+      dualAuthTitle: "Dual Authentication (User & CustomerAccount)",
       dualAuthIntro:
-        "CustomerAccountAuthController handles customer sign-in and registration. AdminAuthController handles operational access. The two account types use separate refresh endpoints.",
+        "CustomerAccountAuthController handles customer sign-in and registration. UserAuthController handles operational access. The two account types use separate refresh endpoints.",
       adminEntityTitle: "Admin Entity (Security Features)",
       adminEntityIntro:
         "The Admin entity has several security-critical fields that control account behavior and protection.",
@@ -350,7 +350,7 @@ export const en = {
       adminVsUserTitle: "Administrator and customer accounts",
       adminVsUserIntro:
         "An Admin manages the platform or a tenant. A CustomerAccount belongs to one tenant and has self-service access.",
-      crudTitle: "AdminsController  CRUD Endpoints",
+      crudTitle: "UsersController  CRUD Endpoints",
       accountOpsTitle: "Account Operations",
       roleMgmtTitle: "Role Management Endpoints",
       bulkOpsTitle: "Bulk Operations",
@@ -360,7 +360,7 @@ export const en = {
         "Each tenant has exactly one protected admin  the super admin who created the tenant. The protected flag prevents accidental deletion or deactivation of the tenant's primary administrator.",
       nukePaveTitle: "Nuke & Pave Pattern",
       nukePaveTip:
-        "Use Nuke & Pave (PUT /admins/{id}/roles/sync) instead of individual add/remove when assigning roles from a UI checklist. It eliminates race conditions and ensures the database always matches the UI state exactly.",
+        "Use Nuke & Pave (PUT /users/{id}/roles/sync) instead of individual add/remove when assigning roles from a UI checklist. It eliminates race conditions and ensures the database always matches the UI state exactly.",
       registerValidationTitle: "Self-Service Registration Validation Pipeline",
       registerValidationIntro:
         "User registration undergoes strict validation: unique email verification across the tenant partition, password strength scoring, and tenant-scoped invitation token binding.",
@@ -449,13 +449,13 @@ export const en = {
         "User Groups provide a scalable way to assign roles and field-level restrictions to large numbers of administrators. Instead of assigning roles individually to each admin, you create a group, add roles and restrictions to it, then add admins as members. All members automatically inherit the group's roles and restrictions on their next login.",
       architectureTitle: "Architecture",
       architectureIntro:
-        "Each UserGroup belongs to a tenant and has junction links: AdminUserGroup for members, UserGroupRole for roles, and UserGroupRestriction for field-level security. Relations are configured with Cascade Delete on the UserGroup side, so deleting a group automatically removes member links, roles, and restrictions, but Restrict Delete on the Tenant side prevents removing a Tenant with active groups.",
+        "Each UserGroup belongs to a tenant and has junction links: UserGroupMembership for members, UserGroupRole for roles, and UserGroupRestriction for field-level security. Relations are configured with Cascade Delete on the UserGroup side, so deleting a group automatically removes member links, roles, and restrictions, but Restrict Delete on the Tenant side prevents removing a Tenant with active groups.",
       domainModelTitle: "Domain Model & Configurations",
       domainModelIntro:
-        "The User Groups feature utilizes four domain entities: UserGroup (aggregate root), AdminUserGroup (many-to-many junction), UserGroupRole (many-to-many junction), and UserGroupRestriction (field restrictions). Database configurations enforce unique composite indexes on {TenantId, Code} for UserGroup, {AdminId, UserGroupId} for AdminUserGroup, and {UserGroupId, RoleId} for UserGroupRole to prevent duplicate mappings.",
+        "The User Groups feature utilizes four domain entities: UserGroup (aggregate root), UserGroupMembership (many-to-many junction), UserGroupRole (many-to-many junction), and UserGroupRestriction (field restrictions). Database configurations enforce unique composite indexes on {TenantId, Code} for UserGroup, {UserId, UserGroupId} for UserGroupMembership, and {UserGroupId, RoleId} for UserGroupRole to prevent duplicate mappings.",
       howItWorksTitle: "How It Works at Login",
       howItWorksIntro:
-        "At authentication, the AdminRepository implements a single-query projection pattern (GetWithRolesAsync) to fetch direct and group-inherited roles and restrictions in one database round-trip. Group-inherited roles are projected into synthetic AdminRole instances (with Id = Guid.Empty) and appended to the admin's Roles collection. AdminSecurityService then performs an additive union merge of role-level and group-level field restrictions (where 'deny wins' for FLS).",
+        "At authentication, the UserRepository implements a single-query projection pattern (GetWithRolesAsync) to fetch direct and group-inherited roles and restrictions in one database round-trip. Group-inherited roles are projected into synthetic UserRole instances (with Id = Guid.Empty) and appended to the admin's Roles collection. AdminSecurityService then performs an additive union merge of role-level and group-level field restrictions (where 'deny wins' for FLS).",
       mergeNote:
         "Group roles and restrictions are additive — they can only expand an admin's effective restrictions, never remove direct role assignments. This matches the 'deny wins' security principle.",
       memberManagementTitle: "Member Management",
@@ -469,7 +469,7 @@ export const en = {
         "Group restrictions follow the same model as role-level RestrictedFields. Each restriction targets a specific permission code and lists the fields to hide. At login, the system takes the UNION of all restricted fields across direct roles and all group memberships — if any source restricts 'salary', it's restricted regardless of other assignments.",
       cascadeTitle: "Cascade Operations",
       cascadeIntro:
-        "User Groups support bulk operations (activate, deactivate, delete, and their filter-based -all variants). If cascadeAdmins is enabled, deactivation or soft-delete cascades to group members. Cascade operations automatically skip Protected Admins (like the tenant creator). If cascadeAdmins is false, any orphaned admin who loses all role assignments is automatically transferred to the SYSTEM_DEFAULT fallback role.",
+        "User Groups support bulk operations (activate, deactivate, delete, and their filter-based -all variants). If cascadeUsers is enabled, deactivation or soft-delete cascades to group members. Cascade operations automatically skip Protected Admins (like the tenant creator). If cascadeUsers is false, any orphaned admin who loses all role assignments is automatically transferred to the SYSTEM_DEFAULT fallback role.",
       cascadeNote:
         "Cascade operations automatically skip Protected Admins (like the tenant creator). This ensures that a massive group deletion cannot accidentally wipe out the tenant's primary recovery account.",
       endpointsTitle: "API Endpoints (18)",
@@ -517,10 +517,10 @@ export const en = {
         "Navigate to `/settings/identity-providers`. Enter the Discovery/Authority URL, Client ID, and Secret from Azure AD or Google. You can mark this provider as 'Global' (all tenants) or bind it to your specific Tenant.",
       config2Title: "2. Automatic Claim Mapping",
       config2Content:
-        "Configure requested scopes (openid, profile, email). SCRIPE automatically maps external JWT claims (like `preferred_username`, `picture`, `given_name`) to internal Admin/User profiles, enabling Just-In-Time (JIT) provisioning instantly.",
+        "Configure requested scopes (openid, profile, email). SCRIPE automatically maps external JWT claims (like `preferred_username`, `picture`, `given_name`) to internal User or CustomerAccount profiles, enabling Just-In-Time (JIT) provisioning instantly.",
       config3Title: "3. Enforce IAM Policies",
       config3Content:
-        "Decide whether the provider is for Admins (back-office) or Users (front-office). Identity bindings are strictly typed—preventing an external User from escalating into an Admin session.",
+        "Decide whether the provider is for operational Users (back-office) or CustomerAccounts (front-office). Identity bindings are strictly typed—preventing a CustomerAccount from escalating into an operational User session.",
       config4Title: "4. Register Third-Party Apps (Server Mode)",
       config4Content:
         "Navigate to `/settings/oauth-apps` to make SCRIPE the SSO provider for external software (e.g., your custom mobile app). Define Public (SPA) or Confidential (Backend) profiles entirely via the UI.",

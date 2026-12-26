@@ -7,7 +7,7 @@ const sections: DocSection[] = [
     contentKey: "modules.identityAccessControlDeep.intro",
   },
 
-  // ── AdminRole ─────────────────────────────────────────────────────────────────
+  // ── UserRole ─────────────────────────────────────────────────────────────────
   {
     type: "heading",
     level: 2,
@@ -22,7 +22,7 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid", "FK → Admin receiving the role assignment"],
+      ["UserId", "Guid", "FK → Admin receiving the role assignment"],
       ["RoleId", "Guid", "FK → Role being assigned"],
       [
         "TenantId",
@@ -45,10 +45,10 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "csharp",
-    filename: "Identity.Domain/Entities/AdminRole.cs",
-    code: `public class AdminRole : AuditableEntity<Guid>
+    filename: "Identity.Domain/Entities/UserRole.cs",
+    code: `public class UserRole : AuditableEntity<Guid>
 {
-    public Guid AdminId { get; set; }
+    public Guid UserId { get; set; }
     public Guid RoleId { get; set; }
     public Guid? TenantId { get; set; }
     public bool InheritToChildren { get; set; }
@@ -67,7 +67,7 @@ const sections: DocSection[] = [
     contentKey: "modules.identityAccessControlDeep.adminRoleNote",
   },
 
-  // ── AdminUserGroup ────────────────────────────────────────────────────────────
+  // ── UserGroupMembership ────────────────────────────────────────────────────────────
   {
     type: "heading",
     level: 2,
@@ -82,7 +82,7 @@ const sections: DocSection[] = [
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid", "FK → Admin who is a member of the group"],
+      ["UserId", "Guid", "FK → Admin who is a member of the group"],
       ["UserGroupId", "Guid", "FK → UserGroup the admin belongs to"],
     ],
   },
@@ -163,7 +163,7 @@ const sections: DocSection[] = [
     nodes: [
       { id: "A", label: "Admin makes API request", type: "primary" },
       { id: "B", label: "Load admin's direct\nrole restrictions", type: "default" },
-      { id: "C", label: "Load group memberships\n(AdminUserGroup)", type: "default" },
+      { id: "C", label: "Load group memberships\n(UserGroupMembership)", type: "default" },
       { id: "D", label: "Load group restrictions\n(UserGroupRestriction)", type: "default" },
       { id: "E", label: "UNION all restricted fields\n(additive, never reduces)", type: "primary" },
       { id: "F", label: "Nullify restricted fields\nin API response", type: "default" },

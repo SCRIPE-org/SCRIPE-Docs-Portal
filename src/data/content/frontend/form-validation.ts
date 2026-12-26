@@ -227,9 +227,9 @@ export function useCreateAdminViewModel() {
         language: "csharp",
         filename: "CreateAdminValidator.cs — FluentValidation",
         code: `public class CreateAdminCommandValidator
-    : AbstractValidator<CreateAdminCommand>
+    : AbstractValidator<CreateUserCommand>
 {
-    public CreateAdminCommandValidator(IAdminRepository repo)
+    public CreateAdminCommandValidator(IUserRepository repo)
     {
         RuleFor(x => x.Email)
             .NotEmpty().WithMessage("Email is required")

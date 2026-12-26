@@ -53,7 +53,7 @@ export const ar = {
           "تتيح وحدة الحقول المخصصة لكل مستأجر توسيع سجلات المنصة بحقوله المخصصة المُعرّفة نوعياً — مثل «مقاس القميص» على شخص أو «القدم المفضّلة» على لاعب — دون أي ترحيل لقاعدة البيانات أو تغيير في الشيفرة. تعريفات الحقول محصورة بالمستأجر وتُربط بالكيان المضيف عبر سجل أنواع الكيانات المشترك بين الوحدات بدلاً من مفتاح خارجي، فلا تقترن الوحدة بمخطط وحدة أخرى.",
         infoTitle: "مبدأ التصميم",
         infoContent:
-          'تُربط الحقول المخصصة عبر مفتاح نوع الكيان الثابت (مثل "party.person")، ويُتحقق منه مقابل سجل أنواع الكيانات، وليس عبر مفتاح خارجي في قاعدة البيانات. هذا يبقي الوحدة منفصلة تماماً وآمنة للتطوير المستقل.',
+          'تُربط الحقول المخصصة عبر مفتاح نوع الكيان الثابت (مثل "contacts.person")، ويُتحقق منه مقابل سجل أنواع الكيانات، وليس عبر مفتاح خارجي في قاعدة البيانات. هذا يبقي الوحدة منفصلة تماماً وآمنة للتطوير المستقل.',
         whatIsTitle: "ما هي الحقول المخصصة؟",
         whatIsIntro:
           "الحقل المخصص هو امتداد يُعرّفه المستأجر لكيان قائم. يحمل كل تعريف مفتاحاً آلياً (فريداً لكل مستأجر ونوع كيان)، وتسميات ثنائية اللغة، ونوع قيمة، وعلامة إلزامية اختيارية، وقائمة خيارات مسموحة اختيارية لحقول الاختيار، وترتيب فرز. تُخزَّن القيم نوعياً بدلاً من كتلة JSON غير مُنمّطة.",
@@ -92,7 +92,7 @@ export const ar = {
         description:
           "عناصر عمل (مهام) محصورة بالمستأجر يمكن لأي وحدة ربطها بأحد كياناتها عبر مفتاح نوع كيان ثابت — تعدد الأشكال، دون اقتران عبر مفتاح خارجي.",
         intro:
-          'توفّر وحدة إدارة العمل وحدة عمل عامة محصورة بالمستأجر — مهمة — يمكن لأي وحدة أخرى ربطها بأحد سجلاتها. يشير عنصر العمل إلى مالكه متعدد الأشكال عبر سجل أنواع الكيانات المشترك (مفتاح ثابت مثل "party.person" أو "hrms.staff-member") مع معرّف المالك، وليس عبر مفتاح خارجي في قاعدة البيانات، فتبقى إدارة العمل منفصلة تماماً عن مخطط كل وحدة أخرى.',
+          'توفّر وحدة إدارة العمل وحدة عمل عامة محصورة بالمستأجر — مهمة — يمكن لأي وحدة أخرى ربطها بأحد سجلاتها. يشير عنصر العمل إلى مالكه متعدد الأشكال عبر سجل أنواع الكيانات المشترك (مفتاح ثابت مثل "contacts.person" أو "hrms.staff-member") مع معرّف المالك، وليس عبر مفتاح خارجي في قاعدة البيانات، فتبقى إدارة العمل منفصلة تماماً عن مخطط كل وحدة أخرى.',
         infoTitle: "مبدأ التصميم",
         infoContent:
           "يشير عنصر العمل إلى كيانه المالك عبر مفتاح نوع الكيان الثابت مع المعرّف، ويُتحقق منه مقابل سجل أنواع الكيانات — وليس عبر مفتاح خارجي. المُكلَّف هو معرّف فاعل من الهوية، وليس مفتاحاً خارجياً أيضاً. هذا يبقي الوحدة مستقلة وآمنة للتطوير.",
@@ -1761,15 +1761,15 @@ export const ar = {
     identityAuthSessions: {
       title: "جلسات المصادقة وبيانات الاستعادة وإدارة الرموز",
       description:
-        "تعمق في كيانات الجلسة والمصادقة والاستعادة: RefreshToken وOtpCode وPasswordResetToken وPasswordHistory وQrLoginSession وWebAuthnChallenge وAdminPasskey وExternalLogin.",
+        "تعمق في كيانات الجلسة والمصادقة والاستعادة: RefreshToken وOtpCode وPasswordResetToken وPasswordHistory وQrLoginSession وWebAuthnChallenge وUserPasskey وExternalLogin.",
       intro:
-        "يدعم SCRIPE آليات مصادقة واستعادة متعددة في وحدة Identity. يدير RefreshToken عائلات الجلسات المتجددة، ويخزن OtpCode مُتحققات HMAC-SHA256 بدون نص صريح، ويدير PasswordResetToken روابط السحر ومنح إعادة التعيين أحادية الاستخدام عبر المستأجرين، ويمنع PasswordHistory إعادة استخدام كلمات المرور، بينما تدعم QrLoginSession وWebAuthnChallenge وAdminPasskey وExternalLogin تسجيل الدخول المتقدم والاتحاد.",
+        "يدعم SCRIPE آليات مصادقة واستعادة متعددة في وحدة Identity. يدير RefreshToken عائلات الجلسات المتجددة، ويخزن OtpCode مُتحققات HMAC-SHA256 بدون نص صريح، ويدير PasswordResetToken روابط السحر ومنح إعادة التعيين أحادية الاستخدام عبر المستأجرين، ويمنع PasswordHistory إعادة استخدام كلمات المرور، بينما تدعم QrLoginSession وWebAuthnChallenge وUserPasskey وExternalLogin تسجيل الدخول المتقدم والاتحاد.",
       refreshTokenTitle: "كيان RefreshToken",
       refreshTokenIntro:
-        "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorAdminId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
+        "يخزن RefreshToken رمزًا مبهمًا طويل الأمد صادرًا مع رمز JWT. تُدار الرموز بالتناوب عند كل استخدام — يُلغى الرمز القديم مع مؤشر ReplacedByToken ويُصدر رمز جديد. تُتتبع جلسات الانتحال عبر ImpersonatorUserId لتمكين تدفق StopImpersonation لاستعادة جلسة المسؤول الأصلية.",
       otpCodeTitle: "كيان OtpCode",
       otpCodeIntro:
-        "يخزن OtpCode تحديات التحقق محدودة الوقت للمستخدمين والمشرفين دون حفظ الرمز الصريح: يحفظ حقل Code مُتحقّق HMAC-SHA256 محسوبًا عبر Verification:VerifierKey، وتزداد Attempts حتى MaxAttempts (الافتراضي 5) قبل الإلغاء.",
+        "يخزن OtpCode تحديات التحقق محدودة الوقت للمستخدمين التشغيليين وحسابات العملاء دون حفظ الرمز الصريح: يحفظ حقل Code مُتحقّق HMAC-SHA256 محسوبًا عبر Verification:VerifierKey، وتزداد Attempts حتى MaxAttempts (الافتراضي 5) قبل الإلغاء.",
       otpCodeNote:
         "لا يتم تخزين رموز OTP النصية مطلقًا. في تدفق الاستعادة، يتحقق الخادم من الرمز دون حرقه في الخطوة الثانية ثم يستهلك ResetGrantToken وOtpCode معًا ذريًا داخل معاملة ExecuteInTransactionAsync بعد اجتياز سياسة كلمة المرور.",
       passwordResetTokenTitle: "كيان PasswordResetToken",
@@ -1786,14 +1786,14 @@ export const ar = {
       webAuthnChallengeTitle: "كيان WebAuthnChallenge",
       webAuthnChallengeIntro:
         "WebAuthnChallenge هو nonce قصير العمر (5 دقائق) يُنشأ من طرف الخادم في بداية كل مراسم WebAuthn (تسجيل أو مصادقة). يُرسل التحدي إلى المتصفح، يوقعه المُصادق ويُتحقق منه عند العودة. IsUsed = true يمنع هجمات الإعادة. ربط Origin يمنع اختطاف المراسم عبر الأصول.",
-      adminPasskeyTitle: "كيان AdminPasskey",
+      adminPasskeyTitle: "كيان UserPasskey",
       adminPasskeyIntro:
-        "يخزن AdminPasskey بيانات اعتماد FIDO2/WebAuthn مسجلة للمسؤول. يمكن لكل مسؤول امتلاك passkeys متعددة (Touch ID، YubiKey، Windows Hello، إلخ). تزداد SignatureCounter بالمُصادق عند كل استخدام — العداد المتراجع يشير إلى بيانات اعتماد مستنسخة. IsDiscoverable = true يتيح تسجيل الدخول بلا كلمة مرور حقيقية (لا حاجة لإدخال اسم المستخدم).",
+        "يخزن UserPasskey بيانات اعتماد FIDO2/WebAuthn مسجلة للمسؤول. يمكن لكل مسؤول امتلاك passkeys متعددة (Touch ID، YubiKey، Windows Hello، إلخ). تزداد SignatureCounter بالمُصادق عند كل استخدام — العداد المتراجع يشير إلى بيانات اعتماد مستنسخة. IsDiscoverable = true يتيح تسجيل الدخول بلا كلمة مرور حقيقية (لا حاجة لإدخال اسم المستخدم).",
       adminPasskeyNote:
         "يخزن حقل PublicKey المفتاح العام بترميز COSE (وليس شهادة PEM). لا تخلط بينه وبين شهادة TLS. المُصادقون ذوو Aaguid كلها أصفار يحافظون على الخصوصية — نموذج المُصادق لا يُكشف عمدًا.",
       externalLoginTitle: "كيان ExternalLogin",
       externalLoginIntro:
-        "يربط ExternalLogin هوية المزوّد بحساب واحد. يُحدّد أحد الحقلين AdminId أو CustomerAccountId فقط. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
+        "يربط ExternalLogin هوية المزوّد بحساب واحد. يُحدّد أحد الحقلين UserId أو CustomerAccountId فقط. IdentityProviderId فارغ لمزودي الشبكات الاجتماعية المدمجين ومُعيَّن لمزودي OIDC/SAML المخصصين لكل مستأجر.",
       externalLoginNote:
         "يُشكّل ProviderKey (المطالبة 'sub' في OIDC) مع ProviderName هوية خارجية فريدة عالميًا. لا تعتمد على حقل Email وحده للمطابقة — يمكن أن تتغير رسائل البريد الإلكتروني لدى المزودين الخارجيين. استخدم دائمًا ProviderName + ProviderKey كهوية مستقرة.",
     },
@@ -1846,9 +1846,9 @@ export const ar = {
     identityThemesWorkspace: {
       title: "كيانات مساحات العمل والتثبيت",
       description:
-        "توثيق كيانات Workspace وAdminWorkspacePin النشطة. تم تقاعد كيانات سوق السمات وقوالب لوحة التحكم القديمة في SCRIPE-834.",
+        "توثيق كيانات Workspace وUserWorkspacePin النشطة. تم تقاعد كيانات سوق السمات وقوالب لوحة التحكم القديمة في SCRIPE-834.",
       intro:
-        "تعتمد طبقة مساحات العمل النشطة في SCRIPE على كيانَي Workspace وAdminWorkspacePin. تم تقاعد جداول LoginTheme وLoginThemePurchase وTenantThemeFavorite وThemeApplyLog وDashboardPreset في SCRIPE-834.",
+        "تعتمد طبقة مساحات العمل النشطة في SCRIPE على كيانَي Workspace وUserWorkspacePin. تم تقاعد جداول LoginTheme وLoginThemePurchase وTenantThemeFavorite وThemeApplyLog وDashboardPreset في SCRIPE-834.",
       workspaceTitle: "إدارة وتخصيص مساحات العمل",
       workspaceIntro:
         "تنظيم فضاء العمل، والأدوات المصغرة، والروابط السريعة بما يحقق أعلى كفاءة تشغيلية للمستخدمين.",
@@ -1856,24 +1856,24 @@ export const ar = {
       adminWorkspacePinIntro:
         "تثبيت المساحات الأكثر استخداماً في شريط الأدوات للوصول السريع والتنقل السلس.",
       adminWorkspacePinNote:
-        "يعتمد AdminWorkspacePin على دالة الإنشاء المقيدة دون حذف مؤقت. تم تقاعد التثبيت التلقائي الاصطناعي وأمر BootstrapAdminPinsCommand الميت (BE #254 / SCRIPE-834).",
+        "يعتمد UserWorkspacePin على دالة الإنشاء المقيدة دون حذف مؤقت. تم تقاعد التثبيت التلقائي الاصطناعي وأمر BootstrapAdminPinsCommand الميت (BE #254 / SCRIPE-834).",
     },
     identityAccessControlDeep: {
       title: "التعمق في التحكم بالوصول",
       description:
-        "توثيق على مستوى الكيان لـ AdminRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وAdminUserGroup (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
+        "توثيق على مستوى الكيان لـ UserRole (تقاطع تعيين الأدوار مع نطاق المستأجر وانتهاء الصلاحية) وUserGroupMembership (عضوية المجموعة) وUserGroupRestriction (قيود الحقول التراكمية لأعضاء المجموعة).",
       intro:
-        "يُبنى نظام التحكم بالوصول في SCRIPE على ثلاثة كيانات تقاطع/قيود. يربط AdminRole مسؤولًا بدور، اختياريًا محدد النطاق بمستأجر معين مع تاريخ انتهاء اختياري. يربط AdminUserGroup مسؤولًا بمجموعة مستخدمين، منحًا جميع الأدوار التي ترثها المجموعة. يعرّف UserGroupRestriction قيودًا على مستوى الحقول تُطبَّق بشكل تراكمي (UNION) على استجابات API لجميع أعضاء المجموعة.",
-      adminRoleTitle: "كيان AdminRole",
+        "يُبنى نظام التحكم بالوصول في SCRIPE على ثلاثة كيانات تقاطع/قيود. يربط UserRole مسؤولًا بدور، اختياريًا محدد النطاق بمستأجر معين مع تاريخ انتهاء اختياري. يربط UserGroupMembership مسؤولًا بمجموعة مستخدمين، منحًا جميع الأدوار التي ترثها المجموعة. يعرّف UserGroupRestriction قيودًا على مستوى الحقول تُطبَّق بشكل تراكمي (UNION) على استجابات API لجميع أعضاء المجموعة.",
+      adminRoleTitle: "كيان UserRole",
       adminRoleIntro:
-        "AdminRole هو كيان التقاطع بين Admin وRole. يمكّن نطاق TenantId مسؤولًا واحدًا من امتلاك أدوار مختلفة عبر مستأجرين مختلفين. InheritToChildren يتتالى الدور لجميع المستأجرين الفرعيين في التسلسل الهرمي. ExpiresAt يتيح منح الدور محدود الوقت للمقاولين أو الوصول المؤقت.",
+        "UserRole هو كيان التقاطع بين Admin وRole. يمكّن نطاق TenantId مسؤولًا واحدًا من امتلاك أدوار مختلفة عبر مستأجرين مختلفين. InheritToChildren يتتالى الدور لجميع المستأجرين الفرعيين في التسلسل الهرمي. ExpiresAt يتيح منح الدور محدود الوقت للمقاولين أو الوصول المؤقت.",
       adminRoleNote:
-        "سجلات AdminRole منتهية الصلاحية (ExpiresAt < UtcNow) تُعامَل كغير نشطة بواسطة خط أنابيب AuthorizationBehavior دون الحاجة للحذف. مهمة يومية تزيل السجلات منتهية الصلاحية بعد فترة سماح. يُحتفظ بـ AssignedBy جنبًا إلى جنب مع AuditableEntity.CreatedBy للتتبع الصريح في تقارير تدقيق الأذونات.",
-      adminUserGroupTitle: "كيان AdminUserGroup",
+        "سجلات UserRole منتهية الصلاحية (ExpiresAt < UtcNow) تُعامَل كغير نشطة بواسطة خط أنابيب AuthorizationBehavior دون الحاجة للحذف. مهمة يومية تزيل السجلات منتهية الصلاحية بعد فترة سماح. يُحتفظ بـ AssignedBy جنبًا إلى جنب مع AuditableEntity.CreatedBy للتتبع الصريح في تقارير تدقيق الأذونات.",
+      adminUserGroupTitle: "كيان UserGroupMembership",
       adminUserGroupIntro:
-        "AdminUserGroup هو تقاطع العضوية بين Admin وUserGroup. يرث المسؤول جميع الأدوار المعينة لمجموعة عبر سجلات RolePermission. تبسّط المجموعات إدارة الأدوار الجماعية — بدلًا من تعيين الأدوار بشكل فردي، عيّنها لمجموعة وأضف المسؤولين إليها. AdminUserGroup قابل للتدقيق عبر AuditableEntity.",
+        "UserGroupMembership هو تقاطع العضوية بين User وUserGroup. يرث المستخدم جميع الأدوار المعينة لمجموعة عبر سجلات RolePermission. تبسّط المجموعات إدارة الأدوار الجماعية — بدلًا من تعيين الأدوار بشكل فردي، عيّنها لمجموعة وأضف المستخدمين إليها. UserGroupMembership قابل للتدقيق عبر AuditableEntity.",
       adminUserGroupNote:
-        "وراثة الدور عبر المجموعات تراكمية: الأذونات الفعلية للمسؤول هي UNION لتعيينات AdminRole المباشرة وجميع الأدوار الموروثة عبر كل مجموعة ينتمي إليها. إزالة مسؤول من مجموعة تلغي فورًا الأذونات الموروثة من المجموعة.",
+        "وراثة الدور عبر المجموعات تراكمية: الأذونات الفعلية للمستخدم هي UNION لتعيينات UserRole المباشرة وجميع الأدوار الموروثة عبر كل مجموعة ينتمي إليها. إزالة مستخدم من مجموعة تلغي فورًا الأذونات الموروثة من المجموعة.",
       userGroupRestrictionTitle: "كيان UserGroupRestriction",
       userGroupRestrictionIntro:
         "يعرّف UserGroupRestriction قيودًا على بيانات مستوى الحقول لمجموعة مستخدمين. عندما ينتمي مسؤول لمجموعة بقيود، تُلغى الحقول المدرجة في استجابات API لذلك المورد. القيود تراكمية — قيود المجموعة UNION مع قيود مستوى الدور، لا تتجاوزها أو تقللها. هذا يعني الانتماء لمزيد من المجموعات يمكن فقط زيادة القيود وليس تقليلها.",
@@ -2424,9 +2424,10 @@ export const ar = {
           "تحديد السجلات المكررة بناءً على تطابق الاسم/البريد/الهاتف وتسهيل دمجها بشكل نظيف.",
         modelTitle: "نموذج البيانات",
         modelIntro:
-          "تحكم كيانات مثل Party، وPartyPerson، وPartyOrganization، وPartyRole، وPartyRelationship، وContactPoint.",
+          "تحكم كيانات مثل Contact، وPersonProfile، وOrganizationProfile، وContactRole، وContactRelationship، وContactPoint.",
         permsTitle: "الأذونات",
-        permsIntro: "محمية بواسطة أذونات party.view، وparty.create، وparty.update، وparty.delete.",
+        permsIntro:
+          "محمية بواسطة أذونات contacts.view، وcontacts.create، وcontacts.update، وcontacts.delete.",
         archTitle: "بنية سجل الأطراف المركزي (Party Directory)",
         archIntro:
           "بُنيت للتعامل مع المخططات العلاقية الضخمة، وعزل البيانات المتوافق مع الخصوصية، ومطابقة السجلات بدقة صوتية عالية.",

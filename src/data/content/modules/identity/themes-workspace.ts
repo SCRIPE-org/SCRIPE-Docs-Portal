@@ -131,7 +131,7 @@ public class Workspace : AuditableEntity<Guid>
 }`,
   },
 
-  // ── AdminWorkspacePin ─────────────────────────────────────────────────────────
+  // ── UserWorkspacePin ─────────────────────────────────────────────────────────
   {
     type: "heading",
     level: 2,
@@ -146,7 +146,7 @@ public class Workspace : AuditableEntity<Guid>
     type: "table",
     headers: ["Field", "Type", "Notes"],
     rows: [
-      ["AdminId", "Guid", "The admin who owns this pin"],
+      ["UserId", "Guid", "The admin who owns this pin"],
       [
         "TenantId",
         "Guid?",

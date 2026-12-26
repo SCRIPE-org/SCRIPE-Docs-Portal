@@ -319,7 +319,7 @@ export function useCrudViewModel<T extends BaseEntity, TCreate = any, TUpdate = 
   title={t("admins.title")}
   
   // Optional customization
-  createButtonLabel={t("admins.create")}
+  createButtonLabel={t("users.create")}
   searchPlaceholder={t("admins.searchPlaceholder")}
   emptyMessage={t("admins.noData")}
   

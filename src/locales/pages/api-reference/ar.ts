@@ -122,7 +122,7 @@ export const ar = {
         "إتمام تغيير كلمة المرور الإلزامي (mcp=true) للمستخدم وإعادة إصدار الرموز.",
       summaryTitle: "ملخص الـ API",
       diffNote:
-        "تستخدم حسابات العملاء /api/v1/auth/customer-account/* ويستخدم المسؤولون /api/v1/auth/admin/*. يجب أن يتضمن رمز وصول العميل principal_type=customer_account. سجّل الدخول مجددًا إذا غابت هذه السمة.",
+        "تستخدم حسابات العملاء /api/v1/auth/customer-account/* ويستخدم المسؤولون /api/v1/auth/user/*. يجب أن يتضمن رمز وصول العميل principal_type=customer_account. سجّل الدخول مجددًا إذا غابت هذه السمة.",
       loginProviderDesc: "بدء مسار مصادقة SSO أو OAuth2 عبر مزود هوية خارجي.",
       sendEmailVerificationDesc: "إرسال رمز تحقق إلكتروني إلى البريد الأساسي المسجل للمستخدم.",
       sendPhoneVerificationDesc:
@@ -258,11 +258,11 @@ export const ar = {
       bulkDeactivateDesc: "التعطيل المجمع.",
       bulkDeleteDesc: "الحذف المجمع الناعم (Soft delete).",
       bulkActivateAllDesc:
-        "تنشيط جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (يدعم cascadeAdmins).",
+        "تنشيط جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (يدعم cascadeUsers).",
       bulkDeactivateAllDesc:
-        "إلغاء تنشيط جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (يدعم cascadeAdmins).",
+        "إلغاء تنشيط جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (يدعم cascadeUsers).",
       bulkDeleteAllDesc:
-        "حذف جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (حذف لطيف، يدعم cascadeAdmins).",
+        "حذف جميع مجموعات المستخدمين المطابقة لمعايير الفلترة المحددة دفعة واحدة (حذف لطيف، يدعم cascadeUsers).",
       cascadeWarningNode:
         "الحذف المتتالي سيتجاوز مستخدم الوحدة الأولي لحماية هيكل الوحدة من الانهيار.",
     },
@@ -283,7 +283,7 @@ export const ar = {
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
       listEmailsDesc: "سجل البريد المُرسل والمخفق. يتطلب الإذن emails.view.",
       sendEmailDesc:
-        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام Admin أو CustomerAccount أو Custom. يتطلب الإذن emails.create.",
+        "أرسل رسالة واحدة. حدّد قيمة recipientType باستخدام User أو CustomerAccount أو Custom. يتطلب الإذن emails.create.",
       sendBulkDesc:
         "أرسل الرسالة نفسها بالعنوان والمحتوى ذاتهما إلى العناوين المدرجة في recipientEmails. يتطلب الإذن emails.create.",
       cancelEmailDesc: "إلغاء الإرسال للبريد في الطابور المجدول. يتطلب الإذن emails.create.",

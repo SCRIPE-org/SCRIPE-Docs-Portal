@@ -56,7 +56,7 @@ const sections: DocSection[] = [
       ["Scopes", "string(1000)", "OAuth2 scopes (default: openid profile email)"],
       ["ClaimMappingJson", "string(2000)", "JSON mapping external claims to SCRIPE claims"],
       ["EnabledForAdmins", "bool", "Show on admin login page"],
-      ["EnabledForUsers", "bool", "Show on user login page"],
+      ["EnabledForCustomerAccounts", "bool", "Show on customer account login page"],
       ["ButtonColor", "string(50)", "CSS color for branded login button"],
       ["ButtonLabel", "string(200)", "Custom button text"],
       ["DisplayOrder", "int", "Sort order on the login page"],
@@ -73,7 +73,7 @@ const sections: DocSection[] = [
       "Admin signs in with username/password (native credentials on admin.scripe.org / *.admin.scripe.org)",
       "Navigates to Account → Security (/account/security) → External Logins",
       "Satisfies Sudo elevation (<SudoVerificationModal /> / X-Sudo-Token) when clicking 'Link External Account'",
-      "Frontend calls POST /api/v1/auth/admin/external-logins/initiate-link (direct /external-logins/link returns 410 Gone); server persists ExternalAuthStateTicket",
+      "Frontend calls POST /api/v1/auth/user/external-logins/initiate-link (direct /external-logins/link returns 410 Gone); server persists ExternalAuthStateTicket",
       "IdP returns centrally to https://api.scripe.org/api/v1/auth/oidc/callback (or /api/v1/auth/saml/acs/{providerId}), creating the ExternalLogin record and minting a link-purpose ExternalAuthHandoffTicket",
       "Browser completes handoff via POST /api/v1/auth/sso/handoff and redirects to /account/security?ssoLinked=success",
     ],
@@ -170,7 +170,7 @@ const sections: DocSection[] = [
       ],
       [
         "Custom-Domain + Hybrid-2FA Post-MFA Bridge (#227/#228)",
-        "POST /api/v1/auth/admin|customer-account/2fa/verify -> POST /api/v1/auth/sso/handoff",
+        "POST /api/v1/auth/user|customer-account/2fa/verify -> POST /api/v1/auth/sso/handoff",
         "PostMfaHandoffHelper + TenantOriginOwnershipValidator + ssoTwoFactorBridge.ts mint a post-MFA 120s ExternalAuthHandoffTicket on auth.scripe.org/sso/continue and return cleanly to verified {ReturnOrigin}/sso/callback",
       ],
     ],
@@ -183,7 +183,7 @@ const sections: DocSection[] = [
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/auth/oidc/providers/admin",
+        path: "/api/v1/auth/oidc/providers/user",
         descriptionKey: "List SSO providers for admin login",
         auth: "Public",
       },

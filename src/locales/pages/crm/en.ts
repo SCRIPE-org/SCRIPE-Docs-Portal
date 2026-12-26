@@ -13,13 +13,13 @@ export const en = {
           "The SCRIPE CRM module is the central commercial operating engine designed for sports organizations, venue operators, and enterprise clubs. It orchestrates end-to-end revenue lifecycles from multi-channel prospect intake, deduplication, and party verification to dynamic 1..N opportunity pipeline progression, optimistic Kanban deal velocity, 2D workflow graph design, administrative pipeline governance, multi-currency FX valuation, and append-only sales interaction timeline tracking.",
         archTitle: "Architectural Foundations & System Boundaries",
         archIntro:
-          "Built on Clean Architecture .NET 10, AstraFlow CQRS, React + Vite MVVM, and multi-DB schema isolation (PostgreSQL 18 runtime engine, SQL Server, Oracle). In accordance with Platform Invariant D5/B, the CRM module maintains zero physical cross-module foreign keys, utilizing logical GUID contracts with PartyKernel (Party identities), Identity (Users/Tenants), and WorkManagement (Follow-up Tasks).",
+          "Built on Clean Architecture .NET 10, AstraFlow CQRS, React + Vite MVVM, and multi-DB schema isolation (PostgreSQL 18 runtime engine, SQL Server, Oracle). In accordance with Platform Invariant D5/B, the CRM module maintains zero physical cross-module foreign keys, utilizing logical GUID contracts with Contacts (Party identities), Identity (Users/Tenants), and WorkManagement (Follow-up Tasks).",
         featureAccounts: "Commercial Accounts 360",
         featureAccountsDesc:
-          "Holistic 360-degree commercial customer profiles referencing PartyKernel Organization entities with aggregate pipeline value, deal counts, and contact trees.",
+          "Holistic 360-degree commercial customer profiles referencing Contacts Organization entities with aggregate pipeline value, deal counts, and contact trees.",
         featureContacts: "Contacts Context & Stakeholders",
         featureContactsDesc:
-          "Role-aware contact profiles mapped to PartyKernel Person entities with primary commercial contact flags, communication channels, and account associations.",
+          "Role-aware contact profiles mapped to Contacts Person entities with primary commercial contact flags, communication channels, and account associations.",
         featureLeads: "Lead Intake & Dual Conversion",
         featureLeadsDesc:
           "Multi-channel prospect intake with ABM parent linking, daily rate caps, qualification verification gates, and dual conversion pathways (Tenant Provisioning vs Commercial Deal).",
@@ -59,12 +59,12 @@ export const en = {
       accounts: {
         title: "Commercial Accounts 360",
         description:
-          "Unified 360-degree commercial customer view, PartyKernel universal organization linkage, pipeline value aggregation, and financial metrics.",
+          "Unified 360-degree commercial customer view, Contacts universal organization linkage, pipeline value aggregation, and financial metrics.",
         intro:
-          "Commercial Accounts represent legal business entities, corporate sponsors, federations, and partner clubs doing business with the tenant. Instead of duplicating organizational metadata, CRM maintains a logical reference (CrmAccountPartyRef) to PartyKernel Organization entities, layering commercial relationship parameters, account owner assignments, active opportunities, and historical financial value onto the canonical identity.",
-        conceptTitle: "PartyKernel Integration & Universal Party Architecture",
+          "Commercial Accounts represent legal business entities, corporate sponsors, federations, and partner clubs doing business with the tenant. Instead of duplicating organizational metadata, CRM maintains a logical reference (CrmAccountPartyRef) to Contacts Organization entities, layering commercial relationship parameters, account owner assignments, active opportunities, and historical financial value onto the canonical identity.",
+        conceptTitle: "Contacts Integration & Universal Party Architecture",
         conceptIntro:
-          "In alignment with Invariant D5/B, CRM never duplicates legal names, tax identifiers, or corporate registration numbers. PartyKernel serves as the sole system of record for party identity, while CRM manages the commercial relationship layer, pipeline value rollups, and sales engagement.",
+          "In alignment with Invariant D5/B, CRM never duplicates legal names, tax identifiers, or corporate registration numbers. Contacts serves as the sole system of record for party identity, while CRM manages the commercial relationship layer, pipeline value rollups, and sales engagement.",
         modelTitle: "CrmAccountPartyRef Entity & 360 DTO Projections",
         modelIntro:
           "The account aggregate root combines logical party references with commercial metadata, lifetime value calculations, and row-level ownership grants.",
@@ -78,12 +78,12 @@ export const en = {
       contacts: {
         title: "Contacts Context & Stakeholders",
         description:
-          "Stakeholder management linking PartyKernel Person identities to commercial accounts with communication roles and influence hierarchy.",
+          "Stakeholder management linking Contacts Person identities to commercial accounts with communication roles and influence hierarchy.",
         intro:
-          "Contacts Context enables commercial teams to map individuals, decision-makers, athletic directors, and procurement officers to Commercial Accounts. Each contact record (CrmContactPartyRef) references a canonical PartyKernel Person identity while maintaining tenant-specific job titles, decision authority designations, primary contact flags, and communication preferences.",
+          "Contacts Context enables commercial teams to map individuals, decision-makers, athletic directors, and procurement officers to Commercial Accounts. Each contact record (CrmContactPartyRef) references a canonical Contacts Person identity while maintaining tenant-specific job titles, decision authority designations, primary contact flags, and communication preferences.",
         conceptTitle: "Canonical Person References & Communication Context",
         conceptIntro:
-          "By separating person identity in PartyKernel from commercial role context in CRM, contacts retain unified personal identities across multiple accounts, tenancies, or contractual engagements without data synchronization drift.",
+          "By separating person identity in Contacts from commercial role context in CRM, contacts retain unified personal identities across multiple accounts, tenancies, or contractual engagements without data synchronization drift.",
         modelTitle: "CrmContactPartyRef Entity & Association Rules",
         modelIntro:
           "Enforces one primary commercial contact per account, valid email/phone format checks, and logical party verification prior to association.",
