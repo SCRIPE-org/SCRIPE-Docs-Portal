@@ -1311,7 +1311,8 @@ export const fr = {
         modelIntro:
           "Régit des entités telles que Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship et ContactPoint.",
         permsTitle: "Autorisations",
-        permsIntro: "Protégé par party.view, party.create, party.update et party.delete.",
+        permsIntro:
+          "Protégé par contacts.view, contacts.create, contacts.update et contacts.delete.",
         archTitle: "Architecture du Répertoire des Acteurs",
         archIntro:
           "Conçue pour les graphes relationnels complexes, la souveraineté des données et le dédoublonnage phonétique précis.",

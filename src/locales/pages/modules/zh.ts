@@ -1116,7 +1116,8 @@ export const zh = {
         modelIntro:
           "管理 Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship, ContactPoint 等实体。",
         permsTitle: "权限",
-        permsIntro: "受 party.view, party.create, party.update 和 party.delete 权限保护。",
+        permsIntro:
+          "受 contacts.view, contacts.create, contacts.update 和 contacts.delete 权限保护。",
         archTitle: "统一客户与主体核心目录架构",
         archIntro:
           "专为超大规模社会关系网图谱、隐私合规多租户环境以及高灵敏度语音特征排重算法量身打造。",

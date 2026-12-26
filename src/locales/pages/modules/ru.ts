@@ -1247,7 +1247,8 @@ export const ru = {
         modelIntro:
           "Управляет такими сущностями, как Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship и ContactPoint.",
         permsTitle: "Разрешения",
-        permsIntro: "Защищено разрешениями party.view, party.create, party.update и party.delete.",
+        permsIntro:
+          "Защищено разрешениями contacts.view, contacts.create, contacts.update и contacts.delete.",
         archTitle: "Архитектура Реестра Субъектов",
         archIntro:
           "Рассчитана на масштабируемые графы связей, конфиденциальность данных и точное фонетическое слияние.",

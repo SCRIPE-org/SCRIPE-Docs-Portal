@@ -1260,7 +1260,8 @@ export const de = {
         modelIntro:
           "Verwaltet Entitäten wie Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship und ContactPoint.",
         permsTitle: "Berechtigungen",
-        permsIntro: "Geschützt durch party.view, party.create, party.update und party.delete.",
+        permsIntro:
+          "Geschützt durch contacts.view, contacts.create, contacts.update und contacts.delete.",
         archTitle: "Akteurs- & Adressbuch-Architektur",
         archIntro:
           "Optimiert für komplexe Beziehungsnetze, mandantensichere Stammdaten und phonetische Dublettenbereinigung.",

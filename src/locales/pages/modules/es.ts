@@ -1295,7 +1295,8 @@ export const es = {
         modelIntro:
           "Rige entidades como Party, PersonProfile, OrganizationProfile, ContactRole, ContactRelationship y ContactPoint.",
         permsTitle: "Permisos",
-        permsIntro: "Protegido por party.view, party.create, party.update y party.delete.",
+        permsIntro:
+          "Protegido por contacts.view, contacts.create, contacts.update y contacts.delete.",
         archTitle: "Arquitectura del Repositorio de Actores",
         archIntro:
           "Especializada en grafos de relaciones masivos, aislamiento multiinquilino y cotejo fonético de duplicados.",

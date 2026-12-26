@@ -2496,7 +2496,8 @@ export const en = {
         apiIntro:
           "Key endpoints exposed by PartyKernelControllers for directory queries, profile creation, and record deduplication.",
         permsTitle: "Permissions",
-        permsIntro: "Protected by party.view, party.create, party.update, and party.delete.",
+        permsIntro:
+          "Protected by contacts.view, contacts.create, contacts.update, and contacts.delete.",
       },
       api: {
         listParties: "Search and filter parties across persons and organizations",
