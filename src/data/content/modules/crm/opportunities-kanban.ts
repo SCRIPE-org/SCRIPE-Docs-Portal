@@ -23,7 +23,7 @@ const sections: DocSection[] = [
       [
         "PD-1",
         "Non-Bypassable Party Verification Gate",
-        "PartyId (PartyKernel Organization or Person) is strictly required before entering Proposal stage, Won closure, or HQ contract fulfillment.",
+        "PartyId (Contacts Organization or Person) is strictly required before entering Proposal stage, Won closure, or HQ contract fulfillment.",
       ],
       [
         "PD-2",
