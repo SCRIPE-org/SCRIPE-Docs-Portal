@@ -256,7 +256,7 @@ const sections: DocSection[] = [
     direction: "vertical",
     nodes: [
       { id: "request", label: "UserGroup Operation (Delete/Deactivate)", type: "primary" },
-      { id: "cascade_check", label: "Is cascadeAdmins == true?", type: "info" },
+      { id: "cascade_check", label: "Is cascadeUsers == true?", type: "info" },
       { id: "group_op", label: "Update/Soft-Delete UserGroup", type: "warning" },
       { id: "find_members", label: "Query Enrolled Members", type: "default" },
       { id: "admin_check", label: "Is Admin Protected (Tenant Creator)?", type: "info" },
@@ -334,7 +334,7 @@ const sections: DocSection[] = [
       {
         method: "DELETE",
         path: "/api/v1/UserGroups/{id}",
-        descriptionKey: "Soft-delete User Group (supports cascadeAdmins query param)",
+        descriptionKey: "Soft-delete User Group (supports cascadeUsers query param)",
         auth: "user_groups.delete",
       },
       {
@@ -345,8 +345,8 @@ const sections: DocSection[] = [
       },
       {
         method: "DELETE",
-        path: "/api/v1/UserGroups/{groupId}/members/{adminId}",
-        descriptionKey: "Remove member admin from a group",
+        path: "/api/v1/UserGroups/{groupId}/members/{userId}",
+        descriptionKey: "Remove member user from a group",
         auth: "user_groups.update",
       },
       {
@@ -364,37 +364,37 @@ const sections: DocSection[] = [
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/activate",
-        descriptionKey: "Bulk activate groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk activate groups (supports cascadeUsers body property)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/deactivate",
-        descriptionKey: "Bulk deactivate groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk deactivate groups (supports cascadeUsers body property)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/delete",
-        descriptionKey: "Bulk soft-delete groups (supports cascadeAdmins body property)",
+        descriptionKey: "Bulk soft-delete groups (supports cascadeUsers body property)",
         auth: "user_groups.delete",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/activate-all",
-        descriptionKey: "Bulk activate all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk activate all matching filter (supports cascadeUsers)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/deactivate-all",
-        descriptionKey: "Bulk deactivate all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk deactivate all matching filter (supports cascadeUsers)",
         auth: "user_groups.update",
       },
       {
         method: "POST",
         path: "/api/v1/UserGroups/bulk/delete-all",
-        descriptionKey: "Bulk soft-delete all matching filter (supports cascadeAdmins)",
+        descriptionKey: "Bulk soft-delete all matching filter (supports cascadeUsers)",
         auth: "user_groups.delete",
       },
     ],

@@ -157,7 +157,7 @@ const sections: DocSection[] = [
       },
       {
         method: "DELETE",
-        path: "/api/v1/UserGroups/{groupId}/members/{adminId}",
+        path: "/api/v1/UserGroups/{groupId}/members/{userId}",
         descriptionKey: "apiReference.userGroupsApi.removeMemberDesc",
         auth: "user_groups.update",
       },
@@ -295,7 +295,7 @@ const sections: DocSection[] = [
     "ENCRYPTED_GROUP_ID_1",
     "ENCRYPTED_GROUP_ID_2"
   ],
-  "cascadeAdmins": true
+  "cascadeUsers": true
 }`,
       },
       {
@@ -306,7 +306,7 @@ const sections: DocSection[] = [
   "tenantId": "ENCRYPTED_TENANT_ID",
   "search": "Finance",
   "isActive": true,
-  "cascadeAdmins": true
+  "cascadeUsers": true
 }`,
       },
     ],

@@ -321,11 +321,11 @@ export const en = {
       bulkDeleteDesc:
         "Bulk soft-delete multiple User Groups. Options to cascade soft-delete to members.",
       bulkActivateAllDesc:
-        "Bulk activate all User Groups matching the specified filter criteria (supports cascadeAdmins).",
+        "Bulk activate all User Groups matching the specified filter criteria (supports cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Bulk deactivate all User Groups matching the specified filter criteria (supports cascadeAdmins).",
+        "Bulk deactivate all User Groups matching the specified filter criteria (supports cascadeUsers).",
       bulkDeleteAllDesc:
-        "Bulk soft-delete all User Groups matching the specified filter criteria (supports cascadeAdmins).",
+        "Bulk soft-delete all User Groups matching the specified filter criteria (supports cascadeUsers).",
       cascadeWarningNode:
         "Cascade operations securely skip Protected Admins. If you attempt to cascade a delete onto the Tenant Owner, the group is deleted, but the Owner is completely spared.",
     },

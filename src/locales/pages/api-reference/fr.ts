@@ -359,11 +359,11 @@ export const fr = {
       bulkDeleteDesc:
         "Hécatombe de bases de données gérée en Soft Delete. L'ordre raye de la carte les groupes donnés avec la possibilité que la Cascade réduise aussi en suppression logique chaque opérateur lié.",
       bulkActivateAllDesc:
-        "Activer en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Activer en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Désactiver en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Désactiver en masse tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       bulkDeleteAllDesc:
-        "Supprimer en masse (soft-delete) tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeAdmins).",
+        "Supprimer en masse (soft-delete) tous les groupes d'utilisateurs correspondant aux critères de filtrage spécifiés (prend en charge cascadeUsers).",
       cascadeWarningNode:
         "Alerte Automatisée d'Exclusion : le pare-feu du script de Cascade détectera tout membre détenant la balise de Protect System Owner et la contournera pour éviter d'effacer le propriétaire légitime de l'entreprise lors d'un massacre massif de base de données.",
     },

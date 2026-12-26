@@ -404,8 +404,8 @@ const sections: DocSection[] = [
       },
       {
         method: "GET",
-        path: "/api/v1/roles/{id}/admin-count",
-        descriptionKey: "Count admins with this role (delete warning)",
+        path: "/api/v1/roles/{id}/user-count",
+        descriptionKey: "Count operational users with this role (delete warning)",
         auth: "roles.view",
       },
       {

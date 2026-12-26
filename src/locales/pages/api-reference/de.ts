@@ -275,11 +275,11 @@ export const de = {
       bulkDeactivateDesc: "Massendeaktivierung von Gruppen.",
       bulkDeleteDesc: "Massenlöschung von Gruppen.",
       bulkActivateAllDesc:
-        "Aktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Aktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Deaktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Deaktiviert alle Benutzergruppen massenhaft, die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       bulkDeleteAllDesc:
-        "Löscht alle Benutzergruppen massenhaft soft (Soft-Delete), die den angegebenen Filterkriterien entsprechen (unterstützt cascadeAdmins).",
+        "Löscht alle Benutzergruppen massenhaft soft (Soft-Delete), die den angegebenen Filterkriterien entsprechen (unterstützt cascadeUsers).",
       cascadeWarningNode:
         "Cascade-Operationen überspringen geschützte Admins (Tenant Owner) zur Sicherheit.",
     },

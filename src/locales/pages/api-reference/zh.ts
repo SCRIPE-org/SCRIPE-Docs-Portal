@@ -266,9 +266,9 @@ export const zh = {
       bulkActivateDesc: "批量为多个用户组设置 IsActive=true。支持选择是否将启用级联应用至成员。",
       bulkDeactivateDesc: "批量为多个用户组设置 IsActive=false。支持选择是否将禁用级联应用至成员。",
       bulkDeleteDesc: "批量软删除多个用户组。支持选择是否将删除级联应用至成员。",
-      bulkActivateAllDesc: "批量启用符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
-      bulkDeactivateAllDesc: "批量禁用符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
-      bulkDeleteAllDesc: "批量软删除符合指定过滤条件的所有用户组（支持 cascadeAdmins）。",
+      bulkActivateAllDesc: "批量启用符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
+      bulkDeactivateAllDesc: "批量禁用符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
+      bulkDeleteAllDesc: "批量软删除符合指定过滤条件的所有用户组（支持 cascadeUsers）。",
       cascadeWarningNode:
         "级联操作会自动避开受保护的管理员。如果您尝试对租户所有者执行级联删除，该用户组会被删除，但所有者账号会被完全保留。",
     },

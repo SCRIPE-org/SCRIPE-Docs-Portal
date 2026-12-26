@@ -342,11 +342,11 @@ export const es = {
       bulkDeleteDesc:
         "Eliminación paralela al basurero con modo optativo en cascada arrasador a operarios.",
       bulkActivateAllDesc:
-        "Activar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Activar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       bulkDeactivateAllDesc:
-        "Desactivar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Desactivar de forma masiva todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       bulkDeleteAllDesc:
-        "Eliminar de forma masiva (soft-delete) todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeAdmins).",
+        "Eliminar de forma masiva (soft-delete) todos los grupos de usuarios que coincidan con los criterios de filtrado especificados (admite cascadeUsers).",
       cascadeWarningNode:
         "Aviso de Seguridad en Pipeline: Si decides arrastrar cascada destructiva a Admins, el sistema buscará el atributo Protected (isProtectedFlag=True del SystemOwner) y se brincará silenciosamente el comando hacia este humano salvando su cuenta y aniquilando al resto del grupo.",
     },
