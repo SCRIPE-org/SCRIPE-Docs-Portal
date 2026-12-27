@@ -24,7 +24,7 @@ import { ARCHIFY_TOTAL_COUNT } from "@/data/archify-catalog";
 
 interface DocsHeaderProps {
   onSearchOpen: () => void;
-  onMobileMenuOpen: () => void;
+  onMobileMenuOpen?: () => void;
 }
 
 export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) {
@@ -36,17 +36,18 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
   const isArchify = pathname?.startsWith("/archify");
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="flex items-center justify-between h-full px-4 sm:px-6">
-        <div className="flex items-center gap-4 sm:gap-5">
-          {/* Mobile hamburger */}
-          <button
-            className="flex sm:hidden items-center justify-center p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
-            onClick={onMobileMenuOpen}
-            aria-label={t("common.menu")}
-          >
-            <Menu size={20} aria-hidden="true" />
-          </button>
+    <header className="sticky top-0 z-40 shrink-0 border-b border-border bg-background/90 backdrop-blur-md">
+      <div className="flex items-center justify-between h-14 gap-1 px-3 sm:px-6">
+        <div className="flex items-center gap-2 sm:gap-5">
+          {onMobileMenuOpen && (
+            <button
+              className="flex lg:hidden items-center justify-center p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+              onClick={onMobileMenuOpen}
+              aria-label={t("common.menu")}
+            >
+              <Menu size={20} aria-hidden="true" />
+            </button>
+          )}
 
           {/* Logo */}
           <Link href="/" prefetch={false} className="flex items-center gap-2.5 group shrink-0">
@@ -62,14 +63,14 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
             </div>
             <span className="font-bold text-foreground tracking-tight text-base group-hover:text-primary transition-colors">
               {BRAND.nameUpper}
-              <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border text-foreground font-mono font-semibold">
+              <span className="hidden min-[360px]:inline ms-1.5 text-[10px] px-1.5 py-0.5 rounded bg-muted border border-border text-foreground font-mono font-semibold">
                 DOCS
               </span>
             </span>
           </Link>
 
           {/* Section Navigation Switcher (Desktop) */}
-          <nav className="hidden md:flex items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border text-xs font-medium">
+          <nav className="hidden lg:flex items-center gap-1 bg-muted/50 p-1 rounded-lg border border-border text-xs font-medium">
             <Link
               href="/technical"
               prefetch={false}
@@ -126,13 +127,13 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
 
         {/* Search Trigger */}
         <button
-          className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg border border-border bg-muted/30 hover:border-primary/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-all text-sm w-44 sm:w-64 max-w-full justify-between"
+          className="flex items-center gap-3 px-3.5 py-1.5 rounded-lg border border-border bg-muted/30 hover:border-primary/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-all text-sm max-w-full max-sm:h-9 max-sm:w-9 max-sm:shrink-0 max-sm:p-0 justify-center sm:w-56 sm:justify-between xl:w-64"
           onClick={onSearchOpen}
           aria-label={t("common.search")}
         >
           <div className="flex items-center gap-2">
             <Search size={14} className="text-muted-foreground" />
-            <span className="text-xs">{t("common.search")}</span>
+            <span className="hidden sm:inline text-xs">{t("common.search")}</span>
           </div>
           <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-muted border border-border text-muted-foreground">
             ⌘K
@@ -156,10 +157,10 @@ export function DocsHeader({ onSearchOpen, onMobileMenuOpen }: DocsHeaderProps) 
         </div>
       </div>
 
-      {/* Responsive Mobile Mode Switcher (< md) */}
+      {/* Responsive Mobile Mode Switcher (< lg) */}
       <nav
         aria-label="Documentation Modes"
-        className="flex md:hidden items-center gap-1.5 overflow-x-auto px-4 pb-2.5 pt-0.5 text-xs font-medium"
+        className="flex lg:hidden items-center gap-1.5 overflow-x-auto px-4 pb-2.5 pt-0.5 text-xs font-medium"
       >
         <Link
           href="/technical"
@@ -240,11 +241,11 @@ export function DocsLangSwitcher() {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-40 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 shadow-2xl z-50 animate-fade-in text-xs">
+        <div className="absolute end-0 mt-2 w-40 rounded-xl border border-border bg-popover text-popover-foreground p-1.5 shadow-2xl z-50 animate-fade-in text-xs">
           {languages.map((lang) => (
             <button
               key={lang.code}
-              className={`flex w-full items-center justify-between px-3 py-2 rounded-lg text-left transition-colors ${
+              className={`flex w-full items-center justify-between px-3 py-2 rounded-lg text-start transition-colors ${
                 lang.code === language
                   ? "bg-primary/15 text-primary font-semibold"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"

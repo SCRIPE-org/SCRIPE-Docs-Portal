@@ -30,6 +30,17 @@
 }
 
 /* ─── Layout ──────────────────────────────────────────────────────────── */
+:root {
+  /* 3.5rem toolbar, one border and the compact navigation row below lg. */
+  --docs-header-height: calc(5.75rem + 3px);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --docs-header-height: calc(3.5rem + 1px);
+  }
+}
+
 .docs-root {
   display: flex;
   flex-direction: column;
@@ -181,10 +192,10 @@
 /* ─── Sidebar ─────────────────────────────────────────────────────────── */
 .docs-sidebar {
   position: sticky;
-  top: 53px;
+  top: var(--docs-header-height);
   width: 280px;
   min-width: 280px;
-  height: calc(100vh - 53px);
+  height: calc(100vh - var(--docs-header-height));
   overflow-y: auto;
   padding: 1rem 0;
   border-inline-end: 1px solid var(--nx-line);
@@ -484,7 +495,7 @@
   margin-bottom: 1.25rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--nx-line);
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--docs-header-height) + 1.5rem);
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -496,7 +507,7 @@
   color: var(--nx-ink);
   margin-top: 2.5rem;
   margin-bottom: 1rem;
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--docs-header-height) + 1.5rem);
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -508,7 +519,7 @@
   color: var(--nx-ink);
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--docs-header-height) + 1.5rem);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -1162,10 +1173,10 @@
 /* ─── Right TOC ───────────────────────────────────────────────────────── */
 .docs-toc {
   position: sticky;
-  top: 53px;
+  top: var(--docs-header-height);
   width: 220px;
   min-width: 220px;
-  height: calc(100vh - 53px);
+  height: calc(100vh - var(--docs-header-height));
   overflow-y: auto;
   padding-block: 1.5rem;
   padding-inline: 0 1rem;
