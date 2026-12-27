@@ -36,7 +36,6 @@ import {
 
 export default function DocsLandingHub() {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   // Search handler using repository
@@ -80,10 +79,7 @@ export default function DocsLandingHub() {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col relative selection:bg-primary/20 selection:text-foreground overflow-x-hidden transition-colors duration-200">
       {/* Top Header */}
-      <DocsHeader
-        onSearchOpen={() => setSearchOpen(true)}
-        onMobileMenuOpen={() => setMobileMenuOpen(!mobileMenuOpen)}
-      />
+      <DocsHeader onSearchOpen={() => setSearchOpen(true)} />
 
       {/* Atmospheric Ambient Mesh Glows (Layered for Depth) */}
       <div

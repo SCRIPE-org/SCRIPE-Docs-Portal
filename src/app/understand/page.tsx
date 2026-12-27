@@ -133,7 +133,6 @@ const LIVE_GRAPH_PORTALS: PortalDefinition[] = [
 
 export default function DocsUnderstandHubPage() {
   const [searchOpen, setSearchOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<MainWorkspaceTab>("command-overview");
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
@@ -228,15 +227,12 @@ export default function DocsUnderstandHubPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-primary/20 selection:text-foreground">
-      {!isFullscreen && (
-        <DocsHeader
-          onSearchOpen={() => setSearchOpen(true)}
-          onMobileMenuOpen={() => setMobileMenuOpen(!mobileMenuOpen)}
-        />
-      )}
+      {!isFullscreen && <DocsHeader onSearchOpen={() => setSearchOpen(true)} />}
 
       {/* Sub-Navigation Command Bar */}
-      <div className="sticky top-[57px] z-30 border-b border-border bg-card/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div
+        className={`sticky ${isFullscreen ? "top-0" : "top-[var(--docs-header-height)]"} z-30 border-b border-border bg-card/95 backdrop-blur-md px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3`}
+      >
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
