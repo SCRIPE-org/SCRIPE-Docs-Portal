@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+import "../data/content/registry";
+import { DocsRepository } from "../data/repositories/DocsRepository";
+import {
+  allDocsEn,
+  allDocsAr,
+  allDocsDe,
+  allDocsEs,
+  allDocsFr,
+  allDocsRu,
+  allDocsZh,
+} from "./docs-registry";
+
+const docs = new DocsRepository();
+const page = docs.getPage("modules/integrations-overview");
+if (!page) throw new Error("CONNECT guide missing from the portal registry");
+const operations = page.sections.flatMap((section) =>
+  section.type === "api-table" ? section.endpoints : [],
+);
+
+describe("CONNECT management reference", () => {
+  it("keeps existing links and separates the read-only Venue example", () => {
+    for (const slug of page.relatedSlugs ?? []) expect(docs.getPage(slug)).toBeDefined();
+    const anchors = page.sections.flatMap((section) =>
+      section.type === "heading" ? [section.id] : [],
+    );
+    expect(new Set(anchors).size).toBe(anchors.length);
+    expect(anchors).toEqual(
+      expect.arrayContaining([
+        "integrations-architecture",
+        "domain-entities",
+        "auth-ratelimit-pipeline",
+        "api-endpoints",
+      ]),
+    );
+    expect(page.sections).toContainEqual(
+      expect.objectContaining({
+        type: "code",
+        code: "GET /api/v1/reservations/{id}/operational-detail",
+      }),
+    );
+  });
+
+  it("distinguishes revocation, deletion, secret rotation and replay", () => {
+    const grants = new Map(operations.map((row) => [row.method + " " + row.path, row.permission]));
+    expect(grants.size).toBe(31);
+    expect(operations).toHaveLength(grants.size);
+    expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}")).toBe("apikeys.delete");
+    expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}/permanent")).toBe("apikeys.delete");
+    expect(grants.get("GET /api/v1/webhooks/{id}")).toBe("webhooks.view");
+    expect(grants.get("POST /api/v1/webhooks/{id}/rotate-secret")).toBe("webhooks.update");
+    expect(grants.get("POST /api/v1/webhooks/dead-letters/{logId}/replay")).toBe("webhooks.update");
+    for (const row of operations) {
+      expect(row.path).toMatch(/^\/api\/v1\/(integrations|webhooks)(\/|$)/);
+      expect(row.path).not.toMatch(/api-keys|\/scopes/);
+      expect(row.permission).toMatch(
+        /^(integrations|webhooks|apikeys)\.(view|create|update|delete)$/,
+      );
+      if (row.method === "GET") expect(row.permission).toMatch(/\.view$/);
+    }
+  });
+
+  for (const [lang, registry] of Object.entries({
+    en: allDocsEn,
+    ar: allDocsAr,
+    de: allDocsDe,
+    es: allDocsEs,
+    fr: allDocsFr,
+    ru: allDocsRu,
+    zh: allDocsZh,
+  })) {
+    it(`provides local operation descriptions and preserves caller boundaries in ${lang}`, () => {
+      const { overview, api } = registry.modules.integrations;
+      expect(Object.keys(api).sort()).toEqual(
+        operations.map((op) => op.descriptionKey.split(".").at(-1)).sort(),
+      );
+      for (const [action, description] of Object.entries(api)) {
+        expect(description).toEqual(expect.stringMatching(/\S/));
+        if (lang !== "en")
+          expect(description).not.toBe(Reflect.get(allDocsEn.modules.integrations.api, action));
+      }
+      expect(api.ReplayAllDeadLetters).toContain("100");
+      const { webhooks } = registry.modules;
+      for (const header of [
+        "X-Webhook-Signature",
+        "X-Webhook-Timestamp",
+        "sha256=",
+        "HMAC-SHA256",
+      ]) {
+        expect(webhooks.payloadContent).toContain(header);
+      }
+      expect(webhooks.engineContent).toContain("X-Webhook-Delivery");
+      expect(webhooks.retryContent).toContain("MaxRetries");
+      expect(overview.booking).toContain("reservations.view");
+      expect(overview.workforce).toContain("principal_type=user");
+      expect(overview.customer).toContain("principal_type=customer_account");
+      expect(overview.managementIntro).toContain("AdminOnly");
+      expect(overview.badKeyTitle).toContain("X-API-Key");
+      expect(overview.limits).toContain("Retry-After");
+    });
+  }
+});

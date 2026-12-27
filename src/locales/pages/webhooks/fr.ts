@@ -6,23 +6,23 @@ export const fr = {
     webhooks: {
       title: "Webhooks",
       description:
-        "Distributeur de webhooks indépendant doté de signatures HMAC et de files de retentatives exponentielles.",
+        "Un webhook transmet un événement à un destinataire enregistré. Consultez le journal des livraisons pour examiner une tentative. Le service qui a produit l’événement reste responsable du résultat de l’opération métier.",
       intro:
-        "Sous-système d'exécution asynchrone des webhooks sortants vérifiant l'intégrité via HMAC-SHA256 avec politiques de backoff configurables.",
+        "La livraison confirme que le destinataire a accusé réception du message. Attendez que le service responsable confirme le résultat de l’opération métier.",
       engineTitle: "Moteur d'Envoi de Webhooks",
       engineContent:
-        "Le moteur d'envoi de webhooks traite les événements de domaine de manière asynchrone. Il agit comme un consommateur de boîte d'envoi qui écoute les événements, les fait correspondre aux abonnements de webhooks des locataires et les met en file d'attente pour livraison. Le processus est entièrement découplé du thread de requête HTTP principal, garantissant que les serveurs tiers lents n'affectent pas les performances de la plateforme.",
+        "Utilisez X-Webhook-Delivery pour repérer les livraisons répétées et X-Webhook-Attempt pour distinguer les tentatives. X-Webhook-Id identifie l’abonnement. Consignez le résultat sans enregistrer de secrets ni de données sensibles de l’événement.",
       payloadTitle: "Structure et Format du Payload",
       payloadContent:
-        "Toutes les notifications de webhooks envoyées par SCRIPE sont des requêtes HTTP POST contenant une enveloppe de payload JSON standard. L'enveloppe contient des métadonnées sur l'événement, et le corps du payload à l'intérieur de 'data' contient l'état sérialisé de la ressource modifiée.",
+        "Interprétez X-Webhook-Timestamp comme un horodatage Unix en secondes. Concaténez la valeur textuelle de cet en-tête, un point et le corps JSON tel que vous l’avez reçu. À l’aide du secret de signature, calculez le HMAC-SHA256 des octets UTF-8 obtenus. Vérifiez que X-Webhook-Signature correspond au préfixe sha256= suivi de la valeur calculée en hexadécimal avec des lettres minuscules. N’analysez pas le corps et ne le reformatez pas avant de vérifier la signature.",
       retryTitle: "Tentative Automatique et Backoff",
       retryContent:
-        "Lorsqu'un point de terminaison de webhook externe renvoie un code d'état autre que 2xx ou expire, le moteur d'envoi le met en file d'attente pour une nouvelle tentative. Il utilise une stratégie de backoff exponentiel pour attendre plus longtemps entre les tentatives suivantes, évitant ainsi de surcharger le serveur cible.",
+        "La limite de nouvelles tentatives exclut la tentative initiale. Avec la valeur par défaut de 3 pour MaxRetries, le service peut effectuer jusqu’à quatre tentatives. Les délais avant chaque nouvelle tentative sont respectivement de 10 secondes, 60 secondes et 5 minutes. Le délai est de 30 minutes pour chaque tentative supplémentaire. Consultez le journal des livraisons avant de renvoyer un événement dont la livraison a échoué.",
       securityTitle: "Sécurité de Signature HMAC-SHA256",
       securityContent:
-        "Pour empêcher les attaques d'usurpation d'identité, toutes les requêtes de webhooks incluent un en-tête X-Scripe-Signature. Cet en-tête contient la signature HMAC-SHA256 du corps brut de la requête JSON, calculée à l'aide de la clé secrète du webhook. Les récepteurs doivent calculer la signature du corps reçu et la comparer à l'aide d'un assistant de comparaison en temps constant.",
+        "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
       signatureWarning:
-        "Avis de sécurité : Vérifiez toujours les signatures de webhook avant de traiter les payloads pour garantir l'authenticité et empêcher tout accès non autorisé ou usurpation d'identité.",
+        "Traitez la réponse de la requête de détail comme une donnée sensible tant que vous n’avez pas vérifié que le contrat limite la réponse aux métadonnées. Ne consignez pas la réponse, ne la mettez pas en cache et ne la copiez pas. Obtenez le secret de signature uniquement lors d’une opération autorisée de création ou de rotation.",
       registeringTitle: "APIs de Gestion de Webhooks",
     },
   },

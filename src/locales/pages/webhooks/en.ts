@@ -6,23 +6,23 @@ export const en = {
     webhooks: {
       title: "Webhooks",
       description:
-        "Gateway-independent webhook dispatcher featuring secure HMAC signatures and automatic exponential retry queues.",
+        "A webhook delivers an event to a registered recipient. Use the delivery log to investigate an attempt. The service that produced the event remains responsible for the business result.",
       intro:
-        "Asynchronous outbound webhook execution subsystem verifying payload integrity via HMAC-SHA256 headers with configurable backoff policies.",
+        "Delivery confirms that the recipient acknowledged the message. Wait for the owning service to confirm the business result.",
       engineTitle: "Webhook Dispatch Engine",
       engineContent:
-        "The webhook dispatch engine processes domain events asynchronously. It acts as an outbox consumer that listens for events, matches them against tenant webhook subscriptions, and queues them for delivery. The process is fully decoupled from the main HTTP request thread, ensuring that slow third-party servers do not affect platform performance.",
+        "Use X-Webhook-Delivery to recognize repeated deliveries and X-Webhook-Attempt to distinguish attempts. X-Webhook-Id identifies the subscription. Record the outcome without storing secrets or sensitive payloads.",
       payloadTitle: "Payload Structure & Format",
       payloadContent:
-        "All webhook notifications sent by SCRIPE are HTTP POST requests containing a standard JSON payload envelope. The envelope contains metadata about the event, and the payload body inside 'data' contains the serialized state of the modified resource.",
+        "Read X-Webhook-Timestamp as Unix seconds. Join its text, a period and the exact JSON body as received. Verify X-Webhook-Signature against sha256= followed by the lowercase hexadecimal HMAC-SHA256 of those UTF-8 bytes using the signing secret. Avoid parsing or reformatting the body before verification.",
       retryTitle: "Automatic Retry & Backoff",
       retryContent:
-        "When an external webhook endpoint returns a non-2xx status code or times out, the dispatch engine queues it for retry. It uses an exponential backoff strategy to wait longer between subsequent attempts, preventing overwhelming the target server.",
+        "The retry limit excludes the initial attempt. With the default MaxRetries of 3 there can be four attempts. The retry delays are 10 seconds, 60 seconds and 5 minutes. Additional retries use a 30-minute delay. Check the delivery log before replaying a failed event.",
       securityTitle: "HMAC-SHA256 Signature Security",
       securityContent:
-        "To prevent spoofing attacks, all webhook requests include an X-Scripe-Signature header. This header contains the HMAC-SHA256 signature of the raw JSON request body, computed using the webhook's secret key. Receivers must compute the signature of the received body and compare it using a constant-time comparison helper.",
+        "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
       signatureWarning:
-        "Security Notice: Always verify webhook signatures before processing payloads to guarantee authenticity and prevent unauthorized access or spoofing.",
+        "Treat the detail response as sensitive until the metadata-only contract is verified. Do not log, cache or copy the response. Use only authorized creation or rotation to receive a signing secret.",
       registeringTitle: "Webhook Management APIs",
     },
   },

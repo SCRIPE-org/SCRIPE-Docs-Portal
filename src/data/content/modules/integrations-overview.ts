@@ -1,192 +1,304 @@
+import { webhookTable } from "./webhook-endpoints";
 import { registerPage } from "../../repositories/DocsRepository";
 import type { DocSection } from "../../../domain/entities/DocSection";
 
 const sections: DocSection[] = [
-  { type: "paragraph", contentKey: "modules.integrations.overview.intro" },
   {
     type: "info",
     variant: "note",
-    titleKey: "modules.integrations.overview.infoTitle",
-    contentKey: "modules.integrations.overview.infoContent",
+    titleKey: "modules.integrations.overview.scopeTitle",
+    contentKey: "modules.integrations.overview.scope",
   },
-
-  // ─── Architectural Overview ────────────────────────────────────────
   {
     type: "heading",
     level: 2,
-    titleKey: "modules.integrations.overview.archTitle",
+    titleKey: "modules.integrations.overview.accessTitle",
     id: "integrations-architecture",
   },
-  { type: "paragraph", contentKey: "modules.integrations.overview.archIntro" },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.access",
+  },
+  {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.keys",
+    id: "auth-ratelimit-pipeline",
+  },
   {
     type: "feature-grid",
     columns: 3,
     items: [
       {
         icon: "Key",
-        titleKey: "modules.integrations.overview.featureApiKeys",
-        descriptionKey: "modules.integrations.overview.featureApiKeysDesc",
+        titleKey: "modules.integrations.overview.plainTitle",
+        descriptionKey: "modules.integrations.overview.plain",
       },
       {
         icon: "ShieldAlert",
-        titleKey: "modules.integrations.overview.featureScopes",
-        descriptionKey: "modules.integrations.overview.featureScopesDesc",
+        titleKey: "modules.integrations.overview.badKeyTitle",
+        descriptionKey: "modules.integrations.overview.badKey",
       },
       {
         icon: "Activity",
-        titleKey: "modules.integrations.overview.featureRateLimits",
-        descriptionKey: "modules.integrations.overview.featureRateLimitsDesc",
+        titleKey: "modules.integrations.overview.unavailableTitle",
+        descriptionKey: "modules.integrations.overview.unavailable",
+      },
+    ],
+  },
+  {
+    type: "info",
+    variant: "tip",
+    titleKey: "modules.integrations.overview.limitsTitle",
+    contentKey: "modules.integrations.overview.limits",
+  },
+  {
+    type: "heading",
+    level: 2,
+    titleKey: "modules.integrations.overview.bookingTitle",
+    id: "booking360",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.booking",
+  },
+  {
+    type: "code",
+    language: "http",
+    code: "GET /api/v1/reservations/{id}/operational-detail",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.fresh",
+  },
+  {
+    type: "heading",
+    level: 2,
+    titleKey: "modules.integrations.overview.resultTitle",
+    id: "outcomes",
+  },
+  {
+    type: "feature-grid",
+    columns: 3,
+    items: [
+      {
+        icon: "Activity",
+        titleKey: "modules.integrations.overview.deliveredTitle",
+        descriptionKey: "modules.integrations.overview.delivered",
+      },
+      {
+        icon: "ShieldAlert",
+        titleKey: "modules.integrations.overview.unknownTitle",
+        descriptionKey: "modules.integrations.overview.unknown",
       },
       {
         icon: "BarChart2",
-        titleKey: "modules.integrations.overview.featureTelemetry",
-        descriptionKey: "modules.integrations.overview.featureTelemetryDesc",
-      },
-      {
-        icon: "Lock",
-        titleKey: "modules.integrations.overview.featureHashing",
-        descriptionKey: "modules.integrations.overview.featureHashingDesc",
-      },
-      {
-        icon: "Cpu",
-        titleKey: "modules.integrations.overview.featureConnectors",
-        descriptionKey: "modules.integrations.overview.featureConnectorsDesc",
+        titleKey: "modules.integrations.overview.recordedTitle",
+        descriptionKey: "modules.integrations.overview.recorded",
       },
     ],
   },
-
-  // ─── Domain Model & Entities ──────────────────────────────────────
   {
     type: "heading",
     level: 2,
-    titleKey: "modules.integrations.overview.modelTitle",
+    titleKey: "modules.integrations.overview.identityTitle",
     id: "domain-entities",
   },
-  { type: "paragraph", contentKey: "modules.integrations.overview.modelIntro" },
   {
-    type: "code",
-    language: "csharp",
-    filename: "src/Modules/Integrations/Integrations.Domain/Entities/ApiKey.cs",
-    code: `public sealed class ApiKey : TenantAggregateRoot
-{
-    public string Name { get; private set; } = string.Empty;
-    public string KeyPrefix { get; private set; } = string.Empty; // e.g. "sk_live_..."
-    public string SecretHash { get; private set; } = string.Empty; // SHA-256 hash
-    public List<string> Scopes { get; private set; } = new(); // "venue:read", "reservations:write"
-    public List<string> AllowedIpAddresses { get; private set; } = new();
-    public int RateLimitPerMinute { get; private set; } = 300;
-    public DateTimeOffset? ExpiresAtUtc { get; private set; }
-    public bool IsRevoked { get; private set; }
-
-    public bool VerifySecret(string rawSecret)
-    {
-        if (IsRevoked || (ExpiresAtUtc.HasValue && ExpiresAtUtc.Value < DateTimeOffset.UtcNow))
-            return false;
-
-        var computedHash = ApiKeySecurity.ComputeSha256(rawSecret);
-        return CryptographicOperations.FixedTimeEquals(
-            Encoding.UTF8.GetBytes(SecretHash),
-            Encoding.UTF8.GetBytes(computedHash)
-        );
-    }
-}`,
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.workforce",
   },
-
-  // ─── API Key Authentication & Rate Limiting Pipeline ──────────────
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.customer",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.membership",
+  },
+  {
+    type: "info",
+    variant: "tip",
+    titleKey: "modules.integrations.overview.recoveryTitle",
+    contentKey: "modules.integrations.overview.recovery",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.migration",
+  },
   {
     type: "heading",
     level: 2,
-    titleKey: "modules.integrations.overview.authFlowTitle",
-    id: "auth-ratelimit-pipeline",
+    titleKey: "modules.integrations.overview.secretTitle",
+    id: "credentials",
   },
-  { type: "paragraph", contentKey: "modules.integrations.overview.authFlowIntro" },
   {
-    type: "flowchart",
-    direction: "vertical",
-    nodes: [
-      { id: "A", label: "External Client sends request with 'X-API-Key' header", type: "default" },
-      {
-        id: "B",
-        label: "Extract Key Prefix & look up active record in memory cache",
-        type: "info",
-      },
-      { id: "C", label: "Validate SHA-256 secret hash in constant time", type: "primary" },
-      { id: "D", label: "Enforce IP whitelist filter (CIDR blocks)", type: "warning" },
-      {
-        id: "E",
-        label: "Verify token bucket rate limiter (Redis distributed counter)",
-        type: "warning",
-      },
-      { id: "F", label: "Assert required scope permissions for targeted route", type: "info" },
-      { id: "G", label: "Asynchronously record telemetry into ApiKeyUsageLog", type: "success" },
-    ],
-    connections: [
-      { from: "A", to: "B" },
-      { from: "B", to: "C" },
-      { from: "C", to: "D" },
-      { from: "D", to: "E" },
-      { from: "E", to: "F" },
-      { from: "F", to: "G" },
-    ],
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.secret",
   },
-
-  // ─── API Reference ────────────────────────────────────────────────
+  {
+    type: "info",
+    variant: "warning",
+    titleKey: "modules.integrations.overview.reviewTitle",
+    contentKey: "modules.integrations.overview.review",
+  },
   {
     type: "heading",
     level: 2,
-    titleKey: "modules.integrations.overview.apiTitle",
+    titleKey: "modules.integrations.overview.management",
     id: "api-endpoints",
   },
-  { type: "paragraph", contentKey: "modules.integrations.overview.apiIntro" },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.managementIntro",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.actions",
+  },
+  {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.connections",
+    id: "connections",
+  },
   {
     type: "api-table",
     endpoints: [
       {
         method: "GET",
-        path: "/api/v1/integrations/api-keys",
-        descriptionKey: "modules.integrations.api.listKeys",
+        path: "/api/v1/integrations",
+        descriptionKey: "modules.integrations.api.GetIntegrations",
         auth: "Bearer JWT",
-        permission: "integrations.api-keys.view",
-      },
-      {
-        method: "POST",
-        path: "/api/v1/integrations/api-keys",
-        descriptionKey: "modules.integrations.api.createKey",
-        auth: "Bearer JWT",
-        permission: "integrations.api-keys.create",
-      },
-      {
-        method: "DELETE",
-        path: "/api/v1/integrations/api-keys/{id}",
-        descriptionKey: "modules.integrations.api.revokeKey",
-        auth: "Bearer JWT",
-        permission: "integrations.api-keys.delete",
+        permission: "integrations.view",
       },
       {
         method: "GET",
-        path: "/api/v1/integrations/api-keys/{id}/stats",
-        descriptionKey: "modules.integrations.api.getKeyStats",
+        path: "/api/v1/integrations/{id}",
+        descriptionKey: "modules.integrations.api.GetIntegration",
         auth: "Bearer JWT",
-        permission: "integrations.api-keys.view",
+        permission: "integrations.view",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/integrations",
+        descriptionKey: "modules.integrations.api.CreateIntegration",
+        auth: "Bearer JWT",
+        permission: "integrations.create",
       },
       {
         method: "PUT",
-        path: "/api/v1/integrations/api-keys/{id}/scopes",
-        descriptionKey: "modules.integrations.api.updateScopes",
+        path: "/api/v1/integrations/{id}",
+        descriptionKey: "modules.integrations.api.UpdateIntegration",
         auth: "Bearer JWT",
-        permission: "integrations.api-keys.update",
+        permission: "integrations.update",
+      },
+      {
+        method: "DELETE",
+        path: "/api/v1/integrations/{id}",
+        descriptionKey: "modules.integrations.api.DeleteIntegration",
+        auth: "Bearer JWT",
+        permission: "integrations.delete",
       },
     ],
   },
+  {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.keys",
+    id: "api-keys",
+  },
+  {
+    type: "api-table",
+    endpoints: [
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys",
+        descriptionKey: "modules.integrations.api.GetApiKeys",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/integrations/apikeys",
+        descriptionKey: "modules.integrations.api.CreateApiKey",
+        auth: "Bearer JWT",
+        permission: "apikeys.create",
+      },
+      {
+        method: "DELETE",
+        path: "/api/v1/integrations/apikeys/{id}",
+        descriptionKey: "modules.integrations.api.RevokeApiKey",
+        auth: "Bearer JWT",
+        permission: "apikeys.delete",
+      },
+      {
+        method: "DELETE",
+        path: "/api/v1/integrations/apikeys/{id}/permanent",
+        descriptionKey: "modules.integrations.api.DeleteApiKeyPermanently",
+        auth: "Bearer JWT",
+        permission: "apikeys.delete",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys/{id}",
+        descriptionKey: "modules.integrations.api.GetApiKey",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+      {
+        method: "PUT",
+        path: "/api/v1/integrations/apikeys/{id}",
+        descriptionKey: "modules.integrations.api.UpdateApiKey",
+        auth: "Bearer JWT",
+        permission: "apikeys.update",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/integrations/apikeys/{id}/rotate",
+        descriptionKey: "modules.integrations.api.RotateApiKey",
+        auth: "Bearer JWT",
+        permission: "apikeys.update",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys/{id}/stats",
+        descriptionKey: "modules.integrations.api.GetApiKeyStats",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys/{id}/chart-data",
+        descriptionKey: "modules.integrations.api.GetApiKeyChartData",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys/{id}/activity",
+        descriptionKey: "modules.integrations.api.GetApiKeyActivity",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+    ],
+  },
+  {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.hooks",
+    id: "webhooks",
+  },
+  webhookTable,
 ];
 
 registerPage({
   slug: "modules/integrations-overview",
   titleKey: "modules.integrations.overview.title",
-  descriptionKey: "modules.integrations.overview.description",
+  descriptionKey: "modules.integrations.overview.intro",
   category: "modules",
   order: 2.39,
   sections,
   relatedSlugs: ["infrastructure/integrations", "modules/webhooks", "security/api-security"],
-  lastUpdated: "2026-10-03",
+  lastUpdated: "2026-12-27",
 });
