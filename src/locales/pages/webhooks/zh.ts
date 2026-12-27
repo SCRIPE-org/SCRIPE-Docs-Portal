@@ -5,23 +5,23 @@ export const zh = {
   modules: {
     webhooks: {
       title: "Webhooks",
-      description: "独立于网关的 Webhook 分发器，具有安全的 HMAC 签名 and 自动指数重试队列。",
-      intro:
-        "异步出站 Webhook 执行子系统，通过带有可配置退避策略的 HMAC-SHA256 请求头验证负载完整性。",
+      description:
+        "Webhook 将事件发送给已注册的接收方。要排查某次投递，请查看投递日志。业务结果仍由产生该事件的服务负责。",
+      intro: "送达回执只表明接收方已确认收到消息。请等待负责该操作的服务确认业务结果。",
       engineTitle: "Webhook 发送引擎",
       engineContent:
-        "Webhook 发送引擎异步处理领域事件。它作为一个发件箱（outbox）消费者，监听事件，将它们与租户 Webhook 订阅进行匹配，并将其排队等待交付。该过程与主 HTTP请求线程完全解耦，确保缓慢的第三方服务器不会影响平台性能。",
+        "使用 X-Webhook-Delivery 识别重复投递，使用 X-Webhook-Attempt 区分各次尝试。X-Webhook-Id 用于标识订阅。记录投递结果时，请勿保存密钥或敏感的消息内容。",
       payloadTitle: "数据负载结构与格式",
       payloadContent:
-        "SCRIPE 发送的所有 Webhook 通知都是包含标准 JSON 负载信封的 HTTP POST 请求。信封包含关于事件的元数据，而 'data' 内部的负载主体包含被修改资源的序列化状态。",
+        "X-Webhook-Timestamp 是以秒为单位的 Unix 时间戳。将时间戳原文、英文句点（.）和收到的原始 JSON 请求体依次拼接。使用签名密钥对拼接结果的 UTF-8 字节计算 HMAC-SHA256。验证 X-Webhook-Signature 是否与前缀 sha256= 加上计算结果的小写十六进制字符串完全一致。验证前请勿解析请求体或调整其格式。",
       retryTitle: "自动重试和退避",
       retryContent:
-        "当外部 Webhook 端点返回非 2xx 状态码或超时时，发送引擎会将其排队重试。它使用指数退避策略在后续尝试之间等待更长时间，防止压垮目标服务器。",
+        "重试次数上限不包含首次投递。MaxRetries 的默认值为 3，因此最多可尝试投递四次。前三次重试前的等待时间依次为 10 秒、60 秒和 5 分钟。此后每次重试前均需等待 30 分钟。重放投递失败的事件前，请先查看投递日志。",
       securityTitle: "HMAC-SHA256 签名安全",
       securityContent:
-        "为了防止欺骗攻击，所有 Webhook 请求都包含一个 X-Scripe-Signature 请求头。该请求头包含原始 JSON 请求体的 HMAC-SHA256 签名，该签名是使用 Webhook 的密钥计算的。接收方必须计算接收到的请求体的签名，并使用常数时间比较辅助函数进行比较。",
+        "API 密钥和 Webhook 详情页只能显示元数据。Webhook 密钥仅可在获授权的创建或轮换操作的响应中显示一次。切勿通过查询详情来显示密钥。不得将密钥写入 URL、日志、共享缓存、剪贴板或浏览器存储。",
       signatureWarning:
-        "安全提示：在处理数据负载之前，请务必验证 Webhook 签名，以保证真实性并防止未经授权的访问或欺骗。",
+        "在确认详情接口只返回元数据之前，请将响应视为敏感数据。请勿记录、缓存或复制响应。只能通过已获授权的创建或轮换操作获取签名密钥。",
       registeringTitle: "Webhook 管理 API",
     },
   },

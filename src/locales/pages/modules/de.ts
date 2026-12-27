@@ -2449,48 +2449,102 @@ export const de = {
     },
     integrations: {
       overview: {
-        title: "Entwickler-Schnittstellen & API-Gateway",
-        description:
-          "API-Schlüsselbereitstellung, Constant-Time SHA-256-Prüfung, verteiltes Redis-Rate-Limiting und Webhook-Anbindung.",
+        title: "SCRIPE CONNECT · Vertrauen und Zuständigkeiten",
         intro:
-          "Ermöglicht Partnern, Kunden und Drittsystemen die sichere Kommunikation mit SCRIPE über leistungsfähige Schnittstellen.",
-        infoTitle: "Constant-Time Sicherheit",
-        infoContent:
-          "Zur Vermeidung von Timing-Angriffen werden Schlüssel nicht im Klartext gespeichert. Die Prüfung erfolgt über bytegenaue Gleichheit auf SHA-256-Hashes.",
-        archTitle: "Integrationsarchitektur",
-        archIntro:
-          "Extrem niedrige Latenz (< 1 ms Authentifizierungsaufwand) und strikte Mandantenisolierung.",
-        featureApiKeys: "Präfix-API-Schlüssel",
-        featureApiKeysDesc:
-          "Erstellung von Schlüsseln (sk_live_..., sk_test_...) mit Ablaufdatum und Beschreibung.",
-        featureScopes: "Feingliedrige Rechtevergabe",
-        featureScopesDesc:
-          "Begrenzte Zugriffsberechtigungen verhindern übermäßige Rechte für Drittsysteme.",
-        featureRateLimits: "Verteiltes Rate-Limiting",
-        featureRateLimitsDesc:
-          "Token-Bucket-Algorithmus auf Redis-Basis zum Schutz der Plattformstabilität.",
-        featureTelemetry: "Echtzeit-Telemetrie",
-        featureTelemetryDesc:
-          "Erfassung von Client-IPs, Antwortzeiten, Latenzen und HTTP-Statuscodes.",
-        featureHashing: "Manipulationssichere Speicherung",
-        featureHashingDesc:
-          "Kryptographisches Hashing mit Constant-Time-Vergleich gegen Timing-Angriffe.",
-        featureConnectors: "Drittanbieter-Konnektoren",
-        featureConnectorsDesc:
-          "Eingehende und ausgehende Webhooks für CRM-, Zahlungs- und Analysedienste.",
-        modelTitle: "Aggregat-Wurzel: ApiKey",
-        modelIntro: "Verwaltet Schlüssellebenszyklus, Hashprüfung, Scopes und IP-Zulassungslisten.",
-        authFlowTitle: "Authentifizierungs- und Rate-Limiting-Pipeline",
-        authFlowIntro: "Die Sub-Millisekunden-Pipeline zur Validierung externer API-Aufrufe:",
-        apiTitle: "Wichtigste API-Endpunkte",
-        apiIntro: "Endpunkte der IntegrationsControllers für Schlüssel, Scopes und Telemetrie.",
+          "Klären Sie vor der Anbindung eines Clients, wer die Anfrage stellt, für welchen Mandanten sie gilt und welcher Dienst für das Ergebnis zuständig ist. Auch bei einem installierten und aktivierten Modul können einzelne Aktionen untersagt sein.",
+        scopeTitle: "Geltungsbereich in der Entwicklung",
+        scope:
+          "Die folgenden Prüfungen für Anfragen beziehen sich auf den aktuellen Entwicklungszweig. Die Kompatibilität von Identitäten und der Umgang mit Zugangsdaten müssen noch geprüft werden. Daraus ergibt sich weder eine Freigabe für die Bereitstellung noch die Befugnis, Buchungen, Zahlungen oder externe Anbieter zu ändern.",
+        accessTitle: "Prüfen, ob eine Anfrage fortgesetzt werden darf",
+        access:
+          "Prüfen Sie die Registrierung des Moduls, den Nutzungsanspruch des Mandanten und die Funktionseinstellung getrennt. Prüfen Sie dann die Berechtigung des Aufrufers, den Geltungsbereich für die Ressource und den Feldzugriff. Ein ausgeblendeter Menüeintrag verhindert keinen Zugriff. Behandeln Sie gesperrte Felder als nicht verfügbar. Senden Sie Platzhalter niemals als geänderte Werte zurück.",
+        plainTitle: "Kein API-Schlüssel angegeben",
+        plain:
+          "Auch ohne das Modul Integrations durchläuft eine gewöhnliche Anfrage die üblichen Prüfungen zur Authentifizierung und Autorisierung. Dadurch wird kein anonymer Zugriff gewährt.",
+        badKeyTitle: "Leerer oder mehrfach angegebener Header X-API-Key · 401",
+        badKey:
+          "Ein leerer Header oder mehrere Werte stoppen die Anfrage vor der Schlüsselsuche. Bei einem unbekannten oder inaktiven Schlüssel folgt nach der Suche eine Antwort mit 401. Weichen Sie niemals auf eine Browsersitzung aus und fügen Sie keinen Schlüssel in einen Fehlerbericht ein.",
+        unavailableTitle: "Erforderlicher Dienst nicht verfügbar · 503",
+        unavailable:
+          "Fehlt die Registrierung erforderlicher Schlüsseldienste, wird eine Anfrage mit einem nicht leeren Header X-API-Key abgebrochen. Prüfen Sie vor einem erneuten Versuch den Schlüsselspeicher, den Cache und den Berechtigungscache. Eine Antwort mit 503 belegt nicht, dass die Zugangsdaten ungültig sind.",
+        bookingTitle: "Reservierung lesen, Zuständigkeit bei Venue belassen",
+        booking:
+          "Booking360 liest die operativen Reservierungsdetails aus Venue. Für diesen Ablauf empfehlen wir eine Mitarbeitersitzung. Verwenden Sie die kodierte Reservierungs-ID. Der Aufrufer benötigt AdminOnly, reservations.view, Venue.Enabled sowie Zugriff auf die Reservierung im aktuellen Mandanten und im zuständigen Betriebsbereich. Venue setzt außerdem Contacts und OrganizationCore voraus.",
+        fresh:
+          "Der Beobachtungszeitpunkt bezieht sich auf die Reservierungsansicht. Er sagt nichts über die Aktualität des Hauptbuchs von Finance aus. Lassen Sie nicht verfügbare Zusatzdaten weg. Ein Lesezugriff darf weder eine zweite Buchung erzeugen noch Verfügbarkeit, Zahlung oder Abrechnung ändern.",
+        resultTitle: "Mit einem ungewissen Ergebnis umgehen",
+        deliveredTitle: "Empfang bestätigt",
+        delivered:
+          "Die Zustellung bestätigt, dass der Empfänger den Eingang der Nachricht quittiert hat. Warten Sie, bis der zuständige Dienst das fachliche Ergebnis bestätigt.",
+        unknownTitle: "Unbekannt oder ausstehend",
+        unknown:
+          "Behalten Sie die Zuordnung zwischen ursprünglichem Anbieter, Konto und Versuch bei. Klären Sie den Status mit dem zuständigen Dienst, bevor Sie den Vorgang wiederholen. Ein Wechsel des Standardanbieters darf weder eine ungeklärte Zahlung umleiten noch eine zweite Belastung auslösen.",
+        recordedTitle: "Von Finance erfasst",
+        recorded:
+          "Ein lokaler Eintrag in Finance und eine Buchung im externen Hauptbuch müssen getrennt bestätigt werden. Zeigen Sie nur das Ergebnis an, das der Quelldienst bestätigen kann.",
+        identityTitle: "Kontotypen unterscheiden",
+        workforce:
+          "Mitarbeiterkonten verwenden User und /users. Die signierte Sitzung enthält principal_type=user und admin=true. Früher hieß dieser Kontotyp Admin.",
+        customer:
+          "Kundenkonten verwenden CustomerAccount und /customer-accounts. Die signierte Sitzung enthält principal_type=customer_account und admin=false. Ältere Kundendatensätze trugen die Bezeichnung User.",
+        membership:
+          "Halten Sie Kontotyp, ID und Mandant zusammen. Weder das admin-Flag noch eine übereinstimmende E-Mail-Adresse gewährt Zugriff. Prüfen Sie die aktive Mitgliedschaft im Zielmandanten. Ein Arbeitsbereichswechsel mit identity_context.switch unterscheidet sich vom Plattformzugriff über tenants.drill_down.",
+        recoveryTitle: "Nach einer Änderung sicher fortfahren",
+        recovery:
+          "Wenn ein alter Link oder ein anderer Tab den Kontotyp offenlässt, verlangen Sie eine erneute Prüfung, bevor Sie zwischengespeicherte Daten oder Berechtigungen wiederverwenden. Eine korrigierte Bezeichnung allein belegt keine Zugriffsberechtigung. Lassen Sie eine gültige Sitzung in einem anderen Tab bestehen.",
+        migration:
+          "Migrieren Sie Kundenkennungen und Berechtigungen, bevor Sie den Namensraum users für Mitarbeiterkonten wiederverwenden. Geben Sie diesen Namensraum bei einem Rollback in umgekehrter Reihenfolge frei. Wiederhergestellte Tabellendefinitionen bringen verlorene Zeilen nicht zurück. Bewahren Sie geänderte Einstellungen und reaktivieren Sie niemals widerrufene Sitzungen.",
+        secretTitle: "Zugangsdaten aus regulären Datensätzen heraushalten",
+        secret:
+          "Zeigen Sie auf Detailseiten für API-Schlüssel und Webhooks nur Metadaten an. Ein Webhook-Geheimnis darf ausschließlich einmalig in der Antwort auf eine autorisierte Erstellung oder Rotation erscheinen. Geben Sie es niemals über eine Detailabfrage preis. Halten Sie Geheimnisse aus URLs, Protokollen, gemeinsam genutzten Caches, der Zwischenablage und dem Browserspeicher heraus.",
+        reviewTitle: "Noch ausstehende Prüfungen",
+        review:
+          "Prüfen Sie für jeden Vorgang die Freigabe durch den Quelldienst, die Isolation nach einem Kontowechsel und das Verhalten zwischengespeicherter Zugangsdaten nach einer Änderung der Zugriffsrechte. Prüfen Sie vor der Aktivierung eines Webhook-Ablaufs die dauerhafte Speicherung und die Beschränkung auf die einmalige Ausgabe des Geheimnisses.",
+        limitsTitle: "Zugriff verweigert oder Anfragelimit erreicht",
+        limits:
+          "Prüfen Sie bei 403 die Zugriffsrichtlinie und die IP-Beschränkungen. Beachten Sie bei 429 den Header Retry-After. Wechseln Sie keine Zugangsdaten, um ein Limit zu umgehen.",
+        management: "Verwaltungsrouten",
+        managementIntro:
+          "Verwenden Sie eine autorisierte Mitarbeitersitzung. Beide Controller setzen AdminOnly voraus und prüfen die für den jeweiligen Vorgang angegebene Berechtigung. Für Vorgänge mit API-Schlüsseln ist ein Mandant erforderlich. Der Anfrageheader X-API-Key allein gewährt keinen Verwaltungszugriff.",
+        connections: "Verbindungen",
+        keys: "API-Schlüssel",
+        hooks: "Webhook-Abonnements und Zustellungen",
+        actions:
+          "Widerruf und endgültiges Löschen sind unterschiedliche Vorgänge. Bei einer Rotation werden Zugangsdaten erneuert. Testsendungen und erneute Zustellversuche können den Empfänger erreichen. Prüfen Sie vor dem erneuten Versand das Ziel und klären Sie den Status früherer Versuche.",
       },
       api: {
-        listKeys: "Aktive und abgelaufene API-Schlüssel auflisten",
-        createKey: "Neuen Schlüssel mit Scopes und Limits erstellen",
-        revokeKey: "API-Schlüssel sofort unwiderruflich sperren",
-        getKeyStats: "Echtzeit-Nutzungsdaten und Fehlerraten abrufen",
-        updateScopes: "Berechtigungen und IP-Whitelist anpassen",
+        GetIntegrations: "Verbindungen auflisten",
+        GetIntegration: "Verbindung abrufen",
+        CreateIntegration: "Verbindung erstellen",
+        UpdateIntegration: "Verbindung aktualisieren",
+        DeleteIntegration: "Verbindung löschen",
+        GetApiKeys: "Schlüssel des Mandanten auflisten",
+        CreateApiKey: "Schlüssel erstellen",
+        RevokeApiKey: "Schlüssel widerrufen",
+        DeleteApiKeyPermanently: "Schlüssel endgültig löschen",
+        GetApiKey: "Schlüsseldetails abrufen",
+        UpdateApiKey: "Schlüsseleinstellungen aktualisieren",
+        RotateApiKey: "Schlüssel rotieren",
+        GetApiKeyStats: "Nutzungsstatistiken abrufen",
+        GetApiKeyChartData: "Daten für das Nutzungsdiagramm abrufen",
+        GetApiKeyActivity: "Schlüsselaktivität abrufen",
+        GetSubscriptions: "Abonnements auflisten",
+        GetSubscription: "Abonnementdetails abrufen",
+        GetDeliveryLogs: "Zustellprotokolle abrufen",
+        GetAvailableEvents: "Verfügbare Ereignisse auflisten",
+        CreateSubscription: "Abonnement erstellen",
+        UpdateSubscription: "Abonnement aktualisieren",
+        DeleteSubscription: "Abonnement löschen",
+        ToggleSubscription: "Abonnement aktivieren oder deaktivieren",
+        RotateSecret: "Signaturgeheimnis rotieren",
+        TestSubscription: "Testereignis senden",
+        GetHealthSummary: "Zustellstatus abrufen",
+        GetAnalytics: "Zustellanalysen abrufen",
+        GetDeadLetters: "Zur Prüfung zurückgestellte fehlgeschlagene Zustellungen auflisten",
+        ReplayDeadLetter: "Eine fehlgeschlagene Zustellung erneut versuchen",
+        ReplayAllDeadLetters:
+          "Pro Anfrage neue Zustellversuche für bis zu 100 zurückgestellte Zustellungen einplanen",
+        BulkToggle: "Status mehrerer Abonnements ändern",
       },
     },
     workManagement: {

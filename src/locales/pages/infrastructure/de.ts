@@ -534,20 +534,10 @@ export const de = {
       title: "Integrationsmodul",
       description:
         "Maschine-zu-Maschine-Integrationsschicht — ausgehende Webhooks mit HMAC-SHA256-Signierung, API-Schlüsselverwaltung.",
-      intro:
-        "Das Integrationsmodul besitzt alle Maschine-zu-Maschine-Integrationsbelange. Ausgehende Webhooks benachrichtigen externe Systeme bei SCRIPE-Ereignissen.",
       webhooksTitle: "Webhook-System",
-      webhooksIntro:
-        "WebhookSubscription speichert die Endpunkt-URL, abonnierte Ereignistypen und das HMAC-SHA256-Signierschlüssel.",
       apiKeysTitle: "API-Schlüsselverwaltung",
-      apiKeysIntro:
-        "API-Schlüssel sind mandantenspezifisch mit kommagetrennte Berechtigungsscopes. Schlüsselwerte werden NIEMALS gespeichert — nur ein bcrypt-Hash (KeyHash).",
       securityTitle: "Sicherheit",
-      securityContent:
-        "Alle Webhook-Payloads sind mit HMAC-SHA256 signiert. Ein Trennschalter deaktiviert Abonnements nach 10 aufeinanderfolgenden Fehlern.",
       permissionsTitle: "Berechtigungen",
-      permissionsContent:
-        "integrations.connections.view/create/update/delete | integrations.apikeys.view/create/revoke | integrations.webhooks.view/create/update/delete",
     },
     media: {
       title: "Medienmodul",

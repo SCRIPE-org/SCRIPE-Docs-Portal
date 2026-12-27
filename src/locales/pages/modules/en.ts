@@ -1681,28 +1681,6 @@ export const en = {
       retentionWarning:
         "Audit log cleanup is a hard delete — there is no recycle bin for audit records. Ensure your retention period complies with your jurisdiction's regulatory requirements (e.g., GDPR Article 17, SOC 2) before configuring a short retention window.",
     },
-    webhooks: {
-      title: "Webhooks Module",
-      description:
-        "Outbound webhook engine with HMAC-SHA256 signatures, automatic retry with exponential backoff, per-tenant endpoint configuration, and event filtering.",
-      intro:
-        "The SCRIPE webhook system allows external applications to receive real-time push notifications when system events occur. Webhooks are outbound only — SCRIPE sends HTTP POST payloads to registered endpoint URLs. The engine supports event filtering (per webhook, select which event types to receive), HMAC-SHA256 request signing for authenticity verification, and automatic retry with exponential backoff (up to 5 attempts over 24 hours).",
-      engineTitle: "Webhook Engine Architecture",
-      engineContent:
-        "WebhookDispatcher is an INotificationHandler that subscribes to all domain events that implement IWebhookTriggered. When an event fires, the dispatcher looks up all active tenant webhooks filtered by event type and dispatches HTTP POST payloads asynchronously via background Task. Failed deliveries are queued to WebhookDeliveryAttempts for the retry scheduler.",
-      payloadTitle: "Webhook Payload Format",
-      payloadContent:
-        "All webhook payloads follow a standard envelope. The X-Scripe-Signature header contains an HMAC-SHA256 signature of the raw JSON body using the webhook's secret key. Always verify this signature on your receiving server before processing the payload.",
-      retryTitle: "Retry & Backoff Schedule",
-      retryContent:
-        "Failed webhook deliveries are automatically retried by WebhookRetryJob (a daily IAutoRegisteredJob). The retry schedule uses exponential backoff: 5 min, 30 min, 2 h, 8 h, 24 h. After 5 failed attempts, the webhook delivery is marked Abandoned and the webhook endpoint is flagged for review. If a webhook endpoint fails consistently across 10 events, the webhook is automatically disabled to prevent wasted calls.",
-      securityTitle: "Security: Signature Verification",
-      securityContent:
-        "Generate a unique secret key per webhook endpoint. On your server, compute HMAC-SHA256 of the raw request body using the secret key and compare it to the X-Scripe-Signature header. NEVER verify signatures using reconstructed JSON — always use the raw bytes of the request body.",
-      signatureWarning:
-        "Never skip signature verification in production. Without it, any party that discovers your webhook URL can send fake payloads. Always compare signatures using a constant-time comparison function (e.g., CryptographicOperations.FixedTimeEquals) to prevent timing attacks.",
-      registeringTitle: "Registering a Webhook Endpoint",
-    },
     tenantPlans: {
       title: "Tenant Plans",
       description:
@@ -3328,51 +3306,101 @@ export const en = {
     },
     integrations: {
       overview: {
-        title: "Developer Integrations & API Gateway",
-        description:
-          "API key provisioning, constant-time SHA-256 verification, Redis distributed token-bucket rate limiting, and third-party webhook ingestion.",
+        title: "SCRIPE CONNECT · Trust and ownership",
         intro:
-          "The Integrations module empowers partners, clients, and internal systems to securely interact with the SCRIPE platform. It provides high-performance API key authentication with constant-time secret verification, granular OAuth-style scope enforcement, Redis-backed distributed rate limiting, and real-time API telemetry tracking.",
-        infoTitle: "Constant-Time Security",
-        infoContent:
-          "To eliminate timing side-channel attacks, raw API keys are never stored in plaintext. Verification uses fixed-time byte array equality on SHA-256 hashes.",
-        archTitle: "Integrations Architecture",
-        archIntro:
-          "Built for low latency (< 1ms authentication overhead) and strict multi-tenant isolation across high-volume external traffic.",
-        featureApiKeys: "Scoped API Keys",
-        featureApiKeysDesc:
-          "Generate prefixed API keys (sk_live_..., sk_test_...) with designated expiration dates and friendly labels.",
-        featureScopes: "Granular Scope Delegation",
-        featureScopesDesc:
-          "Restricted permission scopes (e.g. venue:read, billing:write) preventing external tokens from exceeding necessary privileges.",
-        featureRateLimits: "Distributed Rate Limiting",
-        featureRateLimitsDesc:
-          "Redis token-bucket rate limiting enforcing per-minute request ceilings to safeguard platform stability.",
-        featureTelemetry: "Real-Time Telemetry",
-        featureTelemetryDesc:
-          "Audit logs capturing request origins, IP addresses, latency timings, and response HTTP codes.",
-        featureHashing: "Tamper-Proof Hashing",
-        featureHashingDesc:
-          "Cryptographic SHA-256 secret hashing with constant-time comparison to prevent timing vulnerabilities.",
-        featureConnectors: "Third-Party Connectors",
-        featureConnectorsDesc:
-          "Extensible inbound and outbound webhook connectors for external CRM, payment, and analytics platforms.",
-        modelTitle: "Domain Aggregate Root: ApiKey",
-        modelIntro:
-          "The ApiKey aggregate governs key lifecycle, cryptographic hash verification, scope assignments, and IP whitelisting.",
-        authFlowTitle: "API Key Authentication & Rate Limiting Pipeline",
-        authFlowIntro:
-          "The sub-millisecond execution pipeline for validating and auditing incoming external API calls:",
-        apiTitle: "Primary API Endpoints",
-        apiIntro:
-          "Key endpoints exposed by IntegrationsControllers for key management, scope modification, and usage telemetry.",
+          "Before you connect a client, identify the caller, the tenant and the service that owns the result. A module can be installed and enabled while a particular action remains forbidden.",
+        scopeTitle: "Development scope",
+        scope:
+          "The request checks below describe the current development branch. Identity compatibility and credential handling are review requirements. They do not certify a deployment or authorize changes to bookings, payments or external providers.",
+        accessTitle: "Decide whether a request can proceed",
+        access:
+          "Check the module registration, tenant entitlement and feature setting separately. Then check the caller’s permission, resource scope and field access. Hiding a menu item cannot enforce access. Treat a restricted field as unavailable. Never send a placeholder back as an edit.",
+        plainTitle: "No API key supplied",
+        plain:
+          "An ordinary request continues through its usual authentication and authorization checks even when Integrations is absent. This does not grant anonymous access.",
+        badKeyTitle: "Blank or repeated X-API-Key · 401",
+        badKey:
+          "A blank header or multiple values stop the request before lookup. An unknown or inactive key returns 401 after lookup. Never fall back to a browser session or paste a key into an error report.",
+        unavailableTitle: "Required service unavailable · 503",
+        unavailable:
+          "If required key services are not registered, a nonblank X-API-Key stops the request. Check the key store, cache and permission cache before retrying. A 503 does not establish that the credential is invalid.",
+        bookingTitle: "Read a reservation without taking ownership",
+        booking:
+          "Booking360 reads operational detail from Venue. Use the encoded reservation ID. Use a workforce session for this workflow. The request requires AdminOnly, reservations.view, Venue.Enabled and access to the reservation in the current tenant and operational scope. Venue also depends on Contacts and OrganizationCore.",
+        fresh:
+          "An observation time describes the reservation view. It cannot establish the freshness of the Finance ledger. Leave unavailable enrichment absent. A read must never create a second booking record or change availability, payment or settlement.",
+        resultTitle: "Handle an uncertain result",
+        deliveredTitle: "Acknowledged",
+        delivered:
+          "Delivery confirms that the recipient acknowledged the message. Wait for the owning service to confirm the business result.",
+        unknownTitle: "Unknown or pending",
+        unknown:
+          "Keep the original provider, account and attempt together. Reconcile with the owner before retrying. Changing the default provider must never redirect an unresolved payment or cause a second charge.",
+        recordedTitle: "Recorded by Finance",
+        recorded:
+          "A local Finance entry and an external ledger posting are separate facts. Show only the outcome the producer can confirm.",
+        identityTitle: "Distinguish account families",
+        workforce:
+          "Workforce accounts use User and /users. The signed session identifies principal_type=user and admin=true. The historical operational name was Admin.",
+        customer:
+          "Customer accounts use CustomerAccount and /customer-accounts. The signed session identifies principal_type=customer_account and admin=false. Older customer records used the name User.",
+        membership:
+          "Keep the account family, ID and tenant together. Neither the admin flag nor a matching email grants access. Verify active membership in the destination tenant. Switching workspaces with identity_context.switch differs from platform access through tenants.drill_down.",
+        recoveryTitle: "Recover safely after a change",
+        recovery:
+          "If an old link or another tab leaves the account family unclear, require fresh verification before reusing cached data or permissions. A corrected label alone cannot prove access. Keep a valid session in another tab intact.",
+        migration:
+          "Move customer identifiers and grants before reusing the users namespace for workforce accounts. A rollback must free that namespace in reverse order. Restoring table definitions cannot recover lost rows. Preserve preference changes and never reactivate revoked sessions.",
+        secretTitle: "Keep credentials out of ordinary records",
+        secret:
+          "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
+        reviewTitle: "What still needs verification",
+        review:
+          "Confirm producer approval for each operation, isolation after an account switch and the behavior of cached credentials after access changes. Verify persistence and the one-time secret boundary before enabling a webhook workflow.",
+        limitsTitle: "Access denied or rate limited",
+        limits:
+          "For 403, check access policy and IP restrictions. For 429, honor Retry-After. Do not rotate a credential to bypass a limit.",
+        management: "Management routes",
+        managementIntro:
+          "Use an authorized workforce session. Both controllers require AdminOnly and check the permission shown for each operation. API key operations require a tenant. The X-API-Key request header alone does not grant management access.",
+        connections: "Connections",
+        keys: "API keys",
+        hooks: "Webhook subscriptions and deliveries",
+        actions:
+          "Revocation and permanent deletion are different operations. Rotation changes a credential. Test sends and replays may contact a recipient. Verify the target and reconcile earlier attempts before sending again.",
       },
       api: {
-        listKeys: "List active and expired API keys for the current tenant",
-        createKey: "Generate a new API key with specific scopes and rate limits",
-        revokeKey: "Instantly revoke an API key, invalidating all active sessions",
-        getKeyStats: "Retrieve real-time request volume and error rate analytics for a key",
-        updateScopes: "Update permitted scopes and IP whitelists for an existing key",
+        GetIntegrations: "List connections",
+        GetIntegration: "Read a connection",
+        CreateIntegration: "Create a connection",
+        UpdateIntegration: "Update a connection",
+        DeleteIntegration: "Delete a connection",
+        GetApiKeys: "List tenant keys",
+        CreateApiKey: "Create a key",
+        RevokeApiKey: "Revoke a key",
+        DeleteApiKeyPermanently: "Permanently delete a key",
+        GetApiKey: "Read key details",
+        UpdateApiKey: "Update key settings",
+        RotateApiKey: "Rotate a key",
+        GetApiKeyStats: "Read usage statistics",
+        GetApiKeyChartData: "Read usage chart data",
+        GetApiKeyActivity: "Read key activity",
+        GetSubscriptions: "List subscriptions",
+        GetSubscription: "Read subscription details",
+        GetDeliveryLogs: "Read delivery logs",
+        GetAvailableEvents: "List available events",
+        CreateSubscription: "Create a subscription",
+        UpdateSubscription: "Update a subscription",
+        DeleteSubscription: "Delete a subscription",
+        ToggleSubscription: "Switch a subscription on or off",
+        RotateSecret: "Rotate the signing secret",
+        TestSubscription: "Send a test event",
+        GetHealthSummary: "Read delivery health",
+        GetAnalytics: "Read delivery analytics",
+        GetDeadLetters: "List failed deliveries held for review",
+        ReplayDeadLetter: "Retry one failed delivery",
+        ReplayAllDeadLetters: "Schedule retries for up to 100 held deliveries per request",
+        BulkToggle: "Change the state of multiple subscriptions",
       },
     },
   },

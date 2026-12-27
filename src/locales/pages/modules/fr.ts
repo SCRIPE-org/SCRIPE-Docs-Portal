@@ -2523,51 +2523,102 @@ export const fr = {
     },
     integrations: {
       overview: {
-        title: "Passerelle API et Intégrations Développeurs",
-        description:
-          "Gestion de clés API, contrôle cryptographique SHA-256 en temps constant, limitation de requêtes sur Redis et webhooks.",
+        title: "SCRIPE CONNECT · Confiance et responsabilités",
         intro:
-          "Permet aux partenaires, applications tierces et systèmes internes de dialoguer de manière sécurisée et performante avec la plateforme SCRIPE.",
-        infoTitle: "Protection Cryptographique en Temps Constant",
-        infoContent:
-          "Pour parer aux attaques temporelles, les clés ne sont jamais conservées en clair. L'évaluation s'effectue par comparaison en temps fixe d'empreintes SHA-256.",
-        archTitle: "Architecture des Échanges",
-        archIntro:
-          "Latence négligeable (< 1 ms de coût d'authentification) et étanchéité absolue entre les espaces locataires.",
-        featureApiKeys: "Clés d'API Segmentées",
-        featureApiKeysDesc:
-          "Attribution de jetons dotés de préfixes lisibles (sk_live_..., sk_test_...) avec période de validité.",
-        featureScopes: "Portées d'Accès Granulaires",
-        featureScopesDesc:
-          "Restriction stricte des actions autorisées (ex. venue:read, billing:write) pour limiter l'exposition.",
-        featureRateLimits: "Régulation de Débit Distribuée",
-        featureRateLimitsDesc:
-          "Mécanisme de seau de jetons adossé à Redis pour préserver la stabilité de l'infrastructure.",
-        featureTelemetry: "Télémétrie en Temps Réel",
-        featureTelemetryDesc:
-          "Relevé continu des appels API, origines géographiques, adresses IP clientes et codes retour.",
-        featureHashing: "Protection par Condensat Inaltérable",
-        featureHashingDesc:
-          "Chiffrement des clés en SHA-256 avec égalité en temps fixe contre les attaques par canal auxiliaire.",
-        featureConnectors: "Connecteurs pour Services Tiers",
-        featureConnectorsDesc:
-          "Réception et envoi de webhooks vers les logiciels de comptabilité, CRM et outils d'analyse externes.",
-        modelTitle: "Racine d'Agrégat : ApiKey",
-        modelIntro:
-          "Gouverne le cycle de vie de la clé, la validation cryptographique, les autorisations et les listes blanches d'IP.",
-        authFlowTitle: "Circuit d'Authentification et de Contrôle de Débit",
-        authFlowIntro:
-          "La chaîne de traitement exécutée en sous-milliseconde lors de chaque appel externe :",
-        apiTitle: "Points d'Entrée API Essentiels",
-        apiIntro:
-          "Endpoints de IntegrationsControllers pour administrer les clés, les portées et surveiller la télémétrie.",
+          "Avant de connecter un client, identifiez l’appelant, le locataire et le service responsable du résultat. Même si le module est installé et activé, certaines actions peuvent rester interdites.",
+        scopeTitle: "Périmètre de développement",
+        scope:
+          "Les contrôles de requêtes ci-dessous correspondent à la branche de développement actuelle. La compatibilité des identités et la gestion des données d’authentification restent à examiner. Ces exigences ne valent ni certification d’un déploiement ni autorisation de modifier les réservations, les paiements ou les prestataires externes.",
+        accessTitle: "Déterminer si la requête peut être traitée",
+        access:
+          "Vérifiez séparément l’enregistrement du module, les droits du locataire et la configuration de la fonctionnalité. Contrôlez ensuite l’autorisation de l’appelant, les ressources auxquelles elle s’applique et l’accès aux champs. Masquer une entrée de menu ne suffit pas à contrôler l’accès. Considérez tout champ à accès restreint comme indisponible. Ne renvoyez jamais une valeur de substitution comme nouvelle valeur du champ.",
+        plainTitle: "Aucune clé API fournie",
+        plain:
+          "Même en l’absence du module Integrations, une requête ordinaire reste soumise aux contrôles habituels d’authentification et d’autorisation. Cela ne permet pas l’accès anonyme.",
+        badKeyTitle: "En-tête X-API-Key vide ou répété · 401",
+        badKey:
+          "Si l’en-tête est vide ou contient plusieurs valeurs, le traitement s’arrête avant la recherche de la clé. Si la clé est inconnue ou inactive, la recherche aboutit à une réponse 401. Ne basculez jamais sur une session du navigateur et ne collez jamais de clé dans un rapport d’erreur.",
+        unavailableTitle: "Service requis indisponible · 503",
+        unavailable:
+          "Si les services requis pour les clés ne sont pas enregistrés, la présence d’un en-tête X-API-Key non vide interrompt le traitement de la requête. Vérifiez le magasin de clés, le cache et le cache des autorisations avant de réessayer. Une réponse 503 ne prouve pas que la clé est invalide.",
+        bookingTitle: "Consulter une réservation sans en prendre la gestion",
+        booking:
+          "Booking360 consulte les détails opérationnels fournis par Venue. Utilisez l’identifiant encodé de la réservation. Pour ce parcours, nous recommandons une session du personnel. L’appelant doit satisfaire aux exigences AdminOnly, reservations.view et Venue.Enabled et avoir accès à la réservation dans le contexte du locataire et du périmètre opérationnel actuels. Venue dépend aussi de Contacts et d’OrganizationCore.",
+        fresh:
+          "L’heure d’observation indique quand la vue de la réservation a été consultée. Elle ne garantit pas que le grand livre de Finance est à jour. Omettez les données complémentaires indisponibles. Une consultation ne doit jamais créer une seconde réservation ni modifier les disponibilités, le paiement ou le règlement.",
+        resultTitle: "Gérer un résultat incertain",
+        deliveredTitle: "Réception confirmée",
+        delivered:
+          "La livraison confirme que le destinataire a accusé réception du message. Attendez que le service responsable confirme le résultat de l’opération métier.",
+        unknownTitle: "Résultat inconnu ou en attente",
+        unknown:
+          "Conservez le lien entre le prestataire, le compte et la tentative d’origine. Vérifiez l’état de l’opération auprès du service responsable avant de réessayer. Un changement de prestataire par défaut ne doit jamais rediriger un paiement en suspens ni entraîner un double débit.",
+        recordedTitle: "Opération enregistrée par Finance",
+        recorded:
+          "Une écriture locale dans Finance et sa comptabilisation dans un grand livre externe sont deux faits distincts. Affichez uniquement le résultat que le service producteur peut confirmer.",
+        identityTitle: "Distinguer les familles de comptes",
+        workforce:
+          "Les comptes du personnel utilisent User et /users. La session signée indique principal_type=user et admin=true. Ces comptes opérationnels portaient auparavant le nom Admin.",
+        customer:
+          "Les comptes clients utilisent CustomerAccount et /customer-accounts. La session signée indique principal_type=customer_account et admin=false. Les anciens enregistrements clients utilisaient le nom User.",
+        membership:
+          "Conservez ensemble la famille du compte, son identifiant et le locataire. Ni l’indicateur admin ni une adresse e-mail identique ne confèrent de droit d’accès. Vérifiez que l’appartenance au locataire de destination est active. Changer d’espace de travail avec identity_context.switch et accéder à un locataire depuis la plateforme avec tenants.drill_down sont deux opérations distinctes.",
+        recoveryTitle: "Rétablir l’accès en toute sécurité après un changement",
+        recovery:
+          "Si un ancien lien ou un autre onglet laisse planer un doute sur la famille du compte, exigez une nouvelle vérification avant de réutiliser les données en cache ou les autorisations. La correction d’un libellé ne prouve pas le droit d’accès. Préservez toute session valide dans un autre onglet.",
+        migration:
+          "Transférez les identifiants et les droits des clients avant de réutiliser l’espace de noms users pour les comptes du personnel. En cas de retour arrière, libérez cet espace en procédant dans l’ordre inverse. Restaurer la définition des tables ne récupère pas les lignes perdues. Préservez les modifications des préférences et ne réactivez jamais une session révoquée.",
+        secretTitle: "Exclure les données d’authentification des fiches courantes",
+        secret:
+          "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
+        reviewTitle: "Vérifications restantes",
+        review:
+          "Confirmez l’approbation du service producteur pour chaque opération, l’isolation après un changement de compte et le comportement des données d’authentification en cache après une modification des droits d’accès. Avant d’activer un flux de traitement par webhook, vérifiez la persistance des données et assurez-vous que le secret n’est communiqué qu’une fois.",
+        limitsTitle: "Accès refusé ou limite de requêtes atteinte",
+        limits:
+          "En cas de réponse 403, vérifiez la politique d’accès et les restrictions liées aux adresses IP. En cas de réponse 429, respectez le délai indiqué par Retry-After. Ne procédez pas à une rotation de clé pour contourner une limite.",
+        management: "Routes de gestion",
+        managementIntro:
+          "Utilisez une session autorisée du personnel. Les deux contrôleurs exigent AdminOnly et vérifient l’autorisation indiquée pour chaque opération. Les opérations sur les clés API nécessitent un contexte de locataire. L’en-tête de requête X-API-Key ne suffit pas à lui seul pour accéder aux fonctions de gestion.",
+        connections: "Connexions",
+        keys: "Clés API",
+        hooks: "Abonnements aux webhooks et livraisons",
+        actions:
+          "La révocation et la suppression définitive sont deux opérations distinctes. La rotation remplace la clé ou le secret. Les envois de test et les nouvelles tentatives peuvent réellement atteindre le destinataire. Vérifiez la cible et faites le point sur le résultat des tentatives précédentes avant tout nouvel envoi.",
       },
       api: {
-        listKeys: "Lister les clés API actives et échues du locataire",
-        createKey: "Créer une nouvelle clé avec périmètres et limites définis",
-        revokeKey: "Révoquer sur-le-champ une clé pour invalider ses accès",
-        getKeyStats: "Consulter les statistiques d'utilisation et taux d'erreur",
-        updateScopes: "Actualiser les autorisations et la liste blanche d'adresses IP",
+        GetIntegrations: "Lister les connexions",
+        GetIntegration: "Consulter une connexion",
+        CreateIntegration: "Créer une connexion",
+        UpdateIntegration: "Modifier une connexion",
+        DeleteIntegration: "Supprimer une connexion",
+        GetApiKeys: "Lister les clés du locataire",
+        CreateApiKey: "Créer une clé",
+        RevokeApiKey: "Révoquer une clé",
+        DeleteApiKeyPermanently: "Supprimer définitivement une clé",
+        GetApiKey: "Consulter les détails d’une clé",
+        UpdateApiKey: "Modifier les paramètres d’une clé",
+        RotateApiKey: "Effectuer la rotation d’une clé",
+        GetApiKeyStats: "Consulter les statistiques d’utilisation",
+        GetApiKeyChartData: "Consulter les données du graphique d’utilisation",
+        GetApiKeyActivity: "Consulter l’activité d’une clé",
+        GetSubscriptions: "Lister les abonnements",
+        GetSubscription: "Consulter les détails d’un abonnement",
+        GetDeliveryLogs: "Consulter les journaux de livraison",
+        GetAvailableEvents: "Lister les événements disponibles",
+        CreateSubscription: "Créer un abonnement",
+        UpdateSubscription: "Modifier un abonnement",
+        DeleteSubscription: "Supprimer un abonnement",
+        ToggleSubscription: "Activer ou désactiver un abonnement",
+        RotateSecret: "Effectuer la rotation du secret de signature",
+        TestSubscription: "Envoyer un événement de test",
+        GetHealthSummary: "Consulter l’état des livraisons",
+        GetAnalytics: "Consulter les analyses de livraison",
+        GetDeadLetters: "Lister les livraisons en échec en attente d’examen",
+        ReplayDeadLetter: "Relancer une livraison en échec",
+        ReplayAllDeadLetters:
+          "Planifier de nouvelles tentatives pour un maximum de 100 livraisons en attente d’examen par requête",
+        BulkToggle: "Modifier l’état de plusieurs abonnements",
       },
     },
     workManagement: {
