@@ -2528,7 +2528,7 @@ export const fr = {
           "Avant de connecter un client, identifiez l’appelant, le locataire et le service responsable du résultat. Même si le module est installé et activé, certaines actions peuvent rester interdites.",
         scopeTitle: "Périmètre de développement",
         scope:
-          "Les contrôles de requêtes ci-dessous correspondent à la branche de développement actuelle. La compatibilité des identités et la gestion des données d’authentification restent à examiner. Ces exigences ne valent ni certification d’un déploiement ni autorisation de modifier les réservations, les paiements ou les prestataires externes.",
+          "Ces contrôles s’appliquent à la branche d’intégration de CONNECT (modules/scripe-connect). La compatibilité des identités et la gestion des données d’authentification restent à examiner. Ces exigences ne valent ni certification d’un déploiement ni autorisation de modifier les réservations, les paiements ou les prestataires externes.",
         accessTitle: "Déterminer si la requête peut être traitée",
         access:
           "Vérifiez séparément l’enregistrement du module, les droits du locataire et la configuration de la fonctionnalité. Contrôlez ensuite l’autorisation de l’appelant, les ressources auxquelles elle s’applique et l’accès aux champs. Masquer une entrée de menu ne suffit pas à contrôler l’accès. Considérez tout champ à accès restreint comme indisponible. Ne renvoyez jamais une valeur de substitution comme nouvelle valeur du champ.",
@@ -2543,7 +2543,7 @@ export const fr = {
           "Si les services requis pour les clés ne sont pas enregistrés, la présence d’un en-tête X-API-Key non vide interrompt le traitement de la requête. Vérifiez le magasin de clés, le cache et le cache des autorisations avant de réessayer. Une réponse 503 ne prouve pas que la clé est invalide.",
         bookingTitle: "Consulter une réservation sans en prendre la gestion",
         booking:
-          "Booking360 consulte les détails opérationnels fournis par Venue. Utilisez l’identifiant encodé de la réservation. Pour ce parcours, nous recommandons une session du personnel. L’appelant doit satisfaire aux exigences AdminOnly, reservations.view et Venue.Enabled et avoir accès à la réservation dans le contexte du locataire et du périmètre opérationnel actuels. Venue dépend aussi de Contacts et d’OrganizationCore.",
+          "Booking360 consulte les détails opérationnels fournis par Venue. Utilisez l’identifiant encodé de la réservation. Pour ce parcours, nous recommandons une session du personnel. L’appelant doit satisfaire aux exigences OperationalUserOnly, reservations.view et Venue.Enabled et avoir accès à la réservation dans le contexte du locataire et du périmètre opérationnel actuels. Venue dépend aussi de Contacts et d’OrganizationCore.",
         fresh:
           "L’heure d’observation indique quand la vue de la réservation a été consultée. Elle ne garantit pas que le grand livre de Finance est à jour. Omettez les données complémentaires indisponibles. Une consultation ne doit jamais créer une seconde réservation ni modifier les disponibilités, le paiement ou le règlement.",
         resultTitle: "Gérer un résultat incertain",
@@ -2558,11 +2558,11 @@ export const fr = {
           "Une écriture locale dans Finance et sa comptabilisation dans un grand livre externe sont deux faits distincts. Affichez uniquement le résultat que le service producteur peut confirmer.",
         identityTitle: "Distinguer les familles de comptes",
         workforce:
-          "Les comptes du personnel utilisent User et /users. La session signée indique principal_type=user et admin=true. Ces comptes opérationnels portaient auparavant le nom Admin.",
+          "Les comptes du personnel utilisent User et /users. La session signée indique principal_type=user et operational_user=true. Ces comptes opérationnels portaient auparavant le nom Admin.",
         customer:
-          "Les comptes clients utilisent CustomerAccount et /customer-accounts. La session signée indique principal_type=customer_account et admin=false. Les anciens enregistrements clients utilisaient le nom User.",
+          "Les comptes clients utilisent CustomerAccount et /customer-accounts. La session signée indique principal_type=customer_account et operational_user=false. Les anciens enregistrements clients utilisaient le nom User.",
         membership:
-          "Conservez ensemble la famille du compte, son identifiant et le locataire. Ni l’indicateur admin ni une adresse e-mail identique ne confèrent de droit d’accès. Vérifiez que l’appartenance au locataire de destination est active. Changer d’espace de travail avec identity_context.switch et accéder à un locataire depuis la plateforme avec tenants.drill_down sont deux opérations distinctes.",
+          "Conservez ensemble la famille du compte, son identifiant et le locataire. Ni l’indicateur operational_user ni une adresse e-mail identique ne confèrent de droit d’accès. Vérifiez que l’appartenance au locataire de destination est active. Changer d’espace de travail avec identity_context.switch et accéder à un locataire depuis la plateforme avec tenants.drill_down sont deux opérations distinctes.",
         recoveryTitle: "Rétablir l’accès en toute sécurité après un changement",
         recovery:
           "Si un ancien lien ou un autre onglet laisse planer un doute sur la famille du compte, exigez une nouvelle vérification avant de réutiliser les données en cache ou les autorisations. La correction d’un libellé ne prouve pas le droit d’accès. Préservez toute session valide dans un autre onglet.",
@@ -2579,7 +2579,7 @@ export const fr = {
           "En cas de réponse 403, vérifiez la politique d’accès et les restrictions liées aux adresses IP. En cas de réponse 429, respectez le délai indiqué par Retry-After. Ne procédez pas à une rotation de clé pour contourner une limite.",
         management: "Routes de gestion",
         managementIntro:
-          "Utilisez une session autorisée du personnel. Les deux contrôleurs exigent AdminOnly et vérifient l’autorisation indiquée pour chaque opération. Les opérations sur les clés API nécessitent un contexte de locataire. L’en-tête de requête X-API-Key ne suffit pas à lui seul pour accéder aux fonctions de gestion.",
+          "Pour la gestion depuis l’interface, utilisez une session autorisée du personnel. Une clé API authentifiée peut aussi satisfaire à la politique OperationalUserOnly. Les deux contrôleurs vérifient l’autorisation indiquée pour chaque opération. Les opérations sur les clés API nécessitent un contexte de locataire. L’en-tête X-API-Key seul ne donne aucun droit d’accès.",
         connections: "Connexions",
         keys: "Clés API",
         hooks: "Abonnements aux webhooks et livraisons",

@@ -69,6 +69,37 @@ describe("CONNECT management reference", () => {
     ru: allDocsRu,
     zh: allDocsZh,
   })) {
+    it(`documents the current session claims and operational policy in ${lang}`, () => {
+      const {
+        workforce,
+        customer,
+        membership,
+        booking,
+        managementIntro,
+        scope,
+        badKeyTitle,
+        unavailableTitle,
+      } = registry.modules.integrations.overview;
+      expect(scope).toContain("modules/scripe-connect");
+      expect(badKeyTitle).toContain("401");
+      expect(unavailableTitle).toContain("503");
+      expect(workforce).toContain("principal_type=user");
+      expect(workforce).toContain("operational_user=true");
+      expect(workforce).not.toContain("operational_user=false");
+      expect(customer).toContain("principal_type=customer_account");
+      expect(customer).toContain("operational_user=false");
+      expect(customer).not.toContain("operational_user=true");
+      expect(membership).toContain("operational_user");
+      expect(membership).toContain("identity_context.switch");
+      expect(membership).toContain("tenants.drill_down");
+      expect(booking).toContain("OperationalUserOnly");
+      expect(managementIntro).toContain("OperationalUserOnly");
+      expect(managementIntro).toContain("X-API-Key");
+      expect([workforce, customer, membership, booking, managementIntro].join(" ")).not.toMatch(
+        /AdminOnly|admin=(true|false)/,
+      );
+    });
+
     it(`provides local operation descriptions and preserves caller boundaries in ${lang}`, () => {
       const { overview, api } = registry.modules.integrations;
       expect(Object.keys(api).sort()).toEqual(
@@ -92,9 +123,6 @@ describe("CONNECT management reference", () => {
       expect(webhooks.engineContent).toContain("X-Webhook-Delivery");
       expect(webhooks.retryContent).toContain("MaxRetries");
       expect(overview.booking).toContain("reservations.view");
-      expect(overview.workforce).toContain("principal_type=user");
-      expect(overview.customer).toContain("principal_type=customer_account");
-      expect(overview.managementIntro).toContain("AdminOnly");
       expect(overview.badKeyTitle).toContain("X-API-Key");
       expect(overview.limits).toContain("Retry-After");
     });

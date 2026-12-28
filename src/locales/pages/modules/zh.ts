@@ -2168,7 +2168,7 @@ export const zh = {
           "接入客户端前，请先明确调用方、所属租户以及负责确认结果的服务。即使模块已安装并启用，调用方仍可能无权执行某项操作。",
         scopeTitle: "开发范围",
         scope:
-          "以下请求检查反映当前开发分支的行为。身份兼容性和凭据处理仍需评审。这些检查不能证明部署已通过验收，也不授权更改预订、付款或外部服务提供方的配置。",
+          "以下请求检查适用于 CONNECT 集成分支（modules/scripe-connect）。身份兼容性和凭据处理仍需评审。这些检查不能证明部署已通过验收，也不授权更改预订、付款或外部服务提供方的配置。",
         accessTitle: "判断能否继续处理请求",
         access:
           "分别检查模块注册情况、租户权益和功能设置，再核实调用方的操作权限、资源范围和字段访问权限。隐藏菜单项无法实施访问控制。受限字段应视为不可用，切勿将界面中的占位值作为修改内容提交。",
@@ -2183,7 +2183,7 @@ export const zh = {
           "如果未注册验证密钥所需的服务，携带非空 X-API-Key 的请求将被终止。重试前，请检查密钥存储、缓存和权限缓存。返回 503 并不意味着凭据无效。",
         bookingTitle: "读取预订信息，保留原有管理权限",
         booking:
-          "Booking360 从 Venue 读取预订的运营详情。在此流程中，请使用员工账户会话和编码后的预订 ID。请求必须满足 AdminOnly 要求，调用方须持有 reservations.view 权限，并有权访问当前租户和运营范围内的该预订。还需启用 Venue.Enabled。Venue 同时依赖 Contacts 和 OrganizationCore。",
+          "Booking360 从 Venue 读取预订的运营详情。在此流程中，请使用员工账户会话和编码后的预订 ID。请求必须满足 OperationalUserOnly 要求，调用方须持有 reservations.view 权限，并有权访问当前租户和运营范围内的该预订。还需启用 Venue.Enabled。Venue 同时依赖 Contacts 和 OrganizationCore。",
         fresh:
           "观测时间表示生成预订视图的时间，无法据此判断 Finance 总账数据是否为最新。无法获取的补充信息应留空。读取操作不得创建重复的预订记录，也不得改变资源可用性、付款或结算状态。",
         resultTitle: "处理尚未确定的结果",
@@ -2197,11 +2197,11 @@ export const zh = {
           "Finance 中的本地记录与外部总账中的过账记录相互独立。仅显示数据源服务能够确认的结果。",
         identityTitle: "区分账户类型",
         workforce:
-          "员工账户使用 User 和 /users。已签名会话中的声明为 principal_type=user 和 admin=true。此类运营账户原名为 Admin。",
+          "员工账户使用 User 和 /users。已签名会话中的声明为 principal_type=user 和 operational_user=true。此类运营账户原名为 Admin。",
         customer:
-          "客户账户使用 CustomerAccount 和 /customer-accounts。已签名会话中的声明为 principal_type=customer_account 和 admin=false。旧版客户记录使用的名称是 User。",
+          "客户账户使用 CustomerAccount 和 /customer-accounts。已签名会话中的声明为 principal_type=customer_account 和 operational_user=false。旧版客户记录使用的名称是 User。",
         membership:
-          "请将账户类型、账户 ID 和租户作为一个整体处理。admin 标记或相同的电子邮件地址都不能授予访问权限。请核实用户在目标租户中的成员资格是否仍然有效。通过 identity_context.switch 切换工作区与通过 tenants.drill_down 从平台层级访问租户是两种不同的操作。",
+          "请将账户类型、账户 ID 和租户作为一个整体处理。operational_user 标记或相同的电子邮件地址都不能授予访问权限。请核实用户在目标租户中的成员资格是否仍然有效。通过 identity_context.switch 切换工作区与通过 tenants.drill_down 从平台层级访问租户是两种不同的操作。",
         recoveryTitle: "发生变更后安全恢复访问",
         recovery:
           "如果旧链接或其他标签页中的变更导致账户类型无法确定，请先重新验证身份，再使用缓存的数据或权限。仅更正标签无法证明用户有权访问。请保留其他标签页中仍然有效的会话。",
@@ -2218,7 +2218,7 @@ export const zh = {
           "收到 403 时，请检查访问策略和 IP 限制。收到 429 时，请按照 Retry-After 指定的时间重试。不得通过轮换凭据绕过限制。",
         management: "管理接口",
         managementIntro:
-          "请使用已获授权的员工账户会话。两个控制器均要求满足 AdminOnly 条件，并检查每项操作所列的权限。管理 API 密钥时必须有租户上下文。仅提供 X-API-Key 请求头并不能获得管理权限。",
+          "通过界面进行管理时，请使用已获授权的员工账户会话。通过身份验证的 API 密钥也可能满足 OperationalUserOnly 策略。两个控制器仍会检查每项操作所需的权限。管理 API 密钥需要租户上下文。仅发送 X-API-Key 请求头无法获得访问权限。",
         connections: "连接",
         keys: "API 密钥",
         hooks: "Webhook 订阅与投递",

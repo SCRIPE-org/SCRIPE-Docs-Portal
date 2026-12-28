@@ -2454,7 +2454,7 @@ export const de = {
           "Klären Sie vor der Anbindung eines Clients, wer die Anfrage stellt, für welchen Mandanten sie gilt und welcher Dienst für das Ergebnis zuständig ist. Auch bei einem installierten und aktivierten Modul können einzelne Aktionen untersagt sein.",
         scopeTitle: "Geltungsbereich in der Entwicklung",
         scope:
-          "Die folgenden Prüfungen für Anfragen beziehen sich auf den aktuellen Entwicklungszweig. Die Kompatibilität von Identitäten und der Umgang mit Zugangsdaten müssen noch geprüft werden. Daraus ergibt sich weder eine Freigabe für die Bereitstellung noch die Befugnis, Buchungen, Zahlungen oder externe Anbieter zu ändern.",
+          "Diese Prüfungen gelten für den CONNECT-Integrationszweig (modules/scripe-connect). Die Kompatibilität von Identitäten und der Umgang mit Zugangsdaten müssen noch geprüft werden. Daraus ergibt sich weder eine Freigabe für die Bereitstellung noch die Befugnis, Buchungen, Zahlungen oder externe Anbieter zu ändern.",
         accessTitle: "Prüfen, ob eine Anfrage fortgesetzt werden darf",
         access:
           "Prüfen Sie die Registrierung des Moduls, den Nutzungsanspruch des Mandanten und die Funktionseinstellung getrennt. Prüfen Sie dann die Berechtigung des Aufrufers, den Geltungsbereich für die Ressource und den Feldzugriff. Ein ausgeblendeter Menüeintrag verhindert keinen Zugriff. Behandeln Sie gesperrte Felder als nicht verfügbar. Senden Sie Platzhalter niemals als geänderte Werte zurück.",
@@ -2469,7 +2469,7 @@ export const de = {
           "Fehlt die Registrierung erforderlicher Schlüsseldienste, wird eine Anfrage mit einem nicht leeren Header X-API-Key abgebrochen. Prüfen Sie vor einem erneuten Versuch den Schlüsselspeicher, den Cache und den Berechtigungscache. Eine Antwort mit 503 belegt nicht, dass die Zugangsdaten ungültig sind.",
         bookingTitle: "Reservierung lesen, Zuständigkeit bei Venue belassen",
         booking:
-          "Booking360 liest die operativen Reservierungsdetails aus Venue. Für diesen Ablauf empfehlen wir eine Mitarbeitersitzung. Verwenden Sie die kodierte Reservierungs-ID. Der Aufrufer benötigt AdminOnly, reservations.view, Venue.Enabled sowie Zugriff auf die Reservierung im aktuellen Mandanten und im zuständigen Betriebsbereich. Venue setzt außerdem Contacts und OrganizationCore voraus.",
+          "Booking360 liest die operativen Reservierungsdetails aus Venue. Für diesen Ablauf empfehlen wir eine Mitarbeitersitzung. Verwenden Sie die kodierte Reservierungs-ID. Der Aufrufer benötigt OperationalUserOnly, reservations.view, Venue.Enabled sowie Zugriff auf die Reservierung im aktuellen Mandanten und im zuständigen Betriebsbereich. Venue setzt außerdem Contacts und OrganizationCore voraus.",
         fresh:
           "Der Beobachtungszeitpunkt bezieht sich auf die Reservierungsansicht. Er sagt nichts über die Aktualität des Hauptbuchs von Finance aus. Lassen Sie nicht verfügbare Zusatzdaten weg. Ein Lesezugriff darf weder eine zweite Buchung erzeugen noch Verfügbarkeit, Zahlung oder Abrechnung ändern.",
         resultTitle: "Mit einem ungewissen Ergebnis umgehen",
@@ -2484,11 +2484,11 @@ export const de = {
           "Ein lokaler Eintrag in Finance und eine Buchung im externen Hauptbuch müssen getrennt bestätigt werden. Zeigen Sie nur das Ergebnis an, das der Quelldienst bestätigen kann.",
         identityTitle: "Kontotypen unterscheiden",
         workforce:
-          "Mitarbeiterkonten verwenden User und /users. Die signierte Sitzung enthält principal_type=user und admin=true. Früher hieß dieser Kontotyp Admin.",
+          "Mitarbeiterkonten verwenden User und /users. Die signierte Sitzung enthält principal_type=user und operational_user=true. Früher hieß dieser Kontotyp Admin.",
         customer:
-          "Kundenkonten verwenden CustomerAccount und /customer-accounts. Die signierte Sitzung enthält principal_type=customer_account und admin=false. Ältere Kundendatensätze trugen die Bezeichnung User.",
+          "Kundenkonten verwenden CustomerAccount und /customer-accounts. Die signierte Sitzung enthält principal_type=customer_account und operational_user=false. Ältere Kundendatensätze trugen die Bezeichnung User.",
         membership:
-          "Halten Sie Kontotyp, ID und Mandant zusammen. Weder das admin-Flag noch eine übereinstimmende E-Mail-Adresse gewährt Zugriff. Prüfen Sie die aktive Mitgliedschaft im Zielmandanten. Ein Arbeitsbereichswechsel mit identity_context.switch unterscheidet sich vom Plattformzugriff über tenants.drill_down.",
+          "Halten Sie Kontotyp, ID und Mandant zusammen. Weder das operational_user-Flag noch eine übereinstimmende E-Mail-Adresse gewährt Zugriff. Prüfen Sie die aktive Mitgliedschaft im Zielmandanten. Ein Arbeitsbereichswechsel mit identity_context.switch unterscheidet sich vom Plattformzugriff über tenants.drill_down.",
         recoveryTitle: "Nach einer Änderung sicher fortfahren",
         recovery:
           "Wenn ein alter Link oder ein anderer Tab den Kontotyp offenlässt, verlangen Sie eine erneute Prüfung, bevor Sie zwischengespeicherte Daten oder Berechtigungen wiederverwenden. Eine korrigierte Bezeichnung allein belegt keine Zugriffsberechtigung. Lassen Sie eine gültige Sitzung in einem anderen Tab bestehen.",
@@ -2505,7 +2505,7 @@ export const de = {
           "Prüfen Sie bei 403 die Zugriffsrichtlinie und die IP-Beschränkungen. Beachten Sie bei 429 den Header Retry-After. Wechseln Sie keine Zugangsdaten, um ein Limit zu umgehen.",
         management: "Verwaltungsrouten",
         managementIntro:
-          "Verwenden Sie eine autorisierte Mitarbeitersitzung. Beide Controller setzen AdminOnly voraus und prüfen die für den jeweiligen Vorgang angegebene Berechtigung. Für Vorgänge mit API-Schlüsseln ist ein Mandant erforderlich. Der Anfrageheader X-API-Key allein gewährt keinen Verwaltungszugriff.",
+          "Verwenden Sie für die Verwaltung über die Oberfläche eine autorisierte Mitarbeitersitzung. Auch ein authentifizierter API-Schlüssel kann die Richtlinie OperationalUserOnly erfüllen. Beide Controller prüfen weiterhin die für den jeweiligen Vorgang angegebene Berechtigung. Vorgänge mit API-Schlüsseln erfordern einen Mandanten. Der Header X-API-Key allein gewährt keinen Zugriff.",
         connections: "Verbindungen",
         keys: "API-Schlüssel",
         hooks: "Webhook-Abonnements und Zustellungen",
