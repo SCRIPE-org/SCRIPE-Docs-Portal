@@ -105,14 +105,14 @@ export const ARCHIFY_PILLAR_META: Record<
     label: "Super Full-Stack (Both Backend + Frontend)",
     shortLabel: "Super Full-Stack",
     tagline:
-      "End-to-End Platform Single Source of Truth uniting React 19 MVVM with Vite and TanStack Router, .NET 10 AstraFlow 2.4.7, Dual-Mode DB, Outbox & 202-Command CLI",
+      "End-to-End Platform Single Source of Truth uniting React 19 MVVM with Vite and TanStack Router, .NET 10 AstraFlow, Dual-Mode DB, Outbox & 202-Command CLI",
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
     count: 44,
   },
   backend: {
-    label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow 2.4.7)",
+    label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow)",
     shortLabel: "Backend (.NET 10)",
     tagline:
       "21 Isolated 3-Project Domain Modules, 29-Stage Security Gate, 927+ CQRS Handlers, 3-TX Idempotency & Multi-DB Persistence",
@@ -1684,12 +1684,12 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     id: "astraflow-247-full-migration",
     pillar: "backend",
     mode: "explainer",
-    badge: "CURRENT · ASTRAFLOW 2.4.7 · .NET 10",
-    title: "SCRIPE AstraFlow 2.4.7 Full-Family Migration",
+    badge: "SNAPSHOT · ASTRAFLOW 2.4.7 · .NET 10",
+    title: "SCRIPE AstraFlow 2.4.7 Full-Family Migration Snapshot",
     subtitle:
       "All 16 packages: generated mapping, CQRS, projection, validation, diagnostics, security, telemetry, assertions & CLI",
     description:
-      "Current SCRIPE backend audit documenting all 16 AstraFlow 2.4.7 packages, active capabilities, Identity projection, passing backend build and test suites, complete CRM refusal coverage, and two AstraFlow CLI/convention limitations triaged as non-blocking. The repository-wide quick gate still reports unrelated CSharpier drift and a docs Turbopack build failure.",
+      "SCRIPE backend audit at e772fd54 documenting all 16 AstraFlow 2.4.7 packages, active capabilities, Identity projection, passing backend build and test suites, complete CRM refusal coverage, and two AstraFlow CLI/convention limitations triaged as non-blocking. The repository-wide quick gate still reports unrelated CSharpier drift and a docs Turbopack build failure.",
     htmlUrl: "/archify-hub/astraflow-247-full-migration.html",
     specUrl: "/archify-hub/specs/astraflow-247-full-migration.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Backend",
@@ -1744,7 +1744,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     title: "Historical AstraFlow 2.4.2 Assertions Diagnosis",
     subtitle: "This earlier assertion-gap snapshot was superseded by the AstraFlow 2.4.7 migration",
     description:
-      "Historical .NET 10 migration diagnosis for AstraFlow 2.4.2. Its missing assertion overloads and compile failures describe that old package snapshot and are not the current 2.4.7 migration status.",
+      "Historical .NET 10 migration diagnosis for AstraFlow 2.4.2. The missing assertion overloads and compile failures describe the 2.4.2 snapshot. The 2.4.7 audit records the subsequent migration.",
     htmlUrl: "/archify-hub/astraflow-242-assertion-gap.html",
     specUrl: "/archify-hub/specs/astraflow-242-assertion-gap.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Backend",
@@ -1752,7 +1752,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     highlights: [
       "AstraFlow.Assertions 2.4.2 adds formatted BeTrue and BeFalse reason overloads",
       "The old snapshot recorded compiler errors, including missing reason overloads and Be(bool)",
-      "Superseded by the current AstraFlow 2.4.7 full-family migration",
+      "Superseded by the AstraFlow 2.4.7 full-family migration",
     ],
     keySources: [],
   },

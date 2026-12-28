@@ -3311,7 +3311,7 @@ export const en = {
           "Before you connect a client, identify the caller, the tenant and the service that owns the result. A module can be installed and enabled while a particular action remains forbidden.",
         scopeTitle: "Development scope",
         scope:
-          "The request checks below describe the current development branch. Identity compatibility and credential handling are review requirements. They do not certify a deployment or authorize changes to bookings, payments or external providers.",
+          "These request checks apply to the CONNECT integration branch (modules/scripe-connect). Identity compatibility and credential handling are review requirements. They do not certify a deployment or authorize changes to bookings, payments or external providers.",
         accessTitle: "Decide whether a request can proceed",
         access:
           "Check the module registration, tenant entitlement and feature setting separately. Then check the caller’s permission, resource scope and field access. Hiding a menu item cannot enforce access. Treat a restricted field as unavailable. Never send a placeholder back as an edit.",
@@ -3326,7 +3326,7 @@ export const en = {
           "If required key services are not registered, a nonblank X-API-Key stops the request. Check the key store, cache and permission cache before retrying. A 503 does not establish that the credential is invalid.",
         bookingTitle: "Read a reservation without taking ownership",
         booking:
-          "Booking360 reads operational detail from Venue. Use the encoded reservation ID. Use a workforce session for this workflow. The request requires AdminOnly, reservations.view, Venue.Enabled and access to the reservation in the current tenant and operational scope. Venue also depends on Contacts and OrganizationCore.",
+          "Booking360 reads operational detail from Venue. Use the encoded reservation ID. Use a workforce session for this workflow. The request requires OperationalUserOnly, reservations.view, Venue.Enabled and access to the reservation in the current tenant and operational scope. Venue also depends on Contacts and OrganizationCore.",
         fresh:
           "An observation time describes the reservation view. It cannot establish the freshness of the Finance ledger. Leave unavailable enrichment absent. A read must never create a second booking record or change availability, payment or settlement.",
         resultTitle: "Handle an uncertain result",
@@ -3341,11 +3341,11 @@ export const en = {
           "A local Finance entry and an external ledger posting are separate facts. Show only the outcome the producer can confirm.",
         identityTitle: "Distinguish account families",
         workforce:
-          "Workforce accounts use User and /users. The signed session identifies principal_type=user and admin=true. The historical operational name was Admin.",
+          "Workforce accounts use User and /users. The signed session identifies principal_type=user and operational_user=true. The historical operational name was Admin.",
         customer:
-          "Customer accounts use CustomerAccount and /customer-accounts. The signed session identifies principal_type=customer_account and admin=false. Older customer records used the name User.",
+          "Customer accounts use CustomerAccount and /customer-accounts. The signed session identifies principal_type=customer_account and operational_user=false. Older customer records used the name User.",
         membership:
-          "Keep the account family, ID and tenant together. Neither the admin flag nor a matching email grants access. Verify active membership in the destination tenant. Switching workspaces with identity_context.switch differs from platform access through tenants.drill_down.",
+          "Keep the account family, ID and tenant together. Neither the operational_user flag nor a matching email grants access. Verify active membership in the destination tenant. Switching workspaces with identity_context.switch differs from platform access through tenants.drill_down.",
         recoveryTitle: "Recover safely after a change",
         recovery:
           "If an old link or another tab leaves the account family unclear, require fresh verification before reusing cached data or permissions. A corrected label alone cannot prove access. Keep a valid session in another tab intact.",
@@ -3362,7 +3362,7 @@ export const en = {
           "For 403, check access policy and IP restrictions. For 429, honor Retry-After. Do not rotate a credential to bypass a limit.",
         management: "Management routes",
         managementIntro:
-          "Use an authorized workforce session. Both controllers require AdminOnly and check the permission shown for each operation. API key operations require a tenant. The X-API-Key request header alone does not grant management access.",
+          "For interactive management, use an authorized workforce session. An authenticated API key can also satisfy OperationalUserOnly. Both controllers still check the permission listed for each operation. API key operations require a tenant. Sending the X-API-Key header alone grants no access.",
         connections: "Connections",
         keys: "API keys",
         hooks: "Webhook subscriptions and deliveries",
