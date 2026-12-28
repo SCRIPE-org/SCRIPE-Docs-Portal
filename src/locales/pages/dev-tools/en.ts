@@ -25,16 +25,17 @@ export const en = {
         dInspect:
           "Inspects handlers, notifications, mappings or projections. Pass one of the four kinds and/or a path; without a kind all sections are reported.",
         dInstall:
-          "Installs AstraFlow.Cli as a global dotnet tool. Without --tool-version it installs the version pinned in SCRIPE-Backend/Directory.Packages.props.",
+          "Restores local tools from the root manifest. If the package and CLI versions disagree, the command stops without falling back to a global tool.",
         dReport:
           "Generates the full AstraFlow report: handlers, notifications, mappings, projections and findings.",
         dRun: "Runs any raw AstraFlow CLI command. Everything after -- is forwarded to astraflow unchanged.",
         dScan:
           "Scans .cs and .csproj files for MediatR and AutoMapper usage that can migrate to AstraFlow.",
         dStatus: "Shows the installed AstraFlow CLI version next to the pinned version.",
-        dUninstall: "Uninstalls the AstraFlow.Cli dotnet tool.",
+        dUninstall:
+          "Removes the global tool in standalone mode only. Removing a project tool requires a reviewed manifest change.",
         dUpdate:
-          "Updates AstraFlow.Cli to the pinned version, or to the version given with --tool-version.",
+          "After updating both manifests, restore the project tools and check scripe astraflow status. Standalone updates reject downgrades and unrecognized installed versions.",
         dValidate:
           "Validates AstraFlow registrations and mapping plans. The exit code is 1 only when the path does not exist or a .json target is not valid JSON.",
         dVersions: "Lists the pinned AstraFlow package family versions.",
@@ -73,7 +74,8 @@ export const en = {
         fOutputNoSarif: "Output format: json, markdown or text. AstraFlow default: json.",
         fPath: "Folder or file to analyze. Default: SCRIPE-Backend.",
         fRawArgs: "Raw arguments forwarded to astraflow (required, after --).",
-        fToolVer: "Install or update to this exact version instead of the pinned one.",
+        fToolVer:
+          "In a project, omit this flag or match the pinned version. Standalone installs and updates require an explicit stable version (X.Y.Z).",
         flowIntro:
           "Install once, save a baseline before a refactor, change the code, compare to see exactly which handlers, notifications, mappings or projections were added or removed, and export the full evidence bundle.",
         groupTitle: "AstraFlow",
@@ -105,7 +107,7 @@ export const en = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "AstraFlow ships a dotnet tool, AstraFlow.Cli (command astraflow, version 2.3.0), that statically inspects a codebase for AstraFlow handlers, notifications, mapping rules and projections. SCRIPE wraps it as scripe astraflow so that the tool version stays pinned to the backend, every command defaults to SCRIPE-Backend, and results can be saved, compared and exported.",
+          "Use scripe astraflow to inspect handlers, notifications, mappings and projections in SCRIPE-Backend. For each upgrade, choose the latest compatible stable release. Pin that version for every AstraFlow package in SCRIPE-Backend/Directory.Packages.props and for AstraFlow.Cli in .config/dotnet-tools.json at the repository root. Run dotnet tool restore at the repository root to restore the local tool.",
         intro2:
           "Three command families exist: lifecycle (install, update, uninstall, status, versions), passthrough (inspect, validate, report, diff, graph, scan, run) and SCRIPE workflows (baseline, baselines, compare, export, doctor). Everything is also available visually in SCRIPE Studio on the AstraFlow page.",
         jsonIntro:
@@ -118,7 +120,7 @@ export const en = {
         nCompare: "compare",
         nExport: "export",
         nInstall: "install",
-        tDry: "Lifecycle and passthrough commands accept --dry-run and print the exact underlying command. Use it to copy the line into scripts, or to verify the version that install or update would use.",
+        tDry: "Use --dry-run to preview the command after validation. Check scripe astraflow versions for the project versions.",
         tDryTitle: "Preview before you run",
         tIds: "Ids look like File.cs:42:request-handler. Inserting or deleting a line above a handler changes its id, so diff and compare report it as removed plus added even though the handler did not change. Treat small paired add/remove entries in the same file as noise, and refresh the baseline after large edits.",
         tIdsTitle: "Item ids embed line numbers",
@@ -1128,12 +1130,13 @@ export const en = {
         aCompare: "Compare the current code with a baseline.",
         aDoctor: "Run the doctor checks.",
         aExport: "Write the export bundle.",
-        aInstall: "Install AstraFlow.Cli.",
+        aInstall: "Restore the tools in the project manifest.",
         aPreview: "Preview the exact CLI line without running it.",
         aRun: "Run a command; output streams to the Studio terminal.",
         aStatus: "Installed vs pinned AstraFlow CLI version.",
-        aUninstall: "Uninstall AstraFlow.Cli.",
-        aUpdate: "Update AstraFlow.Cli.",
+        aUninstall:
+          "Removes the global tool in standalone mode only. Removing a project tool requires a reviewed manifest change.",
+        aUpdate: "Restore project tools after updating both manifests.",
         apiIntro:
           "The Studio page talks to the Studio engine through authenticated endpoints under /api. They wrap the same CLI functionality, so you can script them too.",
         bCompare: "Compare now",
@@ -1186,9 +1189,9 @@ export const en = {
         hSteps: "Quick tour",
         hWorkbench: "Workbench tab",
         intro:
-          "SCRIPE Studio exposes the whole AstraFlow CLI integration on one page, /astraflow, reachable from the sidebar under Infrastructure > AstraFlow. It has four tabs: Workbench, Graph, Baselines and Doctor. Everything it does is the same scripe astraflow functionality documented on the AstraFlow CLI page, so results are identical to the terminal.",
+          "Open Infrastructure > AstraFlow in SCRIPE Studio at /astraflow. The four tabs are Workbench, Graph, Baselines and Doctor.",
         introVersions:
-          "Studio package version is 5.1.0 and CLI 5.1.0. The pinned AstraFlow package family is shown on the Workbench so you can see which version install and update will use.",
+          "Workbench displays the backend package versions. Run scripe astraflow status at the repository root to verify the project tool.",
         nBaselines: "Baselines",
         nDoctor: "Doctor",
         nGraph: "Graph",

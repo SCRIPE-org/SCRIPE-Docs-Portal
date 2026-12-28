@@ -23,13 +23,14 @@ export const zh = {
         dInspect:
           "检查处理器、通知、映射或投影。可传入四种类型之一和/或路径；不指定类型时输出全部分区。",
         dInstall:
-          "将 AstraFlow.Cli 安装为全局 dotnet 工具。未指定 --tool-version 时安装 SCRIPE-Backend/Directory.Packages.props 中固定的版本。",
+          "按仓库根目录的清单还原本地工具。如果包版本与 CLI 版本不一致，命令会停止，不会回退到全局工具。",
         dReport: "生成完整的 AstraFlow 报告：处理器、通知、映射、投影与发现项。",
         dRun: "运行任意原始 AstraFlow CLI 命令。-- 之后的所有参数原样转发给 astraflow。",
         dScan: "扫描 .cs 与 .csproj 文件中可迁移到 AstraFlow 的 MediatR 与 AutoMapper 用法。",
         dStatus: "显示已安装的 AstraFlow CLI 版本及项目固定版本。",
-        dUninstall: "卸载 AstraFlow.Cli dotnet 工具。",
-        dUpdate: "将 AstraFlow.Cli 更新到固定版本，或通过 --tool-version 指定的版本。",
+        dUninstall: "仅在独立模式下卸载全局工具。移除项目工具需要修改清单并通过审核。",
+        dUpdate:
+          "更新两份清单后，还原项目工具并运行 scripe astraflow status 检查状态。独立模式禁止降级或替换无法识别的已安装版本。",
         dValidate:
           "校验 AstraFlow 注册与映射计划。仅当路径不存在或 .json 目标不是有效 JSON 时退出码才为 1。",
         dVersions: "列出已固定的 AstraFlow 包家族版本。",
@@ -66,7 +67,8 @@ export const zh = {
         fOutputNoSarif: "输出格式：json、markdown 或 text。AstraFlow 默认：json。",
         fPath: "要分析的文件夹或文件。默认：SCRIPE-Backend。",
         fRawArgs: "转发给 astraflow 的原始参数（必填，位于 -- 之后）。",
-        fToolVer: "安装或更新到此确切版本，而非固定版本。",
+        fToolVer:
+          "在项目中可省略此选项，也可指定与清单一致的版本。独立安装和更新时必须明确指定稳定版本 (X.Y.Z)。",
         flowIntro:
           "安装一次，重构前保存基线，修改代码后运行对比，即可精确看到新增或移除了哪些处理器、通知、映射或投影，最后导出完整证据包。",
         groupTitle: "AstraFlow",
@@ -98,7 +100,7 @@ export const zh = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "AstraFlow 提供 dotnet 工具 AstraFlow.Cli（命令 astraflow，版本 2.3.0），可静态检查代码中的 AstraFlow 处理器、通知、映射规则与投影。SCRIPE 将其封装为 scripe astraflow：工具版本与后端锁定，所有命令默认针对 SCRIPE-Backend，结果可保存、对比与导出。",
+          "使用 scripe astraflow 检查 SCRIPE-Backend 中的处理程序、通知、映射和投影。每次升级时，将 SCRIPE-Backend/Directory.Packages.props 中的所有 AstraFlow 包和仓库根目录下 .config/dotnet-tools.json 中的 AstraFlow.Cli 锁定到同一个最新的兼容稳定版本。在仓库根目录运行 dotnet tool restore 以还原本地工具。",
         intro2:
           "命令分为三类：生命周期（install、update、uninstall、status、versions）、直通命令（inspect、validate、report、diff、graph、scan、run）以及 SCRIPE 工作流（baseline、baselines、compare、export、doctor）。这些功能也可在 SCRIPE Studio 的 AstraFlow 页面中可视化使用。",
         jsonIntro:
@@ -111,7 +113,7 @@ export const zh = {
         nCompare: "compare",
         nExport: "export",
         nInstall: "install",
-        tDry: "生命周期和直通命令都支持 --dry-run，并会打印确切的底层命令。可用它把命令行复制到脚本，或确认 install / update 将使用的版本。",
+        tDry: "使用 --dry-run 预览通过验证后的命令。运行 scripe astraflow versions 查看项目包版本。",
         tDryTitle: "运行前先预览",
         tIds: "id 形如 File.cs:42:request-handler。在处理器上方插入或删除一行会改变其 id，因此 diff 与 compare 会把它报告为移除加新增，尽管处理器本身没有变化。同一文件内成对的少量新增/移除可视为噪声；大改动后请刷新基线。",
         tIdsTitle: "元素 id 内含行号",
@@ -1006,12 +1008,12 @@ export const zh = {
         aCompare: "将当前代码与基线对比。",
         aDoctor: "运行 doctor 检查。",
         aExport: "写入导出包。",
-        aInstall: "安装 AstraFlow.Cli。",
+        aInstall: "还原项目清单中的工具。",
         aPreview: "预览确切的 CLI 命令行而不执行。",
         aRun: "运行命令；输出流式传送到 Studio 终端。",
         aStatus: "已安装与固定的 AstraFlow CLI 版本。",
-        aUninstall: "卸载 AstraFlow.Cli。",
-        aUpdate: "更新 AstraFlow.Cli。",
+        aUninstall: "仅在独立模式下卸载全局工具。移除项目工具需要修改清单并通过审核。",
+        aUpdate: "更新两份清单后还原项目工具。",
         apiIntro:
           "Studio 页面通过 /api 下需认证的端点与 Studio 引擎通信。这些端点封装的是同一套 CLI 功能，因此也可用于脚本。",
         bCompare: "立即对比",
@@ -1060,9 +1062,9 @@ export const zh = {
         hSteps: "快速导览",
         hWorkbench: "Workbench 标签页",
         intro:
-          "SCRIPE Studio 在一个页面 /astraflow 中提供完整的 AstraFlow CLI 集成，可从侧边栏“基础设施 > AstraFlow”进入。页面包含四个标签页：Workbench、Graph、Baselines 与 Doctor。其功能与 AstraFlow CLI 页面记载的 scripe astraflow 完全一致，因此结果与终端相同。",
+          "在 SCRIPE Studio 中通过“基础设施 > AstraFlow”打开 /astraflow。页面包含工作台、关系图、基线和诊断四个选项卡。",
         introVersions:
-          "Studio 包版本为 5.1.0，CLI 为 5.1.0。Workbench 中会显示已固定的 AstraFlow 包家族，让你看到 install 与 update 将使用的版本。",
+          "工作台显示后端包版本。请在仓库根目录运行 scripe astraflow status 验证项目工具。",
         nBaselines: "Baselines",
         nDoctor: "Doctor",
         nGraph: "Graph",
