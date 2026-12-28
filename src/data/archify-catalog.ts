@@ -1685,7 +1685,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     pillar: "backend",
     mode: "explainer",
     badge: "SNAPSHOT · ASTRAFLOW 2.4.7 · .NET 10",
-    title: "SCRIPE AstraFlow 2.4.7 Full-Family Migration",
+    title: "SCRIPE AstraFlow 2.4.7 Full-Family Migration Snapshot",
     subtitle:
       "All 16 packages: generated mapping, CQRS, projection, validation, diagnostics, security, telemetry, assertions & CLI",
     description:
@@ -1744,7 +1744,7 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
     title: "Historical AstraFlow 2.4.2 Assertions Diagnosis",
     subtitle: "This earlier assertion-gap snapshot was superseded by the AstraFlow 2.4.7 migration",
     description:
-      "Historical .NET 10 migration diagnosis for AstraFlow 2.4.2. Its missing assertion overloads and compile failures describe that old package snapshot and are not the current 2.4.7 migration status.",
+      "Historical .NET 10 migration diagnosis for AstraFlow 2.4.2. The missing assertion overloads and compile failures describe the 2.4.2 snapshot. The 2.4.7 audit records the subsequent migration.",
     htmlUrl: "/archify-hub/astraflow-242-assertion-gap.html",
     specUrl: "/archify-hub/specs/astraflow-242-assertion-gap.archify.md",
     repoName: "SCRIPE-org/SCRIPE-Backend",

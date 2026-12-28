@@ -25,15 +25,17 @@ export const es = {
         dInspect:
           "Inspecciona handlers, notificaciones, mapeos o proyecciones. Pase uno de los cuatro tipos y/o una ruta; sin tipo se informan todas las secciones.",
         dInstall:
-          "Instala AstraFlow.Cli como herramienta dotnet global. Sin --tool-version instala la versión fijada en SCRIPE-Backend/Directory.Packages.props.",
+          "Restaura las herramientas locales desde el manifiesto raíz. Si las versiones de los paquetes y de la CLI difieren, el comando se detiene sin recurrir a la herramienta global.",
         dReport:
           "Genera el informe completo de AstraFlow: handlers, notificaciones, mapeos, proyecciones y hallazgos.",
         dRun: "Ejecuta cualquier comando sin procesar de AstraFlow CLI. Todo lo que sigue a -- se reenvía a astraflow sin cambios.",
         dScan:
           "Escanea archivos .cs y .csproj en busca de uso de MediatR y AutoMapper que pueda migrarse a AstraFlow.",
         dStatus: "Muestra la versión instalada de AstraFlow CLI junto a la versión fijada.",
-        dUninstall: "Desinstala la herramienta dotnet AstraFlow.Cli.",
-        dUpdate: "Actualiza AstraFlow.Cli a la versión fijada o a la indicada con --tool-version.",
+        dUninstall:
+          "Elimina la herramienta global solo en modo independiente. Quitar una herramienta del proyecto requiere revisar el cambio en el manifiesto.",
+        dUpdate:
+          "Tras actualizar ambos manifiestos, restaura las herramientas del proyecto y comprueba scripe astraflow status. El modo independiente rechaza las versiones anteriores y la sustitución de versiones desconocidas.",
         dValidate:
           "Valida los registros y planes de mapeo de AstraFlow. El código de salida es 1 solo cuando la ruta no existe o un destino .json no es JSON válido.",
         dVersions: "Lista las versiones fijadas de la familia de paquetes AstraFlow.",
@@ -77,7 +79,8 @@ export const es = {
           "Formato de salida: json, markdown o text. Predeterminado de AstraFlow: json.",
         fPath: "Carpeta o archivo a analizar. Por defecto: SCRIPE-Backend.",
         fRawArgs: "Argumentos sin procesar reenviados a astraflow (obligatorios, tras --).",
-        fToolVer: "Instala o actualiza exactamente a esta versión en lugar de la fijada.",
+        fToolVer:
+          "En el proyecto, omite esta opción o usa la versión fijada. En modo independiente, la instalación y la actualización requieren una versión estable explícita (X.Y.Z).",
         flowIntro:
           "Instale una vez, guarde una línea base antes de refactorizar, cambie el código, compare para ver exactamente qué handlers, notificaciones, mapeos o proyecciones se añadieron o eliminaron, y exporte el paquete completo de evidencias.",
         groupTitle: "AstraFlow",
@@ -109,7 +112,7 @@ export const es = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "Usa scripe astraflow para revisar los controladores, las notificaciones, las asignaciones y las proyecciones de SCRIPE-Backend. En cada actualización, fija la versión estable compatible más reciente tanto para todos los paquetes AstraFlow en SCRIPE-Backend/Directory.Packages.props como para AstraFlow.Cli en el archivo .config/dotnet-tools.json de la raíz del repositorio. Ejecuta dotnet tool restore desde la raíz para restaurar la herramienta local. Por defecto, scripe astraflow update usa la versión del backend para la herramienta global.",
+          "Usa scripe astraflow para revisar los controladores, las notificaciones, las asignaciones y las proyecciones de SCRIPE-Backend. En cada actualización, fija la versión estable compatible más reciente tanto para todos los paquetes AstraFlow en SCRIPE-Backend/Directory.Packages.props como para AstraFlow.Cli en el archivo .config/dotnet-tools.json de la raíz del repositorio. Ejecuta dotnet tool restore desde la raíz para restaurar la herramienta local.",
         intro2:
           "Hay tres familias de comandos: ciclo de vida (install, update, uninstall, status, versions), passthrough (inspect, validate, report, diff, graph, scan, run) y flujos de trabajo de SCRIPE (baseline, baselines, compare, export, doctor). Todo está disponible también de forma visual en SCRIPE Studio, en la página AstraFlow.",
         jsonIntro:
@@ -122,7 +125,7 @@ export const es = {
         nCompare: "compare",
         nExport: "export",
         nInstall: "install",
-        tDry: "Los comandos de ciclo de vida y passthrough aceptan --dry-run e imprimen el comando subyacente exacto. Úselo para copiar la línea en scripts o para verificar la versión que usarían install o update.",
+        tDry: "Usa --dry-run para ver el comando tras la validación. Consulta las versiones del proyecto con scripe astraflow versions.",
         tDryTitle: "Previsualice antes de ejecutar",
         tIds: "Los ids tienen la forma File.cs:42:request-handler. Insertar o borrar una línea sobre un handler cambia su id, así que diff y compare lo informan como eliminado más añadido aunque el handler no haya cambiado. Trate los pares pequeños de alta/baja en el mismo archivo como ruido y refresque la línea base tras ediciones grandes.",
         tIdsTitle: "Los ids de elemento incluyen números de línea",
@@ -1118,12 +1121,13 @@ export const es = {
         aCompare: "Comparar el código actual con una línea base.",
         aDoctor: "Ejecutar las comprobaciones de doctor.",
         aExport: "Escribir el paquete de exportación.",
-        aInstall: "Instalar AstraFlow.Cli.",
+        aInstall: "Restaurar las herramientas del manifiesto del proyecto.",
         aPreview: "Previsualizar la línea CLI exacta sin ejecutarla.",
         aRun: "Ejecutar un comando; la salida se transmite al terminal de Studio.",
         aStatus: "Versión instalada frente a fijada de AstraFlow CLI.",
-        aUninstall: "Desinstalar AstraFlow.Cli.",
-        aUpdate: "Actualizar AstraFlow.Cli.",
+        aUninstall:
+          "Elimina la herramienta global solo en modo independiente. Quitar una herramienta del proyecto requiere revisar el cambio en el manifiesto.",
+        aUpdate: "Restaurar las herramientas del proyecto tras actualizar ambos manifiestos.",
         apiIntro:
           "La página de Studio habla con el motor de Studio mediante endpoints autenticados bajo /api. Envuelven la misma funcionalidad de la CLI, así que también puede automatizarlos.",
         bCompare: "Comparar ahora",
@@ -1179,9 +1183,9 @@ export const es = {
         hSteps: "Recorrido rápido",
         hWorkbench: "Pestaña Workbench",
         intro:
-          "SCRIPE Studio expone toda la integración de AstraFlow CLI en una página, /astraflow, accesible desde la barra lateral en Infraestructura > AstraFlow. Tiene cuatro pestañas: Workbench, Graph, Baselines y Doctor. Todo es la misma funcionalidad scripe astraflow documentada en la página AstraFlow CLI, por lo que los resultados son idénticos a los del terminal.",
+          "En SCRIPE Studio, abre Infraestructura > AstraFlow en /astraflow. Las cuatro pestañas son Workbench, Graph, Baselines y Doctor.",
         introVersions:
-          "La versión del paquete Studio es 5.1.0 y la de la CLI 5.1.0. La familia de paquetes AstraFlow fijada se muestra en Workbench para ver qué versión usarán install y update.",
+          "Workbench muestra las versiones de los paquetes del backend. Ejecuta scripe astraflow status desde la raíz del repositorio para verificar la herramienta del proyecto.",
         nBaselines: "Baselines",
         nDoctor: "Doctor",
         nGraph: "Graph",

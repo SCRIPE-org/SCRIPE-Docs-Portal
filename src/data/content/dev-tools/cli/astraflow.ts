@@ -135,7 +135,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: "$ scripe astraflow install [--tool-version <v>] [--dry-run]\n\n# Example:\n$ scripe astraflow install --dry-run",
+    code: "$ scripe astraflow install [--tool-version <v>] [--dry-run]\n\n# Example:\n$ scripe astraflow install --dry-run\n$ scripe astraflow install\n$ scripe astraflow status",
   },
   {
     type: "table",
@@ -146,7 +146,7 @@ const sections: DocSection[] = [
       "devTools.cli.astraflow.thDesc",
     ],
     rows: [
-      ["--tool-version <v>", "string", "pinned", "devTools.cli.astraflow.fToolVer"],
+      ["--tool-version <v>", "string", "—", "devTools.cli.astraflow.fToolVer"],
       ["--dry-run", "boolean", "false", "devTools.cli.astraflow.fDry"],
     ],
   },
@@ -175,7 +175,7 @@ const sections: DocSection[] = [
       "devTools.cli.astraflow.thDesc",
     ],
     rows: [
-      ["--tool-version <v>", "string", "pinned", "devTools.cli.astraflow.fToolVer"],
+      ["--tool-version <v>", "string", "—", "devTools.cli.astraflow.fToolVer"],
       ["--dry-run", "boolean", "false", "devTools.cli.astraflow.fDry"],
     ],
   },
@@ -193,7 +193,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: "$ scripe astraflow uninstall [--dry-run]\n\n# Example:\n$ scripe astraflow uninstall --dry-run",
+    code: "$ scripe astraflow uninstall [--dry-run]",
   },
   {
     type: "table",
