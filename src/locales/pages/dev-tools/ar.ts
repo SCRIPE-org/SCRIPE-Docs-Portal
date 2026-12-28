@@ -24,14 +24,16 @@ export const ar = {
         dInspect:
           "يفحص المعالجات والإشعارات والتعيينات والإسقاطات. مرّر نوعاً من الأنواع الأربعة و/أو مساراً؛ وبدون نوع تُعرض كل الأقسام.",
         dInstall:
-          "يثبّت AstraFlow.Cli كأداة dotnet عامة. بدون --tool-version يثبّت الإصدار المحدد في SCRIPE-Backend/Directory.Packages.props.",
+          "يستعيد الأدوات المحلية من ملف الأدوات في جذر المستودع. إذا اختلف إصدار الحزم عن إصدار أداة سطر الأوامر، يتوقف الأمر دون اللجوء إلى الأداة العامة.",
         dReport: "يولّد تقرير AstraFlow الكامل: المعالجات والإشعارات والتعيينات والإسقاطات والنتائج.",
         dRun: "يشغّل أي أمر خام من AstraFlow CLI. كل ما بعد -- يُمرَّر إلى astraflow دون تغيير.",
         dScan:
           "يمسح ملفات .cs و.csproj بحثاً عن استخدام MediatR وAutoMapper القابل للترحيل إلى AstraFlow.",
         dStatus: "يعرض إصدار AstraFlow CLI المثبّت بجانب الإصدار المحدد في المشروع.",
-        dUninstall: "يزيل أداة dotnet الخاصة بـ AstraFlow.Cli.",
-        dUpdate: "يحدّث AstraFlow.Cli إلى الإصدار المثبّت أو إلى الإصدار المحدد بـ --tool-version.",
+        dUninstall:
+          "يزيل الأداة العامة في الوضع المستقل فقط. تتطلب إزالة أداة من المشروع مراجعة تعديل ملف الأدوات.",
+        dUpdate:
+          "بعد تحديث الملفين، استعد أدوات المشروع وتحقق من حالتها باستخدام scripe astraflow status. يرفض التحديث المستقل الرجوع إلى إصدار أقدم أو استبدال إصدار غير معروف.",
         dValidate:
           "يتحقق من تسجيلات AstraFlow وخطط التعيين. رمز الخروج 1 فقط عندما لا يوجد المسار أو يكون هدف .json غير صالح.",
         dVersions: "يسرد إصدارات عائلة حزم AstraFlow المثبّتة.",
@@ -69,7 +71,8 @@ export const ar = {
         fOutputNoSarif: "صيغة المخرجات: json أو markdown أو text. الافتراضي في AstraFlow: json.",
         fPath: "المجلد أو الملف المراد تحليله. الافتراضي: SCRIPE-Backend.",
         fRawArgs: "وسائط خام تُمرَّر إلى astraflow (مطلوبة، بعد --).",
-        fToolVer: "يثبّت أو يحدّث إلى هذا الإصدار بالضبط بدلاً من المثبّت.",
+        fToolVer:
+          "داخل المشروع، احذف هذا الخيار أو حدّد الإصدار المثبّت في الملف. في الوضع المستقل، يتطلب التثبيت والتحديث تحديد إصدار مستقر صراحةً (X.Y.Z).",
         flowIntro:
           "ثبّت مرة واحدة، واحفظ خط أساس قبل إعادة الهيكلة، ثم غيّر الشيفرة، وقارن لترى بالضبط أي معالجات أو إشعارات أو تعيينات أو إسقاطات أُضيفت أو أُزيلت، ثم صدّر حزمة الأدلة الكاملة.",
         groupTitle: "AstraFlow",
@@ -101,7 +104,7 @@ export const ar = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "تأتي AstraFlow بأداة dotnet اسمها AstraFlow.Cli (الأمر astraflow، الإصدار 2.3.0) تفحص الشيفرة بشكل ساكن بحثاً عن معالجات AstraFlow والإشعارات وقواعد التعيين والإسقاطات. تغلّفها SCRIPE في الأمر scripe astraflow ليبقى إصدار الأداة مثبّتاً مع الواجهة الخلفية، وتعمل كل الأوامر افتراضياً على SCRIPE-Backend، ويمكن حفظ النتائج ومقارنتها وتصديرها.",
+          "استخدم scripe astraflow لفحص المعالجات والإشعارات وقواعد التحويل والإسقاطات في SCRIPE-Backend. عند كل ترقية، ثبّت جميع حزم AstraFlow في SCRIPE-Backend/Directory.Packages.props وأداة AstraFlow.Cli في ملف .config/dotnet-tools.json الموجود في جذر المستودع على الإصدار نفسه، وهو أحدث إصدار مستقر متوافق. شغّل dotnet tool restore من جذر المستودع لاستعادة الأداة المحلية.",
         intro2:
           "هناك ثلاث عائلات من الأوامر: دورة الحياة (install وupdate وuninstall وstatus وversions)، والتمرير المباشر (inspect وvalidate وreport وdiff وgraph وscan وrun)، وسير عمل SCRIPE (baseline وbaselines وcompare وexport وdoctor). كما يتوفر كل ذلك بصرياً في SCRIPE Studio ضمن صفحة AstraFlow.",
         jsonIntro:
@@ -114,7 +117,7 @@ export const ar = {
         nCompare: "compare",
         nExport: "export",
         nInstall: "install",
-        tDry: "تقبل أوامر دورة الحياة والتمرير المباشر الخيار --dry-run وتطبع الأمر الأساسي بالضبط. استخدمه لنسخ السطر إلى السكربتات أو للتحقق من الإصدار الذي سيستخدمه install أو update.",
+        tDry: "استخدم --dry-run لمعاينة الأمر بعد التحقق من المدخلات. يعرض scripe astraflow versions إصدارات المشروع.",
         tDryTitle: "عاين قبل التنفيذ",
         tIds: "تبدو المعرّفات مثل File.cs:42:request-handler. إدراج أو حذف سطر فوق معالج يغيّر معرّفه، فيعرضه diff وcompare كمُزال ومُضاف رغم أن المعالج لم يتغير. اعتبر أزواج الإضافة/الإزالة الصغيرة في الملف نفسه ضوضاء، وحدّث خط الأساس بعد التعديلات الكبيرة.",
         tIdsTitle: "معرّفات العناصر تتضمن أرقام الأسطر",
@@ -1092,12 +1095,13 @@ export const ar = {
         aCompare: "مقارنة الشيفرة الحالية بخط أساس.",
         aDoctor: "تشغيل فحوص doctor.",
         aExport: "كتابة حزمة التصدير.",
-        aInstall: "تثبيت AstraFlow.Cli.",
+        aInstall: "استعادة الأدوات المسجّلة في ملف أدوات المشروع.",
         aPreview: "معاينة سطر CLI الدقيق دون تنفيذه.",
         aRun: "تنفيذ أمر؛ تُبَث المخرجات إلى طرفية Studio.",
         aStatus: "إصدار AstraFlow CLI المثبّت مقابل المحدد.",
-        aUninstall: "إزالة AstraFlow.Cli.",
-        aUpdate: "تحديث AstraFlow.Cli.",
+        aUninstall:
+          "يزيل الأداة العامة في الوضع المستقل فقط. تتطلب إزالة أداة من المشروع مراجعة تعديل ملف الأدوات.",
+        aUpdate: "استعادة أدوات المشروع بعد تحديث الملفين.",
         apiIntro:
           "تتحدث صفحة Studio مع محرك Studio عبر نقاط نهاية موثّقة تحت /api. وهي تغلّف وظائف CLI نفسها، فيمكنك برمجتها كذلك.",
         bCompare: "قارن الآن",
@@ -1149,9 +1153,9 @@ export const ar = {
         hSteps: "جولة سريعة",
         hWorkbench: "تبويب Workbench",
         intro:
-          "تعرض SCRIPE Studio تكامل AstraFlow CLI بالكامل في صفحة واحدة هي /astraflow، يمكن الوصول إليها من الشريط الجانبي عبر البنية التحتية > AstraFlow. تضم أربعة تبويبات: Workbench وGraph وBaselines وDoctor. كل ما تفعله هو نفسه وظائف scripe astraflow الموثقة في صفحة AstraFlow CLI، فالنتائج مطابقة لما في الطرفية.",
+          "افتح صفحة AstraFlow ضمن البنية التحتية في SCRIPE Studio عبر /astraflow. تضم الصفحة أربع علامات تبويب هي مساحة العمل والرسم البياني وخطوط الأساس والتشخيص.",
         introVersions:
-          "إصدار حزمة Studio هو 5.1.0 وإصدار CLI هو 5.1.0. تُعرض عائلة حزم AstraFlow المثبّتة في Workbench لترى أي إصدار سيستخدمه install وupdate.",
+          "تعرض مساحة العمل إصدارات حزم الواجهة الخلفية. شغّل scripe astraflow status من جذر المستودع للتحقق من أداة المشروع.",
         nBaselines: "Baselines",
         nDoctor: "Doctor",
         nGraph: "Graph",
