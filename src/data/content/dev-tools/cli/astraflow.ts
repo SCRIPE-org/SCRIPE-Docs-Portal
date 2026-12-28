@@ -164,7 +164,7 @@ const sections: DocSection[] = [
     type: "code",
     language: "bash",
     filename: "Syntax & Example",
-    code: "$ scripe astraflow update [--tool-version <v>] [--dry-run]\n\n# Example:\n$ scripe astraflow update --tool-version 2.4.7",
+    code: "$ scripe astraflow update [--tool-version <v>] [--dry-run]\n\n# Example:\n$ scripe astraflow update --dry-run\n$ scripe astraflow update\n$ scripe astraflow status",
   },
   {
     type: "table",

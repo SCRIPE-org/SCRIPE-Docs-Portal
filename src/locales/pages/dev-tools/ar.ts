@@ -101,7 +101,7 @@ export const ar = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "تأتي AstraFlow بأداة dotnet اسمها AstraFlow.Cli (الأمر astraflow، الإصدار 2.3.0) تفحص الشيفرة بشكل ساكن بحثاً عن معالجات AstraFlow والإشعارات وقواعد التعيين والإسقاطات. تغلّفها SCRIPE في الأمر scripe astraflow ليبقى إصدار الأداة مثبّتاً مع الواجهة الخلفية، وتعمل كل الأوامر افتراضياً على SCRIPE-Backend، ويمكن حفظ النتائج ومقارنتها وتصديرها.",
+          "استخدم scripe astraflow لفحص المعالجات والإشعارات وقواعد التحويل والإسقاطات في SCRIPE-Backend. عند كل ترقية، ثبّت جميع حزم AstraFlow في SCRIPE-Backend/Directory.Packages.props وأداة AstraFlow.Cli في ملف .config/dotnet-tools.json الموجود في جذر المستودع على الإصدار نفسه، وهو أحدث إصدار مستقر متوافق. شغّل dotnet tool restore من جذر المستودع لاستعادة الأداة المحلية. يستخدم الأمر scripe astraflow update إصدار الواجهة الخلفية تلقائيًا لتحديث الأداة العامة.",
         intro2:
           "هناك ثلاث عائلات من الأوامر: دورة الحياة (install وupdate وuninstall وstatus وversions)، والتمرير المباشر (inspect وvalidate وreport وdiff وgraph وscan وrun)، وسير عمل SCRIPE (baseline وbaselines وcompare وexport وdoctor). كما يتوفر كل ذلك بصرياً في SCRIPE Studio ضمن صفحة AstraFlow.",
         jsonIntro:

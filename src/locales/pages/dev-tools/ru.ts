@@ -107,7 +107,7 @@ export const ru = {
         h_validate: "scripe astraflow validate",
         h_versions: "scripe astraflow versions",
         intro:
-          "AstraFlow поставляет dotnet-инструмент AstraFlow.Cli (команда astraflow, версия 2.3.0), который статически ищет в коде обработчики, уведомления, правила маппинга и проекции AstraFlow. SCRIPE оборачивает его как scripe astraflow: версия инструмента закреплена вместе с бэкендом, каждая команда по умолчанию работает с SCRIPE-Backend, а результаты можно сохранять, сравнивать и экспортировать.",
+          "Команда scripe astraflow проверяет обработчики, уведомления, правила сопоставления и проекции в SCRIPE-Backend. При каждом обновлении закрепляйте одну и ту же последнюю совместимую стабильную версию для всех пакетов AstraFlow в SCRIPE-Backend/Directory.Packages.props и для AstraFlow.Cli в файле .config/dotnet-tools.json в корне репозитория. Чтобы восстановить локальный инструмент, выполните dotnet tool restore в корне репозитория. По умолчанию scripe astraflow update обновляет глобальный инструмент до версии, указанной в бэкенде.",
         intro2:
           "Существует три семейства команд: жизненный цикл (install, update, uninstall, status, versions), passthrough (inspect, validate, report, diff, graph, scan, run) и рабочие процессы SCRIPE (baseline, baselines, compare, export, doctor). Всё это также доступно визуально в SCRIPE Studio на странице AstraFlow.",
         jsonIntro:
