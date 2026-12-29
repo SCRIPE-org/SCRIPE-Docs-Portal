@@ -139,12 +139,40 @@ const sections: DocSection[] = [
   {
     type: "heading",
     level: 3,
+    titleKey: "modules.integrations.overview.keySetupTitle",
+    id: "api-key-creation",
+  },
+  {
+    type: "step-guide",
+    steps: [
+      {
+        titleKey: "modules.integrations.overview.keyBasicsTitle",
+        contentKey: "modules.integrations.overview.keyBasics",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyPermissionsTitle",
+        contentKey: "modules.integrations.overview.keyPermissions",
+      },
+      {
+        titleKey: "modules.integrations.overview.keySecurityTitle",
+        contentKey: "modules.integrations.overview.keySecurity",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyReviewTitle",
+        contentKey: "modules.integrations.overview.keyReview",
+      },
+    ],
+  },
+  {
+    type: "heading",
+    level: 3,
     titleKey: "modules.integrations.overview.keyRecoveryTitle",
     id: "api-key-recovery",
   },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyIssued" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRejected" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyUnconfirmed" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyReadback" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRetirement" },
   {
     type: "info",

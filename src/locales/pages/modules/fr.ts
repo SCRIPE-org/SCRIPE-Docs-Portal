@@ -2571,13 +2571,28 @@ export const fr = {
         secretTitle: "Exclure les données d’authentification des fiches courantes",
         secret:
           "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
+        keySetupTitle: "Créer une clé API",
+        keyBasicsTitle: "Informations générales",
+        keyBasics:
+          "Dans la liste des clés API, choisissez d’ajouter une clé. Donnez-lui un nom que votre équipe reconnaîtra (100 caractères maximum). Vous pouvez décrire son usage en 500 caractères maximum.",
+        keyPermissionsTitle: "Autorisations",
+        keyPermissions:
+          "Recherchez et sélectionnez au moins un périmètre d’accès. Accordez uniquement les droits nécessaires à l’intégration. Les codes sélectionnés et les virgules qui les séparent ne doivent pas dépasser 200 caractères au total.",
+        keySecurityTitle: "Sécurité",
+        keySecurity:
+          "Choisissez la durée de validité de la clé. Vous pouvez limiter le nombre de requêtes par minute et par mois et restreindre l’accès à une liste d’adresses IP de 200 caractères maximum.",
+        keyReviewTitle: "Vérification",
+        keyReview:
+          "Vérifiez les paramètres de la clé et les périmètres sélectionnés. Remplissez les champs personnalisés obligatoires. Préparez un emplacement sécurisé avant de générer la clé. Le secret ne s’affichera qu’une fois.",
         keyRecoveryTitle: "Après la création ou la rotation d’une clé API",
         keyIssued:
-          "Dès que la clé apparaît, enregistrez-la dans le coffre de secrets approuvé. Si seuls les champs personnalisés n’ont pas été enregistrés, corrigez-les sur la même fiche sans modifier les paramètres de la clé. Ne créez pas de deuxième clé.",
+          "Enregistrez immédiatement le secret dans le coffre approuvé. Si la clé a été créée mais qu’un champ personnalisé a été refusé avec le code 422, corrigez sa valeur et relancez uniquement l’enregistrement des champs personnalisés. Cette opération conserve la fiche et les paramètres de la clé sans générer de deuxième clé.",
         keyRejected:
           "Si la demande de création elle-même renvoie le code 422, vérifiez les valeurs saisies et le quota de clés du locataire avant de réessayer. Si la rotation renvoie le code 422, vérifiez si la clé a expiré ou a été révoquée.",
         keyUnconfirmed:
           "Tant que le résultat est incertain, ne relancez ni la création ni la rotation. Recherchez une nouvelle fiche dans la liste des clés du locataire d’origine. La rotation conserve le même identifiant. La présence de la fiche ne confirme donc pas la rotation. Le secret ne peut pas être récupéré depuis la fiche. Demandez à l’administrateur du locataire de confirmer le résultat.",
+        keyReadback:
+          "Après avoir modifié les paramètres ou les autorisations, attendez le rechargement des détails de la clé. Une réponse 204 à la requête PUT confirme l’enregistrement. Si la requête GET suivante renvoie 503, relancez uniquement la requête GET. Si le résultat de PUT reste incertain, vérifiez les valeurs actuelles dans le locataire d’origine avant d’enregistrer à nouveau.",
         keyRetirement:
           "Coordonnez la rotation avec toutes les applications qui utilisent la clé. La rotation invalide la valeur précédente et conserve la date d’expiration initiale. La révocation désactive la clé. Une valeur retirée entraîne une réponse 401. Ne la transmettez jamais au service d’assistance.",
         reviewTitle: "Vérifications restantes",
@@ -2593,7 +2608,7 @@ export const fr = {
         keys: "Clés API",
         hooks: "Abonnements aux webhooks et livraisons",
         actions:
-          "La révocation et la suppression définitive sont deux opérations distinctes. La rotation remplace la clé ou le secret. Les envois de test et les nouvelles tentatives peuvent réellement atteindre le destinataire. Vérifiez la cible et faites le point sur le résultat des tentatives précédentes avant tout nouvel envoi.",
+          "La révocation bloque l’accès avec cette clé. La suppression retire aussi les enregistrements associés de la vue. Consultez la politique de conservation pour connaître le délai d’effacement définitif. Les envois de test et les nouvelles tentatives peuvent atteindre le destinataire. Vérifiez la destination et les tentatives précédentes avant tout nouvel envoi.",
       },
       api: {
         GetIntegrations: "Lister les connexions",
@@ -2604,7 +2619,7 @@ export const fr = {
         GetApiKeys: "Lister les clés du locataire",
         CreateApiKey: "Créer une clé",
         RevokeApiKey: "Révoquer une clé",
-        DeleteApiKeyPermanently: "Supprimer définitivement une clé",
+        DeleteApiKeyPermanently: "Supprimer une clé et les enregistrements associés",
         GetApiKey: "Consulter les détails d’une clé",
         UpdateApiKey: "Modifier les paramètres d’une clé",
         RotateApiKey: "Effectuer la rotation d’une clé",

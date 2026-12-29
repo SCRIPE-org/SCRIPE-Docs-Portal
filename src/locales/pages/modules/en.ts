@@ -3354,13 +3354,28 @@ export const en = {
         secretTitle: "Keep credentials out of ordinary records",
         secret:
           "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
+        keySetupTitle: "Create an API key",
+        keyBasicsTitle: "Basics",
+        keyBasics:
+          "In API Keys, select Add. Give the key a name your team will recognize (up to 100 characters). You can describe its purpose in up to 500 characters.",
+        keyPermissionsTitle: "Permissions",
+        keyPermissions:
+          "Search for and select at least one scope. Grant only the access this integration needs. The selected codes, including the commas between them, can total up to 200 characters.",
+        keySecurityTitle: "Security",
+        keySecurity:
+          "Choose when the key expires. You can limit requests per minute and per month and restrict access to a list of IP addresses (up to 200 characters).",
+        keyReviewTitle: "Review",
+        keyReview:
+          "Check the key settings and selected scopes. Complete any required custom fields. Have secure storage ready before selecting Generate API Key. The secret appears only once.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
-          "If a key appears, save it immediately in approved secret storage. If only the custom fields failed to save, keep the original key settings and correct those fields on the same record. Do not create another key.",
+          "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",
         keyRejected:
           "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
         keyUnconfirmed:
           "If the result is unknown, do not repeat creation or rotation. Check the original tenant’s key list for a new record. Rotation keeps the same ID, so seeing the record cannot confirm rotation. The detail page cannot recover the secret. Ask the tenant administrator to confirm the outcome.",
+        keyReadback:
+          "After editing settings or scopes, wait for the key details to reload. A 204 response to PUT confirms the save. If the next GET returns 503, retry only the GET. If the PUT result is unknown, check the current values in the original tenant before saving again.",
         keyRetirement:
           "Coordinate rotation with every client that uses the key. Rotation retires the previous value and keeps the original expiry. Revocation disables the key. A retired credential returns 401. Never send it in a support request.",
         reviewTitle: "What still needs verification",
@@ -3376,7 +3391,7 @@ export const en = {
         keys: "API keys",
         hooks: "Webhook subscriptions and deliveries",
         actions:
-          "Revocation and permanent deletion are different operations. Rotation changes a credential. Test sends and replays may contact a recipient. Verify the target and reconcile earlier attempts before sending again.",
+          "Revoking a key stops access. Deleting a key also removes its associated records from view. Check the retention policy for erasure timing. Test deliveries and replays can reach the recipient. Verify the destination and check earlier attempts before resending.",
       },
       api: {
         GetIntegrations: "List connections",
@@ -3387,7 +3402,7 @@ export const en = {
         GetApiKeys: "List tenant keys",
         CreateApiKey: "Create a key",
         RevokeApiKey: "Revoke a key",
-        DeleteApiKeyPermanently: "Permanently delete a key",
+        DeleteApiKeyPermanently: "Remove a key and its associated records",
         GetApiKey: "Read key details",
         UpdateApiKey: "Update key settings",
         RotateApiKey: "Rotate a key",

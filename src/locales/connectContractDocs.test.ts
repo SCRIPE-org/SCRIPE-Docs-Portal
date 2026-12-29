@@ -102,6 +102,39 @@ describe("CONNECT management reference", () => {
       );
     });
 
+    it(`guides API key creation through four localized steps in ${lang}`, () => {
+      const { overview } = registry.modules.integrations;
+      const start = page.sections.findIndex(
+        (section) => section.type === "heading" && section.id === "api-key-creation",
+      );
+      expect(start).toBeGreaterThan(0);
+      const fields = ["keyBasics", "keyPermissions", "keySecurity", "keyReview"] as const;
+      expect(page.sections[start]).toMatchObject({
+        titleKey: "modules.integrations.overview.keySetupTitle",
+      });
+      expect(page.sections[start + 1]).toEqual({
+        type: "step-guide",
+        steps: fields.map((field) => ({
+          titleKey: `modules.integrations.overview.${field}Title`,
+          contentKey: `modules.integrations.overview.${field}`,
+        })),
+      });
+      expect(page.sections[start + 2]).toMatchObject({ id: "api-key-recovery" });
+      for (const key of [
+        "keySetupTitle",
+        ...fields,
+        ...fields.map((field) => `${field}Title` as const),
+      ] as const) {
+        expect(overview[key]).toMatch(/\S/);
+        if (lang !== "en")
+          expect(overview[key]).not.toBe(allDocsEn.modules.integrations.overview[key]);
+      }
+      expect(overview.keyBasics).toMatch(/100.*500/);
+      expect(overview.keyPermissions).toContain("200");
+      expect(overview.keySecurity).toContain("200");
+      expect(overview.keyIssued).toContain("422");
+    });
+
     it(`keeps API key recovery next to credential guidance in ${lang}`, () => {
       const { overview } = registry.modules.integrations;
       expect(page.sections).toContainEqual(
@@ -116,6 +149,7 @@ describe("CONNECT management reference", () => {
         "keyIssued",
         "keyRejected",
         "keyUnconfirmed",
+        "keyReadback",
         "keyRetirement",
       ] as const) {
         const copy = overview[field];
@@ -130,6 +164,9 @@ describe("CONNECT management reference", () => {
       }
       expect(overview.keyRejected).toContain("422");
       expect(overview.keyRetirement).toContain("401");
+      for (const term of ["PUT", "204", "GET", "503"]) {
+        expect(overview.keyReadback).toContain(term);
+      }
     });
 
     it(`provides local operation descriptions and preserves caller boundaries in ${lang}`, () => {
