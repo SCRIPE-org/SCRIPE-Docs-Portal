@@ -2571,6 +2571,15 @@ export const fr = {
         secretTitle: "Exclure les données d’authentification des fiches courantes",
         secret:
           "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
+        keyRecoveryTitle: "Après la création ou la rotation d’une clé API",
+        keyIssued:
+          "Dès que la clé apparaît, enregistrez-la dans le coffre de secrets approuvé. Si seuls les champs personnalisés n’ont pas été enregistrés, corrigez-les sur la même fiche sans modifier les paramètres de la clé. Ne créez pas de deuxième clé.",
+        keyRejected:
+          "Si la demande de création elle-même renvoie le code 422, vérifiez les valeurs saisies et le quota de clés du locataire avant de réessayer. Si la rotation renvoie le code 422, vérifiez si la clé a expiré ou a été révoquée.",
+        keyUnconfirmed:
+          "Tant que le résultat est incertain, ne relancez ni la création ni la rotation. Recherchez une nouvelle fiche dans la liste des clés du locataire d’origine. La rotation conserve le même identifiant. La présence de la fiche ne confirme donc pas la rotation. Le secret ne peut pas être récupéré depuis la fiche. Demandez à l’administrateur du locataire de confirmer le résultat.",
+        keyRetirement:
+          "Coordonnez la rotation avec toutes les applications qui utilisent la clé. La rotation invalide la valeur précédente et conserve la date d’expiration initiale. La révocation désactive la clé. Une valeur retirée entraîne une réponse 401. Ne la transmettez jamais au service d’assistance.",
         reviewTitle: "Vérifications restantes",
         review:
           "Confirmez l’approbation du service producteur pour chaque opération, l’isolation après un changement de compte et le comportement des données d’authentification en cache après une modification des droits d’accès. Avant d’activer un flux de traitement par webhook, vérifiez la persistance des données et assurez-vous que le secret n’est communiqué qu’une fois.",

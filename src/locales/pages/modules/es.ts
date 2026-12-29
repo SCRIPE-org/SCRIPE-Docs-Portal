@@ -2544,6 +2544,15 @@ export const es = {
         secretTitle: "Excluir las credenciales de los registros ordinarios",
         secret:
           "Muestre solo los metadatos en las páginas de detalle de las claves de API y los webhooks. El secreto de un webhook solo puede mostrarse una vez, en la respuesta a una solicitud autorizada de creación o rotación. Nunca lo revele mediante una consulta de detalle. No incluya secretos en las URL, los registros de actividad, las cachés compartidas, el portapapeles ni el almacenamiento del navegador.",
+        keyRecoveryTitle: "Después de crear o rotar una clave de API",
+        keyIssued:
+          "En cuanto aparezca la clave, guárdela en el almacén de secretos autorizado. Si solo falló el guardado de los campos personalizados, corríjalos en el mismo registro sin cambiar la configuración de la clave. No cree otra clave.",
+        keyRejected:
+          "Si la propia solicitud de creación devuelve 422, revise los datos enviados y la cuota de claves del inquilino antes de volver a intentarlo. Si la rotación devuelve 422, compruebe si la clave ha caducado o se ha revocado.",
+        keyUnconfirmed:
+          "Si desconoce el resultado, no repita la creación ni la rotación. Busque un registro nuevo en la lista de claves del inquilino original. La rotación conserva el mismo identificador, por lo que la presencia del registro no confirma la rotación. La página de detalles no permite recuperar el secreto. Pida al administrador del inquilino que confirme el resultado.",
+        keyRetirement:
+          "Coordine la rotación con todas las aplicaciones que usan la clave. La rotación invalida el valor anterior y mantiene la fecha de caducidad original. La revocación desactiva la clave. Usar un valor retirado devuelve 401. Nunca lo envíe al equipo de soporte.",
         reviewTitle: "Comprobaciones pendientes",
         review:
           "Confirme la aprobación del servicio productor para cada operación, el aislamiento tras un cambio de cuenta y el comportamiento de las credenciales en caché cuando cambian los permisos de acceso. Antes de habilitar un flujo de trabajo con webhooks, compruebe la persistencia de los datos y verifique que el secreto solo se muestre una vez.",
