@@ -147,6 +147,7 @@ describe("CONNECT management reference", () => {
       for (const field of [
         "keyRecoveryTitle",
         "keyIssued",
+        "keyRotationReceipt",
         "keyRejected",
         "keyUnconfirmed",
         "keyReadback",
@@ -162,6 +163,8 @@ describe("CONNECT management reference", () => {
           });
         }
       }
+      expect(overview.keyRotationReceipt).toContain("GET");
+      expect(overview.keyRotationReceipt).toContain("POST");
       expect(overview.keyRejected).toContain("422");
       expect(overview.keyRetirement).toContain("401");
       for (const term of ["PUT", "204", "GET", "503"]) {

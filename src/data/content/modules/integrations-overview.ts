@@ -170,6 +170,7 @@ const sections: DocSection[] = [
     id: "api-key-recovery",
   },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyIssued" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyRotationReceipt" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRejected" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyUnconfirmed" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyReadback" },

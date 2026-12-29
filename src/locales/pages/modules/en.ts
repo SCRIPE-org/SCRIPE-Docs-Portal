@@ -3370,6 +3370,8 @@ export const en = {
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
           "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",
+        keyRotationReceipt:
+          "If rotation succeeded but the details failed to reload, retry only the GET request. The secret cannot be displayed again. Use the copy you saved. If you lost it, check which services use the key before starting a new rotation. Acknowledging the warning sends no POST request.",
         keyRejected:
           "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
         keyUnconfirmed:
