@@ -145,6 +145,7 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "modules.integrations.overview.keyIssued" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRejected" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyUnconfirmed" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyReadback" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRetirement" },
   {
     type: "info",

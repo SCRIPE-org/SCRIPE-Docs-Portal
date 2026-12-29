@@ -2504,6 +2504,8 @@ export const de = {
           "Gibt bereits die Anfrage zum Erstellen des Schlüssels den Status 422 zurück, prüfen Sie die Eingaben und das Schlüsselkontingent des Mandanten vor einem erneuten Versuch. Gibt die Rotation den Status 422 zurück, prüfen Sie, ob der Schlüssel abgelaufen ist oder widerrufen wurde.",
         keyUnconfirmed:
           "Wiederholen Sie die Erstellung oder Rotation nicht, solange das Ergebnis unklar ist. Prüfen Sie die Schlüsselliste des ursprünglichen Mandanten auf einen neuen Eintrag. Bei einer Rotation bleibt die ID gleich. Der Eintrag allein bestätigt daher keine Rotation. Die Detailseite kann den geheimen Wert nicht wiederherstellen. Bitten Sie den Mandantenadministrator, das Ergebnis zu bestätigen.",
+        keyReadback:
+          "Warten Sie nach Änderungen an Einstellungen oder Berechtigungen, bis die Schlüsseldetails neu geladen sind. Die Antwort 204 auf PUT bestätigt die Speicherung. Liefert der nächste GET-Aufruf 503, wiederholen Sie nur den GET-Aufruf. Bei unklarem PUT-Ergebnis prüfen Sie vor dem erneuten Speichern die aktuellen Werte im ursprünglichen Mandanten.",
         keyRetirement:
           "Stimmen Sie die Rotation mit allen Anwendungen ab, die den Schlüssel verwenden. Die Rotation macht den alten Wert ungültig und behält das Ablaufdatum bei. Ein Widerruf deaktiviert den Schlüssel. Ein ausgemusterter Schlüssel führt zu 401. Senden Sie ihn niemals an den Support.",
         reviewTitle: "Noch ausstehende Prüfungen",
@@ -2519,7 +2521,7 @@ export const de = {
         keys: "API-Schlüssel",
         hooks: "Webhook-Abonnements und Zustellungen",
         actions:
-          "Widerruf und endgültiges Löschen sind unterschiedliche Vorgänge. Bei einer Rotation werden Zugangsdaten erneuert. Testsendungen und erneute Zustellversuche können den Empfänger erreichen. Prüfen Sie vor dem erneuten Versand das Ziel und klären Sie den Status früherer Versuche.",
+          "Ein Widerruf sperrt den Zugriff mit diesem Schlüssel. Beim Löschen verschwinden auch die zugehörigen Einträge aus der Ansicht. Die Aufbewahrungsrichtlinie regelt die endgültige Löschung. Testsendungen und erneute Zustellversuche können den Empfänger erreichen. Prüfen Sie vor dem erneuten Versand das Ziel und die Ergebnisse früherer Versuche.",
       },
       api: {
         GetIntegrations: "Verbindungen auflisten",
@@ -2530,7 +2532,7 @@ export const de = {
         GetApiKeys: "Schlüssel des Mandanten auflisten",
         CreateApiKey: "Schlüssel erstellen",
         RevokeApiKey: "Schlüssel widerrufen",
-        DeleteApiKeyPermanently: "Schlüssel endgültig löschen",
+        DeleteApiKeyPermanently: "Schlüssel und zugehörige Einträge entfernen",
         GetApiKey: "Schlüsseldetails abrufen",
         UpdateApiKey: "Schlüsseleinstellungen aktualisieren",
         RotateApiKey: "Schlüssel rotieren",

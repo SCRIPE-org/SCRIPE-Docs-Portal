@@ -2578,6 +2578,8 @@ export const fr = {
           "Si la demande de création elle-même renvoie le code 422, vérifiez les valeurs saisies et le quota de clés du locataire avant de réessayer. Si la rotation renvoie le code 422, vérifiez si la clé a expiré ou a été révoquée.",
         keyUnconfirmed:
           "Tant que le résultat est incertain, ne relancez ni la création ni la rotation. Recherchez une nouvelle fiche dans la liste des clés du locataire d’origine. La rotation conserve le même identifiant. La présence de la fiche ne confirme donc pas la rotation. Le secret ne peut pas être récupéré depuis la fiche. Demandez à l’administrateur du locataire de confirmer le résultat.",
+        keyReadback:
+          "Après avoir modifié les paramètres ou les autorisations, attendez le rechargement des détails de la clé. Une réponse 204 à la requête PUT confirme l’enregistrement. Si la requête GET suivante renvoie 503, relancez uniquement la requête GET. Si le résultat de PUT reste incertain, vérifiez les valeurs actuelles dans le locataire d’origine avant d’enregistrer à nouveau.",
         keyRetirement:
           "Coordonnez la rotation avec toutes les applications qui utilisent la clé. La rotation invalide la valeur précédente et conserve la date d’expiration initiale. La révocation désactive la clé. Une valeur retirée entraîne une réponse 401. Ne la transmettez jamais au service d’assistance.",
         reviewTitle: "Vérifications restantes",
@@ -2593,7 +2595,7 @@ export const fr = {
         keys: "Clés API",
         hooks: "Abonnements aux webhooks et livraisons",
         actions:
-          "La révocation et la suppression définitive sont deux opérations distinctes. La rotation remplace la clé ou le secret. Les envois de test et les nouvelles tentatives peuvent réellement atteindre le destinataire. Vérifiez la cible et faites le point sur le résultat des tentatives précédentes avant tout nouvel envoi.",
+          "La révocation bloque l’accès avec cette clé. La suppression retire aussi les enregistrements associés de la vue. Consultez la politique de conservation pour connaître le délai d’effacement définitif. Les envois de test et les nouvelles tentatives peuvent atteindre le destinataire. Vérifiez la destination et les tentatives précédentes avant tout nouvel envoi.",
       },
       api: {
         GetIntegrations: "Lister les connexions",
@@ -2604,7 +2606,7 @@ export const fr = {
         GetApiKeys: "Lister les clés du locataire",
         CreateApiKey: "Créer une clé",
         RevokeApiKey: "Révoquer une clé",
-        DeleteApiKeyPermanently: "Supprimer définitivement une clé",
+        DeleteApiKeyPermanently: "Supprimer une clé et les enregistrements associés",
         GetApiKey: "Consulter les détails d’une clé",
         UpdateApiKey: "Modifier les paramètres d’une clé",
         RotateApiKey: "Effectuer la rotation d’une clé",

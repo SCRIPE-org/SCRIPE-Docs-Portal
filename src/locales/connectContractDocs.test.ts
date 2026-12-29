@@ -116,6 +116,7 @@ describe("CONNECT management reference", () => {
         "keyIssued",
         "keyRejected",
         "keyUnconfirmed",
+        "keyReadback",
         "keyRetirement",
       ] as const) {
         const copy = overview[field];
@@ -130,6 +131,9 @@ describe("CONNECT management reference", () => {
       }
       expect(overview.keyRejected).toContain("422");
       expect(overview.keyRetirement).toContain("401");
+      for (const term of ["PUT", "204", "GET", "503"]) {
+        expect(overview.keyReadback).toContain(term);
+      }
     });
 
     it(`provides local operation descriptions and preserves caller boundaries in ${lang}`, () => {

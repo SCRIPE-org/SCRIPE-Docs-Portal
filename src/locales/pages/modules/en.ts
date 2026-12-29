@@ -3361,6 +3361,8 @@ export const en = {
           "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
         keyUnconfirmed:
           "If the result is unknown, do not repeat creation or rotation. Check the original tenant’s key list for a new record. Rotation keeps the same ID, so seeing the record cannot confirm rotation. The detail page cannot recover the secret. Ask the tenant administrator to confirm the outcome.",
+        keyReadback:
+          "After editing settings or scopes, wait for the key details to reload. A 204 response to PUT confirms the save. If the next GET returns 503, retry only the GET. If the PUT result is unknown, check the current values in the original tenant before saving again.",
         keyRetirement:
           "Coordinate rotation with every client that uses the key. Rotation retires the previous value and keeps the original expiry. Revocation disables the key. A retired credential returns 401. Never send it in a support request.",
         reviewTitle: "What still needs verification",
@@ -3376,7 +3378,7 @@ export const en = {
         keys: "API keys",
         hooks: "Webhook subscriptions and deliveries",
         actions:
-          "Revocation and permanent deletion are different operations. Rotation changes a credential. Test sends and replays may contact a recipient. Verify the target and reconcile earlier attempts before sending again.",
+          "Revoking a key stops access. Deleting a key also removes its associated records from view. Check the retention policy for erasure timing. Test deliveries and replays can reach the recipient. Verify the destination and check earlier attempts before resending.",
       },
       api: {
         GetIntegrations: "List connections",
@@ -3387,7 +3389,7 @@ export const en = {
         GetApiKeys: "List tenant keys",
         CreateApiKey: "Create a key",
         RevokeApiKey: "Revoke a key",
-        DeleteApiKeyPermanently: "Permanently delete a key",
+        DeleteApiKeyPermanently: "Remove a key and its associated records",
         GetApiKey: "Read key details",
         UpdateApiKey: "Update key settings",
         RotateApiKey: "Rotate a key",

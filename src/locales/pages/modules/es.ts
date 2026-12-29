@@ -2551,6 +2551,8 @@ export const es = {
           "Si la propia solicitud de creación devuelve 422, revise los datos enviados y la cuota de claves del inquilino antes de volver a intentarlo. Si la rotación devuelve 422, compruebe si la clave ha caducado o se ha revocado.",
         keyUnconfirmed:
           "Si desconoce el resultado, no repita la creación ni la rotación. Busque un registro nuevo en la lista de claves del inquilino original. La rotación conserva el mismo identificador, por lo que la presencia del registro no confirma la rotación. La página de detalles no permite recuperar el secreto. Pida al administrador del inquilino que confirme el resultado.",
+        keyReadback:
+          "Después de editar los ajustes o los permisos, espera a que se vuelvan a cargar los detalles de la clave. Una respuesta 204 a la solicitud PUT confirma que se guardaron los cambios. Si la siguiente solicitud GET devuelve 503, repite solo la solicitud GET. Si desconoces el resultado de PUT, comprueba los valores actuales en el inquilino original antes de volver a guardar.",
         keyRetirement:
           "Coordine la rotación con todas las aplicaciones que usan la clave. La rotación invalida el valor anterior y mantiene la fecha de caducidad original. La revocación desactiva la clave. Usar un valor retirado devuelve 401. Nunca lo envíe al equipo de soporte.",
         reviewTitle: "Comprobaciones pendientes",
@@ -2566,7 +2568,7 @@ export const es = {
         keys: "Claves de API",
         hooks: "Suscripciones a webhooks y entregas",
         actions:
-          "La revocación y la eliminación permanente son operaciones distintas. La rotación sustituye la credencial. Los envíos de prueba y los reenvíos pueden llegar al destinatario. Verifique el destino y contraste los resultados de los intentos anteriores antes de realizar otro envío.",
+          "Revocar una clave impide usarla para acceder. Al eliminarla, sus registros asociados también dejan de mostrarse. Consulta la política de conservación para saber cuándo se borran definitivamente. Los envíos de prueba y los reenvíos pueden llegar al destinatario. Verifica el destino y el resultado de los intentos anteriores antes de reenviar.",
       },
       api: {
         GetIntegrations: "Listar las conexiones",
@@ -2577,7 +2579,7 @@ export const es = {
         GetApiKeys: "Listar las claves del inquilino",
         CreateApiKey: "Crear una clave",
         RevokeApiKey: "Revocar una clave",
-        DeleteApiKeyPermanently: "Eliminar una clave de forma permanente",
+        DeleteApiKeyPermanently: "Eliminar una clave y sus registros asociados",
         GetApiKey: "Consultar los detalles de una clave",
         UpdateApiKey: "Actualizar la configuración de una clave",
         RotateApiKey: "Rotar una clave",
