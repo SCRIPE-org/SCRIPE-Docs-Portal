@@ -131,7 +131,9 @@ describe("CONNECT management reference", () => {
       }
       expect(overview.keyBasics).toMatch(/100.*500/);
       expect(overview.keyPermissions).toContain("200");
-      expect(overview.keySecurity).toContain("200");
+      for (const term of ["Enter", "IPv4", "IPv6", "CIDR", "/128", "200"]) {
+        expect(overview.keySecurity).toContain(term);
+      }
       expect(overview.keyIssued).toContain("422");
     });
 

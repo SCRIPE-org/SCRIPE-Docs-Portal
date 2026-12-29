@@ -2577,13 +2577,13 @@ export const fr = {
           "Dans la liste des clés API, choisissez d’ajouter une clé. Donnez-lui un nom que votre équipe reconnaîtra (100 caractères maximum). Vous pouvez décrire son usage en 500 caractères maximum.",
         keyPermissionsTitle: "Autorisations",
         keyPermissions:
-          "Recherchez et sélectionnez au moins un périmètre d’accès. Accordez uniquement les droits nécessaires à l’intégration. Les codes sélectionnés et les virgules qui les séparent ne doivent pas dépasser 200 caractères au total.",
+          "Recherchez une autorisation par nom ou par code. Sélectionnez au moins un périmètre d’accès et accordez uniquement les droits nécessaires. Pour vérifier votre sélection, affichez uniquement les éléments choisis. Les codes et les virgules qui les séparent sont limités à 200 caractères au total.",
         keySecurityTitle: "Sécurité",
         keySecurity:
-          "Choisissez la durée de validité de la clé. Vous pouvez limiter le nombre de requêtes par minute et par mois et restreindre l’accès à une liste d’adresses IP de 200 caractères maximum.",
+          "Choisissez la durée de validité et, si nécessaire, les plafonds de requêtes par minute et par mois. Pour limiter l’accès, saisissez une adresse IPv4 ou IPv6 ou une plage CIDR et appuyez sur Entrée (Enter). Vous pouvez coller plusieurs valeurs séparées par des virgules ou des sauts de ligne. La liste enregistrée est limitée à 200 caractères, virgules comprises. Une adresse IPv6 sans suffixe doit correspondre exactement au texte que voit le serveur. Ajoutez /128 pour identifier un seul hôte IPv6 par la valeur de son adresse.",
         keyReviewTitle: "Vérification",
         keyReview:
-          "Vérifiez les paramètres de la clé et les périmètres sélectionnés. Remplissez les champs personnalisés obligatoires. Préparez un emplacement sécurisé avant de générer la clé. Le secret ne s’affichera qu’une fois.",
+          "Vérifiez les paramètres et les périmètres sélectionnés. Pour corriger une section, choisissez « Modifier » à côté de son titre. Remplissez les champs personnalisés obligatoires. Préparez un emplacement sécurisé avant de générer la clé. Le secret ne s’affichera qu’une fois.",
         keyRecoveryTitle: "Après la création ou la rotation d’une clé API",
         keyIssued:
           "Enregistrez immédiatement le secret dans le coffre approuvé. Si la clé a été créée mais qu’un champ personnalisé a été refusé avec le code 422, corrigez sa valeur et relancez uniquement l’enregistrement des champs personnalisés. Cette opération conserve la fiche et les paramètres de la clé sans générer de deuxième clé.",

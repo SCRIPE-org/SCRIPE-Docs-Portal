@@ -2503,13 +2503,13 @@ export const de = {
           "Fügen Sie in der Liste der API-Schlüssel einen Schlüssel hinzu. Wählen Sie einen Namen, den Ihr Team leicht erkennt (maximal 100 Zeichen). Für eine optionale Beschreibung des Zwecks stehen 500 Zeichen zur Verfügung.",
         keyPermissionsTitle: "Berechtigungen",
         keyPermissions:
-          "Suchen Sie nach passenden Zugriffsbereichen und wählen Sie mindestens einen aus. Gewähren Sie nur die notwendigen Rechte. Die ausgewählten Codes dürfen einschließlich der Trennkommas insgesamt höchstens 200 Zeichen lang sein.",
+          "Suchen Sie nach dem Namen oder Code einer Berechtigung. Wählen Sie mindestens einen Zugriffsbereich aus und gewähren Sie nur die benötigten Rechte. Zur Kontrolle können Sie nur die Auswahl anzeigen. Die Codes dürfen einschließlich der Trennkommas höchstens 200 Zeichen umfassen.",
         keySecurityTitle: "Sicherheit",
         keySecurity:
-          "Legen Sie die Gültigkeitsdauer fest. Sie können die Anfragen pro Minute und pro Monat begrenzen und den Zugriff auf eine Liste von IP-Adressen mit bis zu 200 Zeichen beschränken.",
+          "Legen Sie die Gültigkeitsdauer und bei Bedarf Anfragelimits pro Minute und Monat fest. Um den Zugriff einzuschränken, geben Sie eine IPv4- oder IPv6-Adresse oder einen CIDR-Bereich ein und drücken Sie Enter. Mehrere Einträge können Sie durch Kommas oder Zeilenumbrüche getrennt einfügen. Die gespeicherte Liste darf einschließlich der Kommas 200 Zeichen umfassen. Eine IPv6-Adresse ohne Präfixlänge muss exakt der Schreibweise auf dem Server entsprechen. Mit dem Zusatz /128 wird ein einzelner IPv6-Host anhand der Adresse abgeglichen.",
         keyReviewTitle: "Überprüfung",
         keyReview:
-          "Prüfen Sie die Einstellungen und Zugriffsbereiche. Füllen Sie die erforderlichen benutzerdefinierten Felder aus. Halten Sie vor dem Erstellen einen sicheren Speicherort bereit. Der geheime Schlüsselwert wird nur einmal angezeigt.",
+          "Prüfen Sie Einstellungen und Zugriffsbereiche. Über „Bearbeiten“ am jeweiligen Abschnitt können Sie Angaben ändern. Füllen Sie die erforderlichen benutzerdefinierten Felder aus. Halten Sie vor dem Erstellen einen sicheren Speicherort bereit. Der geheime Schlüsselwert wird nur einmal angezeigt.",
         keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
         keyIssued:
           "Speichern Sie den geheimen Wert sofort im zugelassenen Geheimnisspeicher. Wurde der Schlüssel bereits erstellt und ein benutzerdefiniertes Feld mit dem Statuscode 422 abgelehnt, korrigieren Sie den Wert. Speichern Sie nur die benutzerdefinierten Felder erneut. Dabei bleiben Datensatz und Schlüsseleinstellungen erhalten und es wird kein zweiter Schlüssel erstellt.",

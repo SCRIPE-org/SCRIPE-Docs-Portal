@@ -3360,13 +3360,13 @@ export const en = {
           "In API Keys, select Add. Give the key a name your team will recognize (up to 100 characters). You can describe its purpose in up to 500 characters.",
         keyPermissionsTitle: "Permissions",
         keyPermissions:
-          "Search for and select at least one scope. Grant only the access this integration needs. The selected codes, including the commas between them, can total up to 200 characters.",
+          "Search by permission name or code. Choose at least one scope and grant only what the integration needs. Filter to your selection to check the list. The codes and separating commas must fit within 200 characters.",
         keySecurityTitle: "Security",
         keySecurity:
-          "Choose when the key expires. You can limit requests per minute and per month and restrict access to a list of IP addresses (up to 200 characters).",
+          "Choose an expiry and optional per-minute and monthly limits. To restrict access, enter an IPv4 or IPv6 address or a CIDR range and press Enter. You can paste several entries separated by commas or line breaks. The saved list allows 200 characters including commas. A plain IPv6 address must match the exact text the server sees. Append /128 to match one IPv6 host by address instead.",
         keyReviewTitle: "Review",
         keyReview:
-          "Check the key settings and selected scopes. Complete any required custom fields. Have secure storage ready before selecting Generate API Key. The secret appears only once.",
+          "Check the settings and selected scopes. Use Edit beside a section to change it. Complete any required custom fields. Prepare secure storage before selecting Generate API Key. The secret appears only once.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
           "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",
