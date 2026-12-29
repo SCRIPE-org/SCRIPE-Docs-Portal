@@ -2497,9 +2497,22 @@ export const de = {
         secretTitle: "Zugangsdaten aus regulären Datensätzen heraushalten",
         secret:
           "Zeigen Sie auf Detailseiten für API-Schlüssel und Webhooks nur Metadaten an. Ein Webhook-Geheimnis darf ausschließlich einmalig in der Antwort auf eine autorisierte Erstellung oder Rotation erscheinen. Geben Sie es niemals über eine Detailabfrage preis. Halten Sie Geheimnisse aus URLs, Protokollen, gemeinsam genutzten Caches, der Zwischenablage und dem Browserspeicher heraus.",
+        keySetupTitle: "Einen API-Schlüssel erstellen",
+        keyBasicsTitle: "Grundlagen",
+        keyBasics:
+          "Fügen Sie in der Liste der API-Schlüssel einen Schlüssel hinzu. Wählen Sie einen Namen, den Ihr Team leicht erkennt (maximal 100 Zeichen). Für eine optionale Beschreibung des Zwecks stehen 500 Zeichen zur Verfügung.",
+        keyPermissionsTitle: "Berechtigungen",
+        keyPermissions:
+          "Suchen Sie nach passenden Zugriffsbereichen und wählen Sie mindestens einen aus. Gewähren Sie nur die notwendigen Rechte. Die ausgewählten Codes dürfen einschließlich der Trennkommas insgesamt höchstens 200 Zeichen lang sein.",
+        keySecurityTitle: "Sicherheit",
+        keySecurity:
+          "Legen Sie die Gültigkeitsdauer fest. Sie können die Anfragen pro Minute und pro Monat begrenzen und den Zugriff auf eine Liste von IP-Adressen mit bis zu 200 Zeichen beschränken.",
+        keyReviewTitle: "Überprüfung",
+        keyReview:
+          "Prüfen Sie die Einstellungen und Zugriffsbereiche. Füllen Sie die erforderlichen benutzerdefinierten Felder aus. Halten Sie vor dem Erstellen einen sicheren Speicherort bereit. Der geheime Schlüsselwert wird nur einmal angezeigt.",
         keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
         keyIssued:
-          "Speichern Sie den angezeigten Schlüssel sofort im zugelassenen Geheimnisspeicher. Falls nur die benutzerdefinierten Felder nicht gespeichert wurden, korrigieren Sie diese im selben Datensatz. Lassen Sie die Schlüsseleinstellungen unverändert und erstellen Sie keinen weiteren Schlüssel.",
+          "Speichern Sie den geheimen Wert sofort im zugelassenen Geheimnisspeicher. Wurde der Schlüssel bereits erstellt und ein benutzerdefiniertes Feld mit dem Statuscode 422 abgelehnt, korrigieren Sie den Wert. Speichern Sie nur die benutzerdefinierten Felder erneut. Dabei bleiben Datensatz und Schlüsseleinstellungen erhalten und es wird kein zweiter Schlüssel erstellt.",
         keyRejected:
           "Gibt bereits die Anfrage zum Erstellen des Schlüssels den Status 422 zurück, prüfen Sie die Eingaben und das Schlüsselkontingent des Mandanten vor einem erneuten Versuch. Gibt die Rotation den Status 422 zurück, prüfen Sie, ob der Schlüssel abgelaufen ist oder widerrufen wurde.",
         keyUnconfirmed:

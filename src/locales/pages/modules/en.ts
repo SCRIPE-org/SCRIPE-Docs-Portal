@@ -3354,9 +3354,22 @@ export const en = {
         secretTitle: "Keep credentials out of ordinary records",
         secret:
           "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
+        keySetupTitle: "Create an API key",
+        keyBasicsTitle: "Basics",
+        keyBasics:
+          "In API Keys, select Add. Give the key a name your team will recognize (up to 100 characters). You can describe its purpose in up to 500 characters.",
+        keyPermissionsTitle: "Permissions",
+        keyPermissions:
+          "Search for and select at least one scope. Grant only the access this integration needs. The selected codes, including the commas between them, can total up to 200 characters.",
+        keySecurityTitle: "Security",
+        keySecurity:
+          "Choose when the key expires. You can limit requests per minute and per month and restrict access to a list of IP addresses (up to 200 characters).",
+        keyReviewTitle: "Review",
+        keyReview:
+          "Check the key settings and selected scopes. Complete any required custom fields. Have secure storage ready before selecting Generate API Key. The secret appears only once.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
-          "If a key appears, save it immediately in approved secret storage. If only the custom fields failed to save, keep the original key settings and correct those fields on the same record. Do not create another key.",
+          "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",
         keyRejected:
           "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
         keyUnconfirmed:

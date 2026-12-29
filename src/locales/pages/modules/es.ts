@@ -2544,9 +2544,22 @@ export const es = {
         secretTitle: "Excluir las credenciales de los registros ordinarios",
         secret:
           "Muestre solo los metadatos en las páginas de detalle de las claves de API y los webhooks. El secreto de un webhook solo puede mostrarse una vez, en la respuesta a una solicitud autorizada de creación o rotación. Nunca lo revele mediante una consulta de detalle. No incluya secretos en las URL, los registros de actividad, las cachés compartidas, el portapapeles ni el almacenamiento del navegador.",
+        keySetupTitle: "Crear una clave de API",
+        keyBasicsTitle: "Datos básicos",
+        keyBasics:
+          "En la lista de claves de API, elija la opción de añadir una clave. Asígnele un nombre que el equipo pueda reconocer (hasta 100 caracteres). Puede describir su finalidad en un máximo de 500 caracteres.",
+        keyPermissionsTitle: "Permisos",
+        keyPermissions:
+          "Busque y seleccione al menos un ámbito de acceso. Conceda solo los permisos que necesite la integración. Los códigos seleccionados, incluidas las comas que los separan, pueden ocupar hasta 200 caracteres.",
+        keySecurityTitle: "Seguridad",
+        keySecurity:
+          "Elija cuándo caducará la clave. Puede limitar las solicitudes por minuto y por mes y restringir el acceso a una lista de direcciones IP de hasta 200 caracteres.",
+        keyReviewTitle: "Revisión",
+        keyReview:
+          "Compruebe la configuración y los ámbitos seleccionados. Complete los campos personalizados obligatorios. Prepare un lugar seguro donde guardar el secreto antes de generar la clave. El secreto solo se mostrará una vez.",
         keyRecoveryTitle: "Después de crear o rotar una clave de API",
         keyIssued:
-          "En cuanto aparezca la clave, guárdela en el almacén de secretos autorizado. Si solo falló el guardado de los campos personalizados, corríjalos en el mismo registro sin cambiar la configuración de la clave. No cree otra clave.",
+          "Guarde el secreto de inmediato en el almacén autorizado. Si la clave ya se generó y se rechazó un campo personalizado con el código 422, corrija el valor y vuelva a guardar solo los campos personalizados. Se guardan en el mismo registro sin cambiar la configuración ni generar otra clave.",
         keyRejected:
           "Si la propia solicitud de creación devuelve 422, revise los datos enviados y la cuota de claves del inquilino antes de volver a intentarlo. Si la rotación devuelve 422, compruebe si la clave ha caducado o se ha revocado.",
         keyUnconfirmed:
