@@ -132,6 +132,9 @@ describe("CONNECT management reference", () => {
       expect(overview.keyBasics).toMatch(/100.*500/);
       expect(overview.keyPermissions).toContain("200");
       expect(overview.keySecurity).toMatch(/\b30\b.*\b90\b.*\b365\b/);
+      // Compare numeric bounds independently of each language’s thousands separator.
+      const security = overview.keySecurity.replace(/(?<=\d)[,.\u00a0\u202f ](?=\d{3}\b)/gu, "");
+      expect(security).toMatch(/\b0\b.*\b2147483647\b.*\b0\b/);
       for (const term of ["Enter", "IPv4", "IPv6", "CIDR", "/128", "200"]) {
         expect(overview.keySecurity).toContain(term);
       }

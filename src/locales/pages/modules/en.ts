@@ -3360,10 +3360,10 @@ export const en = {
           "In API Keys, select Add. Give the key a name your team will recognize (up to 100 characters). You can describe its purpose in up to 500 characters.",
         keyPermissionsTitle: "Permissions",
         keyPermissions:
-          "Search across all groups by permission name or code, or open a group to search within it. Select each scope individually. Choose at least one and grant only what the integration needs. Check the selected list. The codes and separating commas must fit within 200 characters.",
+          "Search by group, permission name or code. Use the search control on a group to narrow the results. Select scopes individually, then check the list. At least one is required. Grant only what the integration needs. Codes and separating commas share a 200-character limit. If the permission list stops refreshing, reconnect and check your choices again before saving.",
         keySecurityTitle: "Security",
         keySecurity:
-          "Choose no expiry, 30, 90 or 365 days, or enter a custom duration in whole days starting at 1. The duration starts when the key is issued. You can limit requests per minute and per month. To restrict access, enter an IPv4 or IPv6 address or a CIDR range and press Enter. You can paste several entries separated by commas or line breaks. The saved list allows 200 characters including commas. A plain IPv6 address must match the exact text the server sees. Append /128 to match one IPv6 host by address instead.",
+          "Choose no expiry, 30, 90 or 365 days, or a custom number of whole days starting at 1. The duration starts at issuance. Clearing the selection requires a new choice. If the duration is hidden, stop and ask an administrator. The optional limits per minute and per month accept integers from 0 to 2,147,483,647. At creation, leave them blank for the server’s default rate and no monthly key quota. A limit of 0 blocks requests. For an optional IP restriction, enter a distinct IPv4 or IPv6 address or CIDR range and press Enter or select Add. Paste multiple entries separated by commas or line breaks. The saved list allows 200 characters including commas. Use /128 for one IPv6 host across different spellings.",
         keyReviewTitle: "Review",
         keyReview:
           "Check the settings and selected scopes. Use Edit beside a section to change it. Complete any required custom fields. Prepare secure storage before selecting Generate API Key. The secret appears only once.",
