@@ -2550,10 +2550,10 @@ export const es = {
           "En la lista de claves de API, elija la opción de añadir una clave. Asígnele un nombre que el equipo pueda reconocer (hasta 100 caracteres). Puede describir su finalidad en un máximo de 500 caracteres.",
         keyPermissionsTitle: "Permisos",
         keyPermissions:
-          "Busque un permiso por nombre o código. Seleccione al menos un ámbito y conceda solo los permisos necesarios. Puede mostrar únicamente los seleccionados para revisarlos. Los códigos y las comas que los separan pueden ocupar hasta 200 caracteres.",
+          "Busque un permiso por nombre o código en todos los grupos o abra uno para buscar solo en él. Seleccione los ámbitos de uno en uno. Elija al menos uno y conceda solo los permisos necesarios. Revise la selección. Los códigos y las comas que los separan pueden ocupar hasta 200 caracteres.",
         keySecurityTitle: "Seguridad",
         keySecurity:
-          "Elija la vigencia y, si lo necesita, los límites de solicitudes por minuto y por mes. Para restringir el acceso, escriba una dirección IPv4 o IPv6 o un rango CIDR y pulse Enter. Puede pegar varias entradas separadas por comas o saltos de línea. La lista guardada admite 200 caracteres, incluidas las comas. Una dirección IPv6 sin sufijo debe coincidir exactamente con el texto que ve el servidor. Añada /128 para identificar un único equipo IPv6 por el valor de su dirección.",
+          "Elija una clave sin caducidad o un plazo de 30, 90 o 365 días. Para personalizarlo, introduzca un número entero de días a partir de 1. El plazo comienza al emitirse la clave. Puede limitar las solicitudes por minuto y por mes. Para restringir el acceso, escriba una dirección IPv4 o IPv6 o un rango CIDR y pulse Enter. Puede pegar varias entradas separadas por comas o saltos de línea. La lista guardada admite 200 caracteres, incluidas las comas. Una dirección IPv6 sin sufijo debe coincidir exactamente con el texto que ve el servidor. Añada /128 para identificar un único equipo IPv6 por el valor de su dirección.",
         keyReviewTitle: "Revisión",
         keyReview:
           "Compruebe la configuración y los ámbitos seleccionados. Para cambiar una sección, seleccione «Editar» junto a su título. Complete los campos personalizados obligatorios. Prepare un lugar seguro antes de generar la clave. El secreto solo se mostrará una vez.",
