@@ -2560,6 +2560,8 @@ export const es = {
         keyRecoveryTitle: "Después de crear o rotar una clave de API",
         keyIssued:
           "Guarde el secreto de inmediato en el almacén autorizado. Si la clave ya se generó y se rechazó un campo personalizado con el código 422, corrija el valor y vuelva a guardar solo los campos personalizados. Se guardan en el mismo registro sin cambiar la configuración ni generar otra clave.",
+        keyRotationReceipt:
+          "Si la rotación se completó pero no se pudieron cargar los detalles, repite solo la solicitud GET. El secreto no se puede volver a mostrar. Usa la copia que guardaste. Si la perdiste, comprueba qué servicios usan la clave antes de volver a rotarla. Confirmar el aviso no envía ninguna solicitud POST.",
         keyRejected:
           "Si la propia solicitud de creación devuelve 422, revise los datos enviados y la cuota de claves del inquilino antes de volver a intentarlo. Si la rotación devuelve 422, compruebe si la clave ha caducado o se ha revocado.",
         keyUnconfirmed:

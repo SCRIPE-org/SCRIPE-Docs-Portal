@@ -2513,6 +2513,8 @@ export const de = {
         keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
         keyIssued:
           "Speichern Sie den geheimen Wert sofort im zugelassenen Geheimnisspeicher. Wurde der Schlüssel bereits erstellt und ein benutzerdefiniertes Feld mit dem Statuscode 422 abgelehnt, korrigieren Sie den Wert. Speichern Sie nur die benutzerdefinierten Felder erneut. Dabei bleiben Datensatz und Schlüsseleinstellungen erhalten und es wird kein zweiter Schlüssel erstellt.",
+        keyRotationReceipt:
+          "Wenn die Rotation erfolgreich war, die Details aber nicht geladen wurden, wiederholen Sie nur die GET-Anfrage. Der geheime Schlüssel lässt sich nicht erneut anzeigen. Verwenden Sie die gespeicherte Kopie. Falls Sie sie verloren haben, prüfen Sie vor einer erneuten Rotation, welche Dienste den Schlüssel nutzen. Beim Bestätigen des Hinweises wird keine POST-Anfrage gesendet.",
         keyRejected:
           "Gibt bereits die Anfrage zum Erstellen des Schlüssels den Status 422 zurück, prüfen Sie die Eingaben und das Schlüsselkontingent des Mandanten vor einem erneuten Versuch. Gibt die Rotation den Status 422 zurück, prüfen Sie, ob der Schlüssel abgelaufen ist oder widerrufen wurde.",
         keyUnconfirmed:

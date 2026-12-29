@@ -2587,6 +2587,8 @@ export const fr = {
         keyRecoveryTitle: "Après la création ou la rotation d’une clé API",
         keyIssued:
           "Enregistrez immédiatement le secret dans le coffre approuvé. Si la clé a été créée mais qu’un champ personnalisé a été refusé avec le code 422, corrigez sa valeur et relancez uniquement l’enregistrement des champs personnalisés. Cette opération conserve la fiche et les paramètres de la clé sans générer de deuxième clé.",
+        keyRotationReceipt:
+          "Si la rotation a réussi mais que les détails ne se chargent pas, relancez uniquement la requête GET. Le secret ne peut plus être affiché. Utilisez la copie enregistrée. Si vous l’avez perdue, vérifiez quels services utilisent la clé avant de lancer une nouvelle rotation. La confirmation de l’avertissement n’envoie aucune requête POST.",
         keyRejected:
           "Si la demande de création elle-même renvoie le code 422, vérifiez les valeurs saisies et le quota de clés du locataire avant de réessayer. Si la rotation renvoie le code 422, vérifiez si la clé a expiré ou a été révoquée.",
         keyUnconfirmed:
