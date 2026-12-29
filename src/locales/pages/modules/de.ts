@@ -2497,6 +2497,15 @@ export const de = {
         secretTitle: "Zugangsdaten aus regulären Datensätzen heraushalten",
         secret:
           "Zeigen Sie auf Detailseiten für API-Schlüssel und Webhooks nur Metadaten an. Ein Webhook-Geheimnis darf ausschließlich einmalig in der Antwort auf eine autorisierte Erstellung oder Rotation erscheinen. Geben Sie es niemals über eine Detailabfrage preis. Halten Sie Geheimnisse aus URLs, Protokollen, gemeinsam genutzten Caches, der Zwischenablage und dem Browserspeicher heraus.",
+        keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
+        keyIssued:
+          "Speichern Sie den angezeigten Schlüssel sofort im zugelassenen Geheimnisspeicher. Falls nur die benutzerdefinierten Felder nicht gespeichert wurden, korrigieren Sie diese im selben Datensatz. Lassen Sie die Schlüsseleinstellungen unverändert und erstellen Sie keinen weiteren Schlüssel.",
+        keyRejected:
+          "Gibt bereits die Anfrage zum Erstellen des Schlüssels den Status 422 zurück, prüfen Sie die Eingaben und das Schlüsselkontingent des Mandanten vor einem erneuten Versuch. Gibt die Rotation den Status 422 zurück, prüfen Sie, ob der Schlüssel abgelaufen ist oder widerrufen wurde.",
+        keyUnconfirmed:
+          "Wiederholen Sie die Erstellung oder Rotation nicht, solange das Ergebnis unklar ist. Prüfen Sie die Schlüsselliste des ursprünglichen Mandanten auf einen neuen Eintrag. Bei einer Rotation bleibt die ID gleich. Der Eintrag allein bestätigt daher keine Rotation. Die Detailseite kann den geheimen Wert nicht wiederherstellen. Bitten Sie den Mandantenadministrator, das Ergebnis zu bestätigen.",
+        keyRetirement:
+          "Stimmen Sie die Rotation mit allen Anwendungen ab, die den Schlüssel verwenden. Die Rotation macht den alten Wert ungültig und behält das Ablaufdatum bei. Ein Widerruf deaktiviert den Schlüssel. Ein ausgemusterter Schlüssel führt zu 401. Senden Sie ihn niemals an den Support.",
         reviewTitle: "Noch ausstehende Prüfungen",
         review:
           "Prüfen Sie für jeden Vorgang die Freigabe durch den Quelldienst, die Isolation nach einem Kontowechsel und das Verhalten zwischengespeicherter Zugangsdaten nach einer Änderung der Zugriffsrechte. Prüfen Sie vor der Aktivierung eines Webhook-Ablaufs die dauerhafte Speicherung und die Beschränkung auf die einmalige Ausgabe des Geheimnisses.",

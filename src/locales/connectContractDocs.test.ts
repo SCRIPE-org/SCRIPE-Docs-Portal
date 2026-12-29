@@ -45,6 +45,8 @@ describe("CONNECT management reference", () => {
     const grants = new Map(operations.map((row) => [row.method + " " + row.path, row.permission]));
     expect(grants.size).toBe(31);
     expect(operations).toHaveLength(grants.size);
+    expect(grants.get("POST /api/v1/integrations/apikeys")).toBe("apikeys.create");
+    expect(grants.get("POST /api/v1/integrations/apikeys/{id}/rotate")).toBe("apikeys.update");
     expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}")).toBe("apikeys.delete");
     expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}/permanent")).toBe("apikeys.delete");
     expect(grants.get("GET /api/v1/webhooks/{id}")).toBe("webhooks.view");
@@ -98,6 +100,36 @@ describe("CONNECT management reference", () => {
       expect([workforce, customer, membership, booking, managementIntro].join(" ")).not.toMatch(
         /AdminOnly|admin=(true|false)/,
       );
+    });
+
+    it(`keeps API key recovery next to credential guidance in ${lang}`, () => {
+      const { overview } = registry.modules.integrations;
+      expect(page.sections).toContainEqual(
+        expect.objectContaining({
+          type: "heading",
+          id: "api-key-recovery",
+          titleKey: "modules.integrations.overview.keyRecoveryTitle",
+        }),
+      );
+      for (const field of [
+        "keyRecoveryTitle",
+        "keyIssued",
+        "keyRejected",
+        "keyUnconfirmed",
+        "keyRetirement",
+      ] as const) {
+        const copy = overview[field];
+        expect(copy).toEqual(expect.stringMatching(/\S/));
+        if (lang !== "en") expect(copy).not.toBe(allDocsEn.modules.integrations.overview[field]);
+        if (field !== "keyRecoveryTitle") {
+          expect(page.sections).toContainEqual({
+            type: "paragraph",
+            contentKey: `modules.integrations.overview.${field}`,
+          });
+        }
+      }
+      expect(overview.keyRejected).toContain("422");
+      expect(overview.keyRetirement).toContain("401");
     });
 
     it(`provides local operation descriptions and preserves caller boundaries in ${lang}`, () => {

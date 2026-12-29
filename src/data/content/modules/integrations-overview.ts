@@ -137,6 +137,16 @@ const sections: DocSection[] = [
     contentKey: "modules.integrations.overview.secret",
   },
   {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.keyRecoveryTitle",
+    id: "api-key-recovery",
+  },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyIssued" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyRejected" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyUnconfirmed" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyRetirement" },
+  {
     type: "info",
     variant: "warning",
     titleKey: "modules.integrations.overview.reviewTitle",
@@ -300,5 +310,5 @@ registerPage({
   order: 2.39,
   sections,
   relatedSlugs: ["infrastructure/integrations", "modules/webhooks", "security/api-security"],
-  lastUpdated: "2026-12-27",
+  lastUpdated: "2026-12-29",
 });

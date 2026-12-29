@@ -3354,6 +3354,15 @@ export const en = {
         secretTitle: "Keep credentials out of ordinary records",
         secret:
           "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
+        keyRecoveryTitle: "Recover after creating or rotating an API key",
+        keyIssued:
+          "If a key appears, save it immediately in approved secret storage. If only the custom fields failed to save, keep the original key settings and correct those fields on the same record. Do not create another key.",
+        keyRejected:
+          "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
+        keyUnconfirmed:
+          "If the result is unknown, do not repeat creation or rotation. Check the original tenant’s key list for a new record. Rotation keeps the same ID, so seeing the record cannot confirm rotation. The detail page cannot recover the secret. Ask the tenant administrator to confirm the outcome.",
+        keyRetirement:
+          "Coordinate rotation with every client that uses the key. Rotation retires the previous value and keeps the original expiry. Revocation disables the key. A retired credential returns 401. Never send it in a support request.",
         reviewTitle: "What still needs verification",
         review:
           "Confirm producer approval for each operation, isolation after an account switch and the behavior of cached credentials after access changes. Verify persistence and the one-time secret boundary before enabling a webhook workflow.",
