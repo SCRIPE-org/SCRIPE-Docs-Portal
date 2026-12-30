@@ -3367,6 +3367,16 @@ export const en = {
         keyReviewTitle: "Review",
         keyReview:
           "Check the settings and selected scopes. Use Edit beside a section to change it. Complete any required custom fields. Prepare secure storage before selecting Generate API Key. The secret appears only once.",
+        keyUsageTitle: "Send a request from your server",
+        keyUsageEndpointTitle: "Get the approved URL",
+        keyUsageEndpoint:
+          "You set the SCRIPE_API_URL environment variable. Ask the integration owner for the full HTTPS GET URL for your deployment. Confirm the operation, API version, tenant and required scope. Stop if the URL is missing. Never substitute a base URL, admin console, documentation page or third-party site.",
+        keyUsageSetupTitle: "Configure the server process",
+        keyUsageSetup:
+          "Set SCRIPE_API_URL in the runner’s environment or run the PowerShell command below and enter only the approved URL at the prompt. Start the client in that session. Have your secret manager inject the full key as SCRIPE_API_KEY at runtime. Never type the key in a command.",
+        keyUsageRequestTitle: "Send the request",
+        keyUsageRequest:
+          "Send the key in a single X-API-Key header. Disable redirects and log only the HTTP status code. Never send the key from a browser or put it in a URL, source file or command history.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
           "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",

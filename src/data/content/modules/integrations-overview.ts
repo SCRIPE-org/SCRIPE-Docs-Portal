@@ -176,6 +176,31 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "modules.integrations.overview.keyReadback" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRetirement" },
   {
+    type: "heading",
+    level: 3,
+    titleKey: "modules.integrations.overview.keyUsageTitle",
+    id: "api-key-usage",
+  },
+  {
+    type: "step-guide",
+    steps: [
+      {
+        titleKey: "modules.integrations.overview.keyUsageEndpointTitle",
+        contentKey: "modules.integrations.overview.keyUsageEndpoint",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyUsageSetupTitle",
+        contentKey: "modules.integrations.overview.keyUsageSetup",
+        codeLanguage: "powershell",
+        code: "$env:SCRIPE_API_URL = Read-Host 'SCRIPE_API_URL'",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyUsageRequestTitle",
+        contentKey: "modules.integrations.overview.keyUsageRequest",
+      },
+    ],
+  },
+  {
     type: "info",
     variant: "warning",
     titleKey: "modules.integrations.overview.reviewTitle",
@@ -339,5 +364,5 @@ registerPage({
   order: 2.39,
   sections,
   relatedSlugs: ["infrastructure/integrations", "modules/webhooks", "security/api-security"],
-  lastUpdated: "2026-12-29",
+  lastUpdated: "2026-12-30",
 });

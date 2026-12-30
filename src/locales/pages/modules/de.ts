@@ -2510,6 +2510,16 @@ export const de = {
         keyReviewTitle: "Überprüfung",
         keyReview:
           "Prüfen Sie Einstellungen und Zugriffsbereiche. Über „Bearbeiten“ am jeweiligen Abschnitt können Sie Angaben ändern. Füllen Sie die erforderlichen benutzerdefinierten Felder aus. Halten Sie vor dem Erstellen einen sicheren Speicherort bereit. Der geheime Schlüsselwert wird nur einmal angezeigt.",
+        keyUsageTitle: "Eine Anfrage vom Server senden",
+        keyUsageEndpointTitle: "Freigegebene URL anfordern",
+        keyUsageEndpoint:
+          "Die Umgebungsvariable SCRIPE_API_URL legen Sie selbst fest. Fragen Sie die für die Integration zuständige Person nach der vollständigen HTTPS-URL für den GET-Aufruf in Ihrer Umgebung. Klären Sie Vorgang, API-Version, Mandant und erforderliche Berechtigung. Fehlt die URL, brechen Sie ab. Verwenden Sie keine Basis-URL und keine Links zur Verwaltung, zur Dokumentation oder zu Drittanbietern.",
+        keyUsageSetupTitle: "Serverprozess konfigurieren",
+        keyUsageSetup:
+          "Setzen Sie SCRIPE_API_URL in der Umgebung des Runners oder führen Sie den folgenden PowerShell-Befehl aus und geben Sie nur die freigegebene URL ein. Starten Sie den Client in derselben Sitzung. Lassen Sie den Secret-Manager den vollständigen Schlüssel zur Laufzeit als SCRIPE_API_KEY bereitstellen. Geben Sie den Schlüssel nie in einem Befehl ein.",
+        keyUsageRequestTitle: "Anfrage senden",
+        keyUsageRequest:
+          "Senden Sie den Schlüssel in genau einem X-API-Key-Header. Deaktivieren Sie Weiterleitungen und protokollieren Sie nur den HTTP-Statuscode. Senden Sie den Schlüssel nie aus dem Browser. Er gehört weder in die URL noch in den Quellcode oder den Befehlsverlauf.",
         keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
         keyIssued:
           "Speichern Sie den geheimen Wert sofort im zugelassenen Geheimnisspeicher. Wurde der Schlüssel bereits erstellt und ein benutzerdefiniertes Feld mit dem Statuscode 422 abgelehnt, korrigieren Sie den Wert. Speichern Sie nur die benutzerdefinierten Felder erneut. Dabei bleiben Datensatz und Schlüsseleinstellungen erhalten und es wird kein zweiter Schlüssel erstellt.",

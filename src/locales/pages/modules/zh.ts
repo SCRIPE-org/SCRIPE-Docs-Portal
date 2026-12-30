@@ -2223,6 +2223,16 @@ export const zh = {
         keyReviewTitle: "核对并创建",
         keyReview:
           "核对密钥设置和所选访问范围。如需更改，请选择相应部分标题旁的“编辑”。填写必填的自定义字段。生成密钥前，请准备好安全的存储位置。密钥原文只会显示一次。",
+        keyUsageTitle: "从服务器发送请求",
+        keyUsageEndpointTitle: "获取获准使用的地址",
+        keyUsageEndpoint:
+          "环境变量 SCRIPE_API_URL 由你设置。请向集成负责人索取目标部署环境中 GET 请求的完整 HTTPS 地址，并确认操作、API 版本、租户和所需权限范围。未获得该地址时，请停止操作。请勿用服务基础地址、管理控制台、文档页面或第三方网站的地址代替。",
+        keyUsageSetupTitle: "配置服务器进程",
+        keyUsageSetup:
+          "在任务运行器的环境中设置 SCRIPE_API_URL，或执行下方的 PowerShell 命令，在提示时仅输入获准使用的地址。在同一会话中启动客户端。配置密钥管理器，使其在运行时通过 SCRIPE_API_KEY 提供完整密钥。切勿在命令中输入密钥。",
+        keyUsageRequestTitle: "发送请求",
+        keyUsageRequest:
+          "只在一个 X-API-Key 请求头中发送密钥。禁用重定向，仅记录 HTTP 状态码。不要从浏览器发送密钥，也不要将密钥写入 URL、源代码或命令历史记录。",
         keyRecoveryTitle: "创建或轮换 API 密钥后的处理方法",
         keyIssued:
           "请立即将密钥原文保存到经批准的密钥保管库中。如果密钥已生成，但保存自定义字段时返回了 422，请更正字段值，仅重试保存自定义字段。此操作会更新同一条记录，不会更改密钥设置或生成第二个密钥。",
