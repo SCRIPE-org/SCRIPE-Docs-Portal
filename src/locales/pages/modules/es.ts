@@ -2558,8 +2558,13 @@ export const es = {
         keyReview:
           "Compruebe la configuración y los ámbitos seleccionados. Para cambiar una sección, seleccione «Editar» junto a su título. Complete los campos personalizados obligatorios. Prepare un lugar seguro antes de generar la clave. El secreto solo se mostrará una vez.",
         keyUsageTitle: "Enviar una solicitud desde el servidor",
+        keyUsageEndpointTitle: "Solicita la URL autorizada",
+        keyUsageEndpoint:
+          "Tú defines la variable de entorno SCRIPE_API_URL. Pide al responsable de la integración la URL HTTPS completa de la solicitud GET para tu despliegue. Confirma la operación, la versión de la API, el inquilino y el permiso necesario. Si no tienes la URL, detente. No uses la URL base ni enlaces a la consola de administración, a la documentación o a sitios de terceros.",
+        keyUsageSetupTitle: "Configura el proceso del servidor",
         keyUsageSetup:
-          "Configura el gestor de secretos para que proporcione la clave completa al proceso del servidor en SCRIPE_API_KEY durante la ejecución. Asigna a SCRIPE_API_URL la URL HTTPS completa de un endpoint GET de confianza ya autorizado para esta clave y este inquilino.",
+          "Define SCRIPE_API_URL en el entorno del ejecutor o ejecuta el siguiente comando de PowerShell e introduce solo la URL autorizada cuando se te solicite. Inicia el cliente en esa misma sesión. Configura el gestor de secretos para que proporcione la clave completa como SCRIPE_API_KEY en tiempo de ejecución. Nunca escribas la clave en un comando.",
+        keyUsageRequestTitle: "Envía la solicitud",
         keyUsageRequest:
           "Envía la clave en una sola cabecera X-API-Key. Desactiva las redirecciones y registra solo el código de estado HTTP. No envíes la clave desde el navegador ni la incluyas en la URL, el código fuente o el historial de comandos.",
         keyRecoveryTitle: "Después de crear o rotar una clave de API",

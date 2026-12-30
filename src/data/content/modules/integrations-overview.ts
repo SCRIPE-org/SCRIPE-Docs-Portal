@@ -181,8 +181,25 @@ const sections: DocSection[] = [
     titleKey: "modules.integrations.overview.keyUsageTitle",
     id: "api-key-usage",
   },
-  { type: "paragraph", contentKey: "modules.integrations.overview.keyUsageSetup" },
-  { type: "paragraph", contentKey: "modules.integrations.overview.keyUsageRequest" },
+  {
+    type: "step-guide",
+    steps: [
+      {
+        titleKey: "modules.integrations.overview.keyUsageEndpointTitle",
+        contentKey: "modules.integrations.overview.keyUsageEndpoint",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyUsageSetupTitle",
+        contentKey: "modules.integrations.overview.keyUsageSetup",
+        codeLanguage: "powershell",
+        code: "$env:SCRIPE_API_URL = Read-Host 'SCRIPE_API_URL'",
+      },
+      {
+        titleKey: "modules.integrations.overview.keyUsageRequestTitle",
+        contentKey: "modules.integrations.overview.keyUsageRequest",
+      },
+    ],
+  },
   {
     type: "info",
     variant: "warning",

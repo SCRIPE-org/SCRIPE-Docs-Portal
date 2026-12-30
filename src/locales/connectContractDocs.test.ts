@@ -150,24 +150,43 @@ describe("CONNECT management reference", () => {
       expect(page.sections[index]).toMatchObject({
         titleKey: "modules.integrations.overview.keyUsageTitle",
       });
-      for (const [offset, field] of (["keyUsageSetup", "keyUsageRequest"] as const).entries()) {
-        expect(page.sections[index + 1 + offset]).toEqual({
-          type: "paragraph",
+      const fields = ["keyUsageEndpoint", "keyUsageSetup", "keyUsageRequest"] as const;
+      const guide = page.sections[index + 1];
+      expect(page.sections[index + 2]).toMatchObject({
+        type: "info",
+        titleKey: "modules.integrations.overview.reviewTitle",
+      });
+      expect(guide).toMatchObject({
+        type: "step-guide",
+        steps: fields.map((field) => ({
+          titleKey: `modules.integrations.overview.${field}Title`,
           contentKey: `modules.integrations.overview.${field}`,
-        });
-      }
-      for (const field of ["keyUsageTitle", "keyUsageSetup", "keyUsageRequest"] as const) {
+        })),
+      });
+      if (guide.type !== "step-guide") throw new Error("Missing request guide");
+      expect(guide.steps[1]).toMatchObject({
+        codeLanguage: "powershell",
+        code: "$env:SCRIPE_API_URL = Read-Host 'SCRIPE_API_URL'",
+      });
+      for (const field of [
+        "keyUsageTitle",
+        ...fields,
+        ...fields.map((field) => `${field}Title` as const),
+      ] as const) {
         expect(overview[field]).toMatch(/\S/);
         if (lang !== "en")
           expect(overview[field]).not.toBe(allDocsEn.modules.integrations.overview[field]);
       }
-      for (const term of ["SCRIPE_API_KEY", "SCRIPE_API_URL", "HTTPS", "GET"]) {
+      for (const term of ["SCRIPE_API_URL", "HTTPS", "GET"]) {
+        expect(overview.keyUsageEndpoint).toContain(term);
+      }
+      for (const term of ["SCRIPE_API_KEY", "SCRIPE_API_URL", "PowerShell"]) {
         expect(overview.keyUsageSetup).toContain(term);
       }
       expect(overview.keyUsageRequest).toContain("X-API-Key");
       expect(overview.keyUsageRequest).toContain("HTTP");
-      expect(overview.keyUsageSetup + overview.keyUsageRequest).not.toMatch(
-        /\bBearer\b|[?&](api[-_]?key|token)=|SCRIPE_API_KEY\s*=/i,
+      expect(fields.map((field) => overview[field]).join(" ")).not.toMatch(
+        /\bBearer\b|[?&](api[-_]?key|token)=|SCRIPE_API_KEY\s*=|https?:\/\//i,
       );
     });
 

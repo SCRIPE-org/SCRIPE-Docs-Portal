@@ -3368,8 +3368,13 @@ export const en = {
         keyReview:
           "Check the settings and selected scopes. Use Edit beside a section to change it. Complete any required custom fields. Prepare secure storage before selecting Generate API Key. The secret appears only once.",
         keyUsageTitle: "Send a request from your server",
+        keyUsageEndpointTitle: "Get the approved URL",
+        keyUsageEndpoint:
+          "You set the SCRIPE_API_URL environment variable. Ask the integration owner for the full HTTPS GET URL for your deployment. Confirm the operation, API version, tenant and required scope. Stop if the URL is missing. Never substitute a base URL, admin console, documentation page or third-party site.",
+        keyUsageSetupTitle: "Configure the server process",
         keyUsageSetup:
-          "At runtime, have your secret manager supply the full key to the server process as SCRIPE_API_KEY. Set SCRIPE_API_URL to the full HTTPS URL of a trusted GET endpoint already authorized for this key and tenant.",
+          "Set SCRIPE_API_URL in the runner’s environment or run the PowerShell command below and enter only the approved URL at the prompt. Start the client in that session. Have your secret manager inject the full key as SCRIPE_API_KEY at runtime. Never type the key in a command.",
+        keyUsageRequestTitle: "Send the request",
         keyUsageRequest:
           "Send the key in a single X-API-Key header. Disable redirects and log only the HTTP status code. Never send the key from a browser or put it in a URL, source file or command history.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
