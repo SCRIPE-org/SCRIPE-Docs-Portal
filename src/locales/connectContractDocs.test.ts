@@ -141,6 +141,36 @@ describe("CONNECT management reference", () => {
       expect(overview.keyIssued).toContain("422");
     });
 
+    it(`keeps server-only request guidance and the header contract in ${lang}`, () => {
+      const { overview } = registry.modules.integrations;
+      const index = page.sections.findIndex(
+        (section) => section.type === "heading" && section.id === "api-key-usage",
+      );
+      expect(index).toBeGreaterThan(0);
+      expect(page.sections[index]).toMatchObject({
+        titleKey: "modules.integrations.overview.keyUsageTitle",
+      });
+      for (const [offset, field] of (["keyUsageSetup", "keyUsageRequest"] as const).entries()) {
+        expect(page.sections[index + 1 + offset]).toEqual({
+          type: "paragraph",
+          contentKey: `modules.integrations.overview.${field}`,
+        });
+      }
+      for (const field of ["keyUsageTitle", "keyUsageSetup", "keyUsageRequest"] as const) {
+        expect(overview[field]).toMatch(/\S/);
+        if (lang !== "en")
+          expect(overview[field]).not.toBe(allDocsEn.modules.integrations.overview[field]);
+      }
+      for (const term of ["SCRIPE_API_KEY", "SCRIPE_API_URL", "HTTPS", "GET"]) {
+        expect(overview.keyUsageSetup).toContain(term);
+      }
+      expect(overview.keyUsageRequest).toContain("X-API-Key");
+      expect(overview.keyUsageRequest).toContain("HTTP");
+      expect(overview.keyUsageSetup + overview.keyUsageRequest).not.toMatch(
+        /\bBearer\b|[?&](api[-_]?key|token)=|SCRIPE_API_KEY\s*=/i,
+      );
+    });
+
     it(`keeps API key recovery next to credential guidance in ${lang}`, () => {
       const { overview } = registry.modules.integrations;
       expect(page.sections).toContainEqual(

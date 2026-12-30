@@ -2584,6 +2584,11 @@ export const fr = {
         keyReviewTitle: "Vérification",
         keyReview:
           "Vérifiez les paramètres et les périmètres sélectionnés. Pour corriger une section, choisissez « Modifier » à côté de son titre. Remplissez les champs personnalisés obligatoires. Préparez un emplacement sécurisé avant de générer la clé. Le secret ne s’affichera qu’une fois.",
+        keyUsageTitle: "Envoyer une requête depuis le serveur",
+        keyUsageSetup:
+          "À l’exécution, le gestionnaire de secrets doit fournir la clé complète au processus serveur via SCRIPE_API_KEY. Définissez SCRIPE_API_URL avec l’URL HTTPS complète d’un point de terminaison GET de confiance déjà autorisé pour cette clé et ce locataire.",
+        keyUsageRequest:
+          "Envoyez la clé dans un seul en-tête X-API-Key. Désactivez les redirections et consignez uniquement le code d’état HTTP. N’envoyez jamais la clé depuis un navigateur. Gardez-la hors des URL, du code source et de l’historique des commandes.",
         keyRecoveryTitle: "Après la création ou la rotation d’une clé API",
         keyIssued:
           "Enregistrez immédiatement le secret dans le coffre approuvé. Si la clé a été créée mais qu’un champ personnalisé a été refusé avec le code 422, corrigez sa valeur et relancez uniquement l’enregistrement des champs personnalisés. Cette opération conserve la fiche et les paramètres de la clé sans générer de deuxième clé.",

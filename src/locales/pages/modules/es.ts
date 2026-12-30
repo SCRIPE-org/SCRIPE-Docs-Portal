@@ -2557,6 +2557,11 @@ export const es = {
         keyReviewTitle: "Revisión",
         keyReview:
           "Compruebe la configuración y los ámbitos seleccionados. Para cambiar una sección, seleccione «Editar» junto a su título. Complete los campos personalizados obligatorios. Prepare un lugar seguro antes de generar la clave. El secreto solo se mostrará una vez.",
+        keyUsageTitle: "Enviar una solicitud desde el servidor",
+        keyUsageSetup:
+          "Configura el gestor de secretos para que proporcione la clave completa al proceso del servidor en SCRIPE_API_KEY durante la ejecución. Asigna a SCRIPE_API_URL la URL HTTPS completa de un endpoint GET de confianza ya autorizado para esta clave y este inquilino.",
+        keyUsageRequest:
+          "Envía la clave en una sola cabecera X-API-Key. Desactiva las redirecciones y registra solo el código de estado HTTP. No envíes la clave desde el navegador ni la incluyas en la URL, el código fuente o el historial de comandos.",
         keyRecoveryTitle: "Después de crear o rotar una clave de API",
         keyIssued:
           "Guarde el secreto de inmediato en el almacén autorizado. Si la clave ya se generó y se rechazó un campo personalizado con el código 422, corrija el valor y vuelva a guardar solo los campos personalizados. Se guardan en el mismo registro sin cambiar la configuración ni generar otra clave.",

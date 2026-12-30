@@ -2510,6 +2510,11 @@ export const de = {
         keyReviewTitle: "Überprüfung",
         keyReview:
           "Prüfen Sie Einstellungen und Zugriffsbereiche. Über „Bearbeiten“ am jeweiligen Abschnitt können Sie Angaben ändern. Füllen Sie die erforderlichen benutzerdefinierten Felder aus. Halten Sie vor dem Erstellen einen sicheren Speicherort bereit. Der geheime Schlüsselwert wird nur einmal angezeigt.",
+        keyUsageTitle: "Eine Anfrage vom Server senden",
+        keyUsageSetup:
+          "Lassen Sie die Geheimnisverwaltung dem Serverprozess zur Laufzeit den vollständigen Schlüssel als SCRIPE_API_KEY übergeben. Setzen Sie SCRIPE_API_URL auf die vollständige HTTPS-Adresse eines vertrauenswürdigen GET-Endpunkts, der bereits für diesen Schlüssel und Mandanten freigegeben ist.",
+        keyUsageRequest:
+          "Senden Sie den Schlüssel in genau einem X-API-Key-Header. Deaktivieren Sie Weiterleitungen und protokollieren Sie nur den HTTP-Statuscode. Senden Sie den Schlüssel nie aus dem Browser. Er gehört weder in die URL noch in den Quellcode oder den Befehlsverlauf.",
         keyRecoveryTitle: "Nach dem Erstellen oder Rotieren eines API-Schlüssels",
         keyIssued:
           "Speichern Sie den geheimen Wert sofort im zugelassenen Geheimnisspeicher. Wurde der Schlüssel bereits erstellt und ein benutzerdefiniertes Feld mit dem Statuscode 422 abgelehnt, korrigieren Sie den Wert. Speichern Sie nur die benutzerdefinierten Felder erneut. Dabei bleiben Datensatz und Schlüsseleinstellungen erhalten und es wird kein zweiter Schlüssel erstellt.",

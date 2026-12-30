@@ -3367,6 +3367,11 @@ export const en = {
         keyReviewTitle: "Review",
         keyReview:
           "Check the settings and selected scopes. Use Edit beside a section to change it. Complete any required custom fields. Prepare secure storage before selecting Generate API Key. The secret appears only once.",
+        keyUsageTitle: "Send a request from your server",
+        keyUsageSetup:
+          "At runtime, have your secret manager supply the full key to the server process as SCRIPE_API_KEY. Set SCRIPE_API_URL to the full HTTPS URL of a trusted GET endpoint already authorized for this key and tenant.",
+        keyUsageRequest:
+          "Send the key in a single X-API-Key header. Disable redirects and log only the HTTP status code. Never send the key from a browser or put it in a URL, source file or command history.",
         keyRecoveryTitle: "Recover after creating or rotating an API key",
         keyIssued:
           "Save the secret immediately in approved storage. If the key was issued but a custom field returned 422, correct the value and select Retry custom fields. This saves the fields on the same record without changing the key settings or issuing a second key.",
