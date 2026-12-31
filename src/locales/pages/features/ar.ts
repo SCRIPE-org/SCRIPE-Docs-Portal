@@ -247,10 +247,10 @@ export const ar = {
     webhookSystem: {
       title: "نظام خطافات الويب (Webhook)",
       description:
-        "تسليم يعتمد على الأحداث مع تدوير مفاتيح HMAC ونطاقات التسلسل الهرمي وقاطع الدائرة وسجلات التسليم.",
+        "تسليم يعتمد على الأحداث مع بيئة ثابتة وتوسيع subscribeAllEvents والوسوم وتراجع مخصص وتنبيهات وتدوير HMAC ومراقبة منقّحة.",
       architectureTitle: "بنية Webhook",
       architectureIntro:
-        "تمكّن تكامل الأنظمة الخارجية عبر إرسال حمولات HTTPS منتقاة ومفحوصة ضد SSRF خارج معاملات قاعدة البيانات التشغيلية، مع توقيع HMAC-SHA256 وإعادة محاولة ذرية.",
+        "تمكّن إرسال حمولات HTTPS منتقاة ومفحوصة ضد SSRF خارج المعاملات التشغيلية. يدعم الاشتراك بيئة environment ثابتة (Production أو Staging أو Development)، وsubscribeAllEvents (تفكيك مفاتيح الكتالوج المصرح بها دون البدل العام *)، وحتّى 10 وسوم tags ASCII، ومهلة timeoutSeconds (1–60)، وتوقيع HMAC-SHA256 مع إعادة محاولة ذرية.",
       entityTitle: "كيان WebhookSubscription",
       hmacTitle: "توقيع HMAC",
       hmacIntro:
@@ -260,15 +260,16 @@ export const ar = {
         "ينشئ مسار تدوير السرّ سرّ HMAC جديداً يُعرض مرة واحدة فقط مع إبقاء السرّ السابق صالحاً 24 ساعة، وتُرسل الترويسة X-Webhook-Signature بقيمتي sha256= مفصولتين بفاصلة خلال فترة السماح.",
       includeChildrenTitle: "نطاقات التسلسل الهرمي للمستأجرين",
       includeChildrenIntro:
-        "تفرض الاشتراكات قيم WebhookScope الصريحة (TenantOnly أو TenantWithChildren أو PlatformOnly أو AllTenants) وتُرفض القيم غير الصالحة أو غير المصرح بها دون افتراض تلقائي.",
-      circuitBreakerTitle: "قاطع الدائرة (Circuit Breaker)",
-      circuitBreakerIntro: "يتعطل الاشتراك تلقائياً بعد الفشل المتكرر.",
+        "تفرض الاشتراكات قيم WebhookScope الصريحة (TenantOnly أو TenantWithChildren أو PlatformOnly أو AllTenants)، ويستبعد subscribeAllEvents أحداث المنصة لمشتركي المستأجرين وتُرفض النطاقات غير المصرح بها.",
+      circuitBreakerTitle: "قاطع الدائرة والتنبيهات",
+      circuitBreakerIntro:
+        "يعطل الاشتراك تلقائياً عند تجاوز MaxConsecutiveFailures، مع عتبات alertingEnabled وalertFailureRatePercent (1–100) وalertWindowMinutes (5–1440).",
       retryTitle: "سياسة إعادة المحاولة",
       retryIntro:
-        "مع MaxRetries = 3 افتراضياً، تُعاد المحاولات القابلة للاستئناف (408 و429 مع احترام Retry-After المحدود و5xx والانقطاعات) بعد 10ث و60ث و5د (و30د لاحقاً) عبر حجز ذري، بينما تدخل أخطاء 4xx غير القابلة للإعادة إلى DeadLettered فوراً وتُرفض إعادة تشغيل المعطل (409).",
-      deliveryLogsTitle: "سجلات التسليم",
+        "مع MaxRetries = 3 افتراضياً (حتى 10)، تتبع حالات 408 و429 (مع Retry-After المحدود) و5xx والمهلة استراتيجية retryBackoffStrategy (Exponential أو Linear أو Fixed) ضمن initialRetryDelaySeconds (1–300) وmaxRetryDelaySeconds (10–86400) وهامش 20%. تدخل أخطاء 4xx غير القابلة للإعادة إلى DeadLettered (عند deadLetterEnabled = true) أو Failed النهائية (تُستبعد من إعادة التشغيل بعد 409).",
+      deliveryLogsTitle: "سجلات التسليم والمراقبة",
       deliveryLogsIntro:
-        "يسجل كل محاولة تسليم برمز الحالة ومقتطف الاستجابة (حتى 2,048 حرفاً) والمدة ورقم المحاولة والترويسات غير السرية للتصحيح.",
+        "يسجل كل محاولة بالحالة (بما فيها Failed) والرمز ومقتطف 2,048 حرفاً والمدة والترويسات الآمنة، وتوفر المسارات /summary (p95LatencyMs وtotalEventSubscriptions) و/deliveries/recent و/{id}/audit وowner-options بدون PII وsamplePayloadJson في /events.",
       eventsTitle: "أنواع أحداث Webhook",
       endpointsTitle: "نقاط نهاية Webhook",
       endpointsManagementTitle: "إدارة الاشتراكات",

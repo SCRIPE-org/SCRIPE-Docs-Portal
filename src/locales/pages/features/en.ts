@@ -271,10 +271,10 @@ export const en = {
     webhookSystem: {
       title: "Webhook System",
       description:
-        "Event-driven webhooks with HMAC rotation (24h grace), tenant hierarchy scopes, circuit breaker, and delivery logs.",
+        "Event-driven webhooks with immutable environment, subscribeAllEvents expansion, tags, configurable backoff, alerting thresholds, HMAC rotation (24h grace), and redacted observability.",
       architectureTitle: "Webhook Architecture",
       architectureIntro:
-        "The Webhook System enables external integrations by delivering curated, SSRF-validated HTTPS payloads cleanly outside business database transactions. Each payload is signed with HMAC-SHA256, and retryable failures are processed via atomic worker retries.",
+        'The Webhook System enables external integrations by delivering curated, SSRF-validated HTTPS payloads cleanly outside business database transactions. Subscriptions support immutable environment (Production, Staging, Development), fail-closed subscribeAllEvents catalog expansion (never "*"), up to 10 normalized ASCII tags, per-attempt timeoutSeconds (1–60), HMAC-SHA256 signing, and atomic worker retries.',
       entityTitle: "WebhookSubscription Entity",
       hmacTitle: "HMAC Signing",
       hmacIntro:
@@ -284,16 +284,16 @@ export const en = {
         "The rotate-secret endpoint generates a new HMAC secret (returned once in the mutation response) while keeping the previous secret valid for 24 hours. During rotation, X-Webhook-Signature carries comma-separated sha256= signatures for both the current and previous secrets.",
       includeChildrenTitle: "Tenant Hierarchy & Scopes",
       includeChildrenIntro:
-        "Subscriptions enforce an explicit WebhookScope enum (TenantOnly, TenantWithChildren, PlatformOnly, or AllTenants). Tenant callers may only use TenantOnly or TenantWithChildren, while unknown or unauthorized scopes fail validation cleanly.",
-      circuitBreakerTitle: "Circuit Breaker (Auto-Disable)",
+        "Subscriptions enforce an explicit WebhookScope enum (TenantOnly, TenantWithChildren, PlatformOnly, or AllTenants). Tenant callers may only use TenantOnly or TenantWithChildren, and subscribeAllEvents excludes platform-only keys for tenants while unknown or unauthorized scopes fail validation cleanly.",
+      circuitBreakerTitle: "Circuit Breaker & Alerting",
       circuitBreakerIntro:
-        "Each subscription has a MaxConsecutiveFailures threshold. When reached, the subscription is automatically disabled (IsActive = false) to avoid hammering failing endpoints. An AuditLog entry is created and the admin is notified.",
+        "Each subscription defines MaxConsecutiveFailures (auto-disabling IsActive = false when exceeded) alongside configurable alertingEnabled, alertFailureRatePercent (1–100, default 5), and alertWindowMinutes (5–1440, default 15) thresholds surfaced on /summary.",
       retryTitle: "Retry Policy",
       retryIntro:
-        "With default MaxRetries = 3, retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) retry at 10s, 60s, and 5m (30m for further retries up to 10) via atomic retry claiming. Non-retryable 4xx responses transition to DeadLettered immediately, and inactive subscriptions reject dead-letter replay (409) until reactivated.",
-      deliveryLogsTitle: "Delivery Logs",
+        "With default MaxRetries = 3 (up to 10), retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) follow retryBackoffStrategy (Exponential, Linear, or Fixed) bounded by initialRetryDelaySeconds (1–300, default 10) and maxRetryDelaySeconds (10–86400, default 1800) with up to 20% jitter. Non-retryable 4xx / SSRF failures terminate immediately as DeadLettered (when deadLetterEnabled = true) or terminal Failed (excluded from 409/replay when false).",
+      deliveryLogsTitle: "Delivery Logs & Observability",
       deliveryLogsIntro:
-        "Every delivery attempt is recorded in the WebhookDeliveryLog table with status code, up to 2,048 chars of response preview, duration, attempt number, and non-secret request headers for debugging.",
+        "Every attempt records status (Pending, Delivered, Retrying, DeadLettered, Failed), HTTP code, up to 2,048 chars of response preview, duration, attempt index, and non-secret headers. Command-center routes expose /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent (host-only), /{id}/audit (redacted, zero PII), owner-options (no email), and samplePayloadJson on /events.",
       eventsTitle: "Webhook Event Types",
       endpointsTitle: "Webhook API Endpoints",
       endpointsManagementTitle: "Subscription Management",

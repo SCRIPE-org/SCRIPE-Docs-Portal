@@ -268,10 +268,10 @@ export const es = {
     webhookSystem: {
       title: "Sistema de Webhooks",
       description:
-        "Webhooks impulsados por eventos con rotación HMAC (24h de gracia), alcances jerárquicos, interruptor de circuito y registros de entrega.",
+        "Webhooks con environment inmutable, expansión subscribeAllEvents, etiquetas, backoff configurable, alertas, rotación HMAC (24h) y observabilidad redactada.",
       architectureTitle: "Arquitectura de Webhooks",
       architectureIntro:
-        "Permite integraciones externas mediante entregas HTTPS validadas contra SSRF y desacopladas de la transacción de negocio, con firma HMAC-SHA256 y reclamo atómico de reintentos.",
+        'Permite integraciones HTTPS validadas contra SSRF fuera de la transacción de negocio. Admite environment inmutable (Production, Staging, Development), subscribeAllEvents fail-closed (sin "*"), hasta 10 etiquetas ASCII, timeoutSeconds (1–60), firma HMAC-SHA256 y reintentos atómicos.',
       entityTitle: "Entidad WebhookSubscription",
       hmacTitle: "Firma HMAC",
       hmacIntro:
@@ -281,16 +281,16 @@ export const es = {
         "Genera un nuevo secreto (devuelto una sola vez) manteniendo válido el anterior por 24 horas; durante ese plazo X-Webhook-Signature incluye ambas firmas sha256= separadas por coma.",
       includeChildrenTitle: "Jerarquía de Inquilinos y Alcances",
       includeChildrenIntro:
-        "Las suscripciones aplican valores explícitos de WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly o AllTenants), rechazando cualquier alcance inválido o no autorizado sin asignaciones por defecto.",
-      circuitBreakerTitle: "Interruptor de Circuito (Desactivación Automática)",
+        "Las suscripciones aplican valores explícitos de WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly o AllTenants); subscribeAllEvents excluye eventos de plataforma para inquilinos y rechaza alcances no autorizados.",
+      circuitBreakerTitle: "Interruptor de Circuito y Alertas",
       circuitBreakerIntro:
-        "Si la URL de destino falla demasiadas veces seguidas, la suscripción se desactiva automáticamente para proteger el sistema.",
+        "Desactiva la suscripción al superar MaxConsecutiveFailures y añade alertingEnabled, alertFailureRatePercent (1–100) y alertWindowMinutes (5–1440).",
       retryTitle: "Política de Reintentos",
       retryIntro:
-        "Con MaxRetries = 3 por defecto, los fallos reintentables (408, 429 con Retry-After acotado, 5xx y tiempos agotados) reintentan a los 10s, 60s y 5m (30m en adicionales) mediante reclamo atómico; los errores 4xx no reintentables pasan de inmediato a DeadLettered y las suscripciones inactivas rechazan la repetición (409).",
-      deliveryLogsTitle: "Registros de Entrega",
+        "Con MaxRetries = 3 por defecto (hasta 10), los fallos reintentables (408, 429 con Retry-After acotado, 5xx y tiempos agotados) siguen retryBackoffStrategy (Exponential, Linear o Fixed) con initialRetryDelaySeconds (1–300) y maxRetryDelaySeconds (10–86400) más hasta 20% de jitter. Los errores 4xx no reintentables terminan de inmediato en DeadLettered (si deadLetterEnabled = true) o Failed terminal (excluido de replay tras 409).",
+      deliveryLogsTitle: "Registros de Entrega y Observabilidad",
       deliveryLogsIntro:
-        "Cada intento registra código HTTP, vista previa de respuesta (hasta 2.048 caracteres), duración, número de intento y encabezados no secretos para depuración.",
+        "Registra estado (incluido Failed), código HTTP, hasta 2.048 caracteres de vista previa, duración y cabeceras seguras, junto a /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit redactado, owner-options sin PII y samplePayloadJson en /events.",
       eventsTitle: "Tipos de Eventos de Webhook",
       endpointsTitle: "Endpoints de Webhooks",
       endpointsManagementTitle: "Gestión de Suscripciones",

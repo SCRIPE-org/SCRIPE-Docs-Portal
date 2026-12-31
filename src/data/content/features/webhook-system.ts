@@ -27,7 +27,7 @@ const sections: DocSection[] = [
         label: "Dual-Sign in X-Webhook-Signature (current, previous)",
         type: "warning",
       },
-      { id: "client_post", label: "HTTP POST (30s timeout)", type: "warning" },
+      { id: "client_post", label: "HTTP POST (timeoutSeconds 1–60, default 30s)", type: "warning" },
       { id: "receiver_verify", label: "Receiver Signature Verification", type: "success" },
       { id: "retry_logic", label: "WebhookRetryJob (Atomic claim + backoff)", type: "danger" },
     ],
@@ -60,11 +60,19 @@ const sections: DocSection[] = [
 {
     public Guid? TenantId { get; set; }                  // Null = System scope, Guid = Tenant scope
     public WebhookScope Scope { get; set; } = WebhookScope.TenantOnly;
+    public WebhookEnvironment Environment { get; set; } = WebhookEnvironment.Production; // Immutable
 
     [Required] [MaxLength(2048)]
     public string Url { get; set; } = string.Empty;      // Allowed HTTPS destination URL
+    [MaxLength(100)] public string? Name { get; set; }
+    [MaxLength(50)] public string? UseCase { get; set; }   // Closed metadata allowlist
+    [MaxLength(50)] public string? IconKey { get; set; }   // Closed Lucide icon key
+    [MaxLength(32)] public string? IconColor { get; set; } // Closed Nexus color token
+    public Guid? OwnerUserId { get; set; }               // Non-PII operational steward ID
     public string? Description { get; set; }
     public string[] Events { get; set; } = [];           // Curated catalog event keys
+    public bool SubscribeAllEvents { get; set; }         // Expands scope-authorized keys (no "*")
+    public string[] Tags { get; set; } = [];             // Max 10 lowercase ASCII tags
 
     [Required] [AuditRedacted] [MaxLength(128)]
     public string Secret { get; set; } = string.Empty;   // Compact AES-256-GCM at rest (<= 88 chars)
@@ -73,7 +81,17 @@ const sections: DocSection[] = [
     public string? PreviousSecret { get; set; }          // Previous secret during 24h rotation grace
     public DateTime? PreviousSecretExpiresAt { get; set; }
 
-    public int MaxRetries { get; set; } = 3;             // Default 3 retries (10s -> 60s -> 5m -> 30m)
+    public int TimeoutSeconds { get; set; } = 30;        // Bounded 1..60 seconds per attempt
+    public WebhookRetryBackoffStrategy RetryBackoffStrategy { get; set; } =
+        WebhookRetryBackoffStrategy.Exponential;         // Exponential | Linear | Fixed
+    public int InitialRetryDelaySeconds { get; set; } = 10; // Bounded 1..300 seconds
+    public int MaxRetryDelaySeconds { get; set; } = 1800;   // Bounded 10..86400 (>= initial)
+    public bool DeadLetterEnabled { get; set; } = true;     // false => terminal DeliveryStatus.Failed
+    public bool AlertingEnabled { get; set; }
+    public int AlertFailureRatePercent { get; set; } = 5;   // Bounded 1..100%
+    public int AlertWindowMinutes { get; set; } = 15;       // Bounded 5..1440 minutes
+
+    public int MaxRetries { get; set; } = 3;             // Default 3 retries (configurable up to 10)
     public int ConsecutiveFailures { get; set; }
     public int MaxConsecutiveFailures { get; set; } = 10; // Circuit breaker threshold
     public bool IsActive { get; set; } = true;
@@ -236,43 +254,48 @@ bool isValid = receivedHeader
   { type: "paragraph", contentKey: "features.webhookSystem.retryIntro" },
   {
     type: "table",
-    headers: ["Retry Attempt", "Delay Offset", "Cumulative Retries Timeline", "Mechanism Details"],
+    headers: [
+      "Attempt / Outcome",
+      "Configurable Delay Formula",
+      "Default Timing",
+      "Mechanism Details",
+    ],
     rows: [
       [
         "Attempt 1 (Initial)",
-        "Immediate",
-        "0 seconds",
+        "Immediate (timeoutSeconds 1–60s)",
+        "0s (30s timeout)",
         "Decoupled delivery queued cleanly without blocking business DB transactions",
       ],
       [
         "Attempt 2 (1st Retry)",
-        "10 seconds",
-        "10 seconds",
-        "Claimed atomically as DeliveryStatus.Retrying by WebhookRetryJob",
+        "initialRetryDelaySeconds (1–300s)",
+        "10s",
+        "Claimed atomically as DeliveryStatus.Retrying by WebhookRetryJob (+0–20% jitter)",
       ],
       [
         "Attempt 3 (2nd Retry)",
-        "60 seconds",
-        "1 minute 10s",
-        "Exponential backoff (honors bounded Retry-After on 429)",
+        "Exponential: initial*2 | Linear: initial*2 | Fixed: initial",
+        "20s (Exp/Lin) / 10s (Fix)",
+        "HTTP 429 honors Retry-After directly clamped to [1s..1h]",
       ],
       [
         "Attempt 4 (3rd Retry, default MaxRetries=3)",
-        "5 minutes",
-        "6 minutes 10s",
-        "Default final retry attempt before dead-lettering",
+        "Exponential: initial*4 | Linear: initial*3 | Fixed: initial",
+        "40s (Exp) / 30s (Lin) / 10s (Fix)",
+        "Default final retry before DeadLettered (or Failed if deadLetterEnabled=false)",
       ],
       [
-        "Attempt 5+ (when MaxRetries >= 4)",
-        "30 minutes",
-        "36 minutes 10s+",
-        "Additional configured retries (4xx client rejections dead-letter immediately)",
+        "Attempt 5+ (MaxRetries up to 10)",
+        "Capped at maxRetryDelaySeconds (10–86,400s)",
+        "Up to 1,800s (30m)",
+        "Non-retryable 4xx / SSRF-blocked deliveries terminate immediately",
       ],
       [
-        "Dead-Lettered",
-        "Manual replay only",
-        "DeadLettered",
-        "Requires active subscription (409 Conflict if inactive/auto-disabled)",
+        "DeadLettered vs Failed",
+        "DeadLetterEnabled toggle",
+        "DeadLettered (4) / Failed (4)",
+        "DeadLettered allows manual replay (409 if inactive); Failed (deadLetterEnabled=false) is terminal and excluded from replay",
       ],
     ],
   },
@@ -304,7 +327,7 @@ bool isValid = receivedHeader
     public int HttpStatusCode { get; set; }        // HTTP response code (0 on network/timeout issue)
     public string? ResponseBody { get; set; }      // Snapped response preview (max 2,048 chars)
     
-    public DeliveryStatus Status { get; set; }     // Pending, Delivered, Retrying, DeadLettered
+    public DeliveryStatus Status { get; set; }     // Pending, Delivered, Retrying, DeadLettered, Failed
     public DateTime? NextRetryAt { get; set; }
     public int MaxAttempts { get; set; } = 4;      // 1 initial + MaxRetries
     public int AttemptNumber { get; set; }         // Attempt index: 1, 2, 3...
@@ -488,7 +511,40 @@ bool isValid = receivedHeader
       {
         method: "GET",
         path: "/api/v1/webhooks/events",
-        descriptionKey: "Get the curated catalog of subscribable event types",
+        descriptionKey:
+          "Get curated event catalog with key, category, description, and samplePayloadJson",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey:
+          "Get enriched command-center summary (?days=30, ?environment; adds p95LatencyMs, totalEventSubscriptions, deltas; alias /dashboard-summary)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey:
+          "List cross-endpoint recent deliveries (?status=all|failed|retrying&limit=20; EndpointUrlHost only, omits headers/payload/body/query)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey:
+          "Get redacted lifecycle audit timeline (?limit=20; omits old/new values, secrets, emails, user IDs, and user agents)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        descriptionKey:
+          "List non-PII operational stewards (UserId, DisplayName, Initials; requires webhooks.view plus webhooks.create or webhooks.update)",
         auth: "JWT",
         permission: "webhooks.view",
       },

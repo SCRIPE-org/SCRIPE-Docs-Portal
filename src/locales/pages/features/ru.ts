@@ -266,10 +266,10 @@ export const ru = {
     webhookSystem: {
       title: "Система Webhook",
       description:
-        "Событийно-ориентированные вебхуки с ротацией HMAC (24ч период перехода), областями иерархии тенантов, автоматическим отключением и журналами доставки.",
+        "Событийные вебхуки с неизменяемым environment, раскрытием subscribeAllEvents, тегами, настраиваемым backoff, оповещениями, ротацией HMAC (24ч) и редактированной наблюдаемостью.",
       architectureTitle: "Архитектура Webhook",
       architectureIntro:
-        "Обеспечивает внешние интеграции через защищённую от SSRF доставку HTTPS-нагрузки вне бизнес-транзакций БД, с подписью HMAC-SHA256 и атомарным захватом повторов.",
+        "Обеспечивает защищённую от SSRF доставку HTTPS-нагрузки вне бизнес-транзакций. Поддерживает неизменяемое environment (Production, Staging, Development), fail-closed subscribeAllEvents (без «*»), до 10 ASCII tags, timeoutSeconds (1–60), подпись HMAC-SHA256 и атомарные повторы.",
       entityTitle: "Сущность WebhookSubscription",
       hmacTitle: "HMAC подпись",
       hmacIntro:
@@ -279,16 +279,16 @@ export const ru = {
         "Генерирует новый секрет (показывается однократно), сохраняя предыдущий активным на 24 часа; заголовок X-Webhook-Signature в этот период передаёт обе подписи sha256= через запятую.",
       includeChildrenTitle: "Иерархия тенантов и области видимости",
       includeChildrenIntro:
-        "Подписки применяют явный WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly или AllTenants) и строго отклоняют недопустимые или неавторизованные области.",
-      circuitBreakerTitle: "Circuit Breaker (Авто-отключение)",
+        "Подписки применяют явный WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly или AllTenants); subscribeAllEvents исключает платформенные события для тенантов и отклоняет неавторизованные области.",
+      circuitBreakerTitle: "Авто-отключение и оповещения",
       circuitBreakerIntro:
-        "Если внешний URL возвращает ошибки слишком много раз подряд, подписка автоматически отключается для предотвращения спама запросами.",
+        "Отключает подписку при достижении MaxConsecutiveFailures и поддерживает alertingEnabled, alertFailureRatePercent (1–100) и alertWindowMinutes (5–1440).",
       retryTitle: "Политика повторных попыток",
       retryIntro:
-        "При MaxRetries = 3 повторяемые сбои (408, 429 с ограниченным Retry-After, 5xx и таймауты) повторяются через 10с, 60с и 5м (далее 30м) с атомарным захватом; неповторяемые 4xx сразу попадают в DeadLettered, а неактивные подписки отклоняют повторное воспроизведение (409).",
-      deliveryLogsTitle: "Журналы доставки",
+        "При MaxRetries = 3 (до 10) повторяемые сбои (408, 429 с Retry-After, 5xx и таймауты) используют retryBackoffStrategy (Exponential, Linear или Fixed) с initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400) и джиттером до 20%. Неповторяемые 4xx сразу переходят в DeadLettered (при deadLetterEnabled = true) или терминальный Failed (без 409-реплея).",
+      deliveryLogsTitle: "Журналы доставки и наблюдаемость",
       deliveryLogsIntro:
-        "Фиксируются HTTP-код, фрагмент ответа (до 2 048 символов), задержка, номер попытки и несекретные заголовки запроса.",
+        "Фиксирует статус (включая Failed), HTTP-код, фрагмент ответа до 2 048 символов, задержку и несекретные заголовки, а также эндпоинты /summary (p95LatencyMs, totalEventSubscriptions, дельты), /deliveries/recent, /{id}/audit, owner-options без PII и samplePayloadJson в /events.",
       eventsTitle: "Типы событий Webhook",
       endpointsTitle: "API-эндпоинты Webhook",
       endpointsManagementTitle: "Управление подписками",

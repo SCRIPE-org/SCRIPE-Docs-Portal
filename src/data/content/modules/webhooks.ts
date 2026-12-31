@@ -27,6 +27,46 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "modules.integrations.overview.managementIntro" },
   { type: "paragraph", contentKey: "modules.integrations.overview.actions" },
   webhookTable,
+  {
+    type: "api-table",
+    endpoints: [
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/events",
+        descriptionKey: "modules.webhooks.eventsEndpointDesc",
+        auth: "Bearer",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey: "modules.webhooks.summaryEndpointDesc",
+        auth: "Bearer",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey: "modules.webhooks.recentDeliveriesEndpointDesc",
+        auth: "Bearer",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey: "modules.webhooks.auditEndpointDesc",
+        auth: "Bearer",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        descriptionKey: "modules.webhooks.ownerOptionsEndpointDesc",
+        auth: "Bearer",
+        permission: "webhooks.view",
+      },
+    ],
+  },
 ];
 
 registerPage({

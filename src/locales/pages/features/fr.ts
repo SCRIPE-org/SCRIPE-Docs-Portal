@@ -268,10 +268,10 @@ export const fr = {
     webhookSystem: {
       title: "Système de Webhooks",
       description:
-        "Webhooks pilotés par événements avec rotation HMAC (grâce de 24h), portées hiérarchiques, disjoncteur et journaux de livraison.",
+        "Webhooks avec environment immuable, expansion subscribeAllEvents, tags, backoff configurable, alertes, rotation HMAC (24h) et observabilité expurgée.",
       architectureTitle: "Architecture des Webhooks",
       architectureIntro:
-        "Permet aux intégrations externes de recevoir des charges utiles HTTPS vérifiées contre les SSRF, découplées des transactions métier, signées via HMAC-SHA256 avec prise en charge atomique des reprises.",
+        "Permet de livrer des charges HTTPS vérifiées contre les SSRF hors des transactions métier. Prend en charge environment immuable (Production, Staging, Development), subscribeAllEvents fail-closed (sans « * »), jusqu'à 10 tags ASCII, timeoutSeconds (1–60), signature HMAC-SHA256 et reprises atomiques.",
       entityTitle: "Entité WebhookSubscription",
       hmacTitle: "Signature HMAC",
       hmacIntro:
@@ -281,16 +281,16 @@ export const fr = {
         "Génère un nouveau secret (affiché une seule fois) tout en conservant l'ancien valide 24 heures ; pendant la transition, X-Webhook-Signature inclut les deux signatures sha256= séparées par une virgule.",
       includeChildrenTitle: "Hiérarchie des Locataires et Portées",
       includeChildrenIntro:
-        "Les abonnements appliquent explicitement WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly ou AllTenants) et rejettent toute portée invalide ou non autorisée sans valeur par défaut silencieuse.",
-      circuitBreakerTitle: "Disjoncteur (Auto-Désactivation)",
+        "Les abonnements appliquent explicitement WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly ou AllTenants) ; subscribeAllEvents exclut les événements plateforme côté locataire et rejette toute portée non autorisée.",
+      circuitBreakerTitle: "Disjoncteur et Alertes",
       circuitBreakerIntro:
-        "Après des échecs consécutifs, l'abonnement est désactivé automatiquement pour éviter de bombarder un endpoint défaillant.",
+        "Désactive l'abonnement au-delà de MaxConsecutiveFailures et expose alertingEnabled, alertFailureRatePercent (1–100) et alertWindowMinutes (5–1440).",
       retryTitle: "Politique de Nouvelle Tentative (Retry)",
       retryIntro:
-        "Avec MaxRetries = 3 par défaut, les échecs réessayables (408, 429 avec Retry-After borné, 5xx et expirations) réessaient après 10s, 60s et 5m (30m au-delà) par attribution atomique ; les 4xx non réessayables passent immédiatement en DeadLettered et un abonnement inactif refuse le rejeu (409).",
-      deliveryLogsTitle: "Journaux de Livraison",
+        "Avec MaxRetries = 3 par défaut (jusqu'à 10), les échecs réessayables (408, 429 avec Retry-After borné, 5xx et expirations) suivent retryBackoffStrategy (Exponential, Linear ou Fixed) avec initialRetryDelaySeconds (1–300) et maxRetryDelaySeconds (10–86400) plus jusqu'à 20% de gigue. Les 4xx non réessayables passent immédiatement en DeadLettered (si deadLetterEnabled = true) ou en statut terminal Failed (exclu du rejeu après 409).",
+      deliveryLogsTitle: "Journaux de Livraison et Observabilité",
       deliveryLogsIntro:
-        "Consigne le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée, le numéro de tentative et les en-têtes non secrets.",
+        "Consigne le statut (dont Failed), le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée et les en-têtes sûrs, ainsi que /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit expurgé, owner-options sans PII et samplePayloadJson sur /events.",
       eventsTitle: "Types d'Événements de Webhooks",
       endpointsTitle: "Endpoints API des Webhooks",
       endpointsManagementTitle: "Gestion des Abonnements",
