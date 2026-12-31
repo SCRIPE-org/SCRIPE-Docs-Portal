@@ -80,13 +80,21 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
   { type: "paragraph", contentKey: "commercial.webhookIntegration.retryContent" },
   {
     type: "table",
-    headers: ["Attempt", "Delay", "Timeout"],
+    headers: ["Attempt", "Delay (Exponential Default)", "Timeout (Configurable)"],
     rows: [
-      ["Attempt 1 (initial)", "Immediate", "30 seconds"],
-      ["Attempt 2 (retry 1)", "10 seconds", "30 seconds"],
-      ["Attempt 3 (retry 2)", "60 seconds", "30 seconds"],
-      ["Attempt 4 (retry 3, default MaxRetries=3)", "5 minutes", "30 seconds"],
-      ["Attempt 5+ (when MaxRetries >= 4)", "30 minutes", "30 seconds"],
+      ["Attempt 1 (initial)", "Immediate", "30s default (timeoutSeconds 1–60)"],
+      ["Attempt 2 (retry 1)", "10s default (initialRetryDelaySeconds 1–300)", "1–60s"],
+      ["Attempt 3 (retry 2)", "20s Exponential / 20s Linear / 10s Fixed (+0–20% jitter)", "1–60s"],
+      [
+        "Attempt 4 (retry 3, default MaxRetries=3)",
+        "40s Exponential / 30s Linear / 10s Fixed (capped at maxRetryDelaySeconds)",
+        "1–60s",
+      ],
+      [
+        "Attempt 5+ (when MaxRetries >= 4)",
+        "Scales up to maxRetryDelaySeconds (10–86,400s; 1,800s default)",
+        "1–60s",
+      ],
     ],
   },
 
@@ -97,7 +105,10 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
     headers: ["Log Field", "Description"],
     rows: [
       ["Delivery ID", "Correlation UUID (X-Webhook-Delivery) shared across retries"],
-      ["Status", "Pending, Delivered, Retrying, DeadLettered"],
+      [
+        "Status",
+        "Pending, Delivered, Retrying, DeadLettered, Failed (when deadLetterEnabled is false)",
+      ],
       ["HTTP Status", "Response code from your endpoint (0 on network/timeout failure)"],
       ["Duration", "Time taken for delivery (ms)"],
       ["Attempt #", "Current attempt index against MaxAttempts"],
@@ -118,14 +129,15 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
       {
         method: "GET",
         path: "/api/v1/webhooks",
-        descriptionKey: "List subscriptions",
+        descriptionKey: "List subscriptions (supports tags, status, and environment filters)",
         auth: "Required",
         permission: "webhooks.view",
       },
       {
         method: "POST",
         path: "/api/v1/webhooks",
-        descriptionKey: "Create subscription (returns signing secret once)",
+        descriptionKey:
+          "Create subscription (returns signing secret once; configurable policy, tags, and alerting)",
         auth: "Required",
         permission: "webhooks.create",
       },
@@ -139,9 +151,40 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
       {
         method: "PUT",
         path: "/api/v1/webhooks/{id}",
-        descriptionKey: "Update subscription URL, curated events, or retry bounds",
+        descriptionKey:
+          "Update HTTPS URL, curated or subscribeAllEvents catalog, retry policy, tags, or alerting",
         auth: "Required",
         permission: "webhooks.update",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/events",
+        descriptionKey: "List curated event catalog including samplePayloadJson templates",
+        auth: "Required",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey:
+          "Get enriched command-center KPI summary (p95LatencyMs, totalEventSubscriptions, deltas)",
+        auth: "Required",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey:
+          "List recent cross-endpoint deliveries (?status=all|failed|retrying&limit=20)",
+        auth: "Required",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey: "View redacted lifecycle audit timeline (?limit=20)",
+        auth: "Required",
+        permission: "webhooks.view",
       },
       {
         method: "PATCH",
@@ -181,7 +224,8 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
       {
         method: "POST",
         path: "/api/v1/webhooks/dead-letters/{logId}/replay",
-        descriptionKey: "Replay dead-lettered delivery (requires active subscription)",
+        descriptionKey:
+          "Replay dead-lettered delivery (requires active subscription and deadLetterEnabled)",
         auth: "Required",
         permission: "webhooks.update",
       },

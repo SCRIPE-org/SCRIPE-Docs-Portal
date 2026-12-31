@@ -103,17 +103,17 @@ export const en = {
     },
     webhookIntegration: {
       description:
-        "Resilient, event-driven webhook delivery enabling verified HTTPS synchronization with curated domain events and bounded retries.",
+        "Resilient, event-driven webhook delivery enabling verified HTTPS synchronization with curated domain events, configurable backoff, and observability.",
       eventsTitle: "Curated Supported Events",
       intro:
-        "SCRIPE sends signed HTTP POST requests to HTTPS endpoints validated against SSRF rules. Subscribe using curated catalog keys such as customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, and customer_account.invited (wildcards are disallowed for tenant subscriptions).",
+        "SCRIPE sends signed HTTP POST requests to HTTPS endpoints validated against SSRF rules. Subscribe using curated catalog keys such as customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, and customer_account.invited, or set subscribeAllEvents (which resolves concrete scope-authorized catalog keys rather than wildcards; platform-only events remain excluded), and organize endpoints with up to 10 normalized ASCII tags (^[a-z0-9][a-z0-9._-]*$, max 32 chars).",
       logsTitle: "Forensic Dispatch Auditing",
       managementTitle: "Dynamic Subscription Management",
       retryContent:
-        "With the default MaxRetries of 3, failed deliveries retry after 10 seconds, 60 seconds, and 5 minutes (additional retries up to 10 use a 30-minute delay; 30-second timeout per attempt). Non-retryable 4xx responses dead-letter immediately, 429 honors bounded Retry-After, and inactive subscriptions block dead-letter replay (409) until reactivated.",
-      retryTitle: "Exponential Persistent Backoff",
+        "With default MaxRetries = 3 (configurable up to 10), retries use configurable timeoutSeconds (1–60, default 30), retryBackoffStrategy (Exponential, Linear, Fixed), initialRetryDelaySeconds (1–300, default 10), and maxRetryDelaySeconds (10–86400, default 1800) with up to 20% jitter (Exponential defaults scale 10s -> 20s -> 40s up to 30m). When deadLetterEnabled is false (default true), exhausted or non-retryable 4xx deliveries terminate as Failed instead of DeadLettered and are excluded from 409/replay. 429 honors bounded Retry-After, and alertingEnabled (alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) monitors degradation alongside /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit, and samplePayloadJson on /events.",
+      retryTitle: "Configurable Persistent Backoff",
       securityContent:
-        'Each outbound request is signed over "{X-Webhook-Timestamp}.{rawBody}" using HMAC-SHA256. Signing secrets are returned once upon creation or rotation (GET endpoints return metadata with a fixed masked sentinel) and support a 24-hour dual-signature grace period in X-Webhook-Signature.',
+        'Each outbound request is signed over "{X-Webhook-Timestamp}.{rawBody}" using HMAC-SHA256. Signing secrets are returned once upon creation or rotation (GET endpoints return metadata with a fixed masked sentinel, and owner-options/audit endpoints omit PII emails) and support a 24-hour dual-signature grace period in X-Webhook-Signature.',
       securityTitle: "HMAC Cryptographic Signatures",
       title: "High-Volume Webhook Dispatch",
     },

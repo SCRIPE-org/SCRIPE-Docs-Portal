@@ -103,17 +103,17 @@ export const ru = {
     },
     webhookIntegration: {
       description:
-        "Отказоустойчивый диспетчер вебхуков на базе событий для защищённой HTTPS-синхронизации с курируемым каталогом доменных событий и ограниченными повторами.",
+        "Отказоустойчивый диспетчер вебхуков на базе событий для защищённой HTTPS-синхронизации с курируемым каталогом, настраиваемой политикой доставки и безопасной наблюдаемостью.",
       eventsTitle: "Курируемые поддерживаемые события",
       intro:
-        "SCRIPE отправляет подписанные HTTP POST-запросы на HTTPS-адреса, прошедшие защиту от SSRF. Подписывайтесь по ключам каталога: customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked и customer_account.invited (шаблоны wildcard запрещены для тенантов).",
+        "SCRIPE отправляет подписанные HTTP POST-запросы на HTTPS-адреса, прошедшие защиту от SSRF. Подписывайтесь по ключам каталога: customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked и customer_account.invited (или используйте subscribeAllEvents для fail-closed разрешения каталога без wildcard, а также до 10 ASCII tags).",
       logsTitle: "Форензик-аудит диспетчеризации",
       managementTitle: "Динамическое управление подписками",
       retryContent:
-        "При значении MaxRetries по умолчанию 3 повторы выполняются через 10 секунд, 60 секунд и 5 минут (дополнительные попытки до 10 ждут по 30 минут; таймаут попытки 30 секунд). Неповторяемые коды 4xx сразу переводятся в DeadLettered, код 429 учитывает ограниченный Retry-After, а неактивные подписки отклоняют повторное воспроизведение (409) до повторной активации.",
+        "Настраиваются timeoutSeconds (1–60с, по умолчанию 30с), MaxRetries (по умолчанию 3, до 10), retryBackoffStrategy (Exponential, Linear или Fixed) с initialRetryDelaySeconds (1–300с, по умолчанию 10с) и maxRetryDelaySeconds (10–86400с, по умолчанию 1800с / 30 мин) с джиттером до 20% (Exponential по умолчанию даёт 10s -> 20s -> 40s), а также оповещения (alertingEnabled, alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) вместе с /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit и samplePayloadJson в /events. Неповторяемые коды 4xx завершаются сразу (DeadLettered при deadLetterEnabled=true или финальный статус Failed при false без 409-реплея), а 429 учитывает ограниченный Retry-After.",
       retryTitle: "Персистентный Exponential Backoff",
       securityContent:
-        "Каждый исходящий запрос подписывается по строке «{X-Webhook-Timestamp}.{rawBody}» с помощью HMAC-SHA256. Секрет возвращается однократно при создании или ротации (GET-запросы возвращают метаданные с фиксированным маскированным маркером) и поддерживает 24-часовой льготный период двойной подписи в заголовке X-Webhook-Signature.",
+        "Каждый исходящий запрос подписывается по строке «{X-Webhook-Timestamp}.{rawBody}» с помощью HMAC-SHA256 в заголовке X-Webhook-Signature. Секрет возвращается однократно при создании или ротации (GET-запросы возвращают метаданные с фиксированным маскированным маркером) и поддерживает 24-часовой льготный период двойной подписи.",
       securityTitle: "Криптографические подписи HMAC",
       title: "Высоконагруженная диспетчеризация Webhook'ов",
     },

@@ -126,14 +126,27 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
       "role.updated",
       "security.login_failed",
       "audit.action",
-      "10 seconds",
-      "60 seconds",
-      "5 minutes",
-      "30 minutes",
-      "Pending, Delivered, Retrying, DeadLettered",
+      "timeoutSeconds 1–60",
+      "initialRetryDelaySeconds 1–300",
+      "20s Exponential",
+      "40s Exponential",
+      "maxRetryDelaySeconds (10–86,400s",
+      "Pending, Delivered, Retrying, DeadLettered, Failed",
       "2,048 chars",
     ]) {
       expect(sectionStrings.some((s) => s.includes(term))).toBe(true);
+    }
+
+    for (const path of [
+      "/api/v1/webhooks/{id}",
+      "/api/v1/webhooks/events",
+      "/api/v1/webhooks/summary",
+      "/api/v1/webhooks/deliveries/recent",
+      "/api/v1/webhooks/{id}/audit",
+    ]) {
+      expect(endpoints).toContainEqual(
+        expect.objectContaining({ method: "GET", path, permission: "webhooks.view" }),
+      );
     }
   });
 
@@ -283,7 +296,7 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
       ],
       requiredTerms: [
         ["intro", ["HTTPS", "SSRF", "customer_account.created", "customer_account.invited"]],
-        ["retryContent", ["MaxRetries", "3", "10", "60", "5", "30", "4xx", "429", "409"]],
+        ["retryContent", ["MaxRetries", "3", "10", "30", "4xx", "429", "409"]],
         [
           "securityContent",
           ["{X-Webhook-Timestamp}.{rawBody}", "HMAC-SHA256", "GET", "24", "X-Webhook-Signature"],

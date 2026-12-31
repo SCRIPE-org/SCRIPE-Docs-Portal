@@ -102,17 +102,17 @@ export const zh = {
     },
     webhookIntegration: {
       description:
-        "高可靠、事件驱动的 Webhook 分发引擎，使用经过筛选的领域事件和受控重试机制实现安全的 HTTPS 同步。",
+        "高可靠、事件驱动的 Webhook 分发引擎，支持经过筛选的领域事件、可配置退避重试策略与实时可观测性以实现安全的 HTTPS 同步。",
       eventsTitle: "受支持的核心事件目录",
       intro:
-        "SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送带签名的 HTTP POST 请求。请使用目录中的标准事件键进行订阅，例如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked 和 customer_account.invited（租户订阅禁止使用通配符）。",
+        "SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送带签名的 HTTP POST 请求。可使用标准目录键（如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked、customer_account.invited）或设置 subscribeAllEvents（按权限自动展开为具体事件键，不使用通配符并排除平台级事件），同时支持最多 10 个规范化 ASCII 标签 tags（^[a-z0-9][a-z0-9._-]*$，最长 32 字符）。",
       logsTitle: "法证级调度审计",
       managementTitle: "动态订阅管理",
       retryContent:
-        "在默认的 MaxRetries = 3 配置下，失败投递将依次在 10 秒、60 秒和 5 分钟后重试（最多可配置到 10 次，第 4 次及以后重试间隔为 30 分钟，单次尝试超时为 30 秒）。不可重试的 4xx 响应会立即进入 DeadLettered 状态，429 响应会遵循受上限约束的 Retry-After，且未激活的订阅会拒绝重放死信（返回 409）直至重新启用。",
-      retryTitle: "持久的指数退避",
+        "在默认的 MaxRetries = 3（最高可配 10 次）下，支持配置 timeoutSeconds（1–60，默认 30）、retryBackoffStrategy（Exponential、Linear、Fixed）、initialRetryDelaySeconds（1–300，默认 10）与 maxRetryDelaySeconds（10–86400，默认 1800 即 30 分钟）并叠加最高 20% 抖动（默认 Exponential 为 10s -> 20s -> 40s）。当 deadLetterEnabled 为 false（默认 true）时，耗尽重试或不可重试的 4xx 响应将进入终态 Failed 而非 DeadLettered，且不参与 409 停用拦截后的重放；429 遵循受控 Retry-After；alertingEnabled（alertFailureRatePercent 1–100、alertWindowMinutes 5–1440）可配合 /summary（p95LatencyMs、totalEventSubscriptions）、/deliveries/recent、/{id}/audit 及 /events 中的 samplePayloadJson 监控运行状态。",
+      retryTitle: "可配置持久退避策略",
       securityContent:
-        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。签名密钥仅在创建或轮换时返回一次（GET 接口始终返回带固定掩码标记的元数据），并在轮换后的 24 小时宽限期内于 X-Webhook-Signature 中支持双签名校验。',
+        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。签名密钥仅在创建或轮换时返回一次（GET 接口始终返回带固定掩码标记的元数据，owner-options 与审计日志隐藏 PII 邮箱），并在轮换后的 24 小时宽限期内于 X-Webhook-Signature 中支持双签名校验。',
       securityTitle: "HMAC 加密签名",
       title: "高容量 Webhook 调度",
     },

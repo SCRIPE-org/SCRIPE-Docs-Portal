@@ -104,17 +104,17 @@ export const fr = {
     },
     webhookIntegration: {
       description:
-        "Un répartiteur de Webhooks résilient et piloté par les événements, assurant une synchronisation HTTPS vérifiée avec des événements de domaine sélectionnés et des reprises bornées.",
+        "Un répartiteur de Webhooks résilient et piloté par les événements, assurant une synchronisation HTTPS vérifiée avec événements sélectionnés, politique de livraison configurable et observabilité expurgée.",
       eventsTitle: "Événements Sélectionnés Pris en Charge",
       intro:
-        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF. Abonnez-vous via les clés du catalogue telles que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited (les jokers sont interdits aux locataires).",
+        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF. Abonnez-vous via les clés du catalogue telles que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited (ou activez subscribeAllEvents avec résolution fail-closed par portée sans joker, et jusqu'à 10 tags ASCII).",
       logsTitle: "Audit d'Expédition Forensique",
       managementTitle: "Gestion Dynamique des Abonnements",
       retryContent:
-        "Avec MaxRetries par défaut à 3, les relances s'exécutent après 10 secondes, 60 secondes et 5 minutes (les relances supplémentaires jusqu'à 10 attendent 30 minutes ; délai maximal de 30 secondes par tentative). Les réponses 4xx non réessayables passent immédiatement en DeadLettered, 429 respecte Retry-After borné et un abonnement inactif bloque le rejeu (409) jusqu'à réactivation.",
+        "Configurez timeoutSeconds (1–60s, défaut 30s), MaxRetries (défaut 3, jusqu'à 10), retryBackoffStrategy (Exponential, Linear ou Fixed) avec initialRetryDelaySeconds (1–300s, défaut 10s), maxRetryDelaySeconds (10–86400s, défaut 1800s / 30 min) et jusqu'à 20% de gigue (Exponential progresse 10s -> 20s -> 40s), ainsi que les alertes (alertingEnabled, alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) aux côtés de /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit et samplePayloadJson sur /events. Les réponses 4xx non réessayables se terminent immédiatement (DeadLettered si deadLetterEnabled vaut true, sinon statut terminal Failed), 429 respecte Retry-After borné et un abonnement inactif bloque le rejeu (409).",
       retryTitle: "Retrait Exponentiel Persistant",
       securityContent:
-        "Chaque requête sortante est signée sur « {X-Webhook-Timestamp}.{rawBody} » via HMAC-SHA256. Le secret n'est communiqué qu'une seule fois à la création ou lors de la rotation (les requêtes GET renvoient des métadonnées avec une sentinelle fixe masquée) et prend en charge une période de grâce de 24h par double signature dans X-Webhook-Signature.",
+        "Chaque requête sortante est signée sur « {X-Webhook-Timestamp}.{rawBody} » via HMAC-SHA256 dans X-Webhook-Signature. Le secret n'est communiqué qu'une seule fois à la création ou lors de la rotation (les requêtes GET renvoient des métadonnées avec une sentinelle fixe masquée) et prend en charge une période de grâce de 24h par double signature.",
       securityTitle: "Signatures Cryptographiques HMAC",
       title: "Expédition de Webhooks à Haut Volume",
     },

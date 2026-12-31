@@ -103,17 +103,17 @@ export const de = {
     },
     webhookIntegration: {
       description:
-        "Ein resilienter, ereignisgesteuerter Webhook-Dispatcher für verifizierte HTTPS-Synchronisation mit kuratierten Domänenereignissen und begrenzten Wiederholungen.",
+        "Ein resilienter, ereignisgesteuerter Webhook-Dispatcher für verifizierte HTTPS-Synchronisation mit kuratierten Domänenereignissen, konfigurierbarem Backoff und Observability.",
       eventsTitle: "Kuratierte unterstützte Ereignisse",
       intro:
-        "SCRIPE sendet signierte HTTP-POST-Anfragen an gegen SSRF geprüfte HTTPS-Endpunkte. Abonnieren Sie kuratierte Katalogschlüssel wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited (Wildcards sind für Mandanten unzulässig).",
+        "SCRIPE sendet signierte HTTP-POST-Anfragen an gegen SSRF geprüfte HTTPS-Endpunkte. Abonnieren Sie kuratierte Katalogschlüssel wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited, oder aktivieren Sie subscribeAllEvents (löst konkrete berechtigte Katalogschlüssel statt Wildcards auf; Plattform-Schlüssel bleiben ausgeschlossen), und vergeben Sie bis zu 10 normalisierte ASCII-Tags (^[a-z0-9][a-z0-9._-]*$, max. 32 Zeichen).",
       logsTitle: "Forensisches Dispatch-Auditing",
       managementTitle: "Dynamische Abonnementverwaltung",
       retryContent:
-        "Beim Standardwert MaxRetries von 3 erfolgen Wiederholungen nach 10 Sekunden, 60 Sekunden und 5 Minuten (weitere Versuche bis 10 warten jeweils 30 Minuten; 30 Sekunden Timeout pro Versuch). Nicht wiederholbare 4xx-Antworten landen sofort in DeadLettered, 429 beachtet begrenztes Retry-After, und inaktive Abonnements blockieren den Replay (409) bis zur Reaktivierung.",
-      retryTitle: "Exponentieller persistenter Backoff",
+        "Beim Standardwert MaxRetries von 3 (konfigurierbar bis 10) unterstützen Abonnements timeoutSeconds (1–60, Standard 30), retryBackoffStrategy (Exponential, Linear, Fixed), initialRetryDelaySeconds (1–300, Standard 10) und maxRetryDelaySeconds (10–86400, Standard 1800 bzw. 30 Min.) mit bis zu 20% Jitter (Exponential startet mit 10s -> 20s -> 40s). Ist deadLetterEnabled auf false (Standard true), enden erschöpfte oder nicht wiederholbare 4xx-Zustellungen terminal als Failed statt DeadLettered und werden nach 409 vom Replay ausgeschlossen. 429 beachtet begrenztes Retry-After; alertingEnabled (alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) ergänzt /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit und samplePayloadJson unter /events.",
+      retryTitle: "Konfigurierbarer persistenter Backoff",
       securityContent:
-        'Jede ausgehende Anfrage wird über "{X-Webhook-Timestamp}.{rawBody}" mit HMAC-SHA256 signiert. Signaturgeheimnisse werden nur einmalig bei Erstellung oder Rotation zurückgegeben (GET-Endpunkte liefern Metadaten mit festem Masken-Sentinel) und unterstützen eine 24h-Übergangsfrist mit Doppelsignatur in X-Webhook-Signature.',
+        'Jede ausgehende Anfrage wird über "{X-Webhook-Timestamp}.{rawBody}" mit HMAC-SHA256 signiert. Signaturgeheimnisse werden nur einmalig bei Erstellung oder Rotation zurückgegeben (GET-Endpunkte liefern Metadaten mit festem Masken-Sentinel; owner-options und Audit blenden PII-E-Mails aus) und unterstützen eine 24h-Übergangsfrist mit Doppelsignatur in X-Webhook-Signature.',
       securityTitle: "Kryptographische HMAC-Signaturen",
       title: "High-Volume Webhook-Dispatch",
     },

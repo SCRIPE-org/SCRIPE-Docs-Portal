@@ -104,17 +104,17 @@ export const es = {
     },
     webhookIntegration: {
       description:
-        "Un despachador de Webhooks resiliente y basado en eventos que habilita sincronización HTTPS verificada con eventos de dominio curados y reintentos acotados.",
+        "Un despachador de Webhooks resiliente y basado en eventos que habilita sincronización HTTPS verificada con eventos de dominio curados, backoff configurable y observabilidad.",
       eventsTitle: "Eventos Curados Compatibles",
       intro:
-        "SCRIPE envía solicitudes HTTP POST firmadas a endpoints HTTPS validados contra SSRF. Suscríbase usando claves curadas del catálogo como customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked y customer_account.invited (se prohíben comodines para inquilinos).",
+        "SCRIPE envía solicitudes HTTP POST firmadas a endpoints HTTPS validados contra SSRF. Suscríbase usando claves curadas del catálogo como customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked y customer_account.invited, o active subscribeAllEvents (resuelve claves concretas autorizadas por ámbito sin comodines ni eventos exclusivos de plataforma), y organice con hasta 10 etiquetas ASCII normalizadas (tags, máx. 32 caracteres).",
       logsTitle: "Auditoría de Despacho Forense",
       managementTitle: "Gestión Dinámica de Suscripciones",
       retryContent:
-        "Con MaxRetries predeterminado de 3, los reintentos ocurren tras 10 segundos, 60 segundos y 5 minutos (reintentos adicionales hasta 10 esperan 30 minutos; tiempo límite de 30 segundos por intento). Respuestas 4xx no reintentables pasan de inmediato a DeadLettered, 429 respeta Retry-After acotado y las suscripciones inactivas rechazan la repetición (409) hasta reactivarse.",
-      retryTitle: "Retroceso Exponencial Persistente",
+        "Con MaxRetries predeterminado de 3 (hasta 10), las suscripciones admiten timeoutSeconds (1–60, defecto 30), retryBackoffStrategy (Exponential, Linear, Fixed), initialRetryDelaySeconds (1–300, defecto 10) y maxRetryDelaySeconds (10–86400, defecto 1800 o 30 min) con hasta 20% de jitter (Exponential por defecto escala 10s -> 20s -> 40s). Con deadLetterEnabled en false (defecto true), los fallos agotados o 4xx no reintentables terminan como Failed en lugar de DeadLettered y quedan excluidos del replay tras 409. 429 respeta Retry-After acotado, y alertingEnabled (alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) opera junto a /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit y samplePayloadJson en /events.",
+      retryTitle: "Retroceso Persistente Configurable",
       securityContent:
-        'Cada solicitud saliente se firma sobre "{X-Webhook-Timestamp}.{rawBody}" mediante HMAC-SHA256. El secreto solo se entrega una vez al crear o rotar (GET devuelve metadatos con centinela fijo enmascarado) y admite un período de gracia de 24h con firma dual en X-Webhook-Signature.',
+        'Cada solicitud saliente se firma sobre "{X-Webhook-Timestamp}.{rawBody}" mediante HMAC-SHA256. El secreto solo se entrega una vez al crear o rotar (GET devuelve metadatos con centinela fijo enmascarado; owner-options y audit omiten correos PII) y admite un período de gracia de 24h con firma dual en X-Webhook-Signature.',
       securityTitle: "Firmas Criptográficas HMAC",
       title: "Despacho de Webhooks de Alto Volumen",
     },
