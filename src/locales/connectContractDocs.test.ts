@@ -255,3 +255,165 @@ describe("CONNECT management reference", () => {
     });
   }
 });
+
+const portalRegistries = [
+  ["en", allDocsEn],
+  ["ar", allDocsAr],
+  ["de", allDocsDe],
+  ["es", allDocsEs],
+  ["fr", allDocsFr],
+  ["ru", allDocsRu],
+  ["zh", allDocsZh],
+] as const;
+
+const ecosystemExpectedKeys = [
+  "title",
+  "description",
+  "intro",
+  "statApi",
+  "statSecurity",
+  "statAuthLatency",
+  "statPortal",
+  "valueTitle",
+  "featKeyManagement",
+  "featKeyManagementDesc",
+  "featScopeDelegation",
+  "featScopeDelegationDesc",
+  "featQuotaEnforcement",
+  "featQuotaEnforcementDesc",
+  "featApiTelemetry",
+  "featApiTelemetryDesc",
+  "featPartnerEcosystem",
+  "featPartnerEcosystemDesc",
+  "featIpWhitelisting",
+  "featIpWhitelistingDesc",
+  "ctaTitle",
+  "ctaSubtitle",
+  "ctaPrimary",
+  "ctaSecondary",
+] as const;
+
+const forbiddenApiKeyPatterns = [
+  /sk_live_/i,
+  /sk_test_/i,
+  /live and test/i,
+  /api\.scripe\.org/i,
+  /@scripe\/sdk/i,
+];
+
+function collectLeafStrings(node: unknown): string[] {
+  if (typeof node === "string") return [node];
+  if (Array.isArray(node)) return node.flatMap(collectLeafStrings);
+  if (node && typeof node === "object") {
+    return Object.values(node).flatMap(collectLeafStrings);
+  }
+  return [];
+}
+
+describe("API Keys commercial ecosystem 7-language contract parity", () => {
+  const enEcosystem = allDocsEn.commercial.integrationsEcosystem as Record<string, string>;
+
+  for (const [lang, registry] of portalRegistries) {
+    it(`aligns all 24 commercial.integrationsEcosystem keys and bans stale prefixes in ${lang}`, () => {
+      const ecosystem = registry.commercial.integrationsEcosystem as Record<string, string>;
+      expect(Object.keys(ecosystem).sort()).toEqual([...ecosystemExpectedKeys].sort());
+      expect(ecosystem).not.toHaveProperty("featApiKeys");
+
+      for (const key of ecosystemExpectedKeys) {
+        const value = ecosystem[key];
+        expect(typeof value).toBe("string");
+        expect(value.trim().length).toBeGreaterThan(0);
+
+        if (lang !== "en") {
+          expect(value).not.toBe(enEcosystem[key]);
+        }
+
+        for (const pattern of forbiddenApiKeyPatterns) {
+          expect(value).not.toMatch(pattern);
+        }
+      }
+    });
+  }
+});
+
+describe("API Keys technical contract & URL provenance parity", () => {
+  it("wires #api-key-usage anchor and new overview contract keys in page.sections", () => {
+    expect(page.sections.some((section) => section.id === "api-key-usage")).toBe(true);
+
+    const sectionStrings = collectLeafStrings(page.sections);
+    for (const expectedKey of [
+      "modules.integrations.overview.keyIdentity",
+      "modules.integrations.overview.keyQuotaConfig",
+      "modules.integrations.overview.keyScopePolicy",
+    ]) {
+      expect(sectionStrings).toContain(expectedKey);
+    }
+
+    for (const pattern of forbiddenApiKeyPatterns) {
+      for (const value of sectionStrings) {
+        expect(value).not.toMatch(pattern);
+      }
+    }
+  });
+
+  const requiredOverviewTerms: ReadonlyArray<readonly [key: string, terms: readonly string[]]> = [
+    ["keyIdentity", ["sc_live_", "scr_pat_", "Authorization: Bearer"]],
+    [
+      "keyQuotaConfig",
+      [
+        "PUT /api/v1/integrations/apikeys/{id}",
+        "RateLimitPerMinute",
+        "100",
+        "BurstAllowancePercent",
+        "MonthlyQuota",
+        "QuotaResetDay",
+        "AlertThresholdPercent",
+        "80",
+      ],
+    ],
+    [
+      "keyScopePolicy",
+      ["PUT /api/v1/integrations/apikeys/{id}", "403", "POST", "IContainsSecretsInResponse"],
+    ],
+    ["access", ["apikeys", "integrations", "GET", "PUT"]],
+    ["keyRejected", ["422", "ApiKey.QuotaExceeded", "503", "ApiKey.QuotaUnavailable"]],
+    [
+      "limits",
+      [
+        "403",
+        "Integrations.ApiKeys.Enabled",
+        "Integrations.Enabled",
+        "429",
+        "Retry-After",
+        "X-RateLimit-",
+        "X-Quota-",
+        "503",
+      ],
+    ],
+    [
+      "managementIntro",
+      ["OperationalUserOnly", "X-API-Key", "Integrations.Enabled", "Integrations.ApiKeys.Enabled"],
+    ],
+  ];
+
+  for (const [lang, registry] of portalRegistries) {
+    it(`preserves exact API key contracts and zero fabricated URLs across all integrations strings in ${lang}`, () => {
+      const overview = registry.modules.integrations.overview as Record<string, string>;
+
+      for (const [key, terms] of requiredOverviewTerms) {
+        const text = overview[key];
+        expect(typeof text).toBe("string");
+        for (const term of terms) {
+          expect(text).toContain(term);
+        }
+      }
+
+      const allIntegrationsStrings = collectLeafStrings(registry.modules.integrations);
+      for (const value of allIntegrationsStrings) {
+        for (const pattern of forbiddenApiKeyPatterns) {
+          expect(value).not.toMatch(pattern);
+        }
+      }
+    });
+  }
+});
