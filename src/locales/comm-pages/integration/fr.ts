@@ -104,17 +104,17 @@ export const fr = {
     },
     webhookIntegration: {
       description:
-        "Un répartiteur de Webhooks massivement résilient, asynchrone et piloté par les événements, permettant une synchronisation des données sécurisée et instantanée avec d'immenses API externes.",
-      eventsTitle: "Événements Diffusés Pris en Charge Globalement",
+        "Un répartiteur de Webhooks résilient et piloté par les événements, assurant une synchronisation HTTPS vérifiée avec des événements de domaine sélectionnés et des reprises bornées.",
+      eventsTitle: "Événements Sélectionnés Pris en Charge",
       intro:
-        "SCRIPE envoie des requêtes HTTP POST signées aux points de terminaison abonnés. Utilisez ces noms d’événement pour les comptes clients. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF. Abonnez-vous via les clés du catalogue telles que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited (les jokers sont interdits aux locataires).",
       logsTitle: "Audit d'Expédition Forensique",
       managementTitle: "Gestion Dynamique des Abonnements",
       retryContent:
-        "Si le serveur d'un abonné se déconnecte, SCRIPE ne supprime pas la charge utile (payload). À l'aide d'un modèle de boîte d'envoi (outbox) persistant intelligent et basé sur un retrait exponentiel (exponential backoff), il réessaie mathématiquement la requête (par exemple, 5 secondes, 1 minute, 1 heure, 1 jour) jusqu'à ce que la réception soit confirmée via un statut HTTP 2xx.",
+        "Avec MaxRetries par défaut à 3, les relances s'exécutent après 10 secondes, 60 secondes et 5 minutes (les relances supplémentaires jusqu'à 10 attendent 30 minutes ; délai maximal de 30 secondes par tentative). Les réponses 4xx non réessayables passent immédiatement en DeadLettered, 429 respecte Retry-After borné et un abonnement inactif bloque le rejeu (409) jusqu'à réactivation.",
       retryTitle: "Retrait Exponentiel Persistant",
       securityContent:
-        "Chaque charge utile sortante est signée de manière sécurisée à l'aide d'une signature HMAC-SHA256 générée à partir de la clé secrète du locataire. Les intégrations tierces peuvent vérifier de manière définitive que le webhook provient de vos serveurs SCRIPE et que la charge utile n'a pas été interceptée ou mutée globalement.",
+        "Chaque requête sortante est signée sur « {X-Webhook-Timestamp}.{rawBody} » via HMAC-SHA256. Le secret n'est communiqué qu'une seule fois à la création ou lors de la rotation (les requêtes GET renvoient des métadonnées avec une sentinelle fixe masquée) et prend en charge une période de grâce de 24h par double signature dans X-Webhook-Signature.",
       securityTitle: "Signatures Cryptographiques HMAC",
       title: "Expédition de Webhooks à Haut Volume",
     },

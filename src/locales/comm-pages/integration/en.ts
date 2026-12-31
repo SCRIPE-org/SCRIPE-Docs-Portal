@@ -103,17 +103,17 @@ export const en = {
     },
     webhookIntegration: {
       description:
-        "A massively resilient, asynchronous, event-driven Webhook dispatcher enabling secure, instantaneous data synchronization with immense external APIs.",
-      eventsTitle: "Globally Broadcast Supported Events",
+        "Resilient, event-driven webhook delivery enabling verified HTTPS synchronization with curated domain events and bounded retries.",
+      eventsTitle: "Curated Supported Events",
       intro:
-        "SCRIPE sends signed HTTP POST requests to subscribed endpoints. Use the exact event names below for customer accounts. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE sends signed HTTP POST requests to HTTPS endpoints validated against SSRF rules. Subscribe using curated catalog keys such as customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, and customer_account.invited (wildcards are disallowed for tenant subscriptions).",
       logsTitle: "Forensic Dispatch Auditing",
       managementTitle: "Dynamic Subscription Management",
       retryContent:
-        "If a subscriber's server goes offline, SCRIPE does not discard the payload. Utilizing an intelligent, exponentially backed-off persistent outbox pattern, it mathematically retries the request (e.g., 5 seconds, 1 minute, 1 hour, 1 day) until receipt is confirmed via an HTTP 2xx status.",
+        "With the default MaxRetries of 3, failed deliveries retry after 10 seconds, 60 seconds, and 5 minutes (additional retries up to 10 use a 30-minute delay; 30-second timeout per attempt). Non-retryable 4xx responses dead-letter immediately, 429 honors bounded Retry-After, and inactive subscriptions block dead-letter replay (409) until reactivated.",
       retryTitle: "Exponential Persistent Backoff",
       securityContent:
-        "Every outbound payload is securely signed using an HMAC-SHA256 signature generated from the tenant's secret key. Third-party integrations can definitively verify that the webhook originated from your SCRIPE servers and the payload was not intercepted or mutated globally.",
+        'Each outbound request is signed over "{X-Webhook-Timestamp}.{rawBody}" using HMAC-SHA256. Signing secrets are returned once upon creation or rotation (GET endpoints return metadata with a fixed masked sentinel) and support a 24-hour dual-signature grace period in X-Webhook-Signature.',
       securityTitle: "HMAC Cryptographic Signatures",
       title: "High-Volume Webhook Dispatch",
     },

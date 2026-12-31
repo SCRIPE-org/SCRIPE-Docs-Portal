@@ -103,17 +103,17 @@ export const ar = {
     },
     webhookIntegration: {
       description:
-        "مُرسل Webhook هائل المرونة، وغير متزامن، ومدفوع بالأحداث، يتيح مزامنة بيانات آمنة وفورية مع واجهات برمجة التطبيقات (APIs) الخارجية الضخمة.",
-      eventsTitle: "الأحداث المدعومة بالبث العالمي",
+        "نظام إرسال Webhook موثوق ومدفوع بالأحداث يتيح مزامنة متزامنة وآمنة عبر HTTPS لأحداث المجال المنتقاة مع سياسة إعادة محاولة منضبطة.",
+      eventsTitle: "الأحداث المنتقاة المدعومة",
       intro:
-        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين HTTPS المتحقّق من خلوها من مخاطر SSRF. اشترك بأسماء الكتالوج المعتمدة مثل customer_account.created وcustomer_account.updated وcustomer_account.deleted وcustomer_account.blocked وcustomer_account.unblocked وcustomer_account.invited (يُمنع البدل العام * لاشتراكات المستأجرين).",
       logsTitle: "تدقيق جنائي للإرسال (Dispatch Auditing)",
       managementTitle: "إدارة الاشتراكات الديناميكية",
       retryContent:
-        "إذا توقف خادم المشترك عن الاتصال، فلن تتجاهل SCRIPE الحمولة (Payload). باستخدام نمط الصندوق الصادر (Outbox) المستمر والذكي ذي التراجع الأسي، يتم إعادة المحاولة رياضياً (على سبيل المثال، 5 ثوانٍ، 1 دقيقة، 1 ساعة، 1 يوم) حتى يتم تأكيد الاستلام عبر حالة HTTP 2xx.",
+        "مع القيمة الافتراضية MaxRetries البالغة 3، تتم إعادة المحاولة بعد 10 ثوانٍ ثم 60 ثانية ثم 5 دقائق (وتستخدم المحاولات الإضافية حتى 10 مهلة 30 دقيقة، بحد أقصى 30 ثانية لكل محاولة). تُحوَّل استجابات 4xx غير القابلة للإعادة فوراً إلى DeadLettered، ويُحترم ترويسة 429 Retry-After ضمن الحدود المعتمدة، وتُرفض إعادة تشغيل السجلات الميتة للاشتراكات المعطلة (409) حتى إعادة تفعيلها.",
       retryTitle: "تراجع أسي مستمر (Exponential Persistent Backoff)",
       securityContent:
-        "يتم توقيع كل حمولة صادرة (Outbound) بأمان باستخدام توقيع (HMAC-SHA256) تم إنشاؤه من المفتاح السري للوحدة. يمكن لتكاملات الجهات الخارجية أن تتحقق بشكل قاطع من أن الـ webhook قد نشأ من خوادم SCRIPE الخاصة بك وأن الحمولة لم يتم اعتراضها أو تعديلها عالمياً.",
+        'يتم توقيع كل طلب صادر على الصيغة "{X-Webhook-Timestamp}.{rawBody}" باستخدام HMAC-SHA256. يُعاد سر التوقيع مرة واحدة فقط عند الإنشاء أو التدوير (ترجع طلبات GET بيانات وصفية وقناعاً ثابتاً)، مع دعم فترة سماح 24 ساعة بتوقيع مزدوج في X-Webhook-Signature.',
       securityTitle: "توقيعات تشفيرية (HMAC)",
       title: "إرسال Webhook بحجم ضخم",
     },

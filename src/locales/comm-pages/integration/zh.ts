@@ -102,17 +102,17 @@ export const zh = {
     },
     webhookIntegration: {
       description:
-        "一个具有超高弹性的、异步的、事件驱动的 Webhook 调度程序，可实现与庞大外部 API 的安全、即时的数据同步。",
-      eventsTitle: "全局广播的受支持事件",
+        "高可靠、事件驱动的 Webhook 分发引擎，使用经过筛选的领域事件和受控重试机制实现安全的 HTTPS 同步。",
+      eventsTitle: "受支持的核心事件目录",
       intro:
-        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送带签名的 HTTP POST 请求。请使用目录中的标准事件键进行订阅，例如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked 和 customer_account.invited（租户订阅禁止使用通配符）。",
       logsTitle: "法证级调度审计",
       managementTitle: "动态订阅管理",
       retryContent:
-        "如果订阅者的服务器离线，SCRIPE 不会丢弃有效载荷。它利用智能的、带指数退避的持久性发件箱 (outbox) 模式，在数学层面自动重试请求（例如，5 秒，1 分钟，1 小时，1 天），直到通过 HTTP 2xx 状态确认收到为止。",
+        "在默认的 MaxRetries = 3 配置下，失败投递将依次在 10 秒、60 秒和 5 分钟后重试（最多可配置到 10 次，第 4 次及以后重试间隔为 30 分钟，单次尝试超时为 30 秒）。不可重试的 4xx 响应会立即进入 DeadLettered 状态，429 响应会遵循受上限约束的 Retry-After，且未激活的订阅会拒绝重放死信（返回 409）直至重新启用。",
       retryTitle: "持久的指数退避",
       securityContent:
-        "每个发出的有效载荷都使用从租户密钥生成的 HMAC-SHA256 签名进行安全签名。第三方集成平台可以确切验证 Webhook 确实源自您的 SCRIPE 服务器，并且有效载荷在全局范围内未被拦截或更改。",
+        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。签名密钥仅在创建或轮换时返回一次（GET 接口始终返回带固定掩码标记的元数据），并在轮换后的 24 小时宽限期内于 X-Webhook-Signature 中支持双签名校验。',
       securityTitle: "HMAC 加密签名",
       title: "高容量 Webhook 调度",
     },
