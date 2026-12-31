@@ -757,67 +757,36 @@ export const es = {
     integrationsEcosystem: {
       title: "Ecosistema de Integraciones y API Gateway",
       description:
-        "Gestión segura de claves API con validación en tiempo constante SHA-256, limitación de peticiones distribuida en Redis y webhooks.",
+        "Gestión segura de claves API con hash SHA-256, limitación de peticiones distribuida en Redis y webhooks.",
       intro:
-        "Abra su plataforma de forma controlada a socios, apps móviles y portales externos de reservas mediante un gateway API de latencia ultrabaja.",
-      statLatency: "Sobrecarga de Autenticación",
-      statProtection: "Protección Constant-Time SHA-256",
-      statRateLimit: "Limitador Distribuido en Redis",
-      statWebhooks: "Eventos de Webhook Firmados",
-      valueTitle: "Conectividad Total con Seguridad Implacable",
-      featApiKeys: "Claves API Segmentadas",
-      featApiKeysDesc:
-        "Genere claves con prefijos claros (sk_live_..., sk_test_...), periodos de validez y etiquetas personalizadas.",
-      featScopes: "Permisos Granulares por Ámbito",
-      featScopesDesc:
-        "Restrinja los accesos (p. ej. venue:read, billing:write) evitando que servicios externos operen con privilegios excesivos.",
-      featRateLimiting: "Control de Frecuencia Distribuido",
-      featRateLimitingDesc:
-        "Proteja sus servidores frente a sobrecargas accidentales o maliciosas mediante cubos de fichas (Token Bucket) en Redis.",
-      featConstantTime: "Validación en Tiempo Constante",
-      featConstantTimeDesc:
-        "Inmunidad frente a ataques de canal lateral (Timing Attacks) mediante comparaciones criptográficas de tiempo fijo.",
-      featTelemetry: "Telemetría API en Tiempo Real",
-      featTelemetryDesc:
-        "Panel visual con volumen de peticiones, tasas de error, direcciones IP de origen y tiempos de respuesta.",
-      featWebhooks: "Webhooks Firmados con HMAC",
-      featWebhooksDesc:
-        "Comunique eventos en tiempo real (reservas, pagos, cancelaciones) a sistemas externos con reintentos automáticos.",
-      roiTitle: "Comparativa de Infraestructura API",
-      tableHeaderMetric: "Criterio Técnico",
-      tableHeaderTraditional: "Tokens Caseros sin Control",
-      tableHeaderScripe: "SCRIPE API Gateway",
-      metricAuthOverhead: "Latencia de Comprobación",
-      tradAuthOverhead: "15 – 45 ms en consultas a base de datos",
-      scripeAuthOverhead: "< 1 ms mediante caché y hashes criptográficos",
-      metricAbuseProtection: "Defensa ante Avalanchas de Tráfico",
-      tradAbuseProtection: "Caída del servicio por saturación",
-      scripeAbuseProtection: "Aislamiento y freno distribuido en Redis",
-      metricSideChannel: "Resistencia a Ataques de Temporización",
-      tradSideChannel: "Vulnerable por comparación de cadenas",
-      scripeSideChannel: "Inmune mediante algoritmos de tiempo constante",
-      ctaTitle: "Construya un Ecosistema Sólido de Integraciones",
-      ctaSubtitle: "Habilite conexiones rápidas y seguras con herramientas para desarrolladores.",
-      ctaPrimary: "Acceder al Portal de Desarrolladores",
-      ctaSecondary: "Consultar Informe de Seguridad",
+        "Conecte aplicaciones y sistemas externos de forma controlada con autenticación por clave API con ámbitos de permisos, límites distribuidos y webhooks firmados.",
+      statApi: "Superficie RESTful Completa",
+      statSecurity: "Verificación Hash SHA-256",
+      statAuthLatency: "Sobrecarga de Autenticación",
+      statPortal: "Claves de Autoservicio",
+      valueTitle: "Conectividad Empresarial con Gobernanza de Seguridad",
       featKeyManagement: "Gestión Segura de Claves de API",
       featKeyManagementDesc:
-        "Generación y rotación criptográfica de credenciales de integración con períodos de caducidad fijados.",
+        "Emisión y rotación de claves de API vinculadas al despliegue (prefijo sc_live_) con nombres reconocibles, fechas de caducidad y revocación inmediata.",
       featScopeDelegation: "Delegación Granular de Permisos",
       featScopeDelegationDesc:
-        "Asignación restringida de ámbitos de lectura y escritura para cada aplicación externa conectada.",
-      featQuotaEnforcement: "Control de Cuotas y Límites de Tasa",
+        "Asignación de permisos mínimos necesarios para cada sistema externo conectado.",
+      featQuotaEnforcement: "Control de Tasas y Cuotas Mensuales",
       featQuotaEnforcementDesc:
-        "Protección proactiva de la infraestructura frente a sobrecargas mediante límites de peticiones concurrentes.",
-      featApiTelemetry: "Telemetría y Métricas de API",
+        "Límites por minuto evaluados antes de las cuotas mensuales con respuesta Retry-After en códigos 429.",
+      featApiTelemetry: "Telemetría y Diagnóstico de API",
       featApiTelemetryDesc:
-        "Panel de control en vivo para supervisar tiempos de respuesta, códigos de error y volumen de tráfico.",
-      featPartnerEcosystem: "Portal de Integradores y Socios",
+        "Panel de control para supervisar volumen de solicitudes, tiempos de respuesta, errores e IP de origen.",
+      featPartnerEcosystem: "Conectores y Documentación Técnica",
       featPartnerEcosystemDesc:
-        "Entornos de pruebas y documentación técnica para agilizar la conexión de software de terceros.",
-      featIpWhitelisting: "Restricción de Acceso por IP",
+        "Webhooks firmados y documentación técnica de siete idiomas para integrar sistemas externos.",
+      featIpWhitelisting: "Restricción de Acceso por IP y CIDR",
       featIpWhitelistingDesc:
-        "Blindaje perimetral que permite solicitudes API exclusivamente desde servidores previamente homologados.",
+        "Restricción perimetral que limita las solicitudes API a direcciones IPv4, IPv6 o rangos CIDR aprobados.",
+      ctaTitle: "Construya un Ecosistema Sólido de Integraciones",
+      ctaSubtitle: "Habilite integraciones seguras y auditadas con límites de acceso claros.",
+      ctaPrimary: "Explorar Precios de API",
+      ctaSecondary: "Leer Documentación Técnica",
     },
     customFields: {
       title: "Campos Personalizados y Datos a Medida",

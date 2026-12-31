@@ -620,13 +620,13 @@ export const en = {
       valueTitle: "Enterprise Integration Governance",
       featKeyManagement: "Self-Service API Keys",
       featKeyManagementDesc:
-        "Tenant administrators generate live and test API keys with friendly names, expiration dates, and instant revocation.",
+        "Tenant administrators issue deployment-bound API keys (sc_live_ prefix) with recognizable names, expiration dates, and instant revocation.",
       featScopeDelegation: "Granular Permission Scopes",
       featScopeDelegationDesc:
         "Confine partner systems to exact capabilities (e.g. read-only facility availability) to prevent unauthorized access.",
-      featQuotaEnforcement: "Distributed Token-Bucket Rate Limiting",
+      featQuotaEnforcement: "Distributed Rate & Monthly Quota Limits",
       featQuotaEnforcementDesc:
-        "Redis-backed rate limiters enforce fair use per minute and prevent accidental denial-of-service spikes.",
+        "Redis-backed limiters enforce per-minute burst limits before monthly request quotas and return Retry-After on 429.",
       featApiTelemetry: "Live Telemetry & Diagnostics",
       featApiTelemetryDesc:
         "Inspect real-time API call volumes, latency percentiles, error rates, and client IP logs in the developer portal.",
