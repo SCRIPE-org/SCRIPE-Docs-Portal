@@ -33,6 +33,7 @@ const portalRegistries = [
 const bannedWebhookPatterns = [
   /X-Webhook-Signature-Old/i,
   /X-Webhook-Retry/i,
+  /X-SCRIPE-Signature/i,
   /\/api\/webhooks\b/,
   /\/delivery-logs\b/,
   /\/available-events\b/,
@@ -74,11 +75,24 @@ function expectNoBannedPatterns(values: readonly string[]) {
   }
 }
 
-describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
+describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)", () => {
   it("eliminates all legacy endpoints, events, and deprecated headers across all 4 webhook pages", () => {
     for (const slug of webhookPages) {
       const page = getPageOrThrow(slug);
       expectNoBannedPatterns(collectLeafStrings(page.sections));
+    }
+  });
+
+  it("bans legacy X-SCRIPE-Signature across every registered page and 7-language registry", () => {
+    for (const page of docs.getAllPages()) {
+      for (const value of collectLeafStrings(page.sections)) {
+        expect(value).not.toMatch(/X-SCRIPE-Signature/i);
+      }
+    }
+    for (const [, registry] of portalRegistries) {
+      for (const value of collectLeafStrings(registry)) {
+        expect(value).not.toMatch(/X-SCRIPE-Signature/i);
+      }
     }
   });
 
@@ -132,6 +146,13 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
       "40s Exponential",
       "maxRetryDelaySeconds (10–86,400s",
       "Pending, Delivered, Retrying, DeadLettered, Failed",
+      "samplePayloadJson",
+      "p95LatencyMs",
+      "totalEventSubscriptions",
+      "deadLetterEnabled",
+      "subscribeAllEvents",
+      "alerting",
+      "tags",
       "2,048 chars",
     ]) {
       expect(sectionStrings.some((s) => s.includes(term))).toBe(true);
@@ -161,13 +182,62 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
     const parsedCreate = JSON.parse(createTab?.code ?? "null") as Record<string, unknown>;
     expect(parsedCreate).toMatchObject({
       url: expect.stringMatching(/^https:\/\//),
+      name: "Production CRM Sync",
+      environment: "Production",
+      subscribeAllEvents: false,
+      tags: ["crm", "prod-sync"],
       scope: "tenant_only",
       maxRetries: 3,
       maxConsecutiveFailures: 10,
+      timeoutSeconds: 30,
+      retryBackoffStrategy: "Exponential",
+      initialRetryDelaySeconds: 10,
+      maxRetryDelaySeconds: 1800,
+      deadLetterEnabled: true,
+      alertingEnabled: true,
+      alertFailureRatePercent: 5,
+      alertWindowMinutes: 15,
     });
     expect(parsedCreate).not.toHaveProperty("secret");
     expect(parsedCreate).not.toHaveProperty("isActive");
     expect(parsedCreate.events).toContain("tenant.updated");
+
+    const commandCenterTab = tabs.find((tab) => tab.label === "Command Center & Audit");
+    expect(commandCenterTab).toBeDefined();
+    for (const term of [
+      "/api/v1/webhooks/summary",
+      "/api/v1/webhooks/dashboard-summary",
+      "p95LatencyMs",
+      "totalEventSubscriptions",
+      "/api/v1/webhooks/deliveries/recent",
+      "endpointUrlHost",
+      "Failed",
+      "/api/v1/webhooks/{id}/audit",
+    ]) {
+      expect(commandCenterTab?.code ?? "").toContain(term);
+    }
+
+    const webhookEndpoints = page.sections.flatMap((sec) =>
+      sec.type === "api-table"
+        ? sec.endpoints.filter((ep) => ep.path.startsWith("/api/v1/webhooks"))
+        : [],
+    );
+    for (const expected of [
+      { method: "GET", path: "/api/v1/webhooks/{id}", auth: "webhooks.view" },
+      { method: "POST", path: "/api/v1/webhooks/{id}/rotate-secret", auth: "webhooks.update" },
+      { method: "GET", path: "/api/v1/webhooks/events", auth: "webhooks.view" },
+      { method: "GET", path: "/api/v1/webhooks/summary", auth: "webhooks.view" },
+      { method: "GET", path: "/api/v1/webhooks/deliveries/recent", auth: "webhooks.view" },
+      { method: "GET", path: "/api/v1/webhooks/{id}/audit", auth: "webhooks.view" },
+      { method: "GET", path: "/api/v1/webhooks/{id}/logs", auth: "webhooks.view" },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        auth: "webhooks.view + create|update",
+      },
+    ]) {
+      expect(webhookEndpoints).toContainEqual(expect.objectContaining(expected));
+    }
 
     const payloadCode = payloadTab?.code ?? "";
     for (const term of [
@@ -189,7 +259,7 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
     expect(sectionStrings).toContain("role.updated");
   });
 
-  it("keeps features/webhook-system aligned with W3-W5 entities, dual-sig verification, and controller routes", () => {
+  it("keeps features/webhook-system aligned with W3-W6 entities, dual-sig verification, and controller routes", () => {
     const page = getPageOrThrow("features/webhook-system");
     const anchors = page.sections.flatMap((sec) => (sec.type === "heading" ? [sec.id] : []));
     expect(anchors).toEqual([
@@ -215,6 +285,18 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
       "[AuditRedacted] [MaxLength(128)]",
       "public string[] Events",
       "public int MaxRetries { get; set; } = 3;",
+      "WebhookEnvironment Environment",
+      "public bool SubscribeAllEvents",
+      "public string[] Tags",
+      "public int TimeoutSeconds { get; set; } = 30;",
+      "WebhookRetryBackoffStrategy RetryBackoffStrategy",
+      "public int InitialRetryDelaySeconds { get; set; } = 10;",
+      "public int MaxRetryDelaySeconds { get; set; } = 1800;",
+      "public bool DeadLetterEnabled { get; set; } = true;",
+      "public bool AlertingEnabled",
+      "public int AlertFailureRatePercent { get; set; } = 5;",
+      "public int AlertWindowMinutes { get; set; } = 15;",
+      "Pending, Delivered, Retrying, DeadLettered, Failed",
       "CryptographicOperations.FixedTimeEquals",
       "X-Webhook-Signature",
       "X-Webhook-Id",
@@ -250,6 +332,16 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
         permission: "webhooks.view",
       }),
     );
+    for (const path of [
+      "/api/v1/webhooks/summary",
+      "/api/v1/webhooks/deliveries/recent",
+      "/api/v1/webhooks/{id}/audit",
+      "/api/v1/webhooks/owner-options",
+    ]) {
+      expect(endpoints).toContainEqual(
+        expect.objectContaining({ method: "GET", path, permission: "webhooks.view" }),
+      );
+    }
     expect(endpoints).toContainEqual(
       expect.objectContaining({
         method: "POST",
@@ -259,7 +351,7 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
     );
   });
 
-  it("keeps modules/webhooks anchors and dual-signature code example intact", () => {
+  it("keeps modules/webhooks anchors, dual-signature code example, and W6 observability table intact", () => {
     const page = getPageOrThrow("modules/webhooks");
     const anchors = page.sections.flatMap((sec) => (sec.type === "heading" ? [sec.id] : []));
     expect(anchors).toEqual(["engine", "payload", "retry", "security", "registering"]);
@@ -268,6 +360,21 @@ describe("Webhook docs contract & W3-W5 structural parity (SCRIPE-901)", () => {
     expect(codeBlock?.type).toBe("code");
     if (codeBlock?.type === "code") {
       expect(codeBlock.code).toContain("sha256=<current>,sha256=<previous>");
+    }
+
+    const endpoints = page.sections.flatMap((sec) =>
+      sec.type === "api-table" ? sec.endpoints : [],
+    );
+    for (const path of [
+      "/api/v1/webhooks/events",
+      "/api/v1/webhooks/summary",
+      "/api/v1/webhooks/deliveries/recent",
+      "/api/v1/webhooks/{id}/audit",
+      "/api/v1/webhooks/owner-options",
+    ]) {
+      expect(endpoints).toContainEqual(
+        expect.objectContaining({ method: "GET", path, permission: "webhooks.view" }),
+      );
     }
   });
 });
@@ -295,8 +402,42 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
         "title",
       ],
       requiredTerms: [
-        ["intro", ["HTTPS", "SSRF", "customer_account.created", "customer_account.invited"]],
-        ["retryContent", ["MaxRetries", "3", "10", "30", "4xx", "429", "409"]],
+        [
+          "intro",
+          [
+            "HTTPS",
+            "SSRF",
+            "customer_account.created",
+            "customer_account.invited",
+            "subscribeAllEvents",
+            "tags",
+          ],
+        ],
+        [
+          "retryContent",
+          [
+            "MaxRetries",
+            "3",
+            "10",
+            "30",
+            "timeoutSeconds",
+            "retryBackoffStrategy",
+            "initialRetryDelaySeconds",
+            "maxRetryDelaySeconds",
+            "deadLetterEnabled",
+            "Failed",
+            "alertingEnabled",
+            "/summary",
+            "p95LatencyMs",
+            "totalEventSubscriptions",
+            "/deliveries/recent",
+            "/{id}/audit",
+            "samplePayloadJson",
+            "4xx",
+            "429",
+            "409",
+          ],
+        ],
         [
           "securityContent",
           ["{X-Webhook-Timestamp}.{rawBody}", "HMAC-SHA256", "GET", "24", "X-Webhook-Signature"],
@@ -309,8 +450,16 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
       translatedKeys: [
         "webhooksIntro",
         "listWebhooksDesc",
+        "getWebhookDesc",
         "createWebhookDesc",
         "updateWebhookDesc",
+        "rotateSecretDesc",
+        "webhookEventsDesc",
+        "webhookSummaryDesc",
+        "recentDeliveriesDesc",
+        "webhookAuditDesc",
+        "webhookLogsDesc",
+        "ownerOptionsDesc",
       ],
       requiredTerms: [
         [
@@ -320,11 +469,29 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "SSRF",
             "HMAC-SHA256",
             "{X-Webhook-Timestamp}.{rawBody}",
+            "X-Webhook-Signature",
             "customer_account.created",
+            "subscribeAllEvents",
+            "10",
           ],
         ],
-        ["createWebhookDesc", ["HMAC-SHA256", "201 Created"]],
-        ["updateWebhookDesc", ["HTTPS"]],
+        [
+          "getWebhookDesc",
+          [
+            "timeoutSeconds",
+            "retryBackoffStrategy",
+            "initialRetryDelaySeconds",
+            "maxRetryDelaySeconds",
+            "deadLetterEnabled",
+          ],
+        ],
+        ["createWebhookDesc", ["HMAC-SHA256", "201 Created", "subscribeAllEvents"]],
+        ["updateWebhookDesc", ["HTTPS", "retryBackoffStrategy", "timeoutSeconds"]],
+        ["webhookEventsDesc", ["samplePayloadJson"]],
+        ["webhookSummaryDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
+        ["recentDeliveriesDesc", ["Failed", "deadLetterEnabled"]],
+        ["webhookAuditDesc", ["20", "100"]],
+        ["ownerOptionsDesc", ["UserId", "DisplayName", "Initials", "webhooks.view"]],
       ],
     },
     {
@@ -341,30 +508,102 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
         "deliveryLogsIntro",
       ],
       requiredTerms: [
+        [
+          "architectureIntro",
+          ["environment", "subscribeAllEvents", "timeoutSeconds", "HMAC-SHA256"],
+        ],
         ["hmacIntro", ["HMAC-SHA256", "{X-Webhook-Timestamp}.{rawBody}", "GET"]],
         ["secretRotationIntro", ["24", "X-Webhook-Signature", "sha256="]],
         [
           "includeChildrenIntro",
-          ["WebhookScope", "TenantOnly", "TenantWithChildren", "PlatformOnly", "AllTenants"],
+          [
+            "WebhookScope",
+            "TenantOnly",
+            "TenantWithChildren",
+            "PlatformOnly",
+            "AllTenants",
+            "subscribeAllEvents",
+          ],
         ],
         [
           "retryIntro",
-          ["MaxRetries", "408", "429", "Retry-After", "5xx", "4xx", "DeadLettered", "409"],
+          [
+            "MaxRetries",
+            "retryBackoffStrategy",
+            "initialRetryDelaySeconds",
+            "maxRetryDelaySeconds",
+            "deadLetterEnabled",
+            "Failed",
+            "408",
+            "429",
+            "Retry-After",
+            "5xx",
+            "4xx",
+            "DeadLettered",
+            "409",
+          ],
+        ],
+        [
+          "deliveryLogsIntro",
+          [
+            "Failed",
+            "/summary",
+            "p95LatencyMs",
+            "totalEventSubscriptions",
+            "/deliveries/recent",
+            "/{id}/audit",
+            "owner-options",
+            "samplePayloadJson",
+          ],
         ],
       ],
     },
     {
       name: "modules.webhooks",
       getSection: (reg) => reg.modules.webhooks as Record<string, string>,
-      translatedKeys: ["payloadContent", "retryContent", "securityContent", "signatureWarning"],
+      translatedKeys: [
+        "payloadContent",
+        "retryContent",
+        "securityContent",
+        "signatureWarning",
+        "eventsEndpointDesc",
+        "summaryEndpointDesc",
+        "recentDeliveriesEndpointDesc",
+        "auditEndpointDesc",
+        "ownerOptionsEndpointDesc",
+      ],
       requiredTerms: [
         [
           "payloadContent",
           ["X-Webhook-Timestamp", "HMAC-SHA256", "X-Webhook-Signature", "sha256=", "24"],
         ],
-        ["retryContent", ["MaxRetries", "10", "60", "5", "30", "4xx", "429", "Retry-After", "409"]],
+        [
+          "retryContent",
+          [
+            "MaxRetries",
+            "timeoutSeconds",
+            "retryBackoffStrategy",
+            "initialRetryDelaySeconds",
+            "maxRetryDelaySeconds",
+            "deadLetterEnabled",
+            "Failed",
+            "10",
+            "60",
+            "5",
+            "30",
+            "4xx",
+            "429",
+            "Retry-After",
+            "409",
+          ],
+        ],
         ["securityContent", ["AES-256-GCM", "GET"]],
-        ["signatureWarning", ["GET"]],
+        ["signatureWarning", ["GET", "owner-options"]],
+        ["eventsEndpointDesc", ["samplePayloadJson"]],
+        ["summaryEndpointDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
+        ["recentDeliveriesEndpointDesc", ["20"]],
+        ["auditEndpointDesc", ["20"]],
+        ["ownerOptionsEndpointDesc", ["UserId", "DisplayName", "Initials", "webhooks.view"]],
       ],
     },
   ];
