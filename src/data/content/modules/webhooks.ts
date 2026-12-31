@@ -11,7 +11,7 @@ const sections: DocSection[] = [
   {
     type: "code",
     language: "text",
-    code: 'X-Webhook-Signature = "sha256=" + hex(HMAC-SHA256(secret, X-Webhook-Timestamp + "." + rawBody))',
+    code: 'X-Webhook-Signature = "sha256=" + hex(HMAC-SHA256(secret, X-Webhook-Timestamp + "." + rawBody))\n// During 24h rotation grace: X-Webhook-Signature: sha256=<current>,sha256=<previous>',
   },
   { type: "heading", level: 2, titleKey: "modules.webhooks.retryTitle", id: "retry" },
   { type: "paragraph", contentKey: "modules.webhooks.retryContent" },
@@ -42,5 +42,5 @@ registerPage({
     "modules/marketplace",
     "architecture/domain-events",
   ],
-  lastUpdated: "2026-12-27",
+  lastUpdated: "2026-12-31",
 });
