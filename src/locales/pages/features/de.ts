@@ -257,7 +257,7 @@ export const de = {
       entityTitle: "WebhookSubscription Entität",
       hmacTitle: "HMAC-Signatur",
       hmacIntro:
-        'Jeder Payload wird über "{X-Webhook-Timestamp}.{rawBody}" mit einem ruhend verschlüsselten Secret signiert; reguläre GET-Abfragen geben Metadaten nur mit festem Masken-Sentinel zurück.',
+        'Jeder Payload wird über "{X-Webhook-Timestamp}.{rawBody}" mittels HMAC-SHA256 mit einem ruhend verschlüsselten Secret signiert; reguläre GET-Abfragen geben Metadaten nur mit festem Masken-Sentinel zurück.',
       secretRotationTitle: "Secret Rotation (24h Übergangsfrist)",
       secretRotationIntro:
         "Generiert ein neues Secret (einmalige Rückgabe in der Antwort) und hält das vorherige 24h gültig; X-Webhook-Signature enthält währenddessen kommasepariert beide sha256=-Signaturen.",

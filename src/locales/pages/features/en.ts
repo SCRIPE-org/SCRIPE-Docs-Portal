@@ -290,7 +290,7 @@ export const en = {
         "Each subscription has a MaxConsecutiveFailures threshold. When reached, the subscription is automatically disabled (IsActive = false) to avoid hammering failing endpoints. An AuditLog entry is created and the admin is notified.",
       retryTitle: "Retry Policy",
       retryIntro:
-        "With default MaxRetries = 3, retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) retry at 10s, 60s, and 5m (30m for further retries up to 10) via atomic retry claiming. Non-retryable 4xx responses dead-letter immediately, and inactive subscriptions reject dead-letter replay (409) until reactivated.",
+        "With default MaxRetries = 3, retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) retry at 10s, 60s, and 5m (30m for further retries up to 10) via atomic retry claiming. Non-retryable 4xx responses transition to DeadLettered immediately, and inactive subscriptions reject dead-letter replay (409) until reactivated.",
       deliveryLogsTitle: "Delivery Logs",
       deliveryLogsIntro:
         "Every delivery attempt is recorded in the WebhookDeliveryLog table with status code, up to 2,048 chars of response preview, duration, attempt number, and non-secret request headers for debugging.",
