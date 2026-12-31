@@ -129,7 +129,7 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
       {
         method: "GET",
         path: "/api/v1/webhooks",
-        descriptionKey: "List subscriptions (supports tags, status, and environment filters)",
+        descriptionKey: "List subscriptions (supports search, isActive, and environment filters)",
         auth: "Required",
         permission: "webhooks.view",
       },

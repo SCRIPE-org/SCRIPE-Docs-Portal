@@ -294,7 +294,7 @@ bool isValid = receivedHeader
       [
         "DeadLettered vs Failed",
         "DeadLetterEnabled toggle",
-        "DeadLettered (4) / Failed (4)",
+        "DeadLettered (3) / Failed (4)",
         "DeadLettered allows manual replay (409 if inactive); Failed (deadLetterEnabled=false) is terminal and excluded from replay",
       ],
     ],

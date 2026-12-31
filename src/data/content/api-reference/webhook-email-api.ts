@@ -107,7 +107,7 @@ const sections: DocSection[] = [
   "url": "https://api.example.com/webhooks/scripe",
   "name": "Production CRM Sync",
   "environment": "Production",
-  "useCase": "Sync customer account and tenant lifecycle events",
+  "useCase": "system_integration",
   "description": "Sync curated user and tenant lifecycle changes",
   "events": [
     "user.created",
@@ -177,7 +177,7 @@ const sections: DocSection[] = [
   "successRatePct": 99.2,
   "successRateDeltaPp": 0.4,
   "failedDeltaPct": -12.5,
-  "activeEndpointsDelta": 1
+  "activeEndpointsDelta": null
 }
 
 // GET /api/v1/webhooks/deliveries/recent?status=all&limit=20 (scheme://host[:port] only; omits headers/payload/body/query)
@@ -195,24 +195,26 @@ const sections: DocSection[] = [
       "attemptNumber": 1,
       "maxAttempts": 4,
       "latencyMs": 84.2,
-      "isSuccess": true
+      "isSuccess": true,
+      "errorMessage": null,
+      "createdAt": "2026-12-31T10:00:00Z"
     }
-  ]
+  ],
+  "totalCount": 1
 }
 
-// GET /api/v1/webhooks/{id}/audit?limit=20 (redacted timeline; omits secrets, emails, user IDs, user agents, raw old/new values)
-{
-  "items": [
-    {
-      "id": "audit-uuid",
-      "action": "UpdateWebhook",
-      "actorName": "Ops Lead",
-      "actorInitials": "OL",
-      "summary": "Updated webhook policy",
-      "occurredAt": "2026-12-31T10:00:00Z"
-    }
-  ]
-}`,
+// GET /api/v1/webhooks/{id}/audit?limit=20 (bare array; redacted timeline omitting secrets, emails, user IDs, user agents, raw old/new values)
+[
+  {
+    "id": "audit-uuid",
+    "action": "UpdateWebhook",
+    "actorName": "Ops Lead",
+    "actorInitials": "OL",
+    "summary": "Updated webhook policy",
+    "occurredAt": "2026-12-31T10:00:00Z",
+    "details": null
+  }
+]`,
       },
     ],
   },

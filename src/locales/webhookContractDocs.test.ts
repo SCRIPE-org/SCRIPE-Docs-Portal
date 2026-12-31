@@ -169,6 +169,13 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
         expect.objectContaining({ method: "GET", path, permission: "webhooks.view" }),
       );
     }
+    expect(endpoints).toContainEqual(
+      expect.objectContaining({
+        method: "GET",
+        path: "/api/v1/webhooks",
+        descriptionKey: "List subscriptions (supports search, isActive, and environment filters)",
+      }),
+    );
   });
 
   it("keeps api-reference/webhook-email-api aligned with server-generated secrets and payload format", () => {
@@ -184,6 +191,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
       url: expect.stringMatching(/^https:\/\//),
       name: "Production CRM Sync",
       environment: "Production",
+      useCase: "system_integration",
       subscribeAllEvents: false,
       tags: ["crm", "prod-sync"],
       scope: "tenant_only",
@@ -198,6 +206,15 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
       alertFailureRatePercent: 5,
       alertWindowMinutes: 15,
     });
+    expect([
+      "system_integration",
+      "mobile_app",
+      "analytics",
+      "automation",
+      "connector",
+      "testing",
+      "custom",
+    ]).toContain(parsedCreate.useCase);
     expect(parsedCreate).not.toHaveProperty("secret");
     expect(parsedCreate).not.toHaveProperty("isActive");
     expect(parsedCreate.events).toContain("tenant.updated");
@@ -209,13 +226,18 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
       "/api/v1/webhooks/dashboard-summary",
       "p95LatencyMs",
       "totalEventSubscriptions",
+      '"activeEndpointsDelta": null',
       "/api/v1/webhooks/deliveries/recent",
       "endpointUrlHost",
+      '"totalCount": 1',
+      '"createdAt":',
       "Failed",
       "/api/v1/webhooks/{id}/audit",
+      '"details": null',
     ]) {
       expect(commandCenterTab?.code ?? "").toContain(term);
     }
+    expect(commandCenterTab?.code ?? "").toMatch(/GET \/api\/v1\/webhooks\/\{id\}\/audit.*\n\[/s);
 
     const webhookEndpoints = page.sections.flatMap((sec) =>
       sec.type === "api-table"
@@ -303,6 +325,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
     ]) {
       expect(codeBlocks).toContain(term);
     }
+    expect(collectLeafStrings(page.sections)).toContain("DeadLettered (3) / Failed (4)");
 
     const endpoints = page.sections.flatMap((sec) =>
       sec.type === "api-table" ? sec.endpoints : [],
