@@ -268,29 +268,29 @@ export const fr = {
     webhookSystem: {
       title: "Système de Webhooks",
       description:
-        "Webhooks basés sur des événements avec rotation HMAC, abonnements de hiérarchie de locataires et disjoncteur (circuit breaker).",
+        "Webhooks pilotés par événements avec rotation HMAC (grâce de 24h), portées hiérarchiques, disjoncteur et journaux de livraison.",
       architectureTitle: "Architecture des Webhooks",
       architectureIntro:
-        "Permet aux intégrations externes de recevoir des charges utiles (payloads) d'événements signées via HMAC-SHA256.",
+        "Permet aux intégrations externes de recevoir des charges utiles HTTPS vérifiées contre les SSRF, découplées des transactions métier, signées via HMAC-SHA256 avec prise en charge atomique des reprises.",
       entityTitle: "Entité WebhookSubscription",
       hmacTitle: "Signature HMAC",
       hmacIntro:
-        "La signature sécurisée permet au récepteur de certifier l'origine de la charge utile.",
-      secretRotationTitle: "Rotation des Secrets (Délai de Grce de 24h)",
+        "Chaque charge utile est signée avec HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} » au moyen d'un secret chiffré au repos ; les requêtes GET renvoient uniquement des métadonnées et une sentinelle fixe masquée.",
+      secretRotationTitle: "Rotation des Secrets (Délai de Grâce de 24h)",
       secretRotationIntro:
-        "Permet de générer une nouvelle clé HMAC tout en acceptant l'ancienne pendant 24 heures sans interruption de service.",
-      includeChildrenTitle: "Abonnements des Locataires Enfants",
+        "Génère un nouveau secret (affiché une seule fois) tout en conservant l'ancien valide 24 heures ; pendant la transition, X-Webhook-Signature inclut les deux signatures sha256= séparées par une virgule.",
+      includeChildrenTitle: "Hiérarchie des Locataires et Portées",
       includeChildrenIntro:
-        "Si activé, un locataire parent recevra les événements de webhooks de lui-même ET de toutes ses succursales.",
+        "Les abonnements appliquent explicitement WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly ou AllTenants) et rejettent toute portée invalide ou non autorisée sans valeur par défaut silencieuse.",
       circuitBreakerTitle: "Disjoncteur (Auto-Désactivation)",
       circuitBreakerIntro:
         "Après des échecs consécutifs, l'abonnement est désactivé automatiquement pour éviter de bombarder un endpoint défaillant.",
       retryTitle: "Politique de Nouvelle Tentative (Retry)",
       retryIntro:
-        "Les échecs de livraison sont relancés avec un délai d'attente exponentiel (exponential backoff).",
+        "Avec MaxRetries = 3 par défaut, les échecs réessayables (408, 429 avec Retry-After borné, 5xx et expirations) réessaient après 10s, 60s et 5m (30m au-delà) par attribution atomique ; les 4xx non réessayables passent immédiatement en DeadLettered et un abonnement inactif refuse le rejeu (409).",
       deliveryLogsTitle: "Journaux de Livraison",
       deliveryLogsIntro:
-        "Garde une trace du code d'état, du corps de réponse et du temps de chaque tentative.",
+        "Consigne le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée, le numéro de tentative et les en-têtes non secrets.",
       eventsTitle: "Types d'Événements de Webhooks",
       endpointsTitle: "Endpoints API des Webhooks",
       endpointsManagementTitle: "Gestion des Abonnements",

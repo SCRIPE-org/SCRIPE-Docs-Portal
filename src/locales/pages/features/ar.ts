@@ -246,23 +246,29 @@ export const ar = {
     },
     webhookSystem: {
       title: "نظام خطافات الويب (Webhook)",
-      description: "تسليم يعتمد على الأحداث مع تدوير مفاتيح HMAC وتسجيلات التسليم.",
+      description:
+        "تسليم يعتمد على الأحداث مع تدوير مفاتيح HMAC ونطاقات التسلسل الهرمي وقاطع الدائرة وسجلات التسليم.",
       architectureTitle: "بنية Webhook",
       architectureIntro:
-        "تمكن من تكامل الأنظمة الخارجية عن طريق تسليم حمولات الأحداث لعناوين URL المشتركين بشكل موثق.",
+        "تمكّن تكامل الأنظمة الخارجية عبر إرسال حمولات HTTPS منتقاة ومفحوصة ضد SSRF خارج معاملات قاعدة البيانات التشغيلية، مع توقيع HMAC-SHA256 وإعادة محاولة ذرية.",
       entityTitle: "كيان WebhookSubscription",
       hmacTitle: "توقيع HMAC",
-      hmacIntro: "يتم توقيع كل حمولة للمصادقة على أصلها وموثوقيتها.",
+      hmacIntro:
+        'يتم توقيع كل حمولة بتقنية HMAC-SHA256 على الصيغة "{X-Webhook-Timestamp}.{rawBody}" باستخدام سر مشفر في السكون، بينما تعيد استعلامات GET بيانات وصفية وقناعاً ثابتاً فقط.',
       secretRotationTitle: "تدوير الأسرار (فترة سماح 24 ساعة)",
-      secretRotationIntro: "إنشاء سر جديد مع الإبقاء على القديم صالحاً لمدة 24 ساعة.",
-      includeChildrenTitle: "اشتراكات الوحدات الفرعيين",
-      includeChildrenIntro: "عند تفعيله، تتلقى خطافات الويب أحداث الوحدة والوحدات التابعين له.",
+      secretRotationIntro:
+        "ينشئ مسار تدوير السرّ سرّ HMAC جديداً يُعرض مرة واحدة فقط مع إبقاء السرّ السابق صالحاً 24 ساعة، وتُرسل الترويسة X-Webhook-Signature بتوقيعين مفصولين بفاصلة خلال فترة السماح.",
+      includeChildrenTitle: "نطاقات التسلسل الهرمي للمستأجرين",
+      includeChildrenIntro:
+        "تفرض الاشتراكات قيم WebhookScope الصريحة (TenantOnly أو TenantWithChildren أو PlatformOnly أو AllTenants) وتُرفض القيم غير الصالحة أو غير المصرح بها دون افتراض تلقائي.",
       circuitBreakerTitle: "قاطع الدائرة (Circuit Breaker)",
       circuitBreakerIntro: "يتعطل الاشتراك تلقائياً بعد الفشل المتكرر.",
       retryTitle: "سياسة إعادة المحاولة",
-      retryIntro: "يعيد محاولة التسليم الفاشل مع تأخير زمني أُسّي.",
+      retryIntro:
+        "مع MaxRetries = 3 افتراضياً، تُعاد المحاولات القابلة للاستئناف (408 و429 مع احترام Retry-After المحدود و5xx والانقطاعات) بعد 10ث و60ث و5د (و30د لاحقاً) عبر حجز ذري، بينما تدخل أخطاء 4xx غير القابلة للإعادة إلى DeadLettered فوراً وتُرفض إعادة تشغيل المعطل (409).",
       deliveryLogsTitle: "سجلات التسليم",
-      deliveryLogsIntro: "يسجل كل محاولة تسليم بتفاصيل الفشل للتصحيح.",
+      deliveryLogsIntro:
+        "يسجل كل محاولة تسليم برمز الحالة ومقتطف الاستجابة (حتى 2,048 حرفاً) والمدة ورقم المحاولة والترويسات غير السرية للتصحيح.",
       eventsTitle: "أنواع أحداث Webhook",
       endpointsTitle: "نقاط نهاية Webhook",
       endpointsManagementTitle: "إدارة الاشتراكات",

@@ -271,29 +271,29 @@ export const en = {
     webhookSystem: {
       title: "Webhook System",
       description:
-        "Event-driven webhooks with HMAC rotation (24h grace), tenant hierarchy subscriptions, circuit breaker, and delivery logs.",
+        "Event-driven webhooks with HMAC rotation (24h grace), tenant hierarchy scopes, circuit breaker, and delivery logs.",
       architectureTitle: "Webhook Architecture",
       architectureIntro:
-        "The Webhook System enables external integrations by delivering event payloads to subscriber URLs. Each payload is HMAC-signed for verification, and failed deliveries are retried with exponential backoff.",
+        "The Webhook System enables external integrations by delivering curated, SSRF-validated HTTPS payloads cleanly outside business database transactions. Each payload is signed with HMAC-SHA256, and retryable failures are processed via atomic worker retries.",
       entityTitle: "WebhookSubscription Entity",
       hmacTitle: "HMAC Signing",
       hmacIntro:
-        "Every webhook payload is signed with HMAC-SHA256 using the subscription's secret key. The receiver can verify the signature by computing the HMAC of the raw request body and comparing it to the X-Webhook-Signature header.",
+        'Every webhook payload is signed with HMAC-SHA256 over "{X-Webhook-Timestamp}.{rawBody}" using a signing secret encrypted at rest. Receivers verify authenticity against X-Webhook-Signature, while ordinary GET endpoints return metadata with a fixed masked sentinel.',
       secretRotationTitle: "Secret Rotation (24h Grace Period)",
       secretRotationIntro:
-        "The RotateSecret endpoint generates a new HMAC secret while keeping the old one valid for 24 hours. This prevents missed deliveries during migration  the system signs payloads with the new secret and includes the old signature in X-Webhook-Signature-Old header.",
-      includeChildrenTitle: "Tenant Hierarchy Subscriptions",
+        "The rotate-secret endpoint generates a new HMAC secret (returned once in the mutation response) while keeping the previous secret valid for 24 hours. During rotation, X-Webhook-Signature carries comma-separated sha256= signatures for both the current and previous secrets.",
+      includeChildrenTitle: "Tenant Hierarchy & Scopes",
       includeChildrenIntro:
-        "When IncludeChildren is enabled on a subscription, the webhook receives events from the subscribing tenant AND all child tenants in the hierarchy. This is perfect for parent companies that need to monitor branch activity.",
+        "Subscriptions enforce an explicit WebhookScope enum (TenantOnly, TenantWithChildren, PlatformOnly, or AllTenants). Tenant callers may only use TenantOnly or TenantWithChildren, while unknown or unauthorized scopes fail validation cleanly.",
       circuitBreakerTitle: "Circuit Breaker (Auto-Disable)",
       circuitBreakerIntro:
         "Each subscription has a MaxConsecutiveFailures threshold. When reached, the subscription is automatically disabled (IsActive = false) to avoid hammering failing endpoints. An AuditLog entry is created and the admin is notified.",
       retryTitle: "Retry Policy",
       retryIntro:
-        "Failed webhook deliveries are retried with exponential backoff. The system tracks the last attempt time and response status to determine when to retry.",
+        "With default MaxRetries = 3, retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) retry at 10s, 60s, and 5m (30m for further retries up to 10) via atomic retry claiming. Non-retryable 4xx responses dead-letter immediately, and inactive subscriptions reject dead-letter replay (409) until reactivated.",
       deliveryLogsTitle: "Delivery Logs",
       deliveryLogsIntro:
-        "Every delivery attempt is recorded in the WebhookDeliveryLog table with status code, response body, duration, and attempt number. Failed deliveries include error details for debugging.",
+        "Every delivery attempt is recorded in the WebhookDeliveryLog table with status code, up to 2,048 chars of response preview, duration, attempt number, and non-secret request headers for debugging.",
       eventsTitle: "Webhook Event Types",
       endpointsTitle: "Webhook API Endpoints",
       endpointsManagementTitle: "Subscription Management",

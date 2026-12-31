@@ -244,22 +244,29 @@ export const zh = {
     },
     webhookSystem: {
       title: "Webhook 系统",
-      description: "事件驱动的 Webhook，具有 HMAC 密钥轮换、租户层级订阅、熔断器和投递日志。",
+      description:
+        "事件驱动的 Webhook，具有 HMAC 密钥轮换（24 小时宽限期）、租户层级作用域、熔断器和投递日志。",
       architectureTitle: "Webhook 架构",
-      architectureIntro: "每个请求负载均使用 HMAC-SHA256 签名。投递失败将指数退避重试。",
+      architectureIntro:
+        "通过与业务数据库事务解耦的机制向经过 SSRF 校验的 HTTPS 地址投递目录事件，采用 HMAC-SHA256 签名与原子认领重试。",
       entityTitle: "WebhookSubscription 实体",
       hmacTitle: "HMAC 签名",
-      hmacIntro: "接收方可比对 X-Webhook-Signature 头部以验证负载真伪。",
+      hmacIntro:
+        '每个负载均使用静态加密存储的密钥对 "{X-Webhook-Timestamp}.{rawBody}" 进行 HMAC-SHA256 签名；常规 GET 查询仅返回带固定掩码标记的元数据。',
       secretRotationTitle: "密钥轮换 (24 小时宽限期)",
-      secretRotationIntro: "生成新密钥时，旧密钥在 24 小时内依然有效，防止迁移期间漏掉消息。",
-      includeChildrenTitle: "租户层级订阅",
-      includeChildrenIntro: "父级公司可开启此选项以监控其所有下属分支机构的事件。",
+      secretRotationIntro:
+        "生成新密钥（在变更响应中仅显示一次）同时保留旧密钥 24 小时有效；在此期间 X-Webhook-Signature 通过逗号分隔同时携带新旧 sha256= 签名。",
+      includeChildrenTitle: "租户层级与作用域",
+      includeChildrenIntro:
+        "订阅显式校验 WebhookScope 枚举（TenantOnly、TenantWithChildren、PlatformOnly 或 AllTenants），任何未授权或未知作用域都会被直接拒绝。",
       circuitBreakerTitle: "熔断器 (自动禁用)",
       circuitBreakerIntro: "连续失败达到阈值时，自动将订阅状态设为禁用以保护系统性能。",
       retryTitle: "重试策略",
-      retryIntro: "失败的 Webhook 投递采用指数退避 (Exponential backoff) 进行重试。",
+      retryIntro:
+        "默认 MaxRetries = 3 时，可重试失败（408、遵循受限 Retry-After 的 429、5xx 与超时）按 10s、60s、5m（后续 30m）原子认领重试；不可重试的 4xx 直接进入 DeadLettered，且未激活订阅将拒绝死信重放（409）。",
       deliveryLogsTitle: "投递日志",
-      deliveryLogsIntro: "记录每次投递的 HTTP 状态码、响应体、持续时间和尝试次数。",
+      deliveryLogsIntro:
+        "记录每次投递的 HTTP 状态码、最多 2,048 字符的响应摘要、耗时、尝试次数以及脱敏请求头。",
       eventsTitle: "Webhook 事件类型",
       endpointsTitle: "Webhook API 端点",
       endpointsManagementTitle: "订阅管理",

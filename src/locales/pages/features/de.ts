@@ -250,22 +250,28 @@ export const de = {
     webhookSystem: {
       title: "Webhook-System",
       description:
-        "Ereignisgesteuerte Webhooks mit HMAC-Rotation, Abonnements für Mandantenhierarchien und Circuit Breaker.",
+        "Ereignisgesteuerte Webhooks mit HMAC-Rotation (24h Übergangsfrist), Mandantenhierarchie-Scopes, Circuit Breaker und Zustellprotokollen.",
       architectureTitle: "Webhook-Architektur",
-      architectureIntro: "Externe Integrationen durch Payload-Lieferung mit HMAC-Signatur.",
+      architectureIntro:
+        "Ermöglicht externe Integrationen durch SSRF-geprüfte HTTPS-Zustellung kuratierter Payloads entkoppelt von Fach-Transaktionen, signiert mit HMAC-SHA256 und atomarem Retry-Verfahren.",
       entityTitle: "WebhookSubscription Entität",
       hmacTitle: "HMAC-Signatur",
-      hmacIntro: "Verifizierung der Payload durch den Empfänger.",
+      hmacIntro:
+        'Jeder Payload wird über "{X-Webhook-Timestamp}.{rawBody}" mit einem ruhend verschlüsselten Secret signiert; reguläre GET-Abfragen geben Metadaten nur mit festem Masken-Sentinel zurück.',
       secretRotationTitle: "Secret Rotation (24h Übergangsfrist)",
-      secretRotationIntro: "Generiert ein neues Secret, hält das alte für 24h gültig.",
-      includeChildrenTitle: "Abonnements für Kind-Mandanten",
-      includeChildrenIntro: "Ermöglicht das Empfangen von Ereignissen des gesamten Mandantenbaums.",
+      secretRotationIntro:
+        "Generiert ein neues Secret (einmalige Rückgabe in der Antwort) und hält das vorherige 24h gültig; X-Webhook-Signature enthält währenddessen kommasepariert beide sha256=-Signaturen.",
+      includeChildrenTitle: "Mandantenhierarchie & Scopes",
+      includeChildrenIntro:
+        "Abonnements verwenden explizite WebhookScope-Werte (TenantOnly, TenantWithChildren, PlatformOnly, AllTenants); unzulässige oder unbekannte Scopes werden strikt abgelehnt.",
       circuitBreakerTitle: "Circuit Breaker (Auto-Deaktivierung)",
       circuitBreakerIntro: "Sperrt das Webhook-Ziel nach zu vielen Fehlversuchen.",
       retryTitle: "Retry-Richtlinie",
-      retryIntro: "Fehlgeschlagene Zustellungen werden mit Exponential Backoff wiederholt.",
+      retryIntro:
+        "Bei MaxRetries = 3 erfolgen atomar zugewiesene Wiederholungen nach 10s, 60s, 5m (danach 30m) für 408/429 (begrenztes Retry-After)/5xx/Timeouts; dauerhafte 4xx-Fehler landen sofort in DeadLettered und inaktive Abonnements lehnen Replay ab (409).",
       deliveryLogsTitle: "Zustellungsprotokolle (Delivery Logs)",
-      deliveryLogsIntro: "Zeichnet den Statuscode, die Antwort und die Dauer auf.",
+      deliveryLogsIntro:
+        "Zeichnet Statuscode, Antwortvorschau bis 2.048 Zeichen, Dauer, Versuchsnummer und sichere Header auf.",
       eventsTitle: "Webhook-Ereignistypen",
       endpointsTitle: "Webhook-API-Endpunkte",
       endpointsManagementTitle: "Abonnement-Verwaltung",

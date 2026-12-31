@@ -268,28 +268,29 @@ export const es = {
     webhookSystem: {
       title: "Sistema de Webhooks",
       description:
-        "Webhooks impulsados por eventos con rotación HMAC (24h de gracia), suscripciones jerárquicas y prevención de fallos (Circuit Breaker).",
+        "Webhooks impulsados por eventos con rotación HMAC (24h de gracia), alcances jerárquicos, interruptor de circuito y registros de entrega.",
       architectureTitle: "Arquitectura de Webhooks",
       architectureIntro:
-        "Permite integraciones externas entregando cargas (payloads) de eventos. Cada carga está firmada con HMAC-SHA256.",
+        "Permite integraciones externas mediante entregas HTTPS validadas contra SSRF y desacopladas de la transacción de negocio, con firma HMAC-SHA256 y reclamo atómico de reintentos.",
       entityTitle: "Entidad WebhookSubscription",
       hmacTitle: "Firma HMAC",
       hmacIntro:
-        "El receptor puede verificar la autenticidad validando el encabezado X-Webhook-Signature.",
+        'Cada carga útil se firma con HMAC-SHA256 sobre "{X-Webhook-Timestamp}.{rawBody}" usando un secreto cifrado en reposo; las consultas GET devuelven metadatos con centinela fijo enmascarado.',
       secretRotationTitle: "Rotación de Secretos (Período de Gracia de 24h)",
       secretRotationIntro:
-        "Mantiene el secreto antiguo válido por 24 horas mientras usa el nuevo, para evitar interrupciones durante la migración de claves.",
-      includeChildrenTitle: "Suscripciones de Jerarquía de Inquilinos",
+        "Genera un nuevo secreto (devuelto una sola vez) manteniendo válido el anterior por 24 horas; durante ese plazo X-Webhook-Signature incluye ambas firmas sha256= separadas por coma.",
+      includeChildrenTitle: "Jerarquía de Inquilinos y Alcances",
       includeChildrenIntro:
-        "Si se habilita IncludeChildren, un inquilino padre recibe webhooks de su propia actividad y de todas sus sucursales.",
+        "Las suscripciones aplican valores explícitos de WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly o AllTenants), rechazando cualquier alcance inválido o no autorizado sin asignaciones por defecto.",
       circuitBreakerTitle: "Interruptor de Circuito (Desactivación Automática)",
       circuitBreakerIntro:
         "Si la URL de destino falla demasiadas veces seguidas, la suscripción se desactiva automáticamente para proteger el sistema.",
       retryTitle: "Política de Reintentos",
-      retryIntro: "Retroceso exponencial en los reintentos tras un fallo de entrega (400s y 500s).",
+      retryIntro:
+        "Con MaxRetries = 3 por defecto, los fallos reintentables (408, 429 con Retry-After acotado, 5xx y tiempos agotados) reintentan a los 10s, 60s y 5m (30m en adicionales) mediante reclamo atómico; los errores 4xx no reintentables pasan de inmediato a DeadLettered y las suscripciones inactivas rechazan la repetición (409).",
       deliveryLogsTitle: "Registros de Entrega",
       deliveryLogsIntro:
-        "Cada intento de entrega de Webhook se registra en detalle (estado, duración, respuesta) para propósitos de depuración.",
+        "Cada intento registra código HTTP, vista previa de respuesta (hasta 2.048 caracteres), duración, número de intento y encabezados no secretos para depuración.",
       eventsTitle: "Tipos de Eventos de Webhook",
       endpointsTitle: "Endpoints de Webhooks",
       endpointsManagementTitle: "Gestión de Suscripciones",
