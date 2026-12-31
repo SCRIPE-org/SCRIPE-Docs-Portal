@@ -2531,7 +2531,7 @@ export const fr = {
           "Ces contrôles s’appliquent à la branche d’intégration de CONNECT (modules/scripe-connect). La compatibilité des identités et la gestion des données d’authentification restent à examiner. Ces exigences ne valent ni certification d’un déploiement ni autorisation de modifier les réservations, les paiements ou les prestataires externes.",
         accessTitle: "Déterminer si la requête peut être traitée",
         access:
-          "Vérifiez séparément l’enregistrement du module, les droits du locataire et la configuration de la fonctionnalité. Contrôlez ensuite l’autorisation de l’appelant, les ressources auxquelles elle s’applique et l’accès aux champs. Masquer une entrée de menu ne suffit pas à contrôler l’accès. Considérez tout champ à accès restreint comme indisponible. Ne renvoyez jamais une valeur de substitution comme nouvelle valeur du champ.",
+          "Vérifiez séparément l’enregistrement du module, les droits du locataire et la configuration de la fonctionnalité. Contrôlez ensuite l’autorisation de l’appelant, les ressources auxquelles elle s’applique et l’accès aux champs. Masquer une entrée de menu ne suffit pas à contrôler l’accès. Considérez tout champ à accès restreint comme indisponible et ne renvoyez jamais une valeur de substitution en modification. Les restrictions par champ s’appliquent de manière symétrique en lecture (GET) et en mise à jour (PUT) pour les ressources apikeys et integrations.",
         plainTitle: "Aucune clé API fournie",
         plain:
           "Même en l’absence du module Integrations, une requête ordinaire reste soumise aux contrôles habituels d’authentification et d’autorisation. Cela ne permet pas l’accès anonyme.",
@@ -2571,6 +2571,10 @@ export const fr = {
         secretTitle: "Exclure les données d’authentification des fiches courantes",
         secret:
           "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
+        keyIdentity:
+          "Les clés API sont liées au déploiement et utilisent le préfixe sc_live_ (les 8 caractères suivant sc_live_ forment l’identifiant affiché ; ne déduisez jamais d’environnement ni d’autorisation depuis le nom ou le préfixe). Aucun niveau de clé de test ou bac à sable distinct n’existe dans cette version. Les jetons d’accès personnels (scr_pat_ via Authorization: Bearer) sont des justificatifs distincts qui partagent la limite active du locataire.",
+        keyQuotaConfig:
+          "Via PUT /api/v1/integrations/apikeys/{id}, RateLimitPerMinute vaut 100 par défaut, BurstAllowancePercent accorde une marge de rafale par minute, MonthlyQuota plafonne le volume mensuel, QuotaResetDay (1–28, 1 par défaut) fixe le jour UTC de réinitialisation du cycle et AlertThresholdPercent (0–100, 80 par défaut) règle le seuil d’alerte. Le contrôle par minute s’exécute avant le décompte mensuel.",
         keySetupTitle: "Créer une clé API",
         keyBasicsTitle: "Informations générales",
         keyBasics:
@@ -2600,22 +2604,24 @@ export const fr = {
         keyRotationReceipt:
           "Si la rotation a réussi mais que les détails ne se chargent pas, relancez uniquement la requête GET. Le secret ne peut plus être affiché. Utilisez la copie enregistrée. Si vous l’avez perdue, vérifiez quels services utilisent la clé avant de lancer une nouvelle rotation. La confirmation de l’avertissement n’envoie aucune requête POST.",
         keyRejected:
-          "Si la demande de création elle-même renvoie le code 422, vérifiez les valeurs saisies et le quota de clés du locataire avant de réessayer. Si la rotation renvoie le code 422, vérifiez si la clé a expiré ou a été révoquée.",
+          "Si la création renvoie 422 (ApiKey.QuotaExceeded ou valeurs invalides), vérifiez les champs et la limite combinée de justificatifs actifs du locataire (clés API plus jetons d’accès personnels). Si le serveur renvoie 503 (ApiKey.QuotaUnavailable), le quota n’a pas pu être vérifié et aucune clé n’a été créée. Si la rotation renvoie 422, vérifiez si la clé a expiré ou a été révoquée.",
         keyUnconfirmed:
           "Tant que le résultat est incertain, ne relancez ni la création ni la rotation. Recherchez une nouvelle fiche dans la liste des clés du locataire d’origine. La rotation conserve le même identifiant. La présence de la fiche ne confirme donc pas la rotation. Le secret ne peut pas être récupéré depuis la fiche. Demandez à l’administrateur du locataire de confirmer le résultat.",
         keyReadback:
           "Après avoir modifié les paramètres ou les autorisations, attendez le rechargement des détails de la clé. Une réponse 204 à la requête PUT confirme l’enregistrement. Si la requête GET suivante renvoie 503, relancez uniquement la requête GET. Si le résultat de PUT reste incertain, vérifiez les valeurs actuelles dans le locataire d’origine avant d’enregistrer à nouveau.",
         keyRetirement:
           "Coordonnez la rotation avec toutes les applications qui utilisent la clé. La rotation invalide la valeur précédente et conserve la date d’expiration initiale. La révocation désactive la clé. Une valeur retirée entraîne une réponse 401. Ne la transmettez jamais au service d’assistance.",
+        keyScopePolicy:
+          "Les mises à jour via PUT /api/v1/integrations/apikeys/{id} ne peuvent que retirer des permissions (journalisées dans l’historique) ; l’ajout de périmètres non accordés renvoie 403. Les secrets à affichage unique dans les réponses POST d’émission et de rotation (IContainsSecretsInResponse) ne sont jamais mis en cache ni rejoués lors d’une reprise idempotente.",
         reviewTitle: "Vérifications restantes",
         review:
           "Confirmez l’approbation du service producteur pour chaque opération, l’isolation après un changement de compte et le comportement des données d’authentification en cache après une modification des droits d’accès. Avant d’activer un flux de traitement par webhook, vérifiez la persistance des données et assurez-vous que le secret n’est communiqué qu’une fois.",
         limitsTitle: "Accès refusé ou limite de requêtes atteinte",
         limits:
-          "En cas de réponse 403, vérifiez la politique d’accès et les restrictions liées aux adresses IP. En cas de réponse 429, respectez le délai indiqué par Retry-After. Ne procédez pas à une rotation de clé pour contourner une limite.",
+          "En cas de réponse 403, vérifiez la politique d’accès, les fonctionnalités Integrations.ApiKeys.Enabled et Integrations.Enabled ainsi que les restrictions IP. En cas de réponse 429, respectez Retry-After (X-RateLimit-* pour les rafales par minute ; X-Quota-* pour le cycle mensuel). En cas de réponse 503, la vérification de compteur ou d’autorité a échoué en mode sûr. Ne contournez jamais une limite par rotation.",
         management: "Routes de gestion",
         managementIntro:
-          "Pour la gestion depuis l’interface, utilisez une session autorisée du personnel. Une clé API authentifiée peut aussi satisfaire à la politique OperationalUserOnly. Les deux contrôleurs vérifient l’autorisation indiquée pour chaque opération. Les opérations sur les clés API nécessitent un contexte de locataire. L’en-tête X-API-Key seul ne donne aucun droit d’accès.",
+          "Pour la gestion depuis l’interface, utilisez une session autorisée du personnel. Une clé API authentifiée peut aussi satisfaire à la politique OperationalUserOnly. Les deux contrôleurs vérifient l’autorisation indiquée pour chaque opération, et les points de terminaison des clés API exigent Integrations.Enabled, Integrations.ApiKeys.Enabled et un contexte de locataire actif. L’en-tête X-API-Key seul ne donne aucun droit d’accès.",
         connections: "Connexions",
         keys: "Clés API",
         hooks: "Abonnements aux webhooks et livraisons",

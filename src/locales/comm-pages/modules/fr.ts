@@ -766,68 +766,36 @@ export const fr = {
     integrationsEcosystem: {
       title: "Passerelle API et Intégrations Développeurs",
       description:
-        "Attribution sécurisée de clés API, contrôle cryptographique SHA-256 en temps constant, limitation de débit distribuée sur Redis et webhooks.",
+        "Gestion sécurisée des clés API par hachage SHA-256, limitation de débit distribuée sur Redis et webhooks.",
       intro:
-        "Connectez vos applications mobiles, sites web de réservation et logiciels partenaires via une passerelle d'API robuste à latence ultra-faible.",
-      statLatency: "Temps de Contrôle d'Accès",
-      statProtection: "Protection SHA-256 en Temps Constant",
-      statRateLimit: "Régulation Distribuée sur Redis",
-      statWebhooks: "Webhooks avec Signature Numérique",
-      valueTitle: "Connectivité d'Entreprise sans Compromis de Sécurité",
-      featApiKeys: "Clés d'API Préfixées et Traçables",
-      featApiKeysDesc:
-        "Générez des clés horodatées avec préfixes normalisés (sk_live_..., sk_test_...) et date d'expiration.",
-      featScopes: "Permissions Granulaires par Domaine",
-      featScopesDesc:
-        "Définissez des périmètres précis (ex. venue:read, billing:write) pour interdire les accès non autorisés.",
-      featRateLimiting: "Limitation de Requêtes Décentralisée",
-      featRateLimitingDesc:
-        "Protégez vos serveurs contre les attaques par déni de service grâce aux algorithmes Token Bucket adossés à Redis.",
-      featConstantTime: "Comparaison Cryptographique en Temps Fixe",
-      featConstantTimeDesc:
-        "Immunité totale contre les attaques par analyse temporelle lors de la vérification des condensats SHA-256.",
-      featTelemetry: "Télémétrie des Appels en Temps Réel",
-      featTelemetryDesc:
-        "Tableau de bord visualisant le volume de requêtes, le taux d'erreur, les adresses IP clientes et les temps de réponse.",
-      featWebhooks: "Webhooks Signés avec HMAC",
-      featWebhooksDesc:
-        "Notifiez en temps réel les événements d'exploitation (réservations, paiements) vers vos systèmes tiers.",
-      roiTitle: "Performance de l'Infrastructure API",
-      tableHeaderMetric: "Critère Technique",
-      tableHeaderTraditional: "Jetons Faits Maison Non Régulés",
-      tableHeaderScripe: "Passerelle API SCRIPE",
-      metricAuthOverhead: "Latence d'Authentification",
-      tradAuthOverhead: "15 à 45 ms d'interrogations SQL",
-      scripeAuthOverhead: "< 1 ms grâce aux condensats en mémoire",
-      metricAbuseProtection: "Résistance aux Surcharges de Trafic",
-      tradAbuseProtection: "Saturation rapide des serveurs",
-      scripeAbuseProtection: "Régulation immédiate par Redis",
-      metricSideChannel: "Protection contre les Attaques Temporelles",
-      tradSideChannel: "Vulnérable aux comparaisons de chaînes",
-      scripeSideChannel: "Invulnérable par égalité en temps fixe",
-      ctaTitle: "Construisez un Réseau Solide d'Intégrations Partenaires",
-      ctaSubtitle:
-        "Accélérez vos déploiements avec des outils conçus pour les développeurs exigeants.",
-      ctaPrimary: "Ouvrir l'Espace Développeurs",
-      ctaSecondary: "Lire le Dossier Sécurité",
+        "Connectez vos applications et systèmes tiers de façon maîtrisée avec authentification par clé API à périmètres restreints, régulation distribuée et webhooks signés.",
+      statApi: "Surface RESTful Complète",
+      statSecurity: "Hachage SHA-256 des Clés",
+      statAuthLatency: "Latence de Contrôle",
+      statPortal: "Clés en Libre-Service",
+      valueTitle: "Connectivité d'Entreprise et Gouvernance de Sécurité",
       featKeyManagement: "Gestion Sécurisée des Clés d'API",
       featKeyManagementDesc:
-        "Production et rotation de clés d'accès cryptées avec limitation stricte de durée de validité.",
+        "Émission et rotation de clés d'API liées au déploiement (préfixe sc_live_) avec noms explicites, dates d'expiration et révocation immédiate.",
       featScopeDelegation: "Délégation Précise des Permissions",
       featScopeDelegationDesc:
-        "Attribution ciblée des périmètres d'accès pour chaque logiciel tiers afin de cloisonner les flux.",
-      featQuotaEnforcement: "Régulation des Débits et Quotas",
+        "Attribution ciblée des autorisations strictement nécessaires à chaque intégration connectée.",
+      featQuotaEnforcement: "Régulation des Débits et Quotas Mensuels",
       featQuotaEnforcementDesc:
-        "Plafonnement des sollicitations pour immuniser la plateforme contre les pics de charge anormaux.",
-      featApiTelemetry: "Télémétrie et Analyse des Flux d'API",
+        "Limitation par minute appliquée avant les quotas mensuels avec en-tête Retry-After sur réponse 429.",
+      featApiTelemetry: "Télémétrie et Diagnostics API",
       featApiTelemetryDesc:
-        "Tableau de bord de surveillance des temps de réponse, taux de succès et volumes de données échangés.",
-      featPartnerEcosystem: "Espace Intégrateurs et Partenaires",
+        "Suivi du volume de requêtes, des latences, des codes d'erreur et des adresses IP clientes dans la console.",
+      featPartnerEcosystem: "Connecteurs et Documentation Technique",
       featPartnerEcosystemDesc:
-        "Environnements de bac à sable et documentation claire pour connecter des solutions métiers en un temps record.",
-      featIpWhitelisting: "Filtrage des Adresses IP Autorisées",
+        "Webhooks signés et documentation technique multilingue pour raccorder des systèmes externes.",
+      featIpWhitelisting: "Filtrage par Adresse IP et Plage CIDR",
       featIpWhitelistingDesc:
-        "Contrôle strict restreignant les appels de programmation aux seuls serveurs certifiés.",
+        "Contrôle restreignant les appels API aux seules adresses IPv4, IPv6 ou plages CIDR approuvées.",
+      ctaTitle: "Construisez un Réseau Solide d'Intégrations Partenaires",
+      ctaSubtitle: "Déployez des intégrations sûres, auditées et strictement cloisonnées.",
+      ctaPrimary: "Consulter les Tarifs API",
+      ctaSecondary: "Lire la Documentation Technique",
     },
     customFields: {
       title: "Champs Personnalisés et Données Métier",

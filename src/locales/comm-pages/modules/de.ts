@@ -756,68 +756,37 @@ export const de = {
     integrationsEcosystem: {
       title: "Entwickler-Schnittstellen & API-Gateway",
       description:
-        "Sichere API-Schlüsselverwaltung mit Constant-Time SHA-256, verteiltes Redis-Rate-Limiting und Webhook-Ereignisse.",
+        "Sichere API-Schlüsselverwaltung mit SHA-256-Hashing, verteiltem Rate-Limiting in Redis und Webhook-Ereignissen.",
       intro:
-        "Öffnen Sie Ihre Plattform sicher für Partner, mobile Apps und externe Buchungsportale mit einem extrem schnellen API-Gateway.",
-      statLatency: "Authentifizierungs-Overhead",
-      statProtection: "Constant-Time SHA-256 Schutz",
-      statRateLimit: "Verteiltes Redis-Rate-Limiting",
-      statWebhooks: "Signierte Webhook-Ereignisse",
+        "Öffnen Sie Ihre Plattform kontrolliert für angebundene Systeme und Integrationen mit berechtigungsbasierter API-Schlüsselauthentifizierung, verteiltem Rate-Limiting und signierten Webhooks.",
+      statApi: "Umfassende REST-API-Oberfläche",
+      statSecurity: "SHA-256-Schlüsselprüfung",
+      statAuthLatency: "Authentifizierungs-Overhead",
+      statPortal: "Self-Service-Schlüsselverwaltung",
       valueTitle: "Offene Schnittstellen ohne Sicherheitskompromisse",
-      featApiKeys: "Granulare API-Schlüssel",
-      featApiKeysDesc:
-        "Erzeugen Sie Schlüssel mit Präfixen (sk_live_..., sk_test_...), Ablaufdaten und individuellen Bezeichnungen.",
-      featScopes: "Feingliedrige OAuth-Scopes",
-      featScopesDesc:
-        "Vergeben Sie punktgenaue Rechte (z. B. venue:read, billing:write) und verhindern Sie überprivilegierte Zugriffe.",
-      featRateLimiting: "Verteiltes Rate-Limiting",
-      featRateLimitingDesc:
-        "Schützen Sie Ihre Server vor Überlastung mit Redis-Token-Bucket-Algorithmen je Mandant und API-Schlüssel.",
-      featConstantTime: "Constant-Time-Validierung",
-      featConstantTimeDesc:
-        "Verhinderung von Timing-Angriffen durch bytegenaue Gleichheitsprüfungen bei der Schlüsselerkennung.",
-      featTelemetry: "Echtzeit-API-Telemetrie",
-      featTelemetryDesc:
-        "Detailliertes Dashboard mit Aufrufzahlen, Fehlerraten, IP-Adressen und Latenzen zur Diagnose.",
-      featWebhooks: "HMAC-signierte Webhooks",
-      featWebhooksDesc:
-        "Informieren Sie Drittsysteme in Echtzeit über Buchungen, Zahlungen und Stornierungen mit automatischen Retries.",
-      roiTitle: "API-Leistungsfähigkeit im Vergleich",
-      tableHeaderMetric: "Sicherheits- & Leistungsmerkmal",
-      tableHeaderTraditional: "Eigenbau-Token / Ungeschützt",
-      tableHeaderScripe: "SCRIPE API Gateway",
-      metricAuthOverhead: "Authentifizierungslatenz",
-      tradAuthOverhead: "15 – 45 ms Datenbank-Lookups",
-      scripeAuthOverhead: "< 1 ms dank speicheroptimierter Hashes",
-      metricAbuseProtection: "Schutz vor Überlastungsangriffen",
-      tradAbuseProtection: "Server stürzt bei Lastspitzen ab",
-      scripeAbuseProtection: "Verteiltes Redis-Throttling schützt den Kern",
-      metricSideChannel: "Resistenz gegen Timing-Attacken",
-      tradSideChannel: "Verwundbar durch String-Vergleich",
-      scripeSideChannel: "Mathematisch sicher via Constant-Time Equal",
-      ctaTitle: "Bauen Sie ein starkes Partner-Ökosystem auf",
-      ctaSubtitle:
-        "Ermöglichen Sie nahtlose Integrationen mit professionellen Entwickler-Werkzeugen.",
-      ctaPrimary: "Entwickler-Portal öffnen",
-      ctaSecondary: "Sicherheits-Whitepaper lesen",
       featKeyManagement: "Sichere API-Schlüsselverwaltung",
       featKeyManagementDesc:
-        "Erzeugung und automatisierte Rotation kryptografischer API-Keys mit definierbaren Gültigkeitszeiträumen.",
-      featScopeDelegation: "Granulare Rechte- & Scope-Delegation",
+        "Erzeugung und Rotation bereitstellungsgebundener API-Schlüssel (Präfix sc_live_) mit klaren Namen, Ablaufdaten und sofortigem Widerruf.",
+      featScopeDelegation: "Feingliedrige Rechte- & Scope-Delegation",
       featScopeDelegationDesc:
-        "Zuweisung präziser Lese- und Schreibrechte pro Drittanwendung zur Minimierung von Sicherheitsrisiken.",
-      featQuotaEnforcement: "Rate-Limiting & Quotenverwaltung",
+        "Zuweisung präziser Berechtigungen pro Integration zur Durchsetzung des Prinzips der minimalen Rechte.",
+      featQuotaEnforcement: "Rate-Limiting & Monatskontingente",
       featQuotaEnforcementDesc:
-        "Drosselung und Ratenbegrenzung zum Schutz der Kerninfrastruktur vor Überlastung.",
+        "Verteilte Begrenzung pro Minute vor Monatskontingenten sowie Retry-After-Header bei 429.",
       featApiTelemetry: "Umfassende API-Telemetrie",
       featApiTelemetryDesc:
-        "Echtzeit-Überwachung von Latenzen, Fehlerraten und Durchsatz für jede angebundene Schnittstelle.",
-      featPartnerEcosystem: "Entwicklerportal für Partner",
+        "Überwachung von Aufrufzahlen, Antwortzeiten, Fehlerquoten und Client-IPs in der Konsole.",
+      featPartnerEcosystem: "Integrationskonnektoren & Dokumentation",
       featPartnerEcosystemDesc:
-        "Sandboxes und Dokumentationen zur schnellen Integration von Partner-Lösungen in SCRIPE.",
-      featIpWhitelisting: "IP-Zugriffsbeschränkung (Whitelisting)",
+        "Signierte Webhooks und technische Dokumentation für die sichere Anbindung externer Systeme.",
+      featIpWhitelisting: "IP-Zugriffsbeschränkung (CIDR & Allowlist)",
       featIpWhitelistingDesc:
-        "Zusätzliche Firewall-Ebene zur Beschränkung von API-Aufrufen auf freigegebene Server-IPs.",
+        "Beschränkung von API-Aufrufen auf freigegebene IPv4- oder IPv6-Adressen und CIDR-Bereiche.",
+      ctaTitle: "Bauen Sie ein starkes Partner-Ökosystem auf",
+      ctaSubtitle:
+        "Ermöglichen Sie sichere, auditierte Integrationen mit klaren Berechtigungsgrenzen.",
+      ctaPrimary: "API-Preise ansehen",
+      ctaSecondary: "Technische Dokumentation lesen",
     },
     customFields: {
       title: "Benutzerdefinierte Felder & Datenerweiterung",

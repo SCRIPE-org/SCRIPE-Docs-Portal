@@ -137,6 +137,14 @@ const sections: DocSection[] = [
     contentKey: "modules.integrations.overview.secret",
   },
   {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.keyIdentity",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.keyQuotaConfig",
+  },
+  {
     type: "heading",
     level: 3,
     titleKey: "modules.integrations.overview.keySetupTitle",
@@ -175,6 +183,7 @@ const sections: DocSection[] = [
   { type: "paragraph", contentKey: "modules.integrations.overview.keyUnconfirmed" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyReadback" },
   { type: "paragraph", contentKey: "modules.integrations.overview.keyRetirement" },
+  { type: "paragraph", contentKey: "modules.integrations.overview.keyScopePolicy" },
   {
     type: "heading",
     level: 3,
@@ -364,5 +373,5 @@ registerPage({
   order: 2.39,
   sections,
   relatedSlugs: ["infrastructure/integrations", "modules/webhooks", "security/api-security"],
-  lastUpdated: "2026-12-30",
+  lastUpdated: "2026-12-31",
 });
