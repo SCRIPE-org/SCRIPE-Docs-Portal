@@ -106,7 +106,7 @@ export const de = {
         "Ein resilienter, ereignisgesteuerter Webhook-Dispatcher für verifizierte HTTPS-Synchronisation mit kuratierten Domänenereignissen, konfigurierbarem Backoff und Observability.",
       eventsTitle: "Kuratierte unterstützte Ereignisse",
       intro:
-        "SCRIPE sendet signierte HTTP-POST-Anfragen an gegen SSRF geprüfte HTTPS-Endpunkte. Abonnieren Sie kuratierte Katalogschlüssel wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited, oder aktivieren Sie subscribeAllEvents (löst konkrete berechtigte Katalogschlüssel statt Wildcards auf; Plattform-Schlüssel bleiben ausgeschlossen), und vergeben Sie bis zu 10 normalisierte ASCII-Tags (^[a-z0-9][a-z0-9._-]*$, max. 32 Zeichen).",
+        "SCRIPE sendet signierte HTTP-POST-Anfragen an gegen SSRF geprüfte HTTPS-Endpunkte. Abonnieren Sie kuratierte Katalogschlüssel wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited, oder aktivieren Sie subscribeAllEvents (löst konkrete berechtigte Katalogschlüssel statt Wildcards auf; Plattform-Schlüssel bleiben ausgeschlossen), und vergeben Sie bis zu 10 normalisierte ASCII-Tags (tags, ^[a-z0-9][a-z0-9._-]*$, max. 32 Zeichen).",
       logsTitle: "Forensisches Dispatch-Auditing",
       managementTitle: "Dynamische Abonnementverwaltung",
       retryContent:

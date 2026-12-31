@@ -296,7 +296,7 @@ export const ar = {
         "عرض الخط الزمني المنقّح لتدقيق دورة حياة الاشتراك (?limit=20 حتى 100؛ يحجب القيم القديمة والجديدة والأسرار والبريد الإلكتروني وبيانات المستخدم).",
       webhookLogsDesc: "عرض سجلات التسليم المرقّمة لاشتراك محدد (يدعم التصفية عبر ?isSuccess).",
       ownerOptionsDesc:
-        "سرد خيارات المالك التشغيلي بدون PII (معرف المستخدم والاسم والأحرف الأولى فقط دون بريد إلكتروني؛ يتطلب webhooks.view مع webhooks.create أو webhooks.update).",
+        "سرد خيارات المالك التشغيلي بدون PII (UserId وDisplayName وInitials بدون بريد إلكتروني؛ يتطلب webhooks.view مع webhooks.create أو webhooks.update).",
       emailTitle: "نظام البريد الإلكتروني",
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
       listEmailsDesc: "سجل البريد المُرسل والمخفق. يتطلب الإذن emails.view.",
