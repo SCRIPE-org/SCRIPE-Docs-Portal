@@ -2171,7 +2171,7 @@ export const zh = {
           "以下请求检查适用于 CONNECT 集成分支（modules/scripe-connect）。身份兼容性和凭据处理仍需评审。这些检查不能证明部署已通过验收，也不授权更改预订、付款或外部服务提供方的配置。",
         accessTitle: "判断能否继续处理请求",
         access:
-          "分别检查模块注册情况、租户权益和功能设置，再核实调用方的操作权限、资源范围和字段访问权限。隐藏菜单项无法实施访问控制。受限字段应视为不可用，切勿将界面中的占位值作为修改内容提交。",
+          "分别检查模块注册情况、租户权益和功能设置，再核实调用方的操作权限、资源范围和字段访问权限。隐藏菜单项无法实施访问控制。受限字段应视为不可用，切勿将界面中的占位值作为修改内容提交。字段级限制在读取（GET）和更新（PUT）操作中均对 apikeys 与 integrations 限制资源保持一致执行。",
         plainTitle: "未提供 API 密钥",
         plain:
           "即使未安装 Integrations 模块，普通请求仍会进入原有的身份验证和授权流程。这并不意味着允许匿名访问。",
@@ -2210,6 +2210,10 @@ export const zh = {
         secretTitle: "避免在普通记录中包含凭据",
         secret:
           "API 密钥和 Webhook 详情页只能显示元数据。Webhook 密钥仅可在获授权的创建或轮换操作的响应中显示一次。切勿通过查询详情来显示密钥。不得将密钥写入 URL、日志、共享缓存、剪贴板或浏览器存储。",
+        keyIdentity:
+          "API 密钥绑定至当前部署环境并使用 sc_live_ 前缀（仅将 sc_live_ 后的 8 位字符作为显示前缀存储；切勿依据名称或前缀推断环境或权限）。当前版本不提供独立的测试或沙箱密钥层级。个人访问令牌（通过 Authorization: Bearer 传递的 scr_pat_）是独立的操作员凭据，并与 API 密钥共享租户的活跃凭据上限。",
+        keyQuotaConfig:
+          "在 PUT /api/v1/integrations/apikeys/{id} 中，RateLimitPerMinute 默认为 100，BurstAllowancePercent 控制每分钟短时突发余量，MonthlyQuota 设置月度上限，QuotaResetDay（1–28，默认 1）定义 UTC 月度周期重置日，AlertThresholdPercent（0–100，默认 80）设置告警阈值。每分钟突发限流保护会在月度配额计数之前执行。",
         keySetupTitle: "创建 API 密钥",
         keyBasicsTitle: "基本信息",
         keyBasics:
@@ -2239,22 +2243,24 @@ export const zh = {
         keyRotationReceipt:
           "如果密钥已成功轮换，但详情加载失败，请仅重试 GET 请求。密钥值无法再次显示，请使用已保存的副本。如果副本已丢失，请先确认哪些服务正在使用该密钥，再决定是否重新轮换。确认提示不会发送 POST 请求。",
         keyRejected:
-          "如果创建密钥的请求本身返回 422，请先检查提交的值和租户的密钥配额，再决定是否重试。如果轮换请求返回 422，请检查密钥是否已过期或被撤销。",
+          "如果创建请求返回 422（ApiKey.QuotaExceeded 或输入校验失败），请检查提交值及租户的合并活跃凭据上限（API 密钥加上个人访问令牌）。若返回 503（ApiKey.QuotaUnavailable），说明无法校验配额上限，系统已故障关闭且未创建密钥。如果轮换返回 422，请检查密钥是否已过期或被撤销。",
         keyUnconfirmed:
           "在确认结果之前，请勿重复创建或轮换。请在原租户的密钥列表中查找新记录。轮换后密钥 ID 保持不变，因此仅凭记录仍在列表中无法确认轮换成功。无法从详情页找回密钥原文。请联系租户管理员确认结果。",
         keyReadback:
           "修改设置或权限范围后，请等待密钥详情重新加载。PUT 请求返回 204 表示已保存。如果随后的 GET 请求返回 503，请仅重试 GET 请求。如果无法确认 PUT 请求的结果，请先在原租户中核对当前值，再决定是否重新保存。",
         keyRetirement:
           "请与使用此密钥的所有应用负责人协调轮换。轮换会使旧值失效，原到期时间保持不变。撤销会停用密钥。使用已失效的密钥会返回 401。切勿在支持请求中发送密钥。",
+        keyScopePolicy:
+          "通过 PUT /api/v1/integrations/apikeys/{id} 更新作用域时仅允许缩减权限（并记录至作用域变更历史）；尝试新增未授权的作用域会返回 403。POST 签发与轮换响应中的一次性明文密钥（IContainsSecretsInResponse）在幂等键重试时不会被缓存或重放。",
         reviewTitle: "仍需验证的事项",
         review:
           "确认各项操作均已获得相应服务负责方的批准，核实切换账户后是否仍能保持隔离，并检查访问权限变更后缓存凭据的处理方式。启用 Webhook 工作流之前，请验证数据是否已持久化，并确认密钥仅在获授权的响应中显示一次。",
         limitsTitle: "访问被拒绝或请求受到限流",
         limits:
-          "收到 403 时，请检查访问策略和 IP 限制。收到 429 时，请按照 Retry-After 指定的时间重试。不得通过轮换凭据绕过限制。",
+          "收到 403 时，请检查访问策略、Integrations.ApiKeys.Enabled 与 Integrations.Enabled 功能开关以及 IP 限制。收到 429 时，请遵循 Retry-After（每分钟限流对应 X-RateLimit-*；月度周期对应 X-Quota-*）。收到 503 时，说明计数或权限校验已故障关闭。不得通过轮换凭据绕过限制。",
         management: "管理接口",
         managementIntro:
-          "通过界面进行管理时，请使用已获授权的员工账户会话。通过身份验证的 API 密钥也可能满足 OperationalUserOnly 策略。两个控制器仍会检查每项操作所需的权限。管理 API 密钥需要租户上下文。仅发送 X-API-Key 请求头无法获得访问权限。",
+          "通过界面进行管理时，请使用已获授权的员工账户会话。通过身份验证的 API 密钥也可能满足 OperationalUserOnly 策略。两个控制器仍会检查每项操作所需的权限，且 API 密钥端点要求启用 Integrations.Enabled、Integrations.ApiKeys.Enabled 以及有效租户上下文。仅发送 X-API-Key 请求头无法获得访问权限。",
         connections: "连接",
         keys: "API 密钥",
         hooks: "Webhook 订阅与投递",

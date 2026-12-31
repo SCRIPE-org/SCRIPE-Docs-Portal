@@ -3314,7 +3314,7 @@ export const en = {
           "These request checks apply to the CONNECT integration branch (modules/scripe-connect). Identity compatibility and credential handling are review requirements. They do not certify a deployment or authorize changes to bookings, payments or external providers.",
         accessTitle: "Decide whether a request can proceed",
         access:
-          "Check the module registration, tenant entitlement and feature setting separately. Then check the caller’s permission, resource scope and field access. Hiding a menu item cannot enforce access. Treat a restricted field as unavailable. Never send a placeholder back as an edit.",
+          "Check the module registration, tenant entitlement and feature setting separately. Then check the caller’s permission, resource scope and field access. Hiding a menu item cannot enforce access. Treat a restricted field as unavailable and never send a placeholder back as an edit. Field-level restrictions apply consistently on both read (GET) and update (PUT) operations across the apikeys and integrations restriction resources.",
         plainTitle: "No API key supplied",
         plain:
           "An ordinary request continues through its usual authentication and authorization checks even when Integrations is absent. This does not grant anonymous access.",
@@ -3354,6 +3354,10 @@ export const en = {
         secretTitle: "Keep credentials out of ordinary records",
         secret:
           "Show only metadata on API key and webhook detail pages. A webhook secret belongs only in an authorized one-time creation or rotation response. Never use a detail request to reveal it. Keep secrets out of URLs, logs, shared caches, clipboard and browser storage.",
+        keyIdentity:
+          "API keys are deployment-bound credentials using the sc_live_ prefix (the 8-character identifier after sc_live_ is stored as the display prefix; never infer an environment or permission from the name or prefix). There is no separate test or sandbox key tier in this release. Personal access tokens (scr_pat_ via Authorization: Bearer) are separate operator-scoped credentials that share the tenant’s active credential budget.",
+        keyQuotaConfig:
+          "Through PUT /api/v1/integrations/apikeys/{id}, RateLimitPerMinute defaults to 100, BurstAllowancePercent grants short per-minute burst headroom, MonthlyQuota sets a monthly request ceiling, QuotaResetDay (1–28, default 1) defines the UTC cycle boundary, and AlertThresholdPercent (0–100, default 80) sets the alert threshold. Protective per-minute burst checks run before monthly quota metering.",
         keySetupTitle: "Create an API key",
         keyBasicsTitle: "Basics",
         keyBasics:
@@ -3383,22 +3387,24 @@ export const en = {
         keyRotationReceipt:
           "If rotation succeeded but the details failed to reload, retry only the GET request. The secret cannot be displayed again. Use the copy you saved. If you lost it, check which services use the key before starting a new rotation. Acknowledging the warning sends no POST request.",
         keyRejected:
-          "If the key creation request itself returns 422, check the submitted values and the tenant’s key quota before trying again. If rotation returns 422, check whether the key expired or was revoked.",
+          "If key creation returns 422 (ApiKey.QuotaExceeded or validation failure), check the submitted values and the tenant’s combined active credential limit (API keys plus personal access tokens) before retrying. If the server returns 503 (ApiKey.QuotaUnavailable), the limit could not be verified and no key was created. If rotation returns 422, check whether the key expired or was revoked.",
         keyUnconfirmed:
           "If the result is unknown, do not repeat creation or rotation. Check the original tenant’s key list for a new record. Rotation keeps the same ID, so seeing the record cannot confirm rotation. The detail page cannot recover the secret. Ask the tenant administrator to confirm the outcome.",
         keyReadback:
           "After editing settings or scopes, wait for the key details to reload. A 204 response to PUT confirms the save. If the next GET returns 503, retry only the GET. If the PUT result is unknown, check the current values in the original tenant before saving again.",
         keyRetirement:
           "Coordinate rotation with every client that uses the key. Rotation retires the previous value and keeps the original expiry. Revocation disables the key. A retired credential returns 401. Never send it in a support request.",
+        keyScopePolicy:
+          "Ordinary PUT /api/v1/integrations/apikeys/{id} updates can only remove scopes (logged in scope-change history); attempting to add ungranted scopes returns 403. One-time secrets in POST issuance and rotation responses (IContainsSecretsInResponse) are never cached or replayed on idempotency-key retries.",
         reviewTitle: "What still needs verification",
         review:
           "Confirm producer approval for each operation, isolation after an account switch and the behavior of cached credentials after access changes. Verify persistence and the one-time secret boundary before enabling a webhook workflow.",
         limitsTitle: "Access denied or rate limited",
         limits:
-          "For 403, check access policy and IP restrictions. For 429, honor Retry-After. Do not rotate a credential to bypass a limit.",
+          "For 403, check access policy, required features (Integrations.ApiKeys.Enabled and Integrations.Enabled) and IP restrictions. For 429, honor Retry-After (X-RateLimit-* for minute bursts; X-Quota-* for monthly cycles). For 503, counter or authority checks failed closed. Do not rotate a credential to bypass a limit.",
         management: "Management routes",
         managementIntro:
-          "For interactive management, use an authorized workforce session. An authenticated API key can also satisfy OperationalUserOnly. Both controllers still check the permission listed for each operation. API key operations require a tenant. Sending the X-API-Key header alone grants no access.",
+          "For interactive management, use an authorized workforce session. An authenticated API key can also satisfy OperationalUserOnly. Both controllers check the permission listed for each operation, and API key endpoints require Integrations.Enabled, Integrations.ApiKeys.Enabled and a tenant context. Sending the X-API-Key header alone grants no access.",
         connections: "Connections",
         keys: "API keys",
         hooks: "Webhook subscriptions and deliveries",

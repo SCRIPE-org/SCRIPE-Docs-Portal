@@ -2504,7 +2504,7 @@ export const es = {
           "Estas comprobaciones se aplican a la rama de integración de CONNECT (modules/scripe-connect). La compatibilidad de las identidades y la gestión de credenciales están sujetas a revisión. Estos requisitos no certifican ningún despliegue ni autorizan cambios en las reservas, los pagos o los proveedores externos.",
         accessTitle: "Determinar si se puede procesar una solicitud",
         access:
-          "Compruebe por separado el registro del módulo, los derechos del inquilino y la configuración de la función. A continuación, verifique el permiso de quien realiza la llamada, los recursos que abarca y el acceso a los campos. Ocultar una opción del menú no basta para controlar el acceso. Considere que los campos restringidos no están disponibles. Nunca envíe un marcador de posición como nuevo valor de un campo.",
+          "Compruebe por separado el registro del módulo, los derechos del inquilino y la configuración de la función. A continuación, verifique el permiso de quien realiza la llamada, los recursos que abarca y el acceso a los campos. Ocultar una opción del menú no basta para controlar el acceso. Considere los campos restringidos como no disponibles y nunca envíe un marcador de posición como valor editado. Las restricciones por campo se aplican de forma coherente en lectura (GET) y actualización (PUT) para los recursos apikeys e integrations.",
         plainTitle: "No se proporcionó ninguna clave de API",
         plain:
           "Aunque el módulo Integrations no esté instalado, una solicitud ordinaria pasa por las comprobaciones habituales de autenticación y autorización. Esto no concede acceso anónimo.",
@@ -2544,6 +2544,10 @@ export const es = {
         secretTitle: "Excluir las credenciales de los registros ordinarios",
         secret:
           "Muestre solo los metadatos en las páginas de detalle de las claves de API y los webhooks. El secreto de un webhook solo puede mostrarse una vez, en la respuesta a una solicitud autorizada de creación o rotación. Nunca lo revele mediante una consulta de detalle. No incluya secretos en las URL, los registros de actividad, las cachés compartidas, el portapapeles ni el almacenamiento del navegador.",
+        keyIdentity:
+          "Las claves de API son credenciales vinculadas al despliegue con el prefijo sc_live_ (los 8 caracteres tras sc_live_ se guardan como prefijo visible; nunca infiera un entorno ni un permiso a partir del nombre o prefijo). Esta versión no ofrece un tipo de clave de prueba o sandbox independiente. Los tokens de acceso personal (scr_pat_ mediante Authorization: Bearer) son credenciales separadas de operador que comparten el límite activo del inquilino.",
+        keyQuotaConfig:
+          "En PUT /api/v1/integrations/apikeys/{id}, RateLimitPerMinute usa 100 por defecto, BurstAllowancePercent añade margen de ráfaga por minuto, MonthlyQuota fija el tope mensual, QuotaResetDay (1–28, por defecto 1) define el día UTC de reinicio de ciclo y AlertThresholdPercent (0–100, por defecto 80) fija el umbral de aviso. Las comprobaciones por minuto se evalúan antes del consumo mensual.",
         keySetupTitle: "Crear una clave de API",
         keyBasicsTitle: "Datos básicos",
         keyBasics:
@@ -2573,22 +2577,24 @@ export const es = {
         keyRotationReceipt:
           "Si la rotación se completó pero no se pudieron cargar los detalles, repite solo la solicitud GET. El secreto no se puede volver a mostrar. Usa la copia que guardaste. Si la perdiste, comprueba qué servicios usan la clave antes de volver a rotarla. Confirmar el aviso no envía ninguna solicitud POST.",
         keyRejected:
-          "Si la propia solicitud de creación devuelve 422, revise los datos enviados y la cuota de claves del inquilino antes de volver a intentarlo. Si la rotación devuelve 422, compruebe si la clave ha caducado o se ha revocado.",
+          "Si la creación devuelve 422 (ApiKey.QuotaExceeded o valores no válidos), revise los datos y el límite combinado de credenciales activas del inquilino (claves de API más tokens de acceso personal). Si el servidor devuelve 503 (ApiKey.QuotaUnavailable), no se pudo comprobar la cuota y no se creó ninguna clave. Si la rotación devuelve 422, compruebe si la clave caducó o fue revocada.",
         keyUnconfirmed:
           "Si desconoce el resultado, no repita la creación ni la rotación. Busque un registro nuevo en la lista de claves del inquilino original. La rotación conserva el mismo identificador, por lo que la presencia del registro no confirma la rotación. La página de detalles no permite recuperar el secreto. Pida al administrador del inquilino que confirme el resultado.",
         keyReadback:
           "Después de editar los ajustes o los permisos, espera a que se vuelvan a cargar los detalles de la clave. Una respuesta 204 a la solicitud PUT confirma que se guardaron los cambios. Si la siguiente solicitud GET devuelve 503, repite solo la solicitud GET. Si desconoces el resultado de PUT, comprueba los valores actuales en el inquilino original antes de volver a guardar.",
         keyRetirement:
           "Coordine la rotación con todas las aplicaciones que usan la clave. La rotación invalida el valor anterior y mantiene la fecha de caducidad original. La revocación desactiva la clave. Usar un valor retirado devuelve 401. Nunca lo envíe al equipo de soporte.",
+        keyScopePolicy:
+          "Las ediciones mediante PUT /api/v1/integrations/apikeys/{id} solo pueden reducir ámbitos (registrados en el historial de cambios); intentar añadir permisos no concedidos devuelve 403. Los secretos de un solo uso en respuestas POST de emisión y rotación (IContainsSecretsInResponse) nunca se almacenan ni se repiten ante reintentos de idempotencia.",
         reviewTitle: "Comprobaciones pendientes",
         review:
           "Confirme la aprobación del servicio productor para cada operación, el aislamiento tras un cambio de cuenta y el comportamiento de las credenciales en caché cuando cambian los permisos de acceso. Antes de habilitar un flujo de trabajo con webhooks, compruebe la persistencia de los datos y verifique que el secreto solo se muestre una vez.",
         limitsTitle: "Acceso denegado o límite de solicitudes alcanzado",
         limits:
-          "Ante una respuesta 403, revise la política de acceso y las restricciones de IP. Ante una respuesta 429, respete el tiempo de espera indicado en Retry-After. No rote las credenciales para eludir un límite.",
+          "Ante una respuesta 403, revise la política de acceso, las funciones Integrations.ApiKeys.Enabled e Integrations.Enabled y las restricciones de IP. Ante una respuesta 429, respete Retry-After (X-RateLimit-* para ráfagas por minuto; X-Quota-* para ciclos mensuales). Ante 503, los contadores o la verificación de autoridad fallaron de forma segura. No rote la clave para eludir un límite.",
         management: "Rutas de gestión",
         managementIntro:
-          "Para gestionar los recursos desde la interfaz, utilice una sesión autorizada del personal. Una clave de API autenticada también puede cumplir la política OperationalUserOnly. Ambos controladores comprueban el permiso indicado para cada operación. Las operaciones con claves de API requieren el contexto de un inquilino. El encabezado X-API-Key por sí solo no concede acceso.",
+          "Para gestionar los recursos desde la interfaz, utilice una sesión autorizada del personal. Una clave de API autenticada también puede cumplir la política OperationalUserOnly. Ambos controladores comprueban el permiso indicado para cada operación, y los endpoints de claves de API exigen Integrations.Enabled, Integrations.ApiKeys.Enabled y contexto de inquilino. El encabezado X-API-Key por sí solo no concede acceso.",
         connections: "Conexiones",
         keys: "Claves de API",
         hooks: "Suscripciones a webhooks y entregas",

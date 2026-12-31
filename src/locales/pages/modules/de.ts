@@ -2457,7 +2457,7 @@ export const de = {
           "Diese Prüfungen gelten für den CONNECT-Integrationszweig (modules/scripe-connect). Die Kompatibilität von Identitäten und der Umgang mit Zugangsdaten müssen noch geprüft werden. Daraus ergibt sich weder eine Freigabe für die Bereitstellung noch die Befugnis, Buchungen, Zahlungen oder externe Anbieter zu ändern.",
         accessTitle: "Prüfen, ob eine Anfrage fortgesetzt werden darf",
         access:
-          "Prüfen Sie die Registrierung des Moduls, den Nutzungsanspruch des Mandanten und die Funktionseinstellung getrennt. Prüfen Sie dann die Berechtigung des Aufrufers, den Geltungsbereich für die Ressource und den Feldzugriff. Ein ausgeblendeter Menüeintrag verhindert keinen Zugriff. Behandeln Sie gesperrte Felder als nicht verfügbar. Senden Sie Platzhalter niemals als geänderte Werte zurück.",
+          "Prüfen Sie die Registrierung des Moduls, den Nutzungsanspruch des Mandanten und die Funktionseinstellung getrennt. Prüfen Sie dann die Berechtigung des Aufrufers, den Geltungsbereich für die Ressource und den Feldzugriff. Ein ausgeblendeter Menüeintrag verhindert keinen Zugriff. Behandeln Sie gesperrte Felder als nicht verfügbar und senden Sie Platzhalter niemals als geänderte Werte zurück. Feldbeschränkungen greifen beim Lesen (GET) und Aktualisieren (PUT) einheitlich über die Ressourcen apikeys und integrations.",
         plainTitle: "Kein API-Schlüssel angegeben",
         plain:
           "Auch ohne das Modul Integrations durchläuft eine gewöhnliche Anfrage die üblichen Prüfungen zur Authentifizierung und Autorisierung. Dadurch wird kein anonymer Zugriff gewährt.",
@@ -2497,6 +2497,10 @@ export const de = {
         secretTitle: "Zugangsdaten aus regulären Datensätzen heraushalten",
         secret:
           "Zeigen Sie auf Detailseiten für API-Schlüssel und Webhooks nur Metadaten an. Ein Webhook-Geheimnis darf ausschließlich einmalig in der Antwort auf eine autorisierte Erstellung oder Rotation erscheinen. Geben Sie es niemals über eine Detailabfrage preis. Halten Sie Geheimnisse aus URLs, Protokollen, gemeinsam genutzten Caches, der Zwischenablage und dem Browserspeicher heraus.",
+        keyIdentity:
+          "API-Schlüssel sind bereitstellungsgebundene Zugangsdaten mit dem Präfix sc_live_ (die 8-stellige Kennung nach sc_live_ wird als Anzeigepräfix gespeichert; leiten Sie aus Namen oder Präfix niemals eine Umgebung oder Berechtigung ab). In diesem Release gibt es keinen separaten Test- oder Sandbox-Schlüsseltyp. Persönliche Zugriffstoken (scr_pat_ über Authorization: Bearer) sind getrennte Betreiber-Zugangsdaten innerhalb desselben aktiven Mandantenkontingents.",
+        keyQuotaConfig:
+          "Über PUT /api/v1/integrations/apikeys/{id} liegt das Standardlimit für RateLimitPerMinute bei 100, BurstAllowancePercent gewährt einen kurzen Minuten-Puffer, MonthlyQuota begrenzt das Monatsvolumen, QuotaResetDay (1–28, Standard 1) bestimmt den monatlichen UTC-Zykluswechsel und AlertThresholdPercent (0–100, Standard 80) die Warnschwelle. Schutzprüfungen pro Minute laufen vor der Monatszählung.",
         keySetupTitle: "Einen API-Schlüssel erstellen",
         keyBasicsTitle: "Grundlagen",
         keyBasics:
@@ -2526,22 +2530,24 @@ export const de = {
         keyRotationReceipt:
           "Wenn die Rotation erfolgreich war, die Details aber nicht geladen wurden, wiederholen Sie nur die GET-Anfrage. Der geheime Schlüssel lässt sich nicht erneut anzeigen. Verwenden Sie die gespeicherte Kopie. Falls Sie sie verloren haben, prüfen Sie vor einer erneuten Rotation, welche Dienste den Schlüssel nutzen. Beim Bestätigen des Hinweises wird keine POST-Anfrage gesendet.",
         keyRejected:
-          "Gibt bereits die Anfrage zum Erstellen des Schlüssels den Status 422 zurück, prüfen Sie die Eingaben und das Schlüsselkontingent des Mandanten vor einem erneuten Versuch. Gibt die Rotation den Status 422 zurück, prüfen Sie, ob der Schlüssel abgelaufen ist oder widerrufen wurde.",
+          "Gibt die Erstellungsanfrage den Status 422 zurück (ApiKey.QuotaExceeded oder Validierungsfehler), prüfen Sie Eingaben und das kombinierte aktive Kontingent des Mandanten (API-Schlüssel plus persönliche Zugriffstoken). Liefert der Server 503 (ApiKey.QuotaUnavailable), konnte das Limit nicht geprüft werden und es wurde kein Schlüssel erzeugt. Gibt die Rotation 422 zurück, prüfen Sie Ablauf oder Widerruf.",
         keyUnconfirmed:
           "Wiederholen Sie die Erstellung oder Rotation nicht, solange das Ergebnis unklar ist. Prüfen Sie die Schlüsselliste des ursprünglichen Mandanten auf einen neuen Eintrag. Bei einer Rotation bleibt die ID gleich. Der Eintrag allein bestätigt daher keine Rotation. Die Detailseite kann den geheimen Wert nicht wiederherstellen. Bitten Sie den Mandantenadministrator, das Ergebnis zu bestätigen.",
         keyReadback:
           "Warten Sie nach Änderungen an Einstellungen oder Berechtigungen, bis die Schlüsseldetails neu geladen sind. Die Antwort 204 auf PUT bestätigt die Speicherung. Liefert der nächste GET-Aufruf 503, wiederholen Sie nur den GET-Aufruf. Bei unklarem PUT-Ergebnis prüfen Sie vor dem erneuten Speichern die aktuellen Werte im ursprünglichen Mandanten.",
         keyRetirement:
           "Stimmen Sie die Rotation mit allen Anwendungen ab, die den Schlüssel verwenden. Die Rotation macht den alten Wert ungültig und behält das Ablaufdatum bei. Ein Widerruf deaktiviert den Schlüssel. Ein ausgemusterter Schlüssel führt zu 401. Senden Sie ihn niemals an den Support.",
+        keyScopePolicy:
+          "Aktualisierungen über PUT /api/v1/integrations/apikeys/{id} dürfen Berechtigungen nur einschränken (mit Protokollierung in der Änderungshistorie); nicht gewährte Scopes führen zu 403. Einmalsecrets in POST-Antworten bei Erstellung und Rotation (IContainsSecretsInResponse) werden bei Idempotenz-Wiederholungen niemals zwischengespeichert oder erneut ausgegeben.",
         reviewTitle: "Noch ausstehende Prüfungen",
         review:
           "Prüfen Sie für jeden Vorgang die Freigabe durch den Quelldienst, die Isolation nach einem Kontowechsel und das Verhalten zwischengespeicherter Zugangsdaten nach einer Änderung der Zugriffsrechte. Prüfen Sie vor der Aktivierung eines Webhook-Ablaufs die dauerhafte Speicherung und die Beschränkung auf die einmalige Ausgabe des Geheimnisses.",
         limitsTitle: "Zugriff verweigert oder Anfragelimit erreicht",
         limits:
-          "Prüfen Sie bei 403 die Zugriffsrichtlinie und die IP-Beschränkungen. Beachten Sie bei 429 den Header Retry-After. Wechseln Sie keine Zugangsdaten, um ein Limit zu umgehen.",
+          "Prüfen Sie bei 403 die Zugriffsrichtlinie, die Funktionen Integrations.ApiKeys.Enabled und Integrations.Enabled sowie IP-Beschränkungen. Beachten Sie bei 429 den Header Retry-After (X-RateLimit-* für Minutenlimits; X-Quota-* für Monatszyklen). Bei 503 schlugen Zähler- oder Autorisierungsprüfungen fail-closed fehl. Rotieren Sie keinen Schlüssel zur Umgehung eines Limits.",
         management: "Verwaltungsrouten",
         managementIntro:
-          "Verwenden Sie für die Verwaltung über die Oberfläche eine autorisierte Mitarbeitersitzung. Auch ein authentifizierter API-Schlüssel kann die Richtlinie OperationalUserOnly erfüllen. Beide Controller prüfen weiterhin die für den jeweiligen Vorgang angegebene Berechtigung. Vorgänge mit API-Schlüsseln erfordern einen Mandanten. Der Header X-API-Key allein gewährt keinen Zugriff.",
+          "Verwenden Sie für die Verwaltung über die Oberfläche eine autorisierte Mitarbeitersitzung. Auch ein authentifizierter API-Schlüssel kann die Richtlinie OperationalUserOnly erfüllen. Beide Controller prüfen die je Vorgang genannte Berechtigung, und API-Schlüssel-Endpunkte erfordern Integrations.Enabled, Integrations.ApiKeys.Enabled sowie einen aktiven Mandantenkontext. Der Header X-API-Key allein gewährt keinen Zugriff.",
         connections: "Verbindungen",
         keys: "API-Schlüssel",
         hooks: "Webhook-Abonnements und Zustellungen",
