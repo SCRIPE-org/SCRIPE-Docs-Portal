@@ -23,6 +23,12 @@ const sections: DocSection[] = [
         auth: "webhooks.view",
       },
       {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}",
+        descriptionKey: "apiReference.webhookEmailApi.getWebhookDesc",
+        auth: "webhooks.view",
+      },
+      {
         method: "POST",
         path: "/api/v1/webhooks",
         descriptionKey: "apiReference.webhookEmailApi.createWebhookDesc",
@@ -46,6 +52,48 @@ const sections: DocSection[] = [
         descriptionKey: "apiReference.webhookEmailApi.testWebhookDesc",
         auth: "webhooks.update",
       },
+      {
+        method: "POST",
+        path: "/api/v1/webhooks/{id}/rotate-secret",
+        descriptionKey: "apiReference.webhookEmailApi.rotateSecretDesc",
+        auth: "webhooks.update",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/events",
+        descriptionKey: "apiReference.webhookEmailApi.webhookEventsDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey: "apiReference.webhookEmailApi.webhookSummaryDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey: "apiReference.webhookEmailApi.recentDeliveriesDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey: "apiReference.webhookEmailApi.webhookAuditDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/logs",
+        descriptionKey: "apiReference.webhookEmailApi.webhookLogsDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        descriptionKey: "apiReference.webhookEmailApi.ownerOptionsDesc",
+        auth: "webhooks.view + create|update",
+      },
     ],
   },
   {
@@ -57,6 +105,9 @@ const sections: DocSection[] = [
         filename: "POST /api/v1/webhooks — Request",
         code: `{
   "url": "https://api.example.com/webhooks/scripe",
+  "name": "Production CRM Sync",
+  "environment": "Production",
+  "useCase": "Sync customer account and tenant lifecycle events",
   "description": "Sync curated user and tenant lifecycle changes",
   "events": [
     "user.created",
@@ -73,9 +124,19 @@ const sections: DocSection[] = [
     "customer_account.invited",
     "tenant.updated"
   ],
+  "subscribeAllEvents": false,
+  "tags": ["crm", "prod-sync"],
   "scope": "tenant_only",
   "maxRetries": 3,
-  "maxConsecutiveFailures": 10
+  "maxConsecutiveFailures": 10,
+  "timeoutSeconds": 30,
+  "retryBackoffStrategy": "Exponential",
+  "initialRetryDelaySeconds": 10,
+  "maxRetryDelaySeconds": 1800,
+  "deadLetterEnabled": true,
+  "alertingEnabled": true,
+  "alertFailureRatePercent": 5,
+  "alertWindowMinutes": 15
 }`,
       },
       {
@@ -101,6 +162,57 @@ const sections: DocSection[] = [
 // X-Webhook-Attempt: 1
 // X-Webhook-Id: subscription-uuid
 // Signature input: "{X-Webhook-Timestamp}.{rawBody}"`,
+      },
+      {
+        label: "Command Center & Audit",
+        language: "json",
+        filename: "GET /summary, /deliveries/recent & /{id}/audit",
+        code: `// GET /api/v1/webhooks/summary?days=30 (alias: /api/v1/webhooks/dashboard-summary)
+{
+  "days": 30,
+  "totalEndpoints": 4,
+  "activeEndpoints": 3,
+  "totalEventSubscriptions": 18,
+  "p95LatencyMs": 142.5,
+  "successRatePct": 99.2,
+  "successRateDeltaPp": 0.4,
+  "failedDeltaPct": -12.5,
+  "activeEndpointsDelta": 1
+}
+
+// GET /api/v1/webhooks/deliveries/recent?status=all&limit=20 (scheme://host[:port] only; omits headers/payload/body/query)
+// Status values: Pending | Delivered | Retrying | DeadLettered | Failed (when deadLetterEnabled is false)
+{
+  "items": [
+    {
+      "id": "delivery-uuid",
+      "subscriptionId": "sub-uuid",
+      "endpointName": "Production CRM Sync",
+      "endpointUrlHost": "https://api.example.com",
+      "eventType": "customer_account.created",
+      "status": "Delivered",
+      "httpStatusCode": 200,
+      "attemptNumber": 1,
+      "maxAttempts": 4,
+      "latencyMs": 84.2,
+      "isSuccess": true
+    }
+  ]
+}
+
+// GET /api/v1/webhooks/{id}/audit?limit=20 (redacted timeline; omits secrets, emails, user IDs, user agents, raw old/new values)
+{
+  "items": [
+    {
+      "id": "audit-uuid",
+      "action": "UpdateWebhook",
+      "actorName": "Ops Lead",
+      "actorInitials": "OL",
+      "summary": "Updated webhook policy",
+      "occurredAt": "2026-12-31T10:00:00Z"
+    }
+  ]
+}`,
       },
     ],
   },

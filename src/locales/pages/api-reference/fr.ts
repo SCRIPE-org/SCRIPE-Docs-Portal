@@ -375,17 +375,33 @@ export const fr = {
         "Ce compartiment assure que SCRIPE ne se fatigue pas de requêtes lentes, en externalisant tout le réseau distant sur les processus (Workers) en tche de fond Hangfire.",
       webhooksTitle: "Points de Terminaison Webhook",
       webhooksIntro:
-        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF par HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} ». Utilisez les événements sélectionnés tels que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited.",
+        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF par HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} » dans X-Webhook-Signature. Utilisez les événements sélectionnés tels que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited, ou activez subscribeAllEvents (sans joker « * ») avec jusqu'à 10 tags ASCII.",
       listWebhooksDesc:
-        "Liste les abonnements Webhook du périmètre courant (métadonnées uniquement, sans secret).",
+        "Liste les abonnements Webhook du périmètre courant (filtre ?environment optionnel ; métadonnées uniquement avec sentinelle fixe masquée).",
+      getWebhookDesc:
+        "Récupère un abonnement avec timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags et alertes (secret masqué).",
       createWebhookDesc:
-        "Crée un abonnement Webhook (le serveur génère automatiquement le secret HMAC-SHA256 et le renvoie une seule fois dans 201 Created).",
+        "Crée un abonnement Webhook (environment immuable Production|Staging|Development, subscribeAllEvents, tags, politique de backoff et alertes ; le serveur génère le secret HMAC-SHA256 et le renvoie une seule fois dans 201 Created).",
       updateWebhookDesc:
-        "Met à jour l'URL HTTPS, les événements sélectionnés, le périmètre ou les seuils de reprise (les valeurs invalides sont rejetées).",
+        "Met à jour l'URL HTTPS, les événements ou subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags ou alertes (environment est immuable ; les valeurs invalides sont rejetées).",
       deleteWebhookDesc:
         "Destruction de la passerelle de communication événementielle (Event Dispatcher).",
       testWebhookDesc:
         "Un 'Ping' formel qui simule une attaque de webhook factice pour vous garantir l'ouverture réseau des pares-feux de vos serveurs de réception clients.",
+      rotateSecretDesc:
+        "Fait tourner le secret HMAC-SHA256 avec période de grâce de 24h en double signature (nouveau secret renvoyé une seule fois).",
+      webhookEventsDesc:
+        "Liste le catalogue d'événements pris en charge avec modèles samplePayloadJson.",
+      webhookSummaryDesc:
+        "Récupère les indicateurs du centre de commande (?days=30, max 90 ; inclut p95LatencyMs, totalEventSubscriptions et deltas ; alias /dashboard-summary).",
+      recentDeliveriesDesc:
+        "Liste les livraisons récentes multi-endpoints (?status=all|failed|retrying&limit=20, max 100 ; hôte uniquement sans en-têtes ni charges utiles, avec statut Failed si deadLetterEnabled vaut false).",
+      webhookAuditDesc:
+        "Liste la chronologie d'audit expurgée (?limit=20, max 100 ; omet anciennes/nouvelles valeurs, secrets, e-mails, identifiants utilisateur et user-agents).",
+      webhookLogsDesc:
+        "Récupère les journaux paginés d'un abonnement (filtre ?isSuccess pris en charge).",
+      ownerOptionsDesc:
+        "Liste les responsables opérationnels sans données PII (UserId, DisplayName, Initials sans e-mail ; exige webhooks.view et webhooks.create ou webhooks.update).",
       emailTitle: "Le Hub Central d'E-mail",
       emailIntro:
         "Plateforme robuste intégrée au serveur avec rétentions, annulations programmées, sondages d'échec d'envoi et file d'attente (Queue) robuste.",
