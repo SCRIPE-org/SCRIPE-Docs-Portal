@@ -358,12 +358,13 @@ export const es = {
         "No se interviene con la carga de la API, estas operaciones se meten a túneles asíncronos respaldados por colas de eventos (Hangfire).",
       webhooksTitle: "Suscripciones (Webhooks)",
       webhooksIntro:
-        "SCRIPE envía solicitudes HTTP POST firmadas a los destinos suscritos. Usa estos nombres de evento para las cuentas de cliente. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Paginador estándar.",
+        'SCRIPE envía solicitudes HTTP POST firmadas a endpoints HTTPS validados contra SSRF mediante HMAC-SHA256 sobre "{X-Webhook-Timestamp}.{rawBody}". Use claves curadas como customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked y customer_account.invited.',
+      listWebhooksDesc:
+        "Lista las suscripciones Webhook del alcance actual (solo metadatos, sin secretos).",
       createWebhookDesc:
-        "Crear suscripción de Webhook que emite el HASH Seed originario de seguridad.",
+        "Crea una suscripción Webhook (el servidor genera automáticamente el secreto HMAC-SHA256 y lo devuelve una sola vez en 201 Created).",
       updateWebhookDesc:
-        "Alteración transitoria (poner en pausa / cambiar la URL objetivo de envío).",
+        "Actualiza la URL HTTPS, los eventos curados, el alcance o los umbrales de reintento (se rechazan valores inválidos).",
       deleteWebhookDesc: "Matar suscripción (desvincula a tus sistemas externos de eventos).",
       testWebhookDesc:
         "Validar ping entre tu servidor y SCRIPE para descartar bloqueos de firewall antes de usarlo.",

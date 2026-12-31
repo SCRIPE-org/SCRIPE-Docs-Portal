@@ -309,10 +309,13 @@ export const ru = {
       intro: "Асинхронные коммуникации с внешним миром через фоновые задачи (Hangfire).",
       webhooksTitle: "Событийные Webhooks",
       webhooksIntro:
-        "SCRIPE отправляет подписанные HTTP POST-запросы на адреса подписчиков. Для учётных записей клиентов используйте следующие имена событий. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Список webhook-подписок тенанта.",
-      createWebhookDesc: "Создание подписки с генерацией HMAC-секрета.",
-      updateWebhookDesc: "Обновление URL или статуса webhook.",
+        "SCRIPE отправляет подписанные HTTP POST-запросы на HTTPS-адреса, прошедшие SSRF-валидацию, с подписью HMAC-SHA256 от «{X-Webhook-Timestamp}.{rawBody}». Используйте ключи из каталога: customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked и customer_account.invited.",
+      listWebhooksDesc:
+        "Список webhook-подписок текущей области (только метаданные, без секретов).",
+      createWebhookDesc:
+        "Создаёт webhook-подписку (сервер автоматически генерирует секрет HMAC-SHA256 и возвращает его один раз в ответе 201 Created).",
+      updateWebhookDesc:
+        "Обновляет HTTPS URL, выбранные события, область действия или лимиты повторов (некорректные значения отклоняются).",
       deleteWebhookDesc: "Удаление подписки.",
       testWebhookDesc: "Отправка тестового события (Ping) для проверки связи с удаленным сервером.",
       emailTitle: "Система E-mail",

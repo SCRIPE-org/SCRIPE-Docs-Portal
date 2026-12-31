@@ -54,10 +54,10 @@ const sections: DocSection[] = [
       {
         label: "Create Webhook",
         language: "json",
-        filename: "POST /webhooks — Request",
+        filename: "POST /api/v1/webhooks — Request",
         code: `{
   "url": "https://api.example.com/webhooks/scripe",
-  "secret": "whsec_a1b2c3d4e5f6...",
+  "description": "Sync curated user and tenant lifecycle changes",
   "events": [
     "user.created",
     "user.updated",
@@ -71,35 +71,36 @@ const sections: DocSection[] = [
     "customer_account.blocked",
     "customer_account.unblocked",
     "customer_account.invited",
-    "tenant.settings_changed"
+    "tenant.updated"
   ],
-  "isActive": true,
-  "description": "Sync user changes to external system"
+  "scope": "tenant_only",
+  "maxRetries": 3,
+  "maxConsecutiveFailures": 10
 }`,
       },
       {
         label: "Webhook Payload",
         language: "json",
         filename: "Webhook Delivery Payload",
-        code: `// POST to subscriber URL
+        code: `// POST to subscribed HTTPS URL (signing secret is generated server-side once on create/rotate;
+// ordinary GET responses return metadata with a fixed masked sentinel "••••••••")
 {
-  "id": "event-uuid",
-  "type": "user.created",
+  "event": "user.created",
   "timestamp": "2026-02-20T15:30:00Z",
   "tenantId": "tenant-uuid",
-  "data": {
-    "userId": "user-uuid",
-    "email": "new-user@acme.com",
-    "firstName": "John",
-    "role": "Manager"
-  },
-  "signature": "sha256=abc123..."
+  "actorId": "actor-uuid",
+  "actorTenantId": "actor-tenant-uuid",
+  "resultId": "opaque-encrypted-id"
 }
 
 // Headers:
-// X-Webhook-Signature: sha256=HMAC(secret, body)
-// X-Webhook-Id: event-uuid
-// X-Webhook-Retry: 0`,
+// X-Webhook-Signature: sha256=<current_hex>[,sha256=<previous_hex>]
+// X-Webhook-Timestamp: 1771591800
+// X-Webhook-Event: user.created
+// X-Webhook-Delivery: event-delivery-uuid
+// X-Webhook-Attempt: 1
+// X-Webhook-Id: subscription-uuid
+// Signature input: "{X-Webhook-Timestamp}.{rawBody}"`,
       },
     ],
   },
@@ -119,11 +120,23 @@ const sections: DocSection[] = [
       ["customer_account.blocked", "Customer account blocked", "Event-specific payload"],
       ["customer_account.unblocked", "Customer account unblocked", "Event-specific payload"],
       ["customer_account.invited", "Customer account invitation", "Event-specific payload"],
-      ["tenant.created", "New tenant created", "tenantId, name, parentId"],
-      ["tenant.settings_changed", "Tenant settings updated", "tenantId, changedSettings"],
-      ["role.permissions_changed", "Role permissions modified", "roleId, addedPerms, removedPerms"],
-      ["security.login_failed", "Failed login attempt", "email, ip, attempts"],
-      ["security.account_locked", "Account locked out", "userId, lockoutEnd"],
+      ["tenant.created", "New tenant created", "Event-specific payload (tenant context)"],
+      ["tenant.updated", "Tenant settings changed", "Event-specific payload (tenant context)"],
+      [
+        "role.updated",
+        "Role permissions or name changed",
+        "Event-specific payload (non-sensitive fields)",
+      ],
+      [
+        "security.login_failed",
+        "Failed login attempt",
+        "Event-specific payload (redacted credentials)",
+      ],
+      [
+        "security.account_locked",
+        "Account locked out",
+        "Event-specific payload (redacted credentials)",
+      ],
     ],
   },
 
@@ -354,5 +367,5 @@ registerPage({
     "security/audit-compliance",
     "api-reference/admin-api",
   ],
-  lastUpdated: "2026-12-26",
+  lastUpdated: "2026-12-31",
 });

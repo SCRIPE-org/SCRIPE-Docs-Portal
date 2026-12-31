@@ -290,10 +290,13 @@ export const de = {
       intro: "Schnittstellen für die Kommunikation nach außen und In-App-Benachrichtigungen.",
       webhooksTitle: "Webhooks",
       webhooksIntro:
-        "SCRIPE sendet signierte HTTP-POST-Anfragen an abonnierte Endpunkte. Verwenden Sie für Kundenkonten die folgenden Ereignisnamen. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Listet alle Webhooks des aktuellen Mandanten auf.",
-      createWebhookDesc: "Erstellt einen neuen Webhook.",
-      updateWebhookDesc: "Aktualisiert Webhook-Daten.",
+        'SCRIPE sendet signierte HTTP-POST-Anfragen an SSRF-geprüfte HTTPS-Endpunkte mit HMAC-SHA256 über "{X-Webhook-Timestamp}.{rawBody}". Verwenden Sie kuratierte Ereignisnamen wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited.',
+      listWebhooksDesc:
+        "Listet alle Webhooks des aktuellen Scopes auf (nur Metadaten, keine Geheimnisse).",
+      createWebhookDesc:
+        "Erstellt ein Webhook-Abonnement (der Server generiert das HMAC-SHA256-Signaturgeheimnis automatisch und gibt es einmalig in 201 Created zurück).",
+      updateWebhookDesc:
+        "Aktualisiert HTTPS-URL, kuratierte Ereignisse, Scope oder Retry-Schwellenwerte (ungültige Werte werden abgelehnt).",
       deleteWebhookDesc: "Löscht einen Webhook.",
       testWebhookDesc: "Sendet ein Test-Ereignis zur Überprüfung der Verbindung.",
       emailTitle: "E-Mail-System",

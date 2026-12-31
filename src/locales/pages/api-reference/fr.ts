@@ -375,12 +375,13 @@ export const fr = {
         "Ce compartiment assure que SCRIPE ne se fatigue pas de requêtes lentes, en externalisant tout le réseau distant sur les processus (Workers) en tche de fond Hangfire.",
       webhooksTitle: "Points de Terminaison Webhook",
       webhooksIntro:
-        "SCRIPE envoie des requêtes HTTP POST signées aux points de terminaison abonnés. Utilisez ces noms d’événement pour les comptes clients. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Consultation paginée.",
+        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF par HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} ». Utilisez les événements sélectionnés tels que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited.",
+      listWebhooksDesc:
+        "Liste les abonnements Webhook du périmètre courant (métadonnées uniquement, sans secret).",
       createWebhookDesc:
-        "Déclare la route distante, la clé secrète partagée, et la collection de mots clés d'événements déclencheurs désirés.",
+        "Crée un abonnement Webhook (le serveur génère automatiquement le secret HMAC-SHA256 et le renvoie une seule fois dans 201 Created).",
       updateWebhookDesc:
-        "Sert de levier d'interruption temporaire pour geler l'abonnement du webhook aux événements (Pause/Actif).",
+        "Met à jour l'URL HTTPS, les événements sélectionnés, le périmètre ou les seuils de reprise (les valeurs invalides sont rejetées).",
       deleteWebhookDesc:
         "Destruction de la passerelle de communication événementielle (Event Dispatcher).",
       testWebhookDesc:

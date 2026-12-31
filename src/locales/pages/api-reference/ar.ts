@@ -273,10 +273,12 @@ export const ar = {
         "تعالج واجهة البريد وخطافات الويب (Webhooks) عمليات الاتصال مع الأنظمة والأشخاص خارج SCRIPE.",
       webhooksTitle: "خطافات الويب (Webhooks)",
       webhooksIntro:
-        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "قائمة بالـ Webhooks التابعة للوحدة.",
-      createWebhookDesc: "إنشاء Webhook جديد محمي بـ HMAC.",
-      updateWebhookDesc: "تحديث المسار أو الأحداث للـ Webhook.",
+        'يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين HTTPS المتحقّق من خلوها من مخاطر SSRF بتوقيع HMAC-SHA256 على الصيغة "{X-Webhook-Timestamp}.{rawBody}". استخدم أسماء الأحداث المعتمدة مثل customer_account.created وcustomer_account.updated وcustomer_account.deleted وcustomer_account.blocked وcustomer_account.unblocked وcustomer_account.invited.',
+      listWebhooksDesc: "عرض اشتراكات Webhook للنطاق الحالي (بيانات وصفية فقط بدون أسرار).",
+      createWebhookDesc:
+        "إنشاء اشتراك Webhook (يولّد الخادم سرّ التوقيع HMAC-SHA256 تلقائياً ويعيده مرة واحدة فقط في استجابة 201 Created).",
+      updateWebhookDesc:
+        "تحديث مسار HTTPS أو الأحداث المعتمدة أو النطاق أو حدود إعادة المحاولة (تُرفض القيم غير الصالحة).",
       deleteWebhookDesc: "حذف Webhook.",
       testWebhookDesc: "تجربة فحص اتصال الخدمة.",
       emailTitle: "نظام البريد الإلكتروني",

@@ -279,10 +279,12 @@ export const zh = {
       intro: "处理所有向外扩展（E-mail、外部接口）与向内触达（内部红点消息）的信息发布。",
       webhooksTitle: "Webhook 订阅钩子",
       webhooksIntro:
-        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "当前挂载订阅目录。",
-      createWebhookDesc: "分配地址、钩住系统事件列表并产生初始鉴权防伪种子（HMAC Secret）。",
-      updateWebhookDesc: "切换钩子有效状态、事件数组修改或目标地址转换。",
+        'SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送签名 HTTP POST 请求，使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 计算签名。请使用目录中的标准事件名，如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked 和 customer_account.invited。',
+      listWebhooksDesc: "列出当前作用域的 Webhook 订阅（仅返回元数据，不暴露密钥）。",
+      createWebhookDesc:
+        "创建 Webhook 订阅（由服务端自动生成 HMAC-SHA256 签名密钥，并仅在 201 Created 响应中返回一次）。",
+      updateWebhookDesc:
+        "更新 HTTPS 目标 URL、目录事件、作用域或重试阈值（无效作用域或未知事件将被拒绝）。",
       deleteWebhookDesc: "中止并消除外部系统对本地事件的嗅探权。",
       testWebhookDesc: "强制生成一个测试载荷发往指定服务端，验证防火墙是否阻挡了 HTTP 通讯。",
       emailTitle: "全局邮递队列系统",
