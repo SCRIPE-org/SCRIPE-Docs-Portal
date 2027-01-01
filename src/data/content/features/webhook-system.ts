@@ -75,7 +75,7 @@ const sections: DocSection[] = [
     public string[] Tags { get; set; } = [];             // Max 10 lowercase ASCII tags
 
     [Required] [AuditRedacted] [MaxLength(128)]
-    public string Secret { get; set; } = string.Empty;   // Compact AES-256-GCM at rest (<= 88 chars)
+    public string Secret { get; set; } = string.Empty;   // AES-256-GCM at rest; plaintext uses "sc_whsec_" + 64 hex chars (73 chars; legacy 64-char hex supported)
 
     [AuditRedacted] [MaxLength(128)]
     public string? PreviousSecret { get; set; }          // Previous secret during 24h rotation grace

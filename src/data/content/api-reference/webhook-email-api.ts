@@ -144,6 +144,7 @@ const sections: DocSection[] = [
         language: "json",
         filename: "Webhook Delivery Payload",
         code: `// POST to subscribed HTTPS URL (signing secret is generated server-side once on create/rotate;
+// new secrets use prefix "sc_whsec_" + 64 hex chars (73 chars), backward-compatible with legacy 64-char hex;
 // ordinary GET responses return metadata with a fixed masked sentinel "••••••••")
 {
   "event": "user.created",

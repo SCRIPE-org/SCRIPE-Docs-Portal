@@ -285,7 +285,7 @@ export const zh = {
       getWebhookDesc:
         "获取单个 Webhook 订阅详情，包含 timeoutSeconds (1–60)、retryBackoffStrategy (Exponential|Linear|Fixed)、initialRetryDelaySeconds (1–300)、maxRetryDelaySeconds (10–86400)、deadLetterEnabled、tags 与告警阈值（密钥始终掩码）。",
       createWebhookDesc:
-        "创建 Webhook 订阅（支持不可变 environment Production|Staging|Development、subscribeAllEvents、tags、退避策略及告警配置；由服务端自动生成 HMAC-SHA256 签名密钥，并仅在 201 Created 响应中返回一次）。",
+        "创建 Webhook 订阅（支持不可变 environment Production|Staging|Development、subscribeAllEvents、tags、退避策略及告警配置；由服务端自动生成带 sc_whsec_ 前缀加 64 位十六进制字符的 HMAC-SHA256 签名密钥，向后兼容旧版 64 位十六进制密钥，并仅在 201 Created 响应中返回一次）。",
       updateWebhookDesc:
         "更新 HTTPS 目标 URL、目录事件或 subscribeAllEvents、retryBackoffStrategy、timeoutSeconds、deadLetterEnabled、tags 与告警阈值（environment 创建后不可变；无效值将被拒绝）。",
       deleteWebhookDesc: "中止并消除外部系统对本地事件的嗅探权。",

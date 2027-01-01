@@ -275,6 +275,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
 
     const payloadCode = payloadTab?.code ?? "";
     for (const term of [
+      "sc_whsec_",
       "X-Webhook-Signature",
       "X-Webhook-Timestamp",
       "X-Webhook-Event",
@@ -332,6 +333,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
       "public int AlertWindowMinutes { get; set; } = 15;",
       "Pending, Delivered, Retrying, DeadLettered, Failed",
       "CryptographicOperations.FixedTimeEquals",
+      "sc_whsec_",
       "X-Webhook-Signature",
       "X-Webhook-Id",
     ]) {
@@ -520,7 +522,10 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "deadLetterEnabled",
           ],
         ],
-        ["createWebhookDesc", ["HMAC-SHA256", "201 Created", "subscribeAllEvents"]],
+        [
+          "createWebhookDesc",
+          ["HMAC-SHA256", "sc_whsec_", "64", "201 Created", "subscribeAllEvents"],
+        ],
         ["updateWebhookDesc", ["HTTPS", "retryBackoffStrategy", "timeoutSeconds"]],
         [
           "testWebhookDesc",
@@ -645,7 +650,7 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "409",
           ],
         ],
-        ["securityContent", ["AES-256-GCM", "GET"]],
+        ["securityContent", ["AES-256-GCM", "sc_whsec_", "64", "73", "GET"]],
         [
           "signatureWarning",
           [

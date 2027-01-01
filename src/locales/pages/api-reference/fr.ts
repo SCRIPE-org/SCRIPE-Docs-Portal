@@ -381,7 +381,7 @@ export const fr = {
       getWebhookDesc:
         "Récupère un abonnement avec timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags et alertes (secret masqué).",
       createWebhookDesc:
-        "Crée un abonnement Webhook (environment immuable Production|Staging|Development, subscribeAllEvents, tags, politique de backoff et alertes ; le serveur génère le secret HMAC-SHA256 et le renvoie une seule fois dans 201 Created).",
+        "Crée un abonnement Webhook (environment immuable Production|Staging|Development, subscribeAllEvents, tags, politique de backoff et alertes ; le serveur génère le secret HMAC-SHA256 préfixé sc_whsec_ + 64 caractères hexadécimaux, rétrocompatible avec les secrets hex à 64 caractères, et le renvoie une seule fois dans 201 Created).",
       updateWebhookDesc:
         "Met à jour l'URL HTTPS, les événements ou subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags ou alertes (environment est immuable ; les valeurs invalides sont rejetées).",
       deleteWebhookDesc:
