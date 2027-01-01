@@ -315,11 +315,12 @@ export const ru = {
       getWebhookDesc:
         "Получает карточку подписки, включая timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags и параметры оповещений (секрет замаскирован).",
       createWebhookDesc:
-        "Создаёт webhook-подписку (неизменяемое environment Production|Staging|Development, subscribeAllEvents, tags, политику повторов и оповещения; сервер генерирует секрет HMAC-SHA256 и возвращает его один раз в ответе 201 Created).",
+        "Создаёт webhook-подписку (неизменяемое environment Production|Staging|Development, subscribeAllEvents, tags, политику повторов и оповещения; сервер генерирует секрет HMAC-SHA256 с префиксом sc_whsec_ + 64 hex-символа, обратно совместимый со старым 64-символьным форматом, и возвращает его один раз в ответе 201 Created).",
       updateWebhookDesc:
         "Обновляет HTTPS URL, выбранные события или subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags и оповещения (environment неизменяемо; недопустимые значения отклоняются).",
       deleteWebhookDesc: "Удаление подписки.",
-      testWebhookDesc: "Отправка тестового события (Ping) для проверки связи с удаленным сервером.",
+      testWebhookDesc:
+        "Отправка ping-события webhook.test по умолчанию или примера { eventType } из IWebhookEventRegistry (422 Webhook.InvalidEventType при неизвестном типе).",
       rotateSecretDesc:
         "Ротация секрета HMAC-SHA256 с 24-часовым периодом двойной подписи (новый секрет возвращается однократно).",
       webhookEventsDesc: "Возвращает курируемый каталог событий с шаблонами samplePayloadJson.",

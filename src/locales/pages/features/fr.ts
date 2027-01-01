@@ -278,7 +278,7 @@ export const fr = {
         "Chaque charge utile est signée avec HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} » au moyen d'un secret chiffré au repos ; les requêtes GET renvoient uniquement des métadonnées et une sentinelle fixe masquée.",
       secretRotationTitle: "Rotation des Secrets (Délai de Grâce de 24h)",
       secretRotationIntro:
-        "Génère un nouveau secret (affiché une seule fois) tout en conservant l'ancien valide 24 heures ; pendant la transition, X-Webhook-Signature inclut les deux signatures sha256= séparées par une virgule.",
+        "Génère un nouveau secret (les modales de création/rotation l'affichent masqué par défaut avec bascule Eye et Copy une seule fois ; GET Detail/Edit reste définitivement Not exposed sans Eye ni Copy) tout en conservant l'ancien valide 24 heures avec les deux signatures sha256= dans X-Webhook-Signature.",
       includeChildrenTitle: "Hiérarchie des Locataires et Portées",
       includeChildrenIntro:
         "Les abonnements appliquent explicitement WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly ou AllTenants) ; subscribeAllEvents exclut les événements plateforme côté locataire et rejette toute portée non autorisée.",
@@ -290,7 +290,7 @@ export const fr = {
         "Avec MaxRetries = 3 par défaut (jusqu'à 10), les échecs réessayables (408, 429 avec Retry-After borné, 5xx et expirations) suivent retryBackoffStrategy (Exponential, Linear ou Fixed) avec initialRetryDelaySeconds (1–300) et maxRetryDelaySeconds (10–86400) plus jusqu'à 20% de gigue. Les 4xx non réessayables passent immédiatement en DeadLettered (si deadLetterEnabled = true) ou en statut terminal Failed (exclu du rejeu après 409).",
       deliveryLogsTitle: "Journaux de Livraison et Observabilité",
       deliveryLogsIntro:
-        "Consigne le statut (dont Failed), le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée et les en-têtes sûrs, ainsi que /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit expurgé, owner-options sans PII et samplePayloadJson sur /events.",
+        "Consigne le statut (dont Failed), le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée et les en-têtes sûrs, ainsi que /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit expurgé, owner-options sans PII, samplePayloadJson sur /events, l'explorateur et testeur d'événements via POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) et le kit 9 langages (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Types d'Événements de Webhooks",
       endpointsTitle: "Endpoints API des Webhooks",
       endpointsManagementTitle: "Gestion des Abonnements",

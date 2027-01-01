@@ -43,9 +43,10 @@ describe("CONNECT management reference", () => {
 
   it("distinguishes revocation, deletion, secret rotation and replay", () => {
     const grants = new Map(operations.map((row) => [row.method + " " + row.path, row.permission]));
-    expect(grants.size).toBe(31);
+    expect(grants.size).toBe(32);
     expect(operations).toHaveLength(grants.size);
     expect(grants.get("POST /api/v1/integrations/apikeys")).toBe("apikeys.create");
+    expect(grants.get("GET /api/v1/integrations/apikeys/{id}/endpoints")).toBe("apikeys.view");
     expect(grants.get("POST /api/v1/integrations/apikeys/{id}/rotate")).toBe("apikeys.update");
     expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}")).toBe("apikeys.delete");
     expect(grants.get("DELETE /api/v1/integrations/apikeys/{id}/permanent")).toBe("apikeys.delete");
@@ -252,6 +253,39 @@ describe("CONNECT management reference", () => {
       expect(overview.booking).toContain("reservations.view");
       expect(overview.badKeyTitle).toContain("X-API-Key");
       expect(overview.limits).toContain("Retry-After");
+      for (const key of ["discoveryTitle", "discoveryIntro", "kitAndVaultIntro"] as const) {
+        const text = Reflect.get(overview, key) as string;
+        expect(text).toEqual(expect.stringMatching(/\S/));
+        if (lang !== "en")
+          expect(text).not.toBe(Reflect.get(allDocsEn.modules.integrations.overview, key));
+      }
+      for (const term of [
+        "/api/v1/integrations/connect/whoami",
+        "Cache-Control: no-store",
+        "ApiKey.Required",
+        "/api/v1/integrations/apikeys/{id}/endpoints",
+        "apikeys.view",
+        "[OperationalUserOnly]",
+        "[PlatformUserPolicy]",
+        "[InternalServiceOnly]",
+      ]) {
+        expect(Reflect.get(overview, "discoveryIntro")).toContain(term);
+      }
+      for (const term of [
+        "Not exposed",
+        "REPLACE_WITH_YOUR_SCRIPE_API_KEY",
+        "canonicalApiBaseUrl",
+        "whoamiPath",
+        "Copy snippet",
+        "Copy AI prompt",
+        "Rust",
+        "Ruby",
+      ]) {
+        expect(Reflect.get(overview, "kitAndVaultIntro")).toContain(term);
+      }
+      expect(api.GetApiKeyEndpoints).toContain("v1");
+      expect(api.TestSubscription).toContain("webhook.test");
+      expect(api.TestSubscription).toContain("Webhook.InvalidEventType");
     });
   }
 });

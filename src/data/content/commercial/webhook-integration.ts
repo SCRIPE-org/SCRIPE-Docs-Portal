@@ -210,7 +210,8 @@ X-Webhook-Id: 9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
       {
         method: "POST",
         path: "/api/v1/webhooks/{id}/test",
-        descriptionKey: "Send test event",
+        descriptionKey:
+          "Send default webhook.test ping or optional { eventType } sample event (422 Webhook.InvalidEventType if unregistered)",
         auth: "Required",
         permission: "webhooks.update",
       },

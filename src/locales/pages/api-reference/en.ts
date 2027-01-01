@@ -344,11 +344,12 @@ export const en = {
       getWebhookDesc:
         "Get a single webhook subscription including timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags, and alerting thresholds (secret masked).",
       createWebhookDesc:
-        "Create a webhook subscription (immutable environment Production|Staging|Development, subscribeAllEvents, tags, delivery backoff, and alerting; server auto-generates the HMAC-SHA256 signing secret and returns it once in 201 Created).",
+        "Create a webhook subscription (immutable environment Production|Staging|Development, subscribeAllEvents, tags, delivery backoff, and alerting; server auto-generates the HMAC-SHA256 signing secret prefixed with sc_whsec_ + 64 hex chars, backward-compatible with legacy 64-char hex, and returns it once in 201 Created).",
       updateWebhookDesc:
         "Update HTTPS URL, curated or subscribeAllEvents catalog, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags, or alerting thresholds (environment is immutable; invalid values are rejected).",
       deleteWebhookDesc: "Delete a webhook subscription.",
-      testWebhookDesc: "Send a test event to the webhook URL to verify connectivity.",
+      testWebhookDesc:
+        "Send a test webhook ping (default webhook.test) or optional { eventType } IWebhookEventRegistry sample payload (422 Webhook.InvalidEventType if unknown).",
       rotateSecretDesc:
         "Rotate the HMAC-SHA256 signing secret with a 24-hour dual-signature grace period (returns new secret once).",
       webhookEventsDesc:

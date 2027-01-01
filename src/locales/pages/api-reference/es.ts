@@ -364,12 +364,12 @@ export const es = {
       getWebhookDesc:
         "Obtiene una suscripción con timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags y alertas (secreto enmascarado).",
       createWebhookDesc:
-        "Crea una suscripción Webhook (environment inmutable Production|Staging|Development, subscribeAllEvents, tags, política de backoff y alertas; el servidor genera el secreto HMAC-SHA256 y lo devuelve una sola vez en 201 Created).",
+        "Crea una suscripción Webhook (environment inmutable Production|Staging|Development, subscribeAllEvents, tags, política de backoff y alertas; el servidor genera el secreto HMAC-SHA256 con prefijo sc_whsec_ + 64 caracteres hexadecimales, retrocompatible con secretos hex de 64 caracteres, y lo devuelve una sola vez en 201 Created).",
       updateWebhookDesc:
         "Actualiza la URL HTTPS, eventos curados o subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags o alertas (environment es inmutable; se rechazan valores inválidos).",
       deleteWebhookDesc: "Matar suscripción (desvincula a tus sistemas externos de eventos).",
       testWebhookDesc:
-        "Validar ping entre tu servidor y SCRIPE para descartar bloqueos de firewall antes de usarlo.",
+        "Envía un ping predeterminado webhook.test o un payload de muestra { eventType } registrado en IWebhookEventRegistry (422 Webhook.InvalidEventType si no existe).",
       rotateSecretDesc:
         "Rota el secreto HMAC-SHA256 con 24h de gracia con firma dual (el nuevo secreto se muestra una vez).",
       webhookEventsDesc:

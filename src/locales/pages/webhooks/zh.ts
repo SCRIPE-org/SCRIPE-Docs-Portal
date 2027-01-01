@@ -19,9 +19,9 @@ export const zh = {
         "重试上限不含首次投递：默认 MaxRetries = 3（最高 10 次）时，可配置 timeoutSeconds（1–60，默认 30）、retryBackoffStrategy（Exponential、Linear、Fixed）、initialRetryDelaySeconds（1–300，默认 10）与 maxRetryDelaySeconds（10–86400，默认 1800）并叠加最高 20% 抖动，同时支持告警阈值（alertFailureRatePercent 1–100 默认 5、alertWindowMinutes 5–1440）。不可重试的 4xx 会立即结束（启用 deadLetterEnabled 进入 DeadLettered，禁用则进入终态 Failed 且不参与重放），429 遵循受限 Retry-After，且未激活订阅将拒绝死信重放（409）。",
       securityTitle: "HMAC-SHA256 签名安全",
       securityContent:
-        "Webhook 详情页仅显示带有固定掩码标记的元数据。签名密钥静态采用 AES-256-GCM 加密保存，仅可在获授权的创建或轮换响应中显示一次，绝不通过 GET 查询返回，且不得写入 URL、日志、共享缓存、剪贴板或浏览器存储。",
+        "Webhook 详情页仅显示带有固定掩码标记的元数据。签名密钥采用前缀 sc_whsec_ 加 64 位十六进制字符（共 73 字符，向后兼容旧版 64 位十六进制密钥），静态采用 AES-256-GCM 加密保存，仅可在获授权的创建或轮换响应中显示一次，绝不通过 GET 查询返回，且不得写入 URL、日志、共享缓存、剪贴板或浏览器存储。",
       signatureWarning:
-        "GET 列表与详情响应仅返回带固定掩码标记的元数据（不包含明文或末尾字符），owner-options 与 audit 均不返回 PII 邮箱。请仅从一次性的创建或轮换响应中获取签名密钥，切勿记录、缓存或复制到剪贴板。",
+        "GET Detail 与 Edit 视图始终显示 Not exposed 与固定掩码且不提供 Eye 或 Copy 按钮，owner-options 与 audit 均不返回 PII 邮箱。创建和轮换弹窗默认掩码隐藏一次性密钥并提供 Eye 显示切换与 Copy 按钮；请配合 9 语言验证工具包（Node.js (TS)、C# (.NET)、Python、Go、Rust、Java、PHP、Ruby、cURL 与 Other (AI Prompt)、Copy snippet + Copy AI prompt）使用。",
       registeringTitle: "Webhook 管理与可观测性 API",
       eventsEndpointDesc: "获取受支持事件目录及 samplePayloadJson 示例负载。",
       summaryEndpointDesc:

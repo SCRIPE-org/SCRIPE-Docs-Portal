@@ -255,7 +255,7 @@ export const zh = {
         '每个负载均使用静态加密存储的密钥对 "{X-Webhook-Timestamp}.{rawBody}" 进行 HMAC-SHA256 签名；常规 GET 查询仅返回带固定掩码标记的元数据。',
       secretRotationTitle: "密钥轮换 (24 小时宽限期)",
       secretRotationIntro:
-        "生成新密钥（在变更响应中仅显示一次）同时保留旧密钥 24 小时有效；在此期间 X-Webhook-Signature 通过逗号分隔同时携带新旧 sha256= 签名。",
+        "生成新密钥（创建与轮换弹窗默认掩码显示并提供 Eye 明文切换与 Copy 按钮，而 GET Detail/Edit 始终保持 Not exposed 且无 Eye/Copy），同时保留旧密钥 24 小时有效并在 X-Webhook-Signature 中携带双 sha256= 签名。",
       includeChildrenTitle: "租户层级与作用域",
       includeChildrenIntro:
         "订阅显式校验 WebhookScope 枚举（TenantOnly、TenantWithChildren、PlatformOnly 或 AllTenants）；subscribeAllEvents 为租户自动排除平台级事件并拒绝未授权作用域。",
@@ -267,7 +267,7 @@ export const zh = {
         "默认 MaxRetries = 3（最高 10 次）时，可重试失败（408、遵循受限 Retry-After 的 429、5xx 与超时）按 retryBackoffStrategy（Exponential、Linear、Fixed）在 initialRetryDelaySeconds（1–300）至 maxRetryDelaySeconds（10–86400）间并叠加最高 20% 抖动原子认领重试。不可重试 4xx 直接进入 DeadLettered（当 deadLetterEnabled = true）或终态 Failed（禁用死信时不参与 409/重放）。",
       deliveryLogsTitle: "投递日志与可观测性",
       deliveryLogsIntro:
-        "记录投递状态（含 Failed）、HTTP 状态码、最多 2,048 字符响应摘要、耗时与安全请求头，并通过 /summary（p95LatencyMs、totalEventSubscriptions、趋势差值）、/deliveries/recent、/{id}/audit、无 PII 的 owner-options 与 /events 中的 samplePayloadJson 提供指挥中心监控能力。",
+        "记录投递状态（含 Failed）、HTTP 状态码、最多 2,048 字符响应摘要、耗时与安全请求头，并通过 /summary（p95LatencyMs、totalEventSubscriptions、趋势差值）、/deliveries/recent、/{id}/audit、无 PII 的 owner-options、/events 中的 samplePayloadJson、支持 POST /{id}/test（{ eventType } 与未注册 422 Webhook.InvalidEventType）的事件目录与示例测试器以及 9 语言验证工具包（Node.js (TS)、C# (.NET)、Python、Go、Rust、Java、PHP、Ruby、cURL 与 Other (AI Prompt)、Copy snippet + Copy AI prompt）提供完整可观测性。",
       eventsTitle: "Webhook 事件类型",
       endpointsTitle: "Webhook API 端点",
       endpointsManagementTitle: "订阅管理",

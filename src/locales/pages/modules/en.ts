@@ -3410,6 +3410,11 @@ export const en = {
         hooks: "Webhook subscriptions and deliveries",
         actions:
           "Revoking a key stops access. Deleting a key also removes its associated records from view. Check the retention policy for erasure timing. Test deliveries and replays can reach the recipient. Verify the destination and check earlier attempts before resending.",
+        discoveryTitle: "Self-discovery, 10-language integration kit, and one-time secret UX",
+        discoveryIntro:
+          "Clients authenticate with X-API-Key against GET /api/v1/integrations/connect/whoami (Cache-Control: no-store, returning live server-intersected Scopes, identity, environment, and quota; non-API-key callers receive 403 ApiKey.Required). Workforce admins inspect unlocked APIs via GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view), which dynamically reflects OpenAPI/permission routes while excluding [OperationalUserOnly], [PlatformUserPolicy], [InternalServiceOnly], and anonymous endpoints and suppressing endpoints when FLS restricts scopes.",
+        kitAndVaultIntro:
+          "Create and Rotate one-time modals keep secrets masked by default with an Eye reveal toggle and Copy button, while GET Detail/Edit views permanently display Not exposed with zero Eye or Copy controls. The Access & limits integration kit covers 10 runtimes (cURL, Node.js (TS), Python, C# (.NET), Go, Rust, Java, PHP, Ruby, PowerShell) plus Other (AI Prompt) with Copy snippet and Copy AI prompt using REPLACE_WITH_YOUR_SCRIPE_API_KEY, canonicalApiBaseUrl, whoamiPath, and the 401/403/429/503 error reference.",
       },
       api: {
         GetIntegrations: "List connections",
@@ -3427,6 +3432,7 @@ export const en = {
         GetApiKeyStats: "Read usage statistics",
         GetApiKeyChartData: "Read usage chart data",
         GetApiKeyActivity: "Read key activity",
+        GetApiKeyEndpoints: "Discover unlocked v1 endpoints for key",
         GetSubscriptions: "List subscriptions",
         GetSubscription: "Read subscription details",
         GetDeliveryLogs: "Read delivery logs",
@@ -3436,7 +3442,8 @@ export const en = {
         DeleteSubscription: "Delete a subscription",
         ToggleSubscription: "Switch a subscription on or off",
         RotateSecret: "Rotate the signing secret",
-        TestSubscription: "Send a test event",
+        TestSubscription:
+          "Send a test webhook ping (default webhook.test) or registered sample event ({ eventType }; 422 Webhook.InvalidEventType if unknown)",
         GetHealthSummary: "Read delivery health",
         GetAnalytics: "Read delivery analytics",
         GetDeadLetters: "List failed deliveries held for review",

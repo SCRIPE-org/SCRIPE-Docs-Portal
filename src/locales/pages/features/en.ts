@@ -281,7 +281,7 @@ export const en = {
         'Every webhook payload is signed with HMAC-SHA256 over "{X-Webhook-Timestamp}.{rawBody}" using a signing secret encrypted at rest. Receivers verify authenticity against X-Webhook-Signature, while ordinary GET endpoints return metadata with a fixed masked sentinel.',
       secretRotationTitle: "Secret Rotation (24h Grace Period)",
       secretRotationIntro:
-        "The rotate-secret endpoint generates a new HMAC secret (returned once in the mutation response) while keeping the previous secret valid for 24 hours. During rotation, X-Webhook-Signature carries comma-separated sha256= signatures for both the current and previous secrets.",
+        "The rotate-secret endpoint generates a new HMAC secret (Create/Rotate modals render it masked by default with an Eye reveal toggle and Copy button once; GET Detail/Edit stays permanently Not exposed with zero Eye/Copy) while keeping the previous secret valid for 24 hours with comma-separated sha256= signatures in X-Webhook-Signature.",
       includeChildrenTitle: "Tenant Hierarchy & Scopes",
       includeChildrenIntro:
         "Subscriptions enforce an explicit WebhookScope enum (TenantOnly, TenantWithChildren, PlatformOnly, or AllTenants). Tenant callers may only use TenantOnly or TenantWithChildren, and subscribeAllEvents excludes platform-only keys for tenants while unknown or unauthorized scopes fail validation cleanly.",
@@ -293,7 +293,7 @@ export const en = {
         "With default MaxRetries = 3 (up to 10), retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) follow retryBackoffStrategy (Exponential, Linear, or Fixed) bounded by initialRetryDelaySeconds (1–300, default 10) and maxRetryDelaySeconds (10–86400, default 1800) with up to 20% jitter. Non-retryable 4xx / SSRF failures terminate immediately as DeadLettered (when deadLetterEnabled = true) or terminal Failed (excluded from 409/replay when false).",
       deliveryLogsTitle: "Delivery Logs & Observability",
       deliveryLogsIntro:
-        "Every attempt records status (Pending, Delivered, Retrying, DeadLettered, Failed), HTTP code, up to 2,048 chars of response preview, duration, attempt index, and non-secret headers. Command-center routes expose /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent (host-only), /{id}/audit (redacted, zero PII), owner-options (no email), and samplePayloadJson on /events.",
+        "Every attempt records status (Pending, Delivered, Retrying, DeadLettered, Failed), HTTP code, up to 2,048 chars of response preview, duration, attempt index, and non-secret headers. Command-center routes expose /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent (host-only), /{id}/audit (redacted, zero PII), owner-options (no email), samplePayloadJson on /events, the interactive Event Catalog & Sample Event Tester via POST /{id}/test ({ eventType } -> 422 Webhook.InvalidEventType if unknown), and the 9-language Verification Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Webhook Event Types",
       endpointsTitle: "Webhook API Endpoints",
       endpointsManagementTitle: "Subscription Management",

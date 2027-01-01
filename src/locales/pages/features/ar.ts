@@ -257,7 +257,7 @@ export const ar = {
         'يتم توقيع كل حمولة بتقنية HMAC-SHA256 على الصيغة "{X-Webhook-Timestamp}.{rawBody}" باستخدام سر مشفر في السكون، بينما تعيد استعلامات GET بيانات وصفية وقناعاً ثابتاً فقط.',
       secretRotationTitle: "تدوير الأسرار (فترة سماح 24 ساعة)",
       secretRotationIntro:
-        "ينشئ مسار تدوير السرّ سرّ HMAC جديداً يُعرض مرة واحدة فقط مع إبقاء السرّ السابق صالحاً 24 ساعة، وتُرسل الترويسة X-Webhook-Signature بقيمتي sha256= مفصولتين بفاصلة خلال فترة السماح.",
+        "ينشئ مسار تدوير السرّ سرّ HMAC جديداً (تُخفيه نوافذ الإنشاء والتدوير افتراضياً مع زر Eye للعرض وCopy للنسخ لمرة واحدة، بينما تظل صفحات GET Detail/Edit تعرض Not exposed دائماً دون Eye أو Copy) مع إبقاء السرّ السابق صالحاً 24 ساعة في X-Webhook-Signature بتوقيعين sha256= مفصولين بفاصلة.",
       includeChildrenTitle: "نطاقات التسلسل الهرمي للمستأجرين",
       includeChildrenIntro:
         "تفرض الاشتراكات قيم WebhookScope الصريحة (TenantOnly أو TenantWithChildren أو PlatformOnly أو AllTenants)، ويستبعد subscribeAllEvents أحداث المنصة لمشتركي المستأجرين وتُرفض النطاقات غير المصرح بها.",
@@ -269,7 +269,7 @@ export const ar = {
         "مع MaxRetries = 3 افتراضياً (حتى 10)، تتبع حالات 408 و429 (مع Retry-After المحدود) و5xx والمهلة استراتيجية retryBackoffStrategy (Exponential أو Linear أو Fixed) ضمن initialRetryDelaySeconds (1–300) وmaxRetryDelaySeconds (10–86400) وهامش 20%. تدخل أخطاء 4xx غير القابلة للإعادة إلى DeadLettered (عند deadLetterEnabled = true) أو Failed النهائية (تُستبعد من إعادة التشغيل بعد 409).",
       deliveryLogsTitle: "سجلات التسليم والمراقبة",
       deliveryLogsIntro:
-        "يسجل كل محاولة بالحالة (بما فيها Failed) والرمز ومقتطف 2,048 حرفاً والمدة والترويسات الآمنة، وتوفر المسارات /summary (p95LatencyMs وtotalEventSubscriptions) و/deliveries/recent و/{id}/audit وowner-options بدون PII وsamplePayloadJson في /events.",
+        "يسجل كل محاولة بالحالة (بما فيها Failed) والرمز ومقتطف 2,048 حرفاً والمدة والترويسات الآمنة، وتوفر المسارات /summary (p95LatencyMs وtotalEventSubscriptions) و/deliveries/recent و/{id}/audit وowner-options بدون PII وsamplePayloadJson في /events، إلى جانب مستكشف الأحداث ومختبر العينات عبر POST /{id}/test ({ eventType } و422 Webhook.InvalidEventType عند عدم التسجيل) وحزمة التحقق ذات الـ 9 لغات (Node.js (TS) وC# (.NET) وPython وGo وRust وJava وPHP وRuby وcURL مع Other (AI Prompt) وCopy snippet وCopy AI prompt).",
       eventsTitle: "أنواع أحداث Webhook",
       endpointsTitle: "نقاط نهاية Webhook",
       endpointsManagementTitle: "إدارة الاشتراكات",

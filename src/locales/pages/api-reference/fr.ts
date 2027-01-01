@@ -381,13 +381,13 @@ export const fr = {
       getWebhookDesc:
         "Récupère un abonnement avec timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags et alertes (secret masqué).",
       createWebhookDesc:
-        "Crée un abonnement Webhook (environment immuable Production|Staging|Development, subscribeAllEvents, tags, politique de backoff et alertes ; le serveur génère le secret HMAC-SHA256 et le renvoie une seule fois dans 201 Created).",
+        "Crée un abonnement Webhook (environment immuable Production|Staging|Development, subscribeAllEvents, tags, politique de backoff et alertes ; le serveur génère le secret HMAC-SHA256 préfixé sc_whsec_ + 64 caractères hexadécimaux, rétrocompatible avec les secrets hex à 64 caractères, et le renvoie une seule fois dans 201 Created).",
       updateWebhookDesc:
         "Met à jour l'URL HTTPS, les événements ou subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags ou alertes (environment est immuable ; les valeurs invalides sont rejetées).",
       deleteWebhookDesc:
         "Destruction de la passerelle de communication événementielle (Event Dispatcher).",
       testWebhookDesc:
-        "Un 'Ping' formel qui simule une attaque de webhook factice pour vous garantir l'ouverture réseau des pares-feux de vos serveurs de réception clients.",
+        "Envoie un ping webhook.test par défaut ou une charge d'exemple { eventType } enregistrée dans IWebhookEventRegistry (422 Webhook.InvalidEventType si inconnu).",
       rotateSecretDesc:
         "Fait tourner le secret HMAC-SHA256 avec période de grâce de 24h en double signature (nouveau secret renvoyé une seule fois).",
       webhookEventsDesc:

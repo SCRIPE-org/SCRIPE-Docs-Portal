@@ -260,7 +260,7 @@ export const de = {
         'Jeder Payload wird über "{X-Webhook-Timestamp}.{rawBody}" mittels HMAC-SHA256 mit einem ruhend verschlüsselten Secret signiert; reguläre GET-Abfragen geben Metadaten nur mit festem Masken-Sentinel zurück.',
       secretRotationTitle: "Secret Rotation (24h Übergangsfrist)",
       secretRotationIntro:
-        "Generiert ein neues Secret (einmalige Rückgabe in der Antwort) und hält das vorherige 24h gültig; X-Webhook-Signature enthält währenddessen kommasepariert beide sha256=-Signaturen.",
+        "Generiert ein neues Secret (Create-/Rotate-Dialoge zeigen es standardmäßig maskiert mit Eye-Toggle und Copy-Button; GET Detail/Edit bleibt dauerhaft Not exposed ohne Eye/Copy) und hält das vorherige 24h gültig; X-Webhook-Signature enthält kommasepariert beide sha256=-Signaturen.",
       includeChildrenTitle: "Mandantenhierarchie & Scopes",
       includeChildrenIntro:
         "Abonnements verwenden explizite WebhookScope-Werte (TenantOnly, TenantWithChildren, PlatformOnly, AllTenants); subscribeAllEvents schließt Plattform-Schlüssel für Mandanten aus, und unzulässige Scopes werden strikt abgelehnt.",
@@ -272,7 +272,7 @@ export const de = {
         "Bei MaxRetries = 3 (bis 10) folgen Wiederholungen für 408/429 (begrenztes Retry-After)/5xx/Timeouts der retryBackoffStrategy (Exponential, Linear, Fixed) mit initialRetryDelaySeconds (1–300) und maxRetryDelaySeconds (10–86400) samt bis zu 20% Jitter. Dauerhafte 4xx-Fehler landen sofort in DeadLettered (bei deadLetterEnabled = true) oder terminal in Failed (vom Replay nach 409 ausgeschlossen).",
       deliveryLogsTitle: "Zustellungsprotokolle & Observability",
       deliveryLogsIntro:
-        "Zeichnet Status (inkl. Failed), HTTP-Code, bis zu 2.048 Zeichen Antwortvorschau, Dauer und sichere Header auf. Endpunkte liefern /summary (p95LatencyMs, totalEventSubscriptions, Deltas), /deliveries/recent (nur Host), /{id}/audit (ohne PII), owner-options ohne E-Mail sowie samplePayloadJson unter /events.",
+        "Zeichnet Status (inkl. Failed), HTTP-Code, bis zu 2.048 Zeichen Antwortvorschau, Dauer und sichere Header auf. Endpunkte liefern /summary (p95LatencyMs, totalEventSubscriptions, Deltas), /deliveries/recent (nur Host), /{id}/audit (ohne PII), owner-options ohne E-Mail sowie samplePayloadJson unter /events, ergänzt durch Event-Katalog-Explorer & Sample-Tester per POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) und das 9-Sprachen-Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Webhook-Ereignistypen",
       endpointsTitle: "Webhook-API-Endpunkte",
       endpointsManagementTitle: "Abonnement-Verwaltung",

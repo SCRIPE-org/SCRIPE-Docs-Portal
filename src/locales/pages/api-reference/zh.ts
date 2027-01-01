@@ -285,11 +285,12 @@ export const zh = {
       getWebhookDesc:
         "获取单个 Webhook 订阅详情，包含 timeoutSeconds (1–60)、retryBackoffStrategy (Exponential|Linear|Fixed)、initialRetryDelaySeconds (1–300)、maxRetryDelaySeconds (10–86400)、deadLetterEnabled、tags 与告警阈值（密钥始终掩码）。",
       createWebhookDesc:
-        "创建 Webhook 订阅（支持不可变 environment Production|Staging|Development、subscribeAllEvents、tags、退避策略及告警配置；由服务端自动生成 HMAC-SHA256 签名密钥，并仅在 201 Created 响应中返回一次）。",
+        "创建 Webhook 订阅（支持不可变 environment Production|Staging|Development、subscribeAllEvents、tags、退避策略及告警配置；由服务端自动生成带 sc_whsec_ 前缀加 64 位十六进制字符的 HMAC-SHA256 签名密钥，向后兼容旧版 64 位十六进制密钥，并仅在 201 Created 响应中返回一次）。",
       updateWebhookDesc:
         "更新 HTTPS 目标 URL、目录事件或 subscribeAllEvents、retryBackoffStrategy、timeoutSeconds、deadLetterEnabled、tags 与告警阈值（environment 创建后不可变；无效值将被拒绝）。",
       deleteWebhookDesc: "中止并消除外部系统对本地事件的嗅探权。",
-      testWebhookDesc: "强制生成一个测试载荷发往指定服务端，验证防火墙是否阻挡了 HTTP 通讯。",
+      testWebhookDesc:
+        "发送默认 webhook.test 测试信号或通过可选 { eventType } 发送 IWebhookEventRegistry 中的示例事件负载（未注册事件返回 422 Webhook.InvalidEventType）。",
       rotateSecretDesc: "轮换 HMAC-SHA256 签名密钥并提供 24 小时双签名宽限期（新密钥仅返回一次）。",
       webhookEventsDesc:
         "获取受支持事件目录列表，包含 key、category、description 与 samplePayloadJson 示例负载。",

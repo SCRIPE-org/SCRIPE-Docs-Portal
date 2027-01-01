@@ -279,11 +279,12 @@ export const ar = {
       getWebhookDesc:
         "جلب تفاصيل اشتراك Webhook بما فيها timeoutSeconds (1–60) وretryBackoffStrategy (Exponential|Linear|Fixed) وinitialRetryDelaySeconds (1–300) وmaxRetryDelaySeconds (10–86400) وdeadLetterEnabled والوسوم والتنبيهات.",
       createWebhookDesc:
-        "إنشاء اشتراك Webhook (يحدد environment الثابتة Production|Staging|Development وsubscribeAllEvents والوسوم والتراجع والتنبيهات؛ يولّد الخادم سرّ HMAC-SHA256 تلقائياً ويعيده مرة واحدة فقط في استجابة 201 Created).",
+        "إنشاء اشتراك Webhook (يحدد environment الثابتة Production|Staging|Development وsubscribeAllEvents والوسوم والتراجع والتنبيهات؛ يولّد الخادم سرّ HMAC-SHA256 بالبادئة sc_whsec_ مع 64 محرفاً سداسياً عشرياً متوافقاً مع صيغة 64 محرفاً السابقة ويعيده مرة واحدة فقط في استجابة 201 Created).",
       updateWebhookDesc:
         "تحديث مسار HTTPS أو الأحداث المعتمدة أو subscribeAllEvents أو retryBackoffStrategy أو timeoutSeconds أو deadLetterEnabled أو الوسوم أو التنبيهات (environment غير قابلة للتعديل).",
       deleteWebhookDesc: "حذف Webhook.",
-      testWebhookDesc: "تجربة فحص اتصال الخدمة.",
+      testWebhookDesc:
+        "إرسال إشارة اختبار افتراضية webhook.test أو حدث كتالوج اختياري عبر { eventType } من IWebhookEventRegistry (مع رمز 422 Webhook.InvalidEventType إذا كان غير مسجل).",
       rotateSecretDesc:
         "تدوير سرّ توقيع HMAC-SHA256 مع فترة سماح 24 ساعة للتوقيع المزدوج (يُعاد السر الجديد مرة واحدة).",
       webhookEventsDesc:

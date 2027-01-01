@@ -278,7 +278,7 @@ export const es = {
         'Cada carga útil se firma con HMAC-SHA256 sobre "{X-Webhook-Timestamp}.{rawBody}" usando un secreto cifrado en reposo; las consultas GET devuelven metadatos con centinela fijo enmascarado.',
       secretRotationTitle: "Rotación de Secretos (Período de Gracia de 24h)",
       secretRotationIntro:
-        "Genera un nuevo secreto (devuelto una sola vez) manteniendo válido el anterior por 24 horas; durante ese plazo X-Webhook-Signature incluye ambas firmas sha256= separadas por coma.",
+        "Genera un nuevo secreto (los modales de creación y rotación lo muestran oculto por defecto con botón Eye y Copy una vez; GET Detail/Edit permanece siempre Not exposed sin Eye ni Copy) manteniendo válido el anterior por 24 horas con firmas sha256= separadas por coma en X-Webhook-Signature.",
       includeChildrenTitle: "Jerarquía de Inquilinos y Alcances",
       includeChildrenIntro:
         "Las suscripciones aplican valores explícitos de WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly o AllTenants); subscribeAllEvents excluye eventos de plataforma para inquilinos y rechaza alcances no autorizados.",
@@ -290,7 +290,7 @@ export const es = {
         "Con MaxRetries = 3 por defecto (hasta 10), los fallos reintentables (408, 429 con Retry-After acotado, 5xx y tiempos agotados) siguen retryBackoffStrategy (Exponential, Linear o Fixed) con initialRetryDelaySeconds (1–300) y maxRetryDelaySeconds (10–86400) más hasta 20% de jitter. Los errores 4xx no reintentables terminan de inmediato en DeadLettered (si deadLetterEnabled = true) o Failed terminal (excluido de replay tras 409).",
       deliveryLogsTitle: "Registros de Entrega y Observabilidad",
       deliveryLogsIntro:
-        "Registra estado (incluido Failed), código HTTP, hasta 2.048 caracteres de vista previa, duración y cabeceras seguras, junto a /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit redactado, owner-options sin PII y samplePayloadJson en /events.",
+        "Registra estado (incluido Failed), código HTTP, hasta 2.048 caracteres de vista previa, duración y cabeceras seguras, junto a /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit redactado, owner-options sin PII, samplePayloadJson en /events, el explorador y probador de eventos mediante POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) y el kit de 9 lenguajes (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Tipos de Eventos de Webhook",
       endpointsTitle: "Endpoints de Webhooks",
       endpointsManagementTitle: "Gestión de Suscripciones",

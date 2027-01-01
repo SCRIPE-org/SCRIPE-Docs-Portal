@@ -239,6 +239,18 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
     }
     expect(commandCenterTab?.code ?? "").toMatch(/GET \/api\/v1\/webhooks\/\{id\}\/audit.*\n\[/s);
 
+    const sampleTestTab = tabs.find((tab) => tab.label === "Sample Event Test");
+    expect(sampleTestTab).toBeDefined();
+    for (const term of [
+      "webhook.test",
+      "IWebhookEventRegistry",
+      "samplePayloadJson",
+      "Webhook.InvalidEventType",
+      '"eventType": "customer_account.created"',
+    ]) {
+      expect(sampleTestTab?.code ?? "").toContain(term);
+    }
+
     const webhookEndpoints = page.sections.flatMap((sec) =>
       sec.type === "api-table"
         ? sec.endpoints.filter((ep) => ep.path.startsWith("/api/v1/webhooks"))
@@ -263,6 +275,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
 
     const payloadCode = payloadTab?.code ?? "";
     for (const term of [
+      "sc_whsec_",
       "X-Webhook-Signature",
       "X-Webhook-Timestamp",
       "X-Webhook-Event",
@@ -320,6 +333,7 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
       "public int AlertWindowMinutes { get; set; } = 15;",
       "Pending, Delivered, Retrying, DeadLettered, Failed",
       "CryptographicOperations.FixedTimeEquals",
+      "sc_whsec_",
       "X-Webhook-Signature",
       "X-Webhook-Id",
     ]) {
@@ -508,8 +522,15 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "deadLetterEnabled",
           ],
         ],
-        ["createWebhookDesc", ["HMAC-SHA256", "201 Created", "subscribeAllEvents"]],
+        [
+          "createWebhookDesc",
+          ["HMAC-SHA256", "sc_whsec_", "64", "201 Created", "subscribeAllEvents"],
+        ],
         ["updateWebhookDesc", ["HTTPS", "retryBackoffStrategy", "timeoutSeconds"]],
+        [
+          "testWebhookDesc",
+          ["webhook.test", "eventType", "IWebhookEventRegistry", "422 Webhook.InvalidEventType"],
+        ],
         ["webhookEventsDesc", ["samplePayloadJson"]],
         ["webhookSummaryDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
         ["recentDeliveriesDesc", ["Failed", "deadLetterEnabled"]],
@@ -536,7 +557,10 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
           ["environment", "subscribeAllEvents", "timeoutSeconds", "HMAC-SHA256"],
         ],
         ["hmacIntro", ["HMAC-SHA256", "{X-Webhook-Timestamp}.{rawBody}", "GET"]],
-        ["secretRotationIntro", ["24", "X-Webhook-Signature", "sha256="]],
+        [
+          "secretRotationIntro",
+          ["24", "X-Webhook-Signature", "sha256=", "Not exposed", "Eye", "Copy"],
+        ],
         [
           "includeChildrenIntro",
           [
@@ -577,6 +601,12 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "/{id}/audit",
             "owner-options",
             "samplePayloadJson",
+            "POST /{id}/test",
+            "422 Webhook.InvalidEventType",
+            "Rust",
+            "Ruby",
+            "Copy snippet",
+            "Copy AI prompt",
           ],
         ],
       ],
@@ -620,8 +650,21 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "409",
           ],
         ],
-        ["securityContent", ["AES-256-GCM", "GET"]],
-        ["signatureWarning", ["GET", "owner-options"]],
+        ["securityContent", ["AES-256-GCM", "sc_whsec_", "64", "73", "GET"]],
+        [
+          "signatureWarning",
+          [
+            "GET",
+            "owner-options",
+            "Not exposed",
+            "Eye",
+            "Copy",
+            "Rust",
+            "Ruby",
+            "Copy snippet",
+            "Copy AI prompt",
+          ],
+        ],
         ["eventsEndpointDesc", ["samplePayloadJson"]],
         ["summaryEndpointDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
         ["recentDeliveriesEndpointDesc", ["20"]],

@@ -112,7 +112,7 @@ export const zh = {
         "在默认的 MaxRetries = 3（最高可配 10 次）下，支持配置 timeoutSeconds（1–60，默认 30）、retryBackoffStrategy（Exponential、Linear、Fixed）、initialRetryDelaySeconds（1–300，默认 10）与 maxRetryDelaySeconds（10–86400，默认 1800 即 30 分钟）并叠加最高 20% 抖动（默认 Exponential 为 10s -> 20s -> 40s）。当 deadLetterEnabled 为 false（默认 true）时，耗尽重试或不可重试的 4xx 响应将进入终态 Failed 而非 DeadLettered，且不参与 409 停用拦截后的重放；429 遵循受控 Retry-After；alertingEnabled（alertFailureRatePercent 1–100、alertWindowMinutes 5–1440）可配合 /summary（p95LatencyMs、totalEventSubscriptions）、/deliveries/recent、/{id}/audit 及 /events 中的 samplePayloadJson 监控运行状态。",
       retryTitle: "可配置持久退避策略",
       securityContent:
-        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。签名密钥仅在创建或轮换时返回一次（GET 接口始终返回带固定掩码标记的元数据，owner-options 与审计日志隐藏 PII 邮箱），并在轮换后的 24 小时宽限期内于 X-Webhook-Signature 中支持双签名校验。',
+        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。创建与轮换弹窗默认以掩码隐藏密钥并提供 Eye 切换与 Copy 按钮，GET Detail/Edit 始终保持 Not exposed 且无 Eye/Copy（GET 接口返回固定掩码且 owner-options 与审计日志隐藏 PII 邮箱），支持 X-Webhook-Signature 24 小时双签名宽限期、9 语言验证工具包（Node.js (TS)、C# (.NET)、Python、Go、Rust、Java、PHP、Ruby、cURL 与 Other (AI Prompt)）及 POST /{id}/test（{ eventType }，未知返回 422 Webhook.InvalidEventType）示例事件测试。',
       securityTitle: "HMAC 加密签名",
       title: "高容量 Webhook 调度",
     },

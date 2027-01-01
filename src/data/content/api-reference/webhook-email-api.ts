@@ -144,6 +144,7 @@ const sections: DocSection[] = [
         language: "json",
         filename: "Webhook Delivery Payload",
         code: `// POST to subscribed HTTPS URL (signing secret is generated server-side once on create/rotate;
+// new secrets use prefix "sc_whsec_" + 64 hex chars (73 chars), backward-compatible with legacy 64-char hex;
 // ordinary GET responses return metadata with a fixed masked sentinel "••••••••")
 {
   "event": "user.created",
@@ -215,6 +216,16 @@ const sections: DocSection[] = [
     "details": null
   }
 ]`,
+      },
+      {
+        label: "Sample Event Test",
+        language: "json",
+        filename: "POST /api/v1/webhooks/{id}/test",
+        code: `// Optional request body (omit body for backward-compatible default "webhook.test" ping;
+// pass registered IWebhookEventRegistry key to dispatch samplePayloadJson, or 422 Webhook.InvalidEventType)
+{
+  "eventType": "customer_account.created"
+}`,
       },
     ],
   },
