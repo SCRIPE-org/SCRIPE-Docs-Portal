@@ -2553,6 +2553,11 @@ export const de = {
         hooks: "Webhook-Abonnements und Zustellungen",
         actions:
           "Ein Widerruf sperrt den Zugriff mit diesem Schlüssel. Beim Löschen verschwinden auch die zugehörigen Einträge aus der Ansicht. Die Aufbewahrungsrichtlinie regelt die endgültige Löschung. Testsendungen und erneute Zustellversuche können den Empfänger erreichen. Prüfen Sie vor dem erneuten Versand das Ziel und die Ergebnisse früherer Versuche.",
+        discoveryTitle: "Self-Discovery, 10-Sprachen-Kit & Einmal-Secret-Modal",
+        discoveryIntro:
+          "Clients prüfen X-API-Key über GET /api/v1/integrations/connect/whoami (Cache-Control: no-store, liefert live geschnittene Scopes, Umgebung, Tenant und Kontingent; Nicht-API-Key-Aufrufer erhalten 403 ApiKey.Required). Admins ermitteln freigeschaltete Routen über GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view), wobei [OperationalUserOnly], [PlatformUserPolicy], [InternalServiceOnly] und anonyme Routen ausgeschlossen und Endpoints bei FLS-gesperrtem scopes unterdrückt werden.",
+        kitAndVaultIntro:
+          "Create- und Rotate-Dialoge zeigen Secrets standardmäßig maskiert mit Eye-Toggle und Copy-Button; GET Detail/Edit bleibt dauerhaft Not exposed ohne Eye/Copy. Das Access-&-limits-Kit umfasst 10 Runtimes (cURL, Node.js (TS), Python, C# (.NET), Go, Rust, Java, PHP, Ruby, PowerShell) sowie Other (AI Prompt) mit Copy snippet, Copy AI prompt, REPLACE_WITH_YOUR_SCRIPE_API_KEY, canonicalApiBaseUrl, whoamiPath und der 401/403/429/503-Fehlerreferenz.",
       },
       api: {
         GetIntegrations: "Verbindungen auflisten",
@@ -2570,6 +2575,7 @@ export const de = {
         GetApiKeyStats: "Nutzungsstatistiken abrufen",
         GetApiKeyChartData: "Daten für das Nutzungsdiagramm abrufen",
         GetApiKeyActivity: "Schlüsselaktivität abrufen",
+        GetApiKeyEndpoints: "Freigeschaltete v1-Endpunkte für Schlüssel ermitteln",
         GetSubscriptions: "Abonnements auflisten",
         GetSubscription: "Abonnementdetails abrufen",
         GetDeliveryLogs: "Zustellprotokolle abrufen",
@@ -2579,7 +2585,8 @@ export const de = {
         DeleteSubscription: "Abonnement löschen",
         ToggleSubscription: "Abonnement aktivieren oder deaktivieren",
         RotateSecret: "Signaturgeheimnis rotieren",
-        TestSubscription: "Testereignis senden",
+        TestSubscription:
+          "Testereignis senden (Standard webhook.test oder registriertes Beispielereignis via eventType; 422 Webhook.InvalidEventType bei unbekanntem Typ)",
         GetHealthSummary: "Zustellstatus abrufen",
         GetAnalytics: "Zustellanalysen abrufen",
         GetDeadLetters: "Zur Prüfung zurückgestellte fehlgeschlagene Zustellungen auflisten",

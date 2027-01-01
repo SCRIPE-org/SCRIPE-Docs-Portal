@@ -2540,6 +2540,11 @@ export const ru = {
         hooks: "Подписки на вебхуки и доставка событий",
         actions:
           "Отзыв ключа прекращает доступ по нему. После удаления ключа связанные записи также перестают отображаться. Срок окончательного удаления определяет политика хранения данных. Тестовые и повторные отправки могут дойти до получателя. Перед повторной отправкой проверьте адрес и результаты предыдущих попыток.",
+        discoveryTitle: "Самообнаружение, набор для 10 языков и одноразовый секрет",
+        discoveryIntro:
+          "Клиенты проверяют X-API-Key через GET /api/v1/integrations/connect/whoami (Cache-Control: no-store; возвращает актуальные Scopes, окружение и квоту; вызов без API-ключа возвращает 403 ApiKey.Required). Список открытых маршрутов возвращается через GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view) с исключением [OperationalUserOnly], [PlatformUserPolicy], [InternalServiceOnly] и скрытием при ограничении scopes через FLS.",
+        kitAndVaultIntro:
+          "Диалоги создания и ротации скрывают секрет маской по умолчанию с переключателем Eye и кнопкой Copy, тогда как GET Detail/Edit всегда показывает Not exposed без Eye и Copy. Набор интеграции включает 10 сред (cURL, Node.js (TS), Python, C# (.NET), Go, Rust, Java, PHP, Ruby, PowerShell) и Other (AI Prompt) с Copy snippet, Copy AI prompt, REPLACE_WITH_YOUR_SCRIPE_API_KEY, canonicalApiBaseUrl, whoamiPath и таблицей ошибок 401/403/429/503.",
       },
       api: {
         GetIntegrations: "Получить список подключений",
@@ -2557,6 +2562,7 @@ export const ru = {
         GetApiKeyStats: "Получить статистику использования",
         GetApiKeyChartData: "Получить данные для графика использования",
         GetApiKeyActivity: "Получить сведения об активности ключа",
+        GetApiKeyEndpoints: "Определить доступные v1-эндпоинты для ключа",
         GetSubscriptions: "Получить список подписок",
         GetSubscription: "Получить сведения о подписке",
         GetDeliveryLogs: "Получить журналы доставки",
@@ -2566,7 +2572,8 @@ export const ru = {
         DeleteSubscription: "Удалить подписку",
         ToggleSubscription: "Включить или отключить подписку",
         RotateSecret: "Выполнить ротацию секрета для подписи",
-        TestSubscription: "Отправить тестовое событие",
+        TestSubscription:
+          "Отправить тестовое событие (webhook.test по умолчанию или событие из каталога через eventType; 422 Webhook.InvalidEventType при неизвестном ключе)",
         GetHealthSummary: "Получить сводку о состоянии доставки",
         GetAnalytics: "Получить аналитику доставки",
         GetDeadLetters: "Получить список неудачных доставок, отложенных для проверки",

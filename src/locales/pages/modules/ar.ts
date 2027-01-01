@@ -3317,6 +3317,11 @@ export const ar = {
         hooks: "اشتراكات Webhook وعمليات التسليم",
         actions:
           "يوقف إلغاء المفتاح الوصول به. ويؤدي حذفه أيضًا إلى إخفاء السجلات المرتبطة به. راجع سياسة الاحتفاظ بالبيانات لمعرفة موعد المحو. قد تصل رسائل الاختبار وإعادة الإرسال إلى المستلم. تحقّق من الوجهة ونتائج المحاولات السابقة قبل إعادة الإرسال.",
+        discoveryTitle: "الاكتشاف الذاتي وحزمة اللغات الـ 10 وواجهة السر الأحادي",
+        discoveryIntro:
+          "تتحقّق التطبيقات من مفتاح X-API-Key عبر GET /api/v1/integrations/connect/whoami (ترويسة Cache-Control: no-store؛ يُعيد نطاقات Scopes المتقاطعة لحظياً والبيئة والحصة، ويرفض غير مفاتيح API بالرمز 403 ApiKey.Required). وتستعرض لوحة الإدارة المسارات المتاحة عبر GET /api/v1/integrations/apikeys/{id}/endpoints (الصلاحية apikeys.view) باستبعاد مسارات [OperationalUserOnly] و[PlatformUserPolicy] و[InternalServiceOnly] وحجب النتائج عند تقييد scopes via FLS.",
+        kitAndVaultIntro:
+          "تُخفي نوافذ الإنشاء والتدوير السرّ افتراضياً مع زر العين للعرض وزر النسخ، بينما تعرض صفحات GET Detail وEdit عبارة Not exposed دائماً دون أزرار كشف أو نسخ. تغطي حزمة التكامل 10 بيئات (cURL وNode.js (TS) وPython وC# (.NET) وGo وRust وJava وPHP وRuby وPowerShell) بالإضافة إلى Other (AI Prompt) مع Copy snippet وCopy AI prompt وعنصر REPLACE_WITH_YOUR_SCRIPE_API_KEY وcanonicalApiBaseUrl وwhoamiPath ومرجع الأخطاء 401/403/429/503.",
       },
       api: {
         GetIntegrations: "عرض قائمة الاتصالات",
@@ -3334,6 +3339,7 @@ export const ar = {
         GetApiKeyStats: "عرض إحصاءات الاستخدام",
         GetApiKeyChartData: "عرض بيانات مخطط الاستخدام",
         GetApiKeyActivity: "عرض نشاط المفتاح",
+        GetApiKeyEndpoints: "استكشاف نقاط النهاية v1 المتاحة للمفتاح",
         GetSubscriptions: "عرض قائمة الاشتراكات",
         GetSubscription: "عرض تفاصيل اشتراك",
         GetDeliveryLogs: "عرض سجلات التسليم",
@@ -3343,7 +3349,8 @@ export const ar = {
         DeleteSubscription: "حذف اشتراك",
         ToggleSubscription: "تفعيل اشتراك أو تعطيله",
         RotateSecret: "تدوير سرّ التوقيع",
-        TestSubscription: "إرسال حدث تجريبي",
+        TestSubscription:
+          "إرسال حدث تجريبي (webhook.test افتراضياً أو حدث كتالوج عبر eventType مع 422 Webhook.InvalidEventType عند عدم التسجيل)",
         GetHealthSummary: "عرض ملخّص حالة التسليم",
         GetAnalytics: "عرض تحليلات التسليم",
         GetDeadLetters: "عرض عمليات التسليم الفاشلة المحتجزة للمراجعة",

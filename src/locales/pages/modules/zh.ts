@@ -2266,6 +2266,11 @@ export const zh = {
         hooks: "Webhook 订阅与投递",
         actions:
           "撤销密钥会停止该密钥的访问权限。删除密钥后，关联记录也将从视图中移除。请查阅数据保留策略，了解彻底清除数据的时间。测试投递和重放可能会送达接收方。重新发送前，请核对目标地址和此前的投递结果。",
+        discoveryTitle: "自发现端点、10 语言集成工具包与一次性密钥弹窗",
+        discoveryIntro:
+          "调用方使用 X-API-Key 访问 GET /api/v1/integrations/connect/whoami（返回 Cache-Control: no-store 与实时权限交集 Scopes、环境及配额；非 API 密钥调用返回 403 ApiKey.Required）。管理员通过 GET /api/v1/integrations/apikeys/{id}/endpoints（apikeys.view）动态获取可访问端点，自动排除 [OperationalUserOnly]、[PlatformUserPolicy]、[InternalServiceOnly] 及匿名路由，并在 FLS 限制 scopes 时隐藏列表。",
+        kitAndVaultIntro:
+          "创建和轮换弹窗默认以掩码隐藏密钥并提供 Eye 明文切换与 Copy 按钮，而 GET Detail/Edit 始终显示 Not exposed 且不提供 Eye 或 Copy。集成工具包涵盖 10 种运行时（cURL、Node.js (TS)、Python、C# (.NET)、Go、Rust、Java、PHP、Ruby、PowerShell）与 Other (AI Prompt)，支持 Copy snippet、Copy AI prompt、REPLACE_WITH_YOUR_SCRIPE_API_KEY、canonicalApiBaseUrl、whoamiPath 及 401/403/429/503 错误对照。",
       },
       api: {
         GetIntegrations: "列出连接",
@@ -2283,6 +2288,7 @@ export const zh = {
         GetApiKeyStats: "查看使用统计",
         GetApiKeyChartData: "查看用量图表数据",
         GetApiKeyActivity: "查看密钥活动记录",
+        GetApiKeyEndpoints: "发现该密钥解锁的 v1 端点列表",
         GetSubscriptions: "列出订阅",
         GetSubscription: "查看订阅详情",
         GetDeliveryLogs: "查看投递日志",
@@ -2292,7 +2298,8 @@ export const zh = {
         DeleteSubscription: "删除订阅",
         ToggleSubscription: "启用或停用订阅",
         RotateSecret: "轮换签名密钥",
-        TestSubscription: "发送测试事件",
+        TestSubscription:
+          "发送测试事件（默认 webhook.test，或通过 eventType 发送目录示例事件；未知事件返回 422 Webhook.InvalidEventType）",
         GetHealthSummary: "查看投递健康状况摘要",
         GetAnalytics: "查看投递分析",
         GetDeadLetters: "列出待审核的失败投递",

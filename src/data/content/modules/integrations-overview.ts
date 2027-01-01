@@ -218,6 +218,82 @@ const sections: DocSection[] = [
   {
     type: "heading",
     level: 2,
+    titleKey: "modules.integrations.overview.discoveryTitle",
+    id: "connect-discovery",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.discoveryIntro",
+  },
+  {
+    type: "paragraph",
+    contentKey: "modules.integrations.overview.kitAndVaultIntro",
+  },
+  {
+    type: "tabs",
+    tabs: [
+      {
+        label: "GET /whoami",
+        language: "json",
+        filename: "GET /api/v1/integrations/connect/whoami (X-API-Key)",
+        code: `// Requires active X-API-Key (returns Cache-Control: no-store; omits [OperationalUserOnly];
+// returns 403 ApiKey.Required if called without an active API key)
+{
+  "authenticated": true,
+  "keyId": "opaque-encrypted-key-id",
+  "keyPrefix": "sc_live_ab12",
+  "name": "Production Backend",
+  "environment": "Production",
+  "tenantId": "opaque-encrypted-tenant-id",
+  "scopes": ["reservations.view"],
+  "rateLimitPerMinute": 100,
+  "monthlyQuota": 50000,
+  "expiresAtUtc": "2027-06-01T00:00:00Z",
+  "serverTimeUtc": "2027-01-01T12:00:00Z",
+  "apiBaseUrl": "https://api.your-scripe-host.example"
+}`,
+      },
+      {
+        label: "GET /{id}/endpoints",
+        language: "json",
+        filename: "GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view)",
+        code: `// Dynamic v1 endpoint introspection (excludes [OperationalUserOnly], [PlatformUserPolicy],
+// [InternalServiceOnly], anonymous/non-API-key routes; suppresses endpoints if FLS restricts scopes)
+{
+  "canonicalApiBaseUrl": "https://api.your-scripe-host.example",
+  "whoamiPath": "/api/v1/integrations/connect/whoami",
+  "openApiSpecPath": "/swagger/v1/swagger.json",
+  "isScopesRestricted": false,
+  "totalUnlockedCount": 2,
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/connect/whoami",
+      "module": "Integrations",
+      "requiredScope": null,
+      "summary": "Verify active X-API-Key identity, environment, scopes, and quota."
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/reservations",
+      "module": "Reservations",
+      "requiredScope": "reservations.view",
+      "summary": "GET GetReservations (Reservations)"
+    }
+  ],
+  "errorReference": [
+    { "status": 401, "code": "ApiKey.Unauthorized", "meaning": "Missing, invalid, expired, or revoked X-API-Key header." },
+    { "status": 403, "code": "ApiKey.EnvironmentOrScopeForbidden", "meaning": "Key environment mismatch or missing required scope." },
+    { "status": 429, "code": "RateLimit.Exceeded", "meaning": "Per-minute rate limit or monthly quota exceeded; inspect Retry-After." },
+    { "status": 503, "code": "Service.Unavailable", "meaning": "Transient backend unavailability; retry with bounded backoff." }
+  ]
+}`,
+      },
+    ],
+  },
+  {
+    type: "heading",
+    level: 2,
     titleKey: "modules.integrations.overview.management",
     id: "api-endpoints",
   },
@@ -351,6 +427,13 @@ const sections: DocSection[] = [
         method: "GET",
         path: "/api/v1/integrations/apikeys/{id}/activity",
         descriptionKey: "modules.integrations.api.GetApiKeyActivity",
+        auth: "Bearer JWT",
+        permission: "apikeys.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/integrations/apikeys/{id}/endpoints",
+        descriptionKey: "modules.integrations.api.GetApiKeyEndpoints",
         auth: "Bearer JWT",
         permission: "apikeys.view",
       },

@@ -2600,6 +2600,11 @@ export const es = {
         hooks: "Suscripciones a webhooks y entregas",
         actions:
           "Revocar una clave impide usarla para acceder. Al eliminarla, sus registros asociados también dejan de mostrarse. Consulta la política de conservación para saber cuándo se borran definitivamente. Los envíos de prueba y los reenvíos pueden llegar al destinatario. Verifica el destino y el resultado de los intentos anteriores antes de reenviar.",
+        discoveryTitle: "Autodescubrimiento, kit de 10 idiomas y modal de secreto único",
+        discoveryIntro:
+          "Los clientes verifican X-API-Key mediante GET /api/v1/integrations/connect/whoami (Cache-Control: no-store; devuelve Scopes intersectados en tiempo real, entorno y cuota; sin clave API devuelve 403 ApiKey.Required). Los administradores consultan rutas habilitadas con GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view), excluyendo [OperationalUserOnly], [PlatformUserPolicy], [InternalServiceOnly] y rutas anónimas, y suprimiendo resultados si FLS restringe scopes.",
+        kitAndVaultIntro:
+          "Los diálogos de creación y rotación ocultan el secreto por defecto con botón Eye y Copy, mientras GET Detail/Edit muestra siempre Not exposed sin Eye ni Copy. El kit de integración cubre 10 lenguajes (cURL, Node.js (TS), Python, C# (.NET), Go, Rust, Java, PHP, Ruby, PowerShell) más Other (AI Prompt) con Copy snippet, Copy AI prompt, REPLACE_WITH_YOUR_SCRIPE_API_KEY, canonicalApiBaseUrl, whoamiPath y la referencia 401/403/429/503.",
       },
       api: {
         GetIntegrations: "Listar las conexiones",
@@ -2617,6 +2622,7 @@ export const es = {
         GetApiKeyStats: "Consultar las estadísticas de uso",
         GetApiKeyChartData: "Consultar los datos del gráfico de uso",
         GetApiKeyActivity: "Consultar la actividad de una clave",
+        GetApiKeyEndpoints: "Descubrir endpoints v1 desbloqueados por la clave",
         GetSubscriptions: "Listar las suscripciones",
         GetSubscription: "Consultar los detalles de una suscripción",
         GetDeliveryLogs: "Consultar los registros de entrega",
@@ -2626,7 +2632,8 @@ export const es = {
         DeleteSubscription: "Eliminar una suscripción",
         ToggleSubscription: "Activar o desactivar una suscripción",
         RotateSecret: "Rotar el secreto de firma",
-        TestSubscription: "Enviar un evento de prueba",
+        TestSubscription:
+          "Enviar evento de prueba (webhook.test por defecto o muestra del catálogo con eventType; 422 Webhook.InvalidEventType si no existe)",
         GetHealthSummary: "Consultar el estado de las entregas",
         GetAnalytics: "Consultar el análisis de las entregas",
         GetDeadLetters: "Listar las entregas fallidas pendientes de revisión",
