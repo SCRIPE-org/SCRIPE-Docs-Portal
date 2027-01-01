@@ -239,6 +239,18 @@ describe("Webhook docs contract & multi-language structural parity (SCRIPE-901)"
     }
     expect(commandCenterTab?.code ?? "").toMatch(/GET \/api\/v1\/webhooks\/\{id\}\/audit.*\n\[/s);
 
+    const sampleTestTab = tabs.find((tab) => tab.label === "Sample Event Test");
+    expect(sampleTestTab).toBeDefined();
+    for (const term of [
+      "webhook.test",
+      "IWebhookEventRegistry",
+      "samplePayloadJson",
+      "Webhook.InvalidEventType",
+      '"eventType": "customer_account.created"',
+    ]) {
+      expect(sampleTestTab?.code ?? "").toContain(term);
+    }
+
     const webhookEndpoints = page.sections.flatMap((sec) =>
       sec.type === "api-table"
         ? sec.endpoints.filter((ep) => ep.path.startsWith("/api/v1/webhooks"))
@@ -510,6 +522,10 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
         ],
         ["createWebhookDesc", ["HMAC-SHA256", "201 Created", "subscribeAllEvents"]],
         ["updateWebhookDesc", ["HTTPS", "retryBackoffStrategy", "timeoutSeconds"]],
+        [
+          "testWebhookDesc",
+          ["webhook.test", "eventType", "IWebhookEventRegistry", "422 Webhook.InvalidEventType"],
+        ],
         ["webhookEventsDesc", ["samplePayloadJson"]],
         ["webhookSummaryDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
         ["recentDeliveriesDesc", ["Failed", "deadLetterEnabled"]],
@@ -536,7 +552,10 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
           ["environment", "subscribeAllEvents", "timeoutSeconds", "HMAC-SHA256"],
         ],
         ["hmacIntro", ["HMAC-SHA256", "{X-Webhook-Timestamp}.{rawBody}", "GET"]],
-        ["secretRotationIntro", ["24", "X-Webhook-Signature", "sha256="]],
+        [
+          "secretRotationIntro",
+          ["24", "X-Webhook-Signature", "sha256=", "Not exposed", "Eye", "Copy"],
+        ],
         [
           "includeChildrenIntro",
           [
@@ -577,6 +596,12 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
             "/{id}/audit",
             "owner-options",
             "samplePayloadJson",
+            "POST /{id}/test",
+            "422 Webhook.InvalidEventType",
+            "Rust",
+            "Ruby",
+            "Copy snippet",
+            "Copy AI prompt",
           ],
         ],
       ],
@@ -621,7 +646,20 @@ describe("Webhook docs 7-language locale parity & contract terminology (SCRIPE-9
           ],
         ],
         ["securityContent", ["AES-256-GCM", "GET"]],
-        ["signatureWarning", ["GET", "owner-options"]],
+        [
+          "signatureWarning",
+          [
+            "GET",
+            "owner-options",
+            "Not exposed",
+            "Eye",
+            "Copy",
+            "Rust",
+            "Ruby",
+            "Copy snippet",
+            "Copy AI prompt",
+          ],
+        ],
         ["eventsEndpointDesc", ["samplePayloadJson"]],
         ["summaryEndpointDesc", ["p95LatencyMs", "totalEventSubscriptions", "/dashboard-summary"]],
         ["recentDeliveriesEndpointDesc", ["20"]],
