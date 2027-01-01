@@ -103,17 +103,17 @@ export const de = {
     },
     webhookIntegration: {
       description:
-        "Ein massiv resilienter, asynchroner, ereignisgesteuerter Webhook-Dispatcher, der eine sichere, sofortige Datensynchronisierung mit immensen externen APIs ermöglicht.",
-      eventsTitle: "Global unterstützte Broadcast-Ereignisse",
+        "Ein resilienter, ereignisgesteuerter Webhook-Dispatcher für verifizierte HTTPS-Synchronisation mit kuratierten Domänenereignissen, konfigurierbarem Backoff und Observability.",
+      eventsTitle: "Kuratierte unterstützte Ereignisse",
       intro:
-        "SCRIPE sendet signierte HTTP-POST-Anfragen an abonnierte Endpunkte. Verwenden Sie für Kundenkonten die folgenden Ereignisnamen. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE sendet signierte HTTP-POST-Anfragen an gegen SSRF geprüfte HTTPS-Endpunkte. Abonnieren Sie kuratierte Katalogschlüssel wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited, oder aktivieren Sie subscribeAllEvents (löst konkrete berechtigte Katalogschlüssel statt Wildcards auf; Plattform-Schlüssel bleiben ausgeschlossen), und vergeben Sie bis zu 10 normalisierte ASCII-Tags (tags, ^[a-z0-9][a-z0-9._-]*$, max. 32 Zeichen).",
       logsTitle: "Forensisches Dispatch-Auditing",
       managementTitle: "Dynamische Abonnementverwaltung",
       retryContent:
-        "Wenn der Server eines Abonnenten offline geht, verwirft SCRIPE den Payload nicht. Mithilfe eines intelligenten, exponentiell verzögerten persistenten Outbox-Patterns wird die Anfrage mathematisch wiederholt (z.B. 5 Sekunden, 1 Minute, 1 Stunde, 1 Tag), bis der Empfang durch einen HTTP 2xx-Status bestätigt wird.",
-      retryTitle: "Exponentieller persistenter Backoff",
+        "Beim Standardwert MaxRetries von 3 (konfigurierbar bis 10) unterstützen Abonnements timeoutSeconds (1–60, Standard 30), retryBackoffStrategy (Exponential, Linear, Fixed), initialRetryDelaySeconds (1–300, Standard 10) und maxRetryDelaySeconds (10–86400, Standard 1800 bzw. 30 Min.) mit bis zu 20% Jitter (Exponential startet mit 10s -> 20s -> 40s). Ist deadLetterEnabled auf false (Standard true), enden erschöpfte oder nicht wiederholbare 4xx-Zustellungen terminal als Failed statt DeadLettered und werden nach 409 vom Replay ausgeschlossen. 429 beachtet begrenztes Retry-After; alertingEnabled (alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) ergänzt /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit und samplePayloadJson unter /events.",
+      retryTitle: "Konfigurierbarer persistenter Backoff",
       securityContent:
-        "Jeder ausgehende Payload ist sicher mit einer HMAC-SHA256 Signatur signiert, die aus dem geheimen Schlüssel (Secret Key) des Mandanten generiert wird. Drittanbieter-Integrationen können definitiv verifizieren, dass der Webhook von Ihren SCRIPE-Servern stammte und der Payload global nicht abgefangen oder manipuliert wurde.",
+        'Jede ausgehende Anfrage wird über "{X-Webhook-Timestamp}.{rawBody}" mit HMAC-SHA256 signiert. Signaturgeheimnisse werden nur einmalig bei Erstellung oder Rotation zurückgegeben (GET-Endpunkte liefern Metadaten mit festem Masken-Sentinel; owner-options und Audit blenden PII-E-Mails aus) und unterstützen eine 24h-Übergangsfrist mit Doppelsignatur in X-Webhook-Signature.',
       securityTitle: "Kryptographische HMAC-Signaturen",
       title: "High-Volume Webhook-Dispatch",
     },

@@ -309,12 +309,29 @@ export const ru = {
       intro: "Асинхронные коммуникации с внешним миром через фоновые задачи (Hangfire).",
       webhooksTitle: "Событийные Webhooks",
       webhooksIntro:
-        "SCRIPE отправляет подписанные HTTP POST-запросы на адреса подписчиков. Для учётных записей клиентов используйте следующие имена событий. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Список webhook-подписок тенанта.",
-      createWebhookDesc: "Создание подписки с генерацией HMAC-секрета.",
-      updateWebhookDesc: "Обновление URL или статуса webhook.",
+        "SCRIPE отправляет подписанные HTTP POST-запросы на HTTPS-адреса, прошедшие SSRF-валидацию, с подписью HMAC-SHA256 от «{X-Webhook-Timestamp}.{rawBody}» в X-Webhook-Signature. Используйте ключи из каталога: customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked и customer_account.invited или subscribeAllEvents (без wildcard «*») и до 10 ASCII tags.",
+      listWebhooksDesc:
+        "Список webhook-подписок текущей области (поддерживает ?environment; только метаданные с фиксированным маскированным маркером).",
+      getWebhookDesc:
+        "Получает карточку подписки, включая timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags и параметры оповещений (секрет замаскирован).",
+      createWebhookDesc:
+        "Создаёт webhook-подписку (неизменяемое environment Production|Staging|Development, subscribeAllEvents, tags, политику повторов и оповещения; сервер генерирует секрет HMAC-SHA256 и возвращает его один раз в ответе 201 Created).",
+      updateWebhookDesc:
+        "Обновляет HTTPS URL, выбранные события или subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags и оповещения (environment неизменяемо; недопустимые значения отклоняются).",
       deleteWebhookDesc: "Удаление подписки.",
       testWebhookDesc: "Отправка тестового события (Ping) для проверки связи с удаленным сервером.",
+      rotateSecretDesc:
+        "Ротация секрета HMAC-SHA256 с 24-часовым периодом двойной подписи (новый секрет возвращается однократно).",
+      webhookEventsDesc: "Возвращает курируемый каталог событий с шаблонами samplePayloadJson.",
+      webhookSummaryDesc:
+        "Возвращает расширенную сводку командного центра (?days=30, макс. 90; включает p95LatencyMs, totalEventSubscriptions и дельты; алиас /dashboard-summary).",
+      recentDeliveriesDesc:
+        "Список недавних доставок по всем эндпоинтам (?status=all|failed|retrying&limit=20, макс. 100; только хост без заголовков и тела, включает Failed при deadLetterEnabled=false).",
+      webhookAuditDesc:
+        "Редактированная лента аудита жизненного цикла подписки (?limit=20, макс. 100; скрывает старые/новые значения, секреты, email, userId и User-Agent).",
+      webhookLogsDesc: "Постраничные логи доставки подписки (поддерживает фильтр ?isSuccess).",
+      ownerOptionsDesc:
+        "Список доступных владельцев без PII (UserId, DisplayName, Initials без email; требует webhooks.view и webhooks.create или webhooks.update).",
       emailTitle: "Система E-mail",
       emailIntro:
         "Встроенный почтовый движок с поддержкой массовых рассылок (Bulk), отложенной отправкой и очередями (Queue).",

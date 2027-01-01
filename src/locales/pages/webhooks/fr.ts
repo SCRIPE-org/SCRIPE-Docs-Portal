@@ -14,16 +14,26 @@ export const fr = {
         "Utilisez X-Webhook-Delivery pour repérer les livraisons répétées et X-Webhook-Attempt pour distinguer les tentatives. X-Webhook-Id identifie l’abonnement. Consignez le résultat sans enregistrer de secrets ni de données sensibles de l’événement.",
       payloadTitle: "Structure et Format du Payload",
       payloadContent:
-        "Interprétez X-Webhook-Timestamp comme un horodatage Unix en secondes. Concaténez la valeur textuelle de cet en-tête, un point et le corps JSON tel que vous l’avez reçu. À l’aide du secret de signature, calculez le HMAC-SHA256 des octets UTF-8 obtenus. Vérifiez que X-Webhook-Signature correspond au préfixe sha256= suivi de la valeur calculée en hexadécimal avec des lettres minuscules. N’analysez pas le corps et ne le reformatez pas avant de vérifier la signature.",
-      retryTitle: "Tentative Automatique et Backoff",
+        "Interprétez X-Webhook-Timestamp comme un horodatage Unix en secondes. Concaténez la valeur textuelle de cet en-tête, un point et le corps JSON tel que vous l’avez reçu. À l’aide du secret de signature, calculez le HMAC-SHA256 des octets UTF-8 obtenus. Vérifiez que X-Webhook-Signature correspond au préfixe sha256= suivi de la valeur calculée en hexadécimal en minuscules (pendant la période de grâce de 24 heures après rotation, X-Webhook-Signature énumère les valeurs sha256= actuelles et précédentes séparées par une virgule). N’analysez pas le corps et ne le reformatez pas avant de vérifier la signature.",
+      retryTitle: "Tentative Automatique, Backoff et Alertes",
       retryContent:
-        "La limite de nouvelles tentatives exclut la tentative initiale. Avec la valeur par défaut de 3 pour MaxRetries, le service peut effectuer jusqu’à quatre tentatives. Les délais avant chaque nouvelle tentative sont respectivement de 10 secondes, 60 secondes et 5 minutes. Le délai est de 30 minutes pour chaque tentative supplémentaire. Consultez le journal des livraisons avant de renvoyer un événement dont la livraison a échoué.",
+        "La limite exclut la tentative initiale : avec MaxRetries = 3 par défaut (jusqu'à 10), la politique combine timeoutSeconds (1–60, défaut 30), retryBackoffStrategy (Exponential, Linear ou Fixed), initialRetryDelaySeconds (1–300, défaut 10) et maxRetryDelaySeconds (10–86400, défaut 1800) avec jusqu'à 20% de gigue, plus des alertes (alertFailureRatePercent 1–100 défaut 5, alertWindowMinutes 5–1440). Les 4xx non réessayables se terminent immédiatement (DeadLettered ou statut terminal Failed si deadLetterEnabled vaut false, exclu du rejeu), 429 respecte Retry-After borné et un abonnement inactif rejette le rejeu (409).",
       securityTitle: "Sécurité de Signature HMAC-SHA256",
       securityContent:
-        "N’affichez que les métadonnées sur les pages de détail des clés API et des webhooks. Le secret d’un webhook ne peut être communiqué qu’une fois, dans la réponse à une demande autorisée de création ou de rotation. Ne le révélez jamais lors d’une consultation. Excluez les secrets des URL, des journaux, des caches partagés, du presse-papiers et du stockage du navigateur.",
+        "N’affichez que les métadonnées avec une sentinelle fixe masquée sur les pages de détail. Le secret de signature est chiffré au repos via AES-256-GCM et renvoyé une seule fois lors d’une création ou rotation autorisée. Ne l’exposez jamais via GET et excluez tout secret des URL, journaux, caches partagés, presse-papiers et stockage du navigateur.",
       signatureWarning:
-        "Traitez la réponse de la requête de détail comme une donnée sensible tant que vous n’avez pas vérifié que le contrat limite la réponse aux métadonnées. Ne consignez pas la réponse, ne la mettez pas en cache et ne la copiez pas. Obtenez le secret de signature uniquement lors d’une opération autorisée de création ou de rotation.",
-      registeringTitle: "APIs de Gestion de Webhooks",
+        "Les réponses GET de liste et de détail ne renvoient que des métadonnées et une sentinelle fixe masquée (ni texte clair, ni suffixe), et owner-options/audit omettent tout e-mail PII. Récupérez le secret uniquement lors de la réponse unique de création ou rotation et ne le journalisez, ne le mettez en cache ni ne le copiez jamais.",
+      registeringTitle: "APIs de Gestion et d'Observabilité des Webhooks",
+      eventsEndpointDesc:
+        "Liste le catalogue d'événements pris en charge avec modèles samplePayloadJson.",
+      summaryEndpointDesc:
+        "Indicateurs du centre de commande (?days=30, max 90 ; p95LatencyMs, totalEventSubscriptions et deltas ; alias /dashboard-summary).",
+      recentDeliveriesEndpointDesc:
+        "Livraisons récentes multi-endpoints (?status=all|failed|retrying&limit=20, hôte seul, sans en-têtes ni charges utiles).",
+      auditEndpointDesc:
+        "Chronologie d'audit expurgée (?limit=20 ; omet anciennes/nouvelles valeurs, secrets, e-mails, identifiants et user-agents).",
+      ownerOptionsEndpointDesc:
+        "Liste des responsables sans PII (UserId, DisplayName, Initials ; exige webhooks.view plus webhooks.create ou webhooks.update).",
     },
   },
 };

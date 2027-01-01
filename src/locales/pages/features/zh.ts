@@ -244,22 +244,30 @@ export const zh = {
     },
     webhookSystem: {
       title: "Webhook 系统",
-      description: "事件驱动的 Webhook，具有 HMAC 密钥轮换、租户层级订阅、熔断器和投递日志。",
+      description:
+        "支持不可变 environment、subscribeAllEvents 目录展开、ASCII 标签、可配置退避、告警阈值、HMAC 密钥轮换（24 小时宽限期）与脱敏可观测性的事件 Webhook 引擎。",
       architectureTitle: "Webhook 架构",
-      architectureIntro: "每个请求负载均使用 HMAC-SHA256 签名。投递失败将指数退避重试。",
+      architectureIntro:
+        '通过与业务数据库事务解耦的机制向经过 SSRF 校验的 HTTPS 地址投递目录事件。支持不可变 environment（Production、Staging、Development）、失效关闭的 subscribeAllEvents（绝不返回 "*"）、最多 10 个规范化 ASCII 标签、timeoutSeconds（1–60）、HMAC-SHA256 签名与原子认领重试。',
       entityTitle: "WebhookSubscription 实体",
       hmacTitle: "HMAC 签名",
-      hmacIntro: "接收方可比对 X-Webhook-Signature 头部以验证负载真伪。",
+      hmacIntro:
+        '每个负载均使用静态加密存储的密钥对 "{X-Webhook-Timestamp}.{rawBody}" 进行 HMAC-SHA256 签名；常规 GET 查询仅返回带固定掩码标记的元数据。',
       secretRotationTitle: "密钥轮换 (24 小时宽限期)",
-      secretRotationIntro: "生成新密钥时，旧密钥在 24 小时内依然有效，防止迁移期间漏掉消息。",
-      includeChildrenTitle: "租户层级订阅",
-      includeChildrenIntro: "父级公司可开启此选项以监控其所有下属分支机构的事件。",
-      circuitBreakerTitle: "熔断器 (自动禁用)",
-      circuitBreakerIntro: "连续失败达到阈值时，自动将订阅状态设为禁用以保护系统性能。",
+      secretRotationIntro:
+        "生成新密钥（在变更响应中仅显示一次）同时保留旧密钥 24 小时有效；在此期间 X-Webhook-Signature 通过逗号分隔同时携带新旧 sha256= 签名。",
+      includeChildrenTitle: "租户层级与作用域",
+      includeChildrenIntro:
+        "订阅显式校验 WebhookScope 枚举（TenantOnly、TenantWithChildren、PlatformOnly 或 AllTenants）；subscribeAllEvents 为租户自动排除平台级事件并拒绝未授权作用域。",
+      circuitBreakerTitle: "熔断器与告警阈值",
+      circuitBreakerIntro:
+        "连续失败达到 MaxConsecutiveFailures 时自动禁用订阅，并支持配置 alertingEnabled、alertFailureRatePercent（1–100）和 alertWindowMinutes（5–1440）。",
       retryTitle: "重试策略",
-      retryIntro: "失败的 Webhook 投递采用指数退避 (Exponential backoff) 进行重试。",
-      deliveryLogsTitle: "投递日志",
-      deliveryLogsIntro: "记录每次投递的 HTTP 状态码、响应体、持续时间和尝试次数。",
+      retryIntro:
+        "默认 MaxRetries = 3（最高 10 次）时，可重试失败（408、遵循受限 Retry-After 的 429、5xx 与超时）按 retryBackoffStrategy（Exponential、Linear、Fixed）在 initialRetryDelaySeconds（1–300）至 maxRetryDelaySeconds（10–86400）间并叠加最高 20% 抖动原子认领重试。不可重试 4xx 直接进入 DeadLettered（当 deadLetterEnabled = true）或终态 Failed（禁用死信时不参与 409/重放）。",
+      deliveryLogsTitle: "投递日志与可观测性",
+      deliveryLogsIntro:
+        "记录投递状态（含 Failed）、HTTP 状态码、最多 2,048 字符响应摘要、耗时与安全请求头，并通过 /summary（p95LatencyMs、totalEventSubscriptions、趋势差值）、/deliveries/recent、/{id}/audit、无 PII 的 owner-options 与 /events 中的 samplePayloadJson 提供指挥中心监控能力。",
       eventsTitle: "Webhook 事件类型",
       endpointsTitle: "Webhook API 端点",
       endpointsManagementTitle: "订阅管理",

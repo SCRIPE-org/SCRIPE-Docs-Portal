@@ -338,12 +338,31 @@ export const en = {
         "The Webhook, Email & Notification API provides event-driven integrations, transactional email delivery, template management, and real-time in-app notifications. Webhooks use HMAC signature verification for security.",
       webhooksTitle: "Webhooks",
       webhooksIntro:
-        "SCRIPE sends signed HTTP POST requests to subscribed endpoints. Use the exact event names below for customer accounts. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "List all webhook subscriptions for the current tenant.",
-      createWebhookDesc: "Create a new webhook subscription with URL, events, and HMAC secret.",
-      updateWebhookDesc: "Update a webhook's URL, events, or active status.",
+        'SCRIPE sends signed HTTP POST requests to SSRF-validated HTTPS endpoints using HMAC-SHA256 over "{X-Webhook-Timestamp}.{rawBody}" in X-Webhook-Signature. Use curated event names such as customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, and customer_account.invited, or set subscribeAllEvents (fail-closed scope expansion, never "*") with up to 10 normalized ASCII tags.',
+      listWebhooksDesc:
+        "List webhook subscriptions for the current scope (supports optional environment filter; returns metadata with fixed masked sentinel, no secrets).",
+      getWebhookDesc:
+        "Get a single webhook subscription including timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags, and alerting thresholds (secret masked).",
+      createWebhookDesc:
+        "Create a webhook subscription (immutable environment Production|Staging|Development, subscribeAllEvents, tags, delivery backoff, and alerting; server auto-generates the HMAC-SHA256 signing secret and returns it once in 201 Created).",
+      updateWebhookDesc:
+        "Update HTTPS URL, curated or subscribeAllEvents catalog, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags, or alerting thresholds (environment is immutable; invalid values are rejected).",
       deleteWebhookDesc: "Delete a webhook subscription.",
       testWebhookDesc: "Send a test event to the webhook URL to verify connectivity.",
+      rotateSecretDesc:
+        "Rotate the HMAC-SHA256 signing secret with a 24-hour dual-signature grace period (returns new secret once).",
+      webhookEventsDesc:
+        "List the curated subscribable event catalog with key, category, description, and samplePayloadJson templates.",
+      webhookSummaryDesc:
+        "Get enriched command-center dashboard metrics (?days=30, max 90, optional ?environment; includes p95LatencyMs, totalEventSubscriptions, successRateDeltaPp, failedDeltaPct, and activeEndpointsDelta; alias /dashboard-summary).",
+      recentDeliveriesDesc:
+        "List recent cross-endpoint deliveries (?status=all|failed|retrying&limit=20, max 100; exposes scheme://host[:port] and Failed when deadLetterEnabled is false, omitting payloads and headers).",
+      webhookAuditDesc:
+        "List redacted subscription lifecycle audit events (?limit=20, max 100; omits old/new values, secrets, emails, user IDs, and user agents).",
+      webhookLogsDesc:
+        "Get paginated delivery logs for a subscription (supports ?page, ?pageSize, and ?isSuccess).",
+      ownerOptionsDesc:
+        "List non-PII operational steward choices (UserId, DisplayName, Initials; omits emails; requires webhooks.view plus webhooks.create or webhooks.update).",
       emailTitle: "Email System",
       emailIntro:
         "The email system supports individual and bulk email sending with template variable interpolation. Emails are queued via background services and processed asynchronously. The system supports scheduling, cancellation, and resending of failed emails.",

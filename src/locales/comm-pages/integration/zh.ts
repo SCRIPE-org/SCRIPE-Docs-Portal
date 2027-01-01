@@ -102,17 +102,17 @@ export const zh = {
     },
     webhookIntegration: {
       description:
-        "一个具有超高弹性的、异步的、事件驱动的 Webhook 调度程序，可实现与庞大外部 API 的安全、即时的数据同步。",
-      eventsTitle: "全局广播的受支持事件",
+        "高可靠、事件驱动的 Webhook 分发引擎，支持经过筛选的领域事件、可配置退避重试策略与实时可观测性以实现安全的 HTTPS 同步。",
+      eventsTitle: "受支持的核心事件目录",
       intro:
-        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送带签名的 HTTP POST 请求。可使用标准目录键（如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked、customer_account.invited）或设置 subscribeAllEvents（按权限自动展开为具体事件键，不使用通配符并排除平台级事件），同时支持最多 10 个规范化 ASCII 标签 tags（^[a-z0-9][a-z0-9._-]*$，最长 32 字符）。",
       logsTitle: "法证级调度审计",
       managementTitle: "动态订阅管理",
       retryContent:
-        "如果订阅者的服务器离线，SCRIPE 不会丢弃有效载荷。它利用智能的、带指数退避的持久性发件箱 (outbox) 模式，在数学层面自动重试请求（例如，5 秒，1 分钟，1 小时，1 天），直到通过 HTTP 2xx 状态确认收到为止。",
-      retryTitle: "持久的指数退避",
+        "在默认的 MaxRetries = 3（最高可配 10 次）下，支持配置 timeoutSeconds（1–60，默认 30）、retryBackoffStrategy（Exponential、Linear、Fixed）、initialRetryDelaySeconds（1–300，默认 10）与 maxRetryDelaySeconds（10–86400，默认 1800 即 30 分钟）并叠加最高 20% 抖动（默认 Exponential 为 10s -> 20s -> 40s）。当 deadLetterEnabled 为 false（默认 true）时，耗尽重试或不可重试的 4xx 响应将进入终态 Failed 而非 DeadLettered，且不参与 409 停用拦截后的重放；429 遵循受控 Retry-After；alertingEnabled（alertFailureRatePercent 1–100、alertWindowMinutes 5–1440）可配合 /summary（p95LatencyMs、totalEventSubscriptions）、/deliveries/recent、/{id}/audit 及 /events 中的 samplePayloadJson 监控运行状态。",
+      retryTitle: "可配置持久退避策略",
       securityContent:
-        "每个发出的有效载荷都使用从租户密钥生成的 HMAC-SHA256 签名进行安全签名。第三方集成平台可以确切验证 Webhook 确实源自您的 SCRIPE 服务器，并且有效载荷在全局范围内未被拦截或更改。",
+        '每次出站请求均使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 进行签名。签名密钥仅在创建或轮换时返回一次（GET 接口始终返回带固定掩码标记的元数据，owner-options 与审计日志隐藏 PII 邮箱），并在轮换后的 24 小时宽限期内于 X-Webhook-Signature 中支持双签名校验。',
       securityTitle: "HMAC 加密签名",
       title: "高容量 Webhook 调度",
     },

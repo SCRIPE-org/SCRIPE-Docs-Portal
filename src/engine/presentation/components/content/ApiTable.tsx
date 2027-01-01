@@ -31,7 +31,7 @@ export function ApiTable({ endpoints }: ApiTableProps) {
         </TableHeader>
         <TableBody>
           {endpoints.map((ep, idx) => (
-            <TableRow key={idx}>
+            <TableRow key={`${ep.method}-${ep.path}-${idx}`}>
               <TableCell>
                 <span className="docs-method-badge" data-method={ep.method}>
                   {ep.method}
@@ -42,9 +42,19 @@ export function ApiTable({ endpoints }: ApiTableProps) {
               </TableCell>
               <TableCell>{t(ep.descriptionKey)}</TableCell>
               <TableCell>
-                <span className="docs-auth-badge" data-auth={ep.auth}>
-                  {ep.auth ? <>🔒 {t("api.authRequired")}</> : <>🌐 {t("api.noAuth")}</>}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="docs-auth-badge" data-auth={ep.auth}>
+                    {ep.auth ? <>🔒 {t("api.authRequired")}</> : <>🌐 {t("api.noAuth")}</>}
+                  </span>
+                  {ep.permission ? (
+                    <code
+                      className="docs-permission-badge rounded-sm border border-nx-line bg-nx-raised px-1.5 py-0.5 font-mono text-xs text-nx-ink"
+                      dir="ltr"
+                    >
+                      {ep.permission}
+                    </code>
+                  ) : null}
+                </div>
               </TableCell>
             </TableRow>
           ))}

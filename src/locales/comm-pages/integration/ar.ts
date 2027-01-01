@@ -103,17 +103,17 @@ export const ar = {
     },
     webhookIntegration: {
       description:
-        "مُرسل Webhook هائل المرونة، وغير متزامن، ومدفوع بالأحداث، يتيح مزامنة بيانات آمنة وفورية مع واجهات برمجة التطبيقات (APIs) الخارجية الضخمة.",
-      eventsTitle: "الأحداث المدعومة بالبث العالمي",
+        "نظام إرسال Webhook موثوق ومدفوع بالأحداث يتيح مزامنة متزامنة وآمنة عبر HTTPS لأحداث المجال المنتقاة مع سياسات إعادة محاولة قابلة للتخصيص ومراقبة متكاملة.",
+      eventsTitle: "الأحداث المنتقاة المدعومة",
       intro:
-        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين HTTPS المتحقّق من خلوها من مخاطر SSRF. اشترك بأسماء الكتالوج المعتمدة مثل customer_account.created وcustomer_account.updated وcustomer_account.deleted وcustomer_account.blocked وcustomer_account.unblocked وcustomer_account.invited، أو فعّل subscribeAllEvents (الذي يفكّك الاشتراك إلى مفاتيح الكتالوج المصرح بها للنطاق دون البدل العام * مع استبعاد أحداث المنصة)، ونظّم نقاط النهاية بحد أقصى 10 وسوم tags (حروف ASCII صغيرة 1–32 محرفاً).",
       logsTitle: "تدقيق جنائي للإرسال (Dispatch Auditing)",
       managementTitle: "إدارة الاشتراكات الديناميكية",
       retryContent:
-        "إذا توقف خادم المشترك عن الاتصال، فلن تتجاهل SCRIPE الحمولة (Payload). باستخدام نمط الصندوق الصادر (Outbox) المستمر والذكي ذي التراجع الأسي، يتم إعادة المحاولة رياضياً (على سبيل المثال، 5 ثوانٍ، 1 دقيقة، 1 ساعة، 1 يوم) حتى يتم تأكيد الاستلام عبر حالة HTTP 2xx.",
-      retryTitle: "تراجع أسي مستمر (Exponential Persistent Backoff)",
+        "مع القيمة الافتراضية MaxRetries البالغة 3 (وحتى 10 محاولات)، تدعم الاشتراكات timeoutSeconds (1–60، الافتراضي 30)، وretryBackoffStrategy (Exponential أو Linear أو Fixed)، وinitialRetryDelaySeconds (1–300، الافتراضي 10)، وmaxRetryDelaySeconds (10–86400، الافتراضي 1800 أو 30 دقيقة) مع هامش عشوائي حتى 20% (التصاعد الأسي الافتراضي 10s -> 20s -> 40s). عند تعيين deadLetterEnabled إلى false (الافتراضي true)، تنتهي الإخفاقات المستنفدة أو أخطاء 4xx غير القابلة للإعادة بحالة Failed النهائية بدلاً من DeadLettered وتُستبعد من إعادة التشغيل بعد 409. يحترم 429 ترويسة Retry-After، وتتيح alertingEnabled (alertFailureRatePercent 1–100 وalertWindowMinutes 5–1440) مراقبة التعطل مع /summary (p95LatencyMs وtotalEventSubscriptions) و/deliveries/recent و/{id}/audit وsamplePayloadJson في /events.",
+      retryTitle: "سياسة تراجع مرنة وقابلة للتخصيص",
       securityContent:
-        "يتم توقيع كل حمولة صادرة (Outbound) بأمان باستخدام توقيع (HMAC-SHA256) تم إنشاؤه من المفتاح السري للوحدة. يمكن لتكاملات الجهات الخارجية أن تتحقق بشكل قاطع من أن الـ webhook قد نشأ من خوادم SCRIPE الخاصة بك وأن الحمولة لم يتم اعتراضها أو تعديلها عالمياً.",
+        'يتم توقيع كل طلب صادر على الصيغة "{X-Webhook-Timestamp}.{rawBody}" باستخدام HMAC-SHA256. يُعاد سر التوقيع مرة واحدة فقط عند الإنشاء أو التدوير (ترجع طلبات GET بيانات وصفية وقناعاً ثابتاً وتخفي owner-options وسجلات التدقيق البريد الإلكتروني PII)، مع دعم فترة سماح 24 ساعة بتوقيع مزدوج في X-Webhook-Signature.',
       securityTitle: "توقيعات تشفيرية (HMAC)",
       title: "إرسال Webhook بحجم ضخم",
     },

@@ -358,15 +358,32 @@ export const es = {
         "No se interviene con la carga de la API, estas operaciones se meten a túneles asíncronos respaldados por colas de eventos (Hangfire).",
       webhooksTitle: "Suscripciones (Webhooks)",
       webhooksIntro:
-        "SCRIPE envía solicitudes HTTP POST firmadas a los destinos suscritos. Usa estos nombres de evento para las cuentas de cliente. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Paginador estándar.",
+        'SCRIPE envía solicitudes HTTP POST firmadas a endpoints HTTPS validados contra SSRF mediante HMAC-SHA256 sobre "{X-Webhook-Timestamp}.{rawBody}" en X-Webhook-Signature. Use claves curadas como customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked y customer_account.invited, o active subscribeAllEvents (sin comodines "*") con hasta 10 etiquetas ASCII.',
+      listWebhooksDesc:
+        "Lista las suscripciones Webhook del alcance actual (admite filtro ?environment; solo metadatos con centinela fijo enmascarado).",
+      getWebhookDesc:
+        "Obtiene una suscripción con timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, tags y alertas (secreto enmascarado).",
       createWebhookDesc:
-        "Crear suscripción de Webhook que emite el HASH Seed originario de seguridad.",
+        "Crea una suscripción Webhook (environment inmutable Production|Staging|Development, subscribeAllEvents, tags, política de backoff y alertas; el servidor genera el secreto HMAC-SHA256 y lo devuelve una sola vez en 201 Created).",
       updateWebhookDesc:
-        "Alteración transitoria (poner en pausa / cambiar la URL objetivo de envío).",
+        "Actualiza la URL HTTPS, eventos curados o subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags o alertas (environment es inmutable; se rechazan valores inválidos).",
       deleteWebhookDesc: "Matar suscripción (desvincula a tus sistemas externos de eventos).",
       testWebhookDesc:
         "Validar ping entre tu servidor y SCRIPE para descartar bloqueos de firewall antes de usarlo.",
+      rotateSecretDesc:
+        "Rota el secreto HMAC-SHA256 con 24h de gracia con firma dual (el nuevo secreto se muestra una vez).",
+      webhookEventsDesc:
+        "Lista el catálogo curado de eventos con key, category, description y plantillas samplePayloadJson.",
+      webhookSummaryDesc:
+        "Obtiene métricas del centro de mando (?days=30, máx. 90; añade p95LatencyMs, totalEventSubscriptions y deltas de tasa de éxito, fallos y endpoints activos; alias /dashboard-summary).",
+      recentDeliveriesDesc:
+        "Lista entregas recientes entre endpoints (?status=all|failed|retrying&limit=20, máx. 100; solo host, sin cabeceras ni payloads, e incluye Failed si deadLetterEnabled es false).",
+      webhookAuditDesc:
+        "Lista la línea temporal de auditoría redactada (?limit=20, máx. 100; omite valores previos/nuevos, secretos, correos, IDs de usuario y User-Agent).",
+      webhookLogsDesc:
+        "Obtiene registros paginados de entrega por suscripción (admite ?isSuccess).",
+      ownerOptionsDesc:
+        "Lista responsables operativos sin datos PII (UserId, DisplayName, Initials sin correo; requiere webhooks.view y webhooks.create o webhooks.update).",
       emailTitle: "Motor de Email Centralizado",
       emailIntro:
         "Canalizado con protección de repetición y reintentos (SMTP Protocol) blindado con encolador. Cero atascos en el cliente Frontend Web que generó la llamada.",
