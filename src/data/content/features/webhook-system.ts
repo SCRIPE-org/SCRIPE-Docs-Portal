@@ -497,7 +497,8 @@ bool isValid = receivedHeader
       {
         method: "POST",
         path: "/api/v1/webhooks/{id}/test",
-        descriptionKey: "Dispatch a 'webhook.test' ping payload immediately without retries",
+        descriptionKey:
+          "Dispatch default 'webhook.test' ping or optional { eventType } registered IWebhookEventRegistry sample payload (422 Webhook.InvalidEventType if unknown)",
         auth: "JWT",
         permission: "webhooks.update",
       },

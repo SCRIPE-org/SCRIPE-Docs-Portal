@@ -276,7 +276,7 @@ export const ru = {
         "Каждый запрос подписывается HMAC-SHA256 по строке «{X-Webhook-Timestamp}.{rawBody}» зашифрованным секретом; GET-эндпоинты возвращают только метаданные с фиксированным маскированным маркером.",
       secretRotationTitle: "Ротация секретов (24 часа переходного периода)",
       secretRotationIntro:
-        "Генерирует новый секрет (показывается однократно), сохраняя предыдущий активным на 24 часа; заголовок X-Webhook-Signature в этот период передаёт обе подписи sha256= через запятую.",
+        "Генерирует новый секрет (в модалках создания и ротации он скрыт маской по умолчанию с переключателем Eye и кнопкой Copy, а GET Detail/Edit всегда показывает Not exposed без Eye и Copy), сохраняя предыдущий активным на 24 часа с двумя подписями sha256= в X-Webhook-Signature.",
       includeChildrenTitle: "Иерархия тенантов и области видимости",
       includeChildrenIntro:
         "Подписки применяют явный WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly или AllTenants); subscribeAllEvents исключает платформенные события для тенантов и отклоняет неавторизованные области.",
@@ -288,7 +288,7 @@ export const ru = {
         "При MaxRetries = 3 (до 10) повторяемые сбои (408, 429 с Retry-After, 5xx и таймауты) используют retryBackoffStrategy (Exponential, Linear или Fixed) с initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400) и джиттером до 20%. Неповторяемые 4xx сразу переходят в DeadLettered (при deadLetterEnabled = true) или терминальный Failed (без 409-реплея).",
       deliveryLogsTitle: "Журналы доставки и наблюдаемость",
       deliveryLogsIntro:
-        "Фиксирует статус (включая Failed), HTTP-код, фрагмент ответа до 2 048 символов, задержку и несекретные заголовки, а также эндпоинты /summary (p95LatencyMs, totalEventSubscriptions, дельты), /deliveries/recent, /{id}/audit, owner-options без PII и samplePayloadJson в /events.",
+        "Фиксирует статус (включая Failed), HTTP-код, фрагмент ответа до 2 048 символов, задержку и несекретные заголовки, а также эндпоинты /summary (p95LatencyMs, totalEventSubscriptions, дельты), /deliveries/recent, /{id}/audit, owner-options без PII, samplePayloadJson в /events, каталог и тестер событий через POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) и набор для 9 языков (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Типы событий Webhook",
       endpointsTitle: "API-эндпоинты Webhook",
       endpointsManagementTitle: "Управление подписками",
