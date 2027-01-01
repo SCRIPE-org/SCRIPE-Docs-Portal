@@ -22,10 +22,14 @@ const sections: DocSection[] = [
       { id: "ssrf_filter", label: "SSRF URL Verification", type: "danger" },
       { id: "hmac_compute", label: "Compute HMAC-SHA256 Signature", type: "success" },
       { id: "prev_secret_check", label: "PreviousSecret Exists & Not Expired?", type: "info" },
-      { id: "dual_sign", label: "Dual-Sign (Generate secondary signature)", type: "warning" },
-      { id: "client_post", label: "HTTP POST (30s timeout)", type: "warning" },
+      {
+        id: "dual_sign",
+        label: "Dual-Sign in X-Webhook-Signature (current, previous)",
+        type: "warning",
+      },
+      { id: "client_post", label: "HTTP POST (timeoutSeconds 1–60, default 30s)", type: "warning" },
       { id: "receiver_verify", label: "Receiver Signature Verification", type: "success" },
-      { id: "retry_logic", label: "WebhookRetryJob (Backoff queues)", type: "danger" },
+      { id: "retry_logic", label: "WebhookRetryJob (Atomic claim + backoff)", type: "danger" },
     ],
     connections: [
       { from: "webhook_event", to: "resolver" },
@@ -52,30 +56,45 @@ const sections: DocSection[] = [
     type: "code",
     language: "csharp",
     filename: "WebhookSubscription.cs",
-    code: `public class WebhookSubscription : AuditableEntity
+    code: `public class WebhookSubscription : AuditableEntity<Guid>
 {
-    public Guid Id { get; set; }
-    
-    [Required] [MaxLength(500)]
-    public string Url { get; set; } = string.Empty;       // Allowed HTTPS destination URL
-    
-    [Required] [MaxLength(100)]
-    public string Secret { get; set; } = string.Empty;    // HMAC signature key
-    
-    [MaxLength(100)]
-    public string? PreviousSecret { get; set; }           // Temporary old key
-    public DateTime? PreviousSecretExpiresAt { get; set; } // 24-hour grace period threshold
-    
-    public bool IsActive { get; set; } = true;            // Toggle state (disabled by circuit breaker)
-    public string EventsJson { get; set; } = "[]";        // Subscribed event types JSON array
-    public WebhookScope Scope { get; set; }               // Scope filter settings
-    
-    public int MaxRetries { get; set; } = 4;              // Max retry attempts
+    public Guid? TenantId { get; set; }                  // Null = System scope, Guid = Tenant scope
+    public WebhookScope Scope { get; set; } = WebhookScope.TenantOnly;
+    public WebhookEnvironment Environment { get; set; } = WebhookEnvironment.Production; // Immutable
+
+    [Required] [MaxLength(2048)]
+    public string Url { get; set; } = string.Empty;      // Allowed HTTPS destination URL
+    [MaxLength(100)] public string? Name { get; set; }
+    [MaxLength(50)] public string? UseCase { get; set; }   // Closed metadata allowlist
+    [MaxLength(50)] public string? IconKey { get; set; }   // Closed Lucide icon key
+    [MaxLength(32)] public string? IconColor { get; set; } // Closed Nexus color token
+    public Guid? OwnerUserId { get; set; }               // Non-PII operational steward ID
+    public string? Description { get; set; }
+    public string[] Events { get; set; } = [];           // Curated catalog event keys
+    public bool SubscribeAllEvents { get; set; }         // Expands scope-authorized keys (no "*")
+    public string[] Tags { get; set; } = [];             // Max 10 lowercase ASCII tags
+
+    [Required] [AuditRedacted] [MaxLength(128)]
+    public string Secret { get; set; } = string.Empty;   // AES-256-GCM at rest; plaintext uses "sc_whsec_" + 64 hex chars (73 chars; legacy 64-char hex supported)
+
+    [AuditRedacted] [MaxLength(128)]
+    public string? PreviousSecret { get; set; }          // Previous secret during 24h rotation grace
+    public DateTime? PreviousSecretExpiresAt { get; set; }
+
+    public int TimeoutSeconds { get; set; } = 30;        // Bounded 1..60 seconds per attempt
+    public WebhookRetryBackoffStrategy RetryBackoffStrategy { get; set; } =
+        WebhookRetryBackoffStrategy.Exponential;         // Exponential | Linear | Fixed
+    public int InitialRetryDelaySeconds { get; set; } = 10; // Bounded 1..300 seconds
+    public int MaxRetryDelaySeconds { get; set; } = 1800;   // Bounded 10..86400 (>= initial)
+    public bool DeadLetterEnabled { get; set; } = true;     // false => terminal DeliveryStatus.Failed
+    public bool AlertingEnabled { get; set; }
+    public int AlertFailureRatePercent { get; set; } = 5;   // Bounded 1..100%
+    public int AlertWindowMinutes { get; set; } = 15;       // Bounded 5..1440 minutes
+
+    public int MaxRetries { get; set; } = 3;             // Default 3 retries (configurable up to 10)
+    public int ConsecutiveFailures { get; set; }
     public int MaxConsecutiveFailures { get; set; } = 10; // Circuit breaker threshold
-    public int ConsecutiveFailures { get; set; } = 0;     // Consecutive failure counter
-    
-    public Guid? TenantId { get; set; }                   // Owning tenant ID context
-    public virtual Tenant? Tenant { get; set; }
+    public bool IsActive { get; set; } = true;
 }`,
   },
 
@@ -94,32 +113,32 @@ const sections: DocSection[] = [
     code: `// Server-side: Sign payload with timestamp prefix
 long timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 string signatureInput = $"{timestamp}.{payloadJson}";
-using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(subscription.Secret));
+using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(currentSecret));
 byte[] hashBytes = hmac.ComputeHash(Encoding.UTF8.GetBytes(signatureInput));
 string signature = $"sha256={Convert.ToHexString(hashBytes).ToLowerInvariant()}";
+// During active 24h rotation grace, previous signature is appended as ",sha256={previousHash}".
 
 // Dispatched HTTP Headers:
-// X-Webhook-Signature: sha256={hash}
-// X-Webhook-Signature-Old: sha256={oldHash} (only during secret rotation)
+// X-Webhook-Signature: sha256={hash}[,sha256={previousHash}]
 // X-Webhook-Timestamp: {timestamp}
 // X-Webhook-Event: {eventType}
 // X-Webhook-Delivery: {eventDeliveryId} (same for all retries)
 // X-Webhook-Attempt: {attemptNumber}
+// X-Webhook-Id: {subscriptionId}
 
-// Receiver: Reconstruct signature input & verify
-string receivedSignature = request.Headers["X-Webhook-Signature"];
+// Receiver: Reconstruct signature input & verify any sha256= entry in X-Webhook-Signature
+string receivedHeader = request.Headers["X-Webhook-Signature"];
 string receivedTimestamp = request.Headers["X-Webhook-Timestamp"];
 string requestBody = await ReadBodyAsStringAsync(request);
 
 string computedInput = $"{receivedTimestamp}.{requestBody}";
 using var verifierHmac = new HMACSHA256(Encoding.UTF8.GetBytes(mySecret));
 byte[] computedHash = verifierHmac.ComputeHash(Encoding.UTF8.GetBytes(computedInput));
-string computedSignature = $"sha256={Convert.ToHexString(computedHash).ToLowerInvariant()}";
+byte[] expectedBytes = Encoding.UTF8.GetBytes($"sha256={Convert.ToHexString(computedHash).ToLowerInvariant()}");
 
-bool isValid = CryptographicOperations.FixedTimeEquals(
-    Encoding.UTF8.GetBytes(computedSignature),
-    Encoding.UTF8.GetBytes(receivedSignature)
-);`,
+bool isValid = receivedHeader
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+    .Any(sig => CryptographicOperations.FixedTimeEquals(expectedBytes, Encoding.UTF8.GetBytes(sig)));`,
   },
 
   // ── Secret Rotation ──
@@ -135,18 +154,22 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
     title: "Secret Rotation 24-Hour Grace Period Lifecycle",
     direction: "horizontal",
     nodes: [
-      { id: "rotate", label: "POST /rotate-secret", type: "primary" },
+      { id: "rotate", label: "POST /rotate-secret (one-time secret response)", type: "primary" },
       { id: "backup", label: "PreviousSecret = current Secret", type: "info" },
       { id: "expiry", label: "Set PreviousSecretExpiresAt = Now + 24h", type: "info" },
-      { id: "generate", label: "Secret = new Secret", type: "success" },
-      { id: "dual_sign", label: "Dual-sign payloads in dispatcher", type: "warning" },
-      { id: "purge", label: "WebhookRetryJob removes expired PreviousSecrets", type: "danger" },
+      {
+        id: "generate",
+        label: "Secret = new encrypted Secret (GET returns ••••••••)",
+        type: "success",
+      },
+      { id: "dual_sign", label: "Dual-sign in X-Webhook-Signature", type: "warning" },
+      { id: "purge", label: "Previous signature omitted after 24h", type: "danger" },
     ],
     connections: [
       { from: "rotate", to: "backup" },
       { from: "backup", to: "expiry" },
       { from: "expiry", to: "generate" },
-      { from: "generate", to: "dual_sign", label: "Active transition" },
+      { from: "generate", to: "dual_sign", label: "Active grace window" },
       { from: "dual_sign", to: "purge", label: "After 24 hours" },
     ],
   },
@@ -171,9 +194,9 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
       ],
       [
         "AllTenants",
-        "null / non-null",
+        "null",
         "Receives all events across all tenants in the system",
-        "Super-admin audits & monitoring dashboard",
+        "System-wide audits & monitoring dashboard",
       ],
       [
         "TenantOnly",
@@ -231,23 +254,48 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
   { type: "paragraph", contentKey: "features.webhookSystem.retryIntro" },
   {
     type: "table",
-    headers: ["Retry Attempt", "Delay Offset", "Cumulative Retries Timeline", "Mechanism Details"],
+    headers: [
+      "Attempt / Outcome",
+      "Configurable Delay Formula",
+      "Default Timing",
+      "Mechanism Details",
+    ],
     rows: [
-      ["Initial Attempt", "Immediate", "0 seconds", "Dispatched synchronously in command pipeline"],
       [
-        "1st Retry",
-        "10 seconds",
-        "10 seconds",
-        "Queued as DeliveryStatus.Retrying, processed by WebhookRetryJob",
+        "Attempt 1 (Initial)",
+        "Immediate (timeoutSeconds 1–60s)",
+        "0s (30s timeout)",
+        "Decoupled delivery queued cleanly without blocking business DB transactions",
       ],
-      ["2nd Retry", "60 seconds", "1 minute 10s", "Scheduled with exponential delay offset"],
-      ["3rd Retry", "5 minutes", "6 minutes 10s", "Scheduled with exponential delay offset"],
-      ["4th Retry (Final)", "30 minutes", "36 minutes 10s", "Last attempt before dead-lettering"],
       [
-        "Exhausted",
-        "No further retry",
-        "Dead-lettered",
-        "Status = DeadLettered, increments subscription.FailedDeliveries",
+        "Attempt 2 (1st Retry)",
+        "initialRetryDelaySeconds (1–300s)",
+        "10s",
+        "Claimed atomically as DeliveryStatus.Retrying by WebhookRetryJob (+0–20% jitter)",
+      ],
+      [
+        "Attempt 3 (2nd Retry)",
+        "Exponential: initial*2 | Linear: initial*2 | Fixed: initial",
+        "20s (Exp/Lin) / 10s (Fix)",
+        "HTTP 429 honors Retry-After directly clamped to [1s..1h]",
+      ],
+      [
+        "Attempt 4 (3rd Retry, default MaxRetries=3)",
+        "Exponential: initial*4 | Linear: initial*3 | Fixed: initial",
+        "40s (Exp) / 30s (Lin) / 10s (Fix)",
+        "Default final retry before DeadLettered (or Failed if deadLetterEnabled=false)",
+      ],
+      [
+        "Attempt 5+ (MaxRetries up to 10)",
+        "Capped at maxRetryDelaySeconds (10–86,400s)",
+        "Up to 1,800s (30m)",
+        "Non-retryable 4xx / SSRF-blocked deliveries terminate immediately",
+      ],
+      [
+        "DeadLettered vs Failed",
+        "DeadLetterEnabled toggle",
+        "DeadLettered (3) / Failed (4)",
+        "DeadLettered allows manual replay (409 if inactive); Failed (deadLetterEnabled=false) is terminal and excluded from replay",
       ],
     ],
   },
@@ -268,21 +316,24 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
 {
     public Guid Id { get; set; }
     public Guid SubscriptionId { get; set; }
-    public Guid EventDeliveryId { get; set; }     // Matches across all retry attempts for de-duplication
-    public Guid? EventTenantId { get; set; }       // Tenant context of origin event
+    public Guid? TenantId { get; set; }           // Denormalized owning tenant for indexed RLS
+    public Guid EventDeliveryId { get; set; }      // Shared across all retry attempts for dedup
+    public Guid? EventTenantId { get; set; }       // Subject tenant context of origin event
     public string EventType { get; set; } = "";
     public string PayloadJson { get; set; } = "";
     
     public string RequestUrl { get; set; } = "";
-    public string? RequestHeaders { get; set; }    // JSON string of headers (excluding secrets)
-    public int HttpStatusCode { get; set; }        // HTTP response status code (0 for connection issues)
-    public string? ResponseBody { get; set; }      // Snapped response snippet (max 2048 chars)
+    public string? RequestHeaders { get; set; }    // JSON string of sent headers (secrets excluded)
+    public int HttpStatusCode { get; set; }        // HTTP response code (0 on network/timeout issue)
+    public string? ResponseBody { get; set; }      // Snapped response preview (max 2,048 chars)
     
-    public int AttemptNumber { get; set; }         // Attempt index: 1, 2, 3, etc.
-    public double LatencyMs { get; set; }          // Network latency timing
-    public bool IsSuccess { get; set; }            // Status flag: HTTP status 2xx
-    public string? ErrorMessage { get; set; }      // Network error snippet (if any)
-    public DeliveryStatus Status { get; set; }     // State enum: Delivered, Retrying, DeadLettered
+    public DeliveryStatus Status { get; set; }     // Pending, Delivered, Retrying, DeadLettered, Failed
+    public DateTime? NextRetryAt { get; set; }
+    public int MaxAttempts { get; set; } = 4;      // 1 initial + MaxRetries
+    public int AttemptNumber { get; set; }         // Attempt index: 1, 2, 3...
+    public double LatencyMs { get; set; }
+    public bool IsSuccess { get; set; }
+    public string? ErrorMessage { get; set; }
     public DateTime CreatedAt { get; set; }
 }`,
   },
@@ -344,19 +395,29 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
         "Triggered when a workspace is soft-deleted",
       ],
       [
+        "tenant.suspended",
+        "Tenant context snapshot (redacted)",
+        "Triggered when a tenant is suspended",
+      ],
+      [
         "role.created",
-        "Role ID, assigned permissions array list",
+        "Role metadata (redacted sensitive fields)",
         "Triggered when a new user role is created",
       ],
       [
-        "role.permissions_changed",
-        "Added permissions list, revoked permissions list",
-        "Triggered when permission scopes are modified on a role",
+        "role.updated",
+        "Role permissions or name changes",
+        "Triggered when role permissions or metadata are updated",
       ],
       [
-        "audit.security_event",
-        "Security event type, host IP, actor details",
-        "Triggered on unauthorized actions or guardian blocks",
+        "audit.action",
+        "Audited action context, actor, and target resource",
+        "Triggered when an auditable platform or tenant action occurs",
+      ],
+      [
+        "security.login_failed",
+        "Failed authentication attempt context (redacted secrets)",
+        "Triggered on failed authentication attempts",
       ],
     ],
   },
@@ -374,30 +435,30 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
       {
         method: "GET",
         path: "/api/v1/webhooks",
-        descriptionKey: "List all subscriptions (tenant-scoped)",
+        descriptionKey: "List all subscriptions (tenant-scoped, metadata only)",
         auth: "JWT",
         permission: "webhooks.view",
       },
       {
         method: "GET",
         path: "/api/v1/webhooks/{id}",
-        descriptionKey: "Get subscription details (including stats and state)",
+        descriptionKey: "Get subscription details (secret masked with fixed sentinel)",
         auth: "JWT",
         permission: "webhooks.view",
       },
       {
         method: "POST",
         path: "/api/v1/webhooks",
-        descriptionKey: "Create subscription (configurable url, events list, scope filters)",
+        descriptionKey: "Create subscription (returns generated secret once)",
         auth: "JWT",
         permission: "webhooks.create",
       },
       {
         method: "PUT",
         path: "/api/v1/webhooks/{id}",
-        descriptionKey: "Update subscription URL, events catalog list, or status",
+        descriptionKey: "Update subscription HTTPS URL, curated events, scope, or retry limits",
         auth: "JWT",
-        permission: "webhooks.edit",
+        permission: "webhooks.update",
       },
       {
         method: "DELETE",
@@ -422,37 +483,113 @@ bool isValid = CryptographicOperations.FixedTimeEquals(
       {
         method: "POST",
         path: "/api/v1/webhooks/{id}/rotate-secret",
-        descriptionKey: "Trigger secret rotation with a 24-hour grace period",
+        descriptionKey: "Rotate HMAC secret with 24-hour dual-signature grace (shown once)",
         auth: "JWT",
-        permission: "webhooks.edit",
+        permission: "webhooks.update",
       },
       {
-        method: "PUT",
+        method: "PATCH",
         path: "/api/v1/webhooks/{id}/toggle",
-        descriptionKey: "Manually enable/disable subscription (resets circuit breaker)",
+        descriptionKey: "Enable/disable subscription (resets circuit breaker on activation)",
         auth: "JWT",
-        permission: "webhooks.edit",
+        permission: "webhooks.update",
       },
       {
         method: "POST",
         path: "/api/v1/webhooks/{id}/test",
-        descriptionKey: "Dispatch a 'webhook.test' ping payload immediately without retries",
+        descriptionKey:
+          "Dispatch default 'webhook.test' ping or optional { eventType } registered IWebhookEventRegistry sample payload (422 Webhook.InvalidEventType if unknown)",
         auth: "JWT",
-        permission: "webhooks.edit",
+        permission: "webhooks.update",
       },
       {
         method: "GET",
-        path: "/api/v1/webhooks/{id}/delivery-logs",
-        descriptionKey: "Get paginated delivery logs (filtering by status, latency)",
+        path: "/api/v1/webhooks/{id}/logs",
+        descriptionKey: "Get paginated delivery logs (supports isSuccess filter)",
         auth: "JWT",
         permission: "webhooks.view",
       },
       {
         method: "GET",
-        path: "/api/v1/webhooks/available-events",
-        descriptionKey: "Get the complete catalog of subscribable event types",
+        path: "/api/v1/webhooks/events",
+        descriptionKey:
+          "Get curated event catalog with key, category, description, and samplePayloadJson",
         auth: "JWT",
         permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey:
+          "Get enriched command-center summary (?days=30, ?environment; adds p95LatencyMs, totalEventSubscriptions, deltas; alias /dashboard-summary)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey:
+          "List cross-endpoint recent deliveries (?status=all|failed|retrying&limit=20; EndpointUrlHost only, omits headers/payload/body/query)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey:
+          "Get redacted lifecycle audit timeline (?limit=20; omits old/new values, secrets, emails, user IDs, and user agents)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        descriptionKey:
+          "List non-PII operational stewards (UserId, DisplayName, Initials; requires webhooks.view plus webhooks.create or webhooks.update)",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/health",
+        descriptionKey: "Get aggregate webhook health summary across scope",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/analytics",
+        descriptionKey: "Get 30-day delivery analytics for a subscription",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/dead-letters",
+        descriptionKey: "Get paginated dead-lettered deliveries for a subscription",
+        auth: "JWT",
+        permission: "webhooks.view",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/webhooks/dead-letters/{logId}/replay",
+        descriptionKey: "Replay a single dead-lettered delivery (requires active subscription)",
+        auth: "JWT",
+        permission: "webhooks.update",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/webhooks/{id}/dead-letters/replay-all",
+        descriptionKey: "Replay up to 100 dead-lettered deliveries (requires active subscription)",
+        auth: "JWT",
+        permission: "webhooks.update",
+      },
+      {
+        method: "POST",
+        path: "/api/v1/webhooks/bulk-toggle",
+        descriptionKey: "Bulk enable or pause subscriptions for maintenance",
+        auth: "JWT",
+        permission: "webhooks.update",
       },
     ],
   },
@@ -466,5 +603,5 @@ registerPage({
   order: 6,
   sections,
   relatedSlugs: ["features/audit-system", "features/multi-tenancy"],
-  lastUpdated: "2026-06-28",
+  lastUpdated: "2026-12-31",
 });

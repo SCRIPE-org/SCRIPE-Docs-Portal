@@ -290,12 +290,32 @@ export const de = {
       intro: "Schnittstellen für die Kommunikation nach außen und In-App-Benachrichtigungen.",
       webhooksTitle: "Webhooks",
       webhooksIntro:
-        "SCRIPE sendet signierte HTTP-POST-Anfragen an abonnierte Endpunkte. Verwenden Sie für Kundenkonten die folgenden Ereignisnamen. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "Listet alle Webhooks des aktuellen Mandanten auf.",
-      createWebhookDesc: "Erstellt einen neuen Webhook.",
-      updateWebhookDesc: "Aktualisiert Webhook-Daten.",
+        'SCRIPE sendet signierte HTTP-POST-Anfragen an SSRF-geprüfte HTTPS-Endpunkte mit HMAC-SHA256 über "{X-Webhook-Timestamp}.{rawBody}" in X-Webhook-Signature. Verwenden Sie kuratierte Ereignisnamen wie customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked und customer_account.invited oder subscribeAllEvents (aufgelöste Katalogschlüssel ohne "*") sowie bis zu 10 ASCII-Tags.',
+      listWebhooksDesc:
+        "Listet Webhook-Abonnements des aktuellen Scopes auf (optionaler ?environment-Filter; nur Metadaten mit festem Masken-Sentinel).",
+      getWebhookDesc:
+        "Ruft Abonnementdetails ab inkl. timeoutSeconds (1–60), retryBackoffStrategy (Exponential|Linear|Fixed), initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400), deadLetterEnabled, Tags und Alerting-Schwellenwerten (Secret maskiert).",
+      createWebhookDesc:
+        "Erstellt ein Webhook-Abonnement (unveränderliches environment Production|Staging|Development, subscribeAllEvents, Tags, Backoff-Richtlinie und Alerting; der Server generiert das HMAC-SHA256-Secret mit Präfix sc_whsec_ + 64 Hex-Zeichen, abwärtskompatibel zu 64-Hex-Altgeheimnissen, und gibt es einmalig in 201 Created zurück).",
+      updateWebhookDesc:
+        "Aktualisiert HTTPS-URL, kuratierte Ereignisse oder subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, Tags oder Alerting (environment ist unveränderlich; ungültige Werte werden abgelehnt).",
       deleteWebhookDesc: "Löscht einen Webhook.",
-      testWebhookDesc: "Sendet ein Test-Ereignis zur Überprüfung der Verbindung.",
+      testWebhookDesc:
+        "Sendet einen Standard-Ping webhook.test oder ein optionales { eventType } Sample-Ereignis aus IWebhookEventRegistry (422 Webhook.InvalidEventType bei unbekanntem Typ).",
+      rotateSecretDesc:
+        "Rotiert das HMAC-SHA256-Secret mit 24h-Übergangsfrist für Doppelsignaturen (neues Secret wird einmalig zurückgegeben).",
+      webhookEventsDesc:
+        "Listet den kuratierten Ereigniskatalog inklusive samplePayloadJson-Vorlagen auf.",
+      webhookSummaryDesc:
+        "Liefert erweiterte Command-Center-KPIs (?days=30, max. 90; mit p95LatencyMs, totalEventSubscriptions sowie Delta-Kennzahlen; Alias /dashboard-summary).",
+      recentDeliveriesDesc:
+        "Listet aktuelle Zustellungen endpunktübergreifend (?status=all|failed|retrying&limit=20, max. 100; nur Host ohne Header/Payload und mit Failed bei deadLetterEnabled=false).",
+      webhookAuditDesc:
+        "Listet bereinigte Lebenszyklus-Auditereignisse auf (?limit=20, max. 100; ohne Rohwerte, Secrets, E-Mails, User-IDs oder User-Agents).",
+      webhookLogsDesc:
+        "Paginierte Zustellprotokolle eines Abonnements (mit optionalem Filter ?isSuccess).",
+      ownerOptionsDesc:
+        "Liefert nicht-personenbezogene Owner-Optionen (UserId, DisplayName, Initials ohne E-Mail; erfordert webhooks.view sowie webhooks.create oder webhooks.update).",
       emailTitle: "E-Mail-System",
       emailIntro: "Verarbeitet Einzel- und Massen-E-Mails asynchron über Hangfire.",
       listEmailsDesc:

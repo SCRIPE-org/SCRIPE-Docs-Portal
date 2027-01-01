@@ -268,29 +268,29 @@ export const fr = {
     webhookSystem: {
       title: "Système de Webhooks",
       description:
-        "Webhooks basés sur des événements avec rotation HMAC, abonnements de hiérarchie de locataires et disjoncteur (circuit breaker).",
+        "Webhooks avec environment immuable, expansion subscribeAllEvents, tags, backoff configurable, alertes, rotation HMAC (24h) et observabilité expurgée.",
       architectureTitle: "Architecture des Webhooks",
       architectureIntro:
-        "Permet aux intégrations externes de recevoir des charges utiles (payloads) d'événements signées via HMAC-SHA256.",
+        "Permet de livrer des charges HTTPS vérifiées contre les SSRF hors des transactions métier. Prend en charge environment immuable (Production, Staging, Development), subscribeAllEvents fail-closed (sans « * »), jusqu'à 10 tags ASCII, timeoutSeconds (1–60), signature HMAC-SHA256 et reprises atomiques.",
       entityTitle: "Entité WebhookSubscription",
       hmacTitle: "Signature HMAC",
       hmacIntro:
-        "La signature sécurisée permet au récepteur de certifier l'origine de la charge utile.",
-      secretRotationTitle: "Rotation des Secrets (Délai de Grce de 24h)",
+        "Chaque charge utile est signée avec HMAC-SHA256 sur « {X-Webhook-Timestamp}.{rawBody} » au moyen d'un secret chiffré au repos ; les requêtes GET renvoient uniquement des métadonnées et une sentinelle fixe masquée.",
+      secretRotationTitle: "Rotation des Secrets (Délai de Grâce de 24h)",
       secretRotationIntro:
-        "Permet de générer une nouvelle clé HMAC tout en acceptant l'ancienne pendant 24 heures sans interruption de service.",
-      includeChildrenTitle: "Abonnements des Locataires Enfants",
+        "Génère un nouveau secret (les modales de création/rotation l'affichent masqué par défaut avec bascule Eye et Copy une seule fois ; GET Detail/Edit reste définitivement Not exposed sans Eye ni Copy) tout en conservant l'ancien valide 24 heures avec les deux signatures sha256= dans X-Webhook-Signature.",
+      includeChildrenTitle: "Hiérarchie des Locataires et Portées",
       includeChildrenIntro:
-        "Si activé, un locataire parent recevra les événements de webhooks de lui-même ET de toutes ses succursales.",
-      circuitBreakerTitle: "Disjoncteur (Auto-Désactivation)",
+        "Les abonnements appliquent explicitement WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly ou AllTenants) ; subscribeAllEvents exclut les événements plateforme côté locataire et rejette toute portée non autorisée.",
+      circuitBreakerTitle: "Disjoncteur et Alertes",
       circuitBreakerIntro:
-        "Après des échecs consécutifs, l'abonnement est désactivé automatiquement pour éviter de bombarder un endpoint défaillant.",
+        "Désactive l'abonnement au-delà de MaxConsecutiveFailures et expose alertingEnabled, alertFailureRatePercent (1–100) et alertWindowMinutes (5–1440).",
       retryTitle: "Politique de Nouvelle Tentative (Retry)",
       retryIntro:
-        "Les échecs de livraison sont relancés avec un délai d'attente exponentiel (exponential backoff).",
-      deliveryLogsTitle: "Journaux de Livraison",
+        "Avec MaxRetries = 3 par défaut (jusqu'à 10), les échecs réessayables (408, 429 avec Retry-After borné, 5xx et expirations) suivent retryBackoffStrategy (Exponential, Linear ou Fixed) avec initialRetryDelaySeconds (1–300) et maxRetryDelaySeconds (10–86400) plus jusqu'à 20% de gigue. Les 4xx non réessayables passent immédiatement en DeadLettered (si deadLetterEnabled = true) ou en statut terminal Failed (exclu du rejeu après 409).",
+      deliveryLogsTitle: "Journaux de Livraison et Observabilité",
       deliveryLogsIntro:
-        "Garde une trace du code d'état, du corps de réponse et du temps de chaque tentative.",
+        "Consigne le statut (dont Failed), le code HTTP, l'aperçu de réponse (jusqu'à 2 048 caractères), la durée et les en-têtes sûrs, ainsi que /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit expurgé, owner-options sans PII, samplePayloadJson sur /events, l'explorateur et testeur d'événements via POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) et le kit 9 langages (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Types d'Événements de Webhooks",
       endpointsTitle: "Endpoints API des Webhooks",
       endpointsManagementTitle: "Gestion des Abonnements",

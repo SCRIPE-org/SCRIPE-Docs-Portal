@@ -279,12 +279,30 @@ export const zh = {
       intro: "处理所有向外扩展（E-mail、外部接口）与向内触达（内部红点消息）的信息发布。",
       webhooksTitle: "Webhook 订阅钩子",
       webhooksIntro:
-        "SCRIPE 向订阅地址发送带签名的 HTTP POST 请求。客户账户使用以下事件名称。 customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "当前挂载订阅目录。",
-      createWebhookDesc: "分配地址、钩住系统事件列表并产生初始鉴权防伪种子（HMAC Secret）。",
-      updateWebhookDesc: "切换钩子有效状态、事件数组修改或目标地址转换。",
+        'SCRIPE 向通过 SSRF 校验的 HTTPS 地址发送签名 HTTP POST 请求，使用 HMAC-SHA256 对 "{X-Webhook-Timestamp}.{rawBody}" 计算签名并放入 X-Webhook-Signature。请使用目录中的标准事件名（如 customer_account.created、customer_account.updated、customer_account.deleted、customer_account.blocked、customer_account.unblocked 和 customer_account.invited），或设置 subscribeAllEvents（按权限展开，不使用 "*"）并配置最多 10 个规范化 ASCII 标签。',
+      listWebhooksDesc:
+        "列出当前作用域的 Webhook 订阅（支持 ?environment 过滤；仅返回带固定掩码标记的元数据，不暴露密钥）。",
+      getWebhookDesc:
+        "获取单个 Webhook 订阅详情，包含 timeoutSeconds (1–60)、retryBackoffStrategy (Exponential|Linear|Fixed)、initialRetryDelaySeconds (1–300)、maxRetryDelaySeconds (10–86400)、deadLetterEnabled、tags 与告警阈值（密钥始终掩码）。",
+      createWebhookDesc:
+        "创建 Webhook 订阅（支持不可变 environment Production|Staging|Development、subscribeAllEvents、tags、退避策略及告警配置；由服务端自动生成带 sc_whsec_ 前缀加 64 位十六进制字符的 HMAC-SHA256 签名密钥，向后兼容旧版 64 位十六进制密钥，并仅在 201 Created 响应中返回一次）。",
+      updateWebhookDesc:
+        "更新 HTTPS 目标 URL、目录事件或 subscribeAllEvents、retryBackoffStrategy、timeoutSeconds、deadLetterEnabled、tags 与告警阈值（environment 创建后不可变；无效值将被拒绝）。",
       deleteWebhookDesc: "中止并消除外部系统对本地事件的嗅探权。",
-      testWebhookDesc: "强制生成一个测试载荷发往指定服务端，验证防火墙是否阻挡了 HTTP 通讯。",
+      testWebhookDesc:
+        "发送默认 webhook.test 测试信号或通过可选 { eventType } 发送 IWebhookEventRegistry 中的示例事件负载（未注册事件返回 422 Webhook.InvalidEventType）。",
+      rotateSecretDesc: "轮换 HMAC-SHA256 签名密钥并提供 24 小时双签名宽限期（新密钥仅返回一次）。",
+      webhookEventsDesc:
+        "获取受支持事件目录列表，包含 key、category、description 与 samplePayloadJson 示例负载。",
+      webhookSummaryDesc:
+        "获取指挥中心聚合指标（?days=30，上限 90；新增 p95LatencyMs、totalEventSubscriptions 及变化趋势字段；别名 /dashboard-summary）。",
+      recentDeliveriesDesc:
+        "列出跨端点的近期投递记录（?status=all|failed|retrying&limit=20，上限 100；仅暴露 scheme://host[:port]，隐藏请求头/负载并在 deadLetterEnabled=false 时返回 Failed）。",
+      webhookAuditDesc:
+        "查询脱敏后的订阅生命周期审计时间线（?limit=20，上限 100；省略新旧值、密钥、邮箱、用户 ID 与 User-Agent）。",
+      webhookLogsDesc: "分页查询订阅投递日志（支持 ?isSuccess 过滤）。",
+      ownerOptionsDesc:
+        "列出不含 PII 邮箱的负责人候选项（仅 UserId、DisplayName、Initials；需 webhooks.view 且具备 webhooks.create 或 webhooks.update）。",
       emailTitle: "全局邮递队列系统",
       emailIntro:
         "基于 Hangfire 列队运作的安全异步发送中心，处理所有的信件模板拼装、排队延时及补发。",

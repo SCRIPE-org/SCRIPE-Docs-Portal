@@ -273,12 +273,31 @@ export const ar = {
         "تعالج واجهة البريد وخطافات الويب (Webhooks) عمليات الاتصال مع الأنظمة والأشخاص خارج SCRIPE.",
       webhooksTitle: "خطافات الويب (Webhooks)",
       webhooksIntro:
-        "يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين الاشتراك. استخدم أسماء الأحداث التالية كما هي لحسابات العملاء. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
-      listWebhooksDesc: "قائمة بالـ Webhooks التابعة للوحدة.",
-      createWebhookDesc: "إنشاء Webhook جديد محمي بـ HMAC.",
-      updateWebhookDesc: "تحديث المسار أو الأحداث للـ Webhook.",
+        'يرسل SCRIPE طلبات HTTP POST موقّعة إلى عناوين HTTPS المتحقّق من خلوها من مخاطر SSRF بتوقيع HMAC-SHA256 على الصيغة "{X-Webhook-Timestamp}.{rawBody}" في X-Webhook-Signature. استخدم أسماء الأحداث المعتمدة مثل customer_account.created وcustomer_account.updated وcustomer_account.deleted وcustomer_account.blocked وcustomer_account.unblocked وcustomer_account.invited، أو فعّل subscribeAllEvents (يفكّك المفاتيح المسموحة للنطاق دون "*") مع حتى 10 وسوم tags ASCII.',
+      listWebhooksDesc:
+        "عرض اشتراكات Webhook للنطاق الحالي (يدعم تصفية ?environment؛ بيانات وصفية مع قناع ثابت بدون أسرار).",
+      getWebhookDesc:
+        "جلب تفاصيل اشتراك Webhook بما فيها timeoutSeconds (1–60) وretryBackoffStrategy (Exponential|Linear|Fixed) وinitialRetryDelaySeconds (1–300) وmaxRetryDelaySeconds (10–86400) وdeadLetterEnabled والوسوم والتنبيهات.",
+      createWebhookDesc:
+        "إنشاء اشتراك Webhook (يحدد environment الثابتة Production|Staging|Development وsubscribeAllEvents والوسوم والتراجع والتنبيهات؛ يولّد الخادم سرّ HMAC-SHA256 بالبادئة sc_whsec_ مع 64 محرفاً سداسياً عشرياً متوافقاً مع صيغة 64 محرفاً السابقة ويعيده مرة واحدة فقط في استجابة 201 Created).",
+      updateWebhookDesc:
+        "تحديث مسار HTTPS أو الأحداث المعتمدة أو subscribeAllEvents أو retryBackoffStrategy أو timeoutSeconds أو deadLetterEnabled أو الوسوم أو التنبيهات (environment غير قابلة للتعديل).",
       deleteWebhookDesc: "حذف Webhook.",
-      testWebhookDesc: "تجربة فحص اتصال الخدمة.",
+      testWebhookDesc:
+        "إرسال إشارة اختبار افتراضية webhook.test أو حدث كتالوج اختياري عبر { eventType } من IWebhookEventRegistry (مع رمز 422 Webhook.InvalidEventType إذا كان غير مسجل).",
+      rotateSecretDesc:
+        "تدوير سرّ توقيع HMAC-SHA256 مع فترة سماح 24 ساعة للتوقيع المزدوج (يُعاد السر الجديد مرة واحدة).",
+      webhookEventsDesc:
+        "سرد كتالوج الأحداث المعتمدة مع الحقول key وcategory وdescription ونماذج samplePayloadJson.",
+      webhookSummaryDesc:
+        "جلب ملخص مركز القيادة (?days=30 حتى 90؛ يضيف p95LatencyMs وtotalEventSubscriptions ومؤشرات الفارق successRateDeltaPp وfailedDeltaPct وactiveEndpointsDelta؛ الاسم البديل /dashboard-summary).",
+      recentDeliveriesDesc:
+        "سرد عمليات التسليم الأخيرة عبر النقاط (?status=all|failed|retrying&limit=20 حتى 100؛ يعرض المضيف فقط وحالة Failed عند تعطيل deadLetterEnabled مع إخفاء الحمولة والترويسات).",
+      webhookAuditDesc:
+        "عرض الخط الزمني المنقّح لتدقيق دورة حياة الاشتراك (?limit=20 حتى 100؛ يحجب القيم القديمة والجديدة والأسرار والبريد الإلكتروني وبيانات المستخدم).",
+      webhookLogsDesc: "عرض سجلات التسليم المرقّمة لاشتراك محدد (يدعم التصفية عبر ?isSuccess).",
+      ownerOptionsDesc:
+        "سرد خيارات المالك التشغيلي بدون PII (UserId وDisplayName وInitials بدون بريد إلكتروني؛ يتطلب webhooks.view مع webhooks.create أو webhooks.update).",
       emailTitle: "نظام البريد الإلكتروني",
       emailIntro: "للإرسال المتزامن والمجدول مع قوالب خاصة.",
       listEmailsDesc: "سجل البريد المُرسل والمخفق. يتطلب الإذن emails.view.",

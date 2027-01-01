@@ -266,26 +266,29 @@ export const ru = {
     webhookSystem: {
       title: "Система Webhook",
       description:
-        "Событийно-ориентированные вебхуки с ротацией HMAC, подписками по иерархии тенантов и автоматическим отключением (Circuit Breaker).",
+        "Событийные вебхуки с неизменяемым environment, раскрытием subscribeAllEvents, тегами, настраиваемым backoff, оповещениями, ротацией HMAC (24ч) и редактированной наблюдаемостью.",
       architectureTitle: "Архитектура Webhook",
       architectureIntro:
-        "Обеспечивает интеграцию с внешними системами путем отправки полезной нагрузки (payload) событий. Каждый запрос подписывается HMAC-SHA256.",
+        "Обеспечивает защищённую от SSRF доставку HTTPS-нагрузки вне бизнес-транзакций. Поддерживает неизменяемое environment (Production, Staging, Development), fail-closed subscribeAllEvents (без «*»), до 10 ASCII tags, timeoutSeconds (1–60), подпись HMAC-SHA256 и атомарные повторы.",
       entityTitle: "Сущность WebhookSubscription",
       hmacTitle: "HMAC подпись",
-      hmacIntro: "Получатель может проверить подлинность, сравнив заголовок X-Webhook-Signature.",
+      hmacIntro:
+        "Каждый запрос подписывается HMAC-SHA256 по строке «{X-Webhook-Timestamp}.{rawBody}» зашифрованным секретом; GET-эндпоинты возвращают только метаданные с фиксированным маскированным маркером.",
       secretRotationTitle: "Ротация секретов (24 часа переходного периода)",
       secretRotationIntro:
-        "Позволяет сгенерировать новый секрет, сохраняя валидность старого на 24 часа для плавного перехода.",
-      includeChildrenTitle: "Подписки на дочерних тенантов",
+        "Генерирует новый секрет (в модалках создания и ротации он скрыт маской по умолчанию с переключателем Eye и кнопкой Copy, а GET Detail/Edit всегда показывает Not exposed без Eye и Copy), сохраняя предыдущий активным на 24 часа с двумя подписями sha256= в X-Webhook-Signature.",
+      includeChildrenTitle: "Иерархия тенантов и области видимости",
       includeChildrenIntro:
-        "Если параметр IncludeChildren включен, webhook получает события от текущего тенанта и всех его дочерних филиалов.",
-      circuitBreakerTitle: "Circuit Breaker (Авто-отключение)",
+        "Подписки применяют явный WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly или AllTenants); subscribeAllEvents исключает платформенные события для тенантов и отклоняет неавторизованные области.",
+      circuitBreakerTitle: "Авто-отключение и оповещения",
       circuitBreakerIntro:
-        "Если внешний URL возвращает ошибки слишком много раз подряд, подписка автоматически отключается для предотвращения спама запросами.",
+        "Отключает подписку при достижении MaxConsecutiveFailures и поддерживает alertingEnabled, alertFailureRatePercent (1–100) и alertWindowMinutes (5–1440).",
       retryTitle: "Политика повторных попыток",
-      retryIntro: "Повторная отправка с экспоненциальной задержкой при неудаче.",
-      deliveryLogsTitle: "Журналы доставки",
-      deliveryLogsIntro: "Фиксируется каждый статус HTTP-кода, тело ответа и время каждой попытки.",
+      retryIntro:
+        "При MaxRetries = 3 (до 10) повторяемые сбои (408, 429 с Retry-After, 5xx и таймауты) используют retryBackoffStrategy (Exponential, Linear или Fixed) с initialRetryDelaySeconds (1–300), maxRetryDelaySeconds (10–86400) и джиттером до 20%. Неповторяемые 4xx сразу переходят в DeadLettered (при deadLetterEnabled = true) или терминальный Failed (без 409-реплея).",
+      deliveryLogsTitle: "Журналы доставки и наблюдаемость",
+      deliveryLogsIntro:
+        "Фиксирует статус (включая Failed), HTTP-код, фрагмент ответа до 2 048 символов, задержку и несекретные заголовки, а также эндпоинты /summary (p95LatencyMs, totalEventSubscriptions, дельты), /deliveries/recent, /{id}/audit, owner-options без PII, samplePayloadJson в /events, каталог и тестер событий через POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) и набор для 9 языков (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Типы событий Webhook",
       endpointsTitle: "API-эндпоинты Webhook",
       endpointsManagementTitle: "Управление подписками",

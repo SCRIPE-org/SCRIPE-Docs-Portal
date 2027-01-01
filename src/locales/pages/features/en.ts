@@ -271,29 +271,29 @@ export const en = {
     webhookSystem: {
       title: "Webhook System",
       description:
-        "Event-driven webhooks with HMAC rotation (24h grace), tenant hierarchy subscriptions, circuit breaker, and delivery logs.",
+        "Event-driven webhooks with immutable environment, subscribeAllEvents expansion, tags, configurable backoff, alerting thresholds, HMAC rotation (24h grace), and redacted observability.",
       architectureTitle: "Webhook Architecture",
       architectureIntro:
-        "The Webhook System enables external integrations by delivering event payloads to subscriber URLs. Each payload is HMAC-signed for verification, and failed deliveries are retried with exponential backoff.",
+        'The Webhook System enables external integrations by delivering curated, SSRF-validated HTTPS payloads cleanly outside business database transactions. Subscriptions support immutable environment (Production, Staging, Development), fail-closed subscribeAllEvents catalog expansion (never "*"), up to 10 normalized ASCII tags, per-attempt timeoutSeconds (1–60), HMAC-SHA256 signing, and atomic worker retries.',
       entityTitle: "WebhookSubscription Entity",
       hmacTitle: "HMAC Signing",
       hmacIntro:
-        "Every webhook payload is signed with HMAC-SHA256 using the subscription's secret key. The receiver can verify the signature by computing the HMAC of the raw request body and comparing it to the X-Webhook-Signature header.",
+        'Every webhook payload is signed with HMAC-SHA256 over "{X-Webhook-Timestamp}.{rawBody}" using a signing secret encrypted at rest. Receivers verify authenticity against X-Webhook-Signature, while ordinary GET endpoints return metadata with a fixed masked sentinel.',
       secretRotationTitle: "Secret Rotation (24h Grace Period)",
       secretRotationIntro:
-        "The RotateSecret endpoint generates a new HMAC secret while keeping the old one valid for 24 hours. This prevents missed deliveries during migration  the system signs payloads with the new secret and includes the old signature in X-Webhook-Signature-Old header.",
-      includeChildrenTitle: "Tenant Hierarchy Subscriptions",
+        "The rotate-secret endpoint generates a new HMAC secret (Create/Rotate modals render it masked by default with an Eye reveal toggle and Copy button once; GET Detail/Edit stays permanently Not exposed with zero Eye/Copy) while keeping the previous secret valid for 24 hours with comma-separated sha256= signatures in X-Webhook-Signature.",
+      includeChildrenTitle: "Tenant Hierarchy & Scopes",
       includeChildrenIntro:
-        "When IncludeChildren is enabled on a subscription, the webhook receives events from the subscribing tenant AND all child tenants in the hierarchy. This is perfect for parent companies that need to monitor branch activity.",
-      circuitBreakerTitle: "Circuit Breaker (Auto-Disable)",
+        "Subscriptions enforce an explicit WebhookScope enum (TenantOnly, TenantWithChildren, PlatformOnly, or AllTenants). Tenant callers may only use TenantOnly or TenantWithChildren, and subscribeAllEvents excludes platform-only keys for tenants while unknown or unauthorized scopes fail validation cleanly.",
+      circuitBreakerTitle: "Circuit Breaker & Alerting",
       circuitBreakerIntro:
-        "Each subscription has a MaxConsecutiveFailures threshold. When reached, the subscription is automatically disabled (IsActive = false) to avoid hammering failing endpoints. An AuditLog entry is created and the admin is notified.",
+        "Each subscription defines MaxConsecutiveFailures (auto-disabling IsActive = false when exceeded) alongside configurable alertingEnabled, alertFailureRatePercent (1–100, default 5), and alertWindowMinutes (5–1440, default 15) thresholds surfaced on /summary.",
       retryTitle: "Retry Policy",
       retryIntro:
-        "Failed webhook deliveries are retried with exponential backoff. The system tracks the last attempt time and response status to determine when to retry.",
-      deliveryLogsTitle: "Delivery Logs",
+        "With default MaxRetries = 3 (up to 10), retryable failures (408, 429 honoring bounded Retry-After, 5xx, and timeouts) follow retryBackoffStrategy (Exponential, Linear, or Fixed) bounded by initialRetryDelaySeconds (1–300, default 10) and maxRetryDelaySeconds (10–86400, default 1800) with up to 20% jitter. Non-retryable 4xx / SSRF failures terminate immediately as DeadLettered (when deadLetterEnabled = true) or terminal Failed (excluded from 409/replay when false).",
+      deliveryLogsTitle: "Delivery Logs & Observability",
       deliveryLogsIntro:
-        "Every delivery attempt is recorded in the WebhookDeliveryLog table with status code, response body, duration, and attempt number. Failed deliveries include error details for debugging.",
+        "Every attempt records status (Pending, Delivered, Retrying, DeadLettered, Failed), HTTP code, up to 2,048 chars of response preview, duration, attempt index, and non-secret headers. Command-center routes expose /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent (host-only), /{id}/audit (redacted, zero PII), owner-options (no email), samplePayloadJson on /events, the interactive Event Catalog & Sample Event Tester via POST /{id}/test ({ eventType } -> 422 Webhook.InvalidEventType if unknown), and the 9-language Verification Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Webhook Event Types",
       endpointsTitle: "Webhook API Endpoints",
       endpointsManagementTitle: "Subscription Management",

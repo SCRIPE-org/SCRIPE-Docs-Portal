@@ -250,22 +250,29 @@ export const de = {
     webhookSystem: {
       title: "Webhook-System",
       description:
-        "Ereignisgesteuerte Webhooks mit HMAC-Rotation, Abonnements für Mandantenhierarchien und Circuit Breaker.",
+        "Ereignisgesteuerte Webhooks mit unveränderlichem Environment, subscribeAllEvents-Auflösung, Tags, konfigurierbarem Backoff, Alerting, HMAC-Rotation (24h) und bereinigter Observability.",
       architectureTitle: "Webhook-Architektur",
-      architectureIntro: "Externe Integrationen durch Payload-Lieferung mit HMAC-Signatur.",
+      architectureIntro:
+        'Ermöglicht externe Integrationen durch SSRF-geprüfte HTTPS-Zustellung außerhalb von Fach-Transaktionen. Unterstützt unveränderliches environment (Production, Staging, Development), fail-closed subscribeAllEvents (ohne "*"), bis zu 10 ASCII-Tags, timeoutSeconds (1–60), HMAC-SHA256-Signatur und atomare Retries.',
       entityTitle: "WebhookSubscription Entität",
       hmacTitle: "HMAC-Signatur",
-      hmacIntro: "Verifizierung der Payload durch den Empfänger.",
+      hmacIntro:
+        'Jeder Payload wird über "{X-Webhook-Timestamp}.{rawBody}" mittels HMAC-SHA256 mit einem ruhend verschlüsselten Secret signiert; reguläre GET-Abfragen geben Metadaten nur mit festem Masken-Sentinel zurück.',
       secretRotationTitle: "Secret Rotation (24h Übergangsfrist)",
-      secretRotationIntro: "Generiert ein neues Secret, hält das alte für 24h gültig.",
-      includeChildrenTitle: "Abonnements für Kind-Mandanten",
-      includeChildrenIntro: "Ermöglicht das Empfangen von Ereignissen des gesamten Mandantenbaums.",
-      circuitBreakerTitle: "Circuit Breaker (Auto-Deaktivierung)",
-      circuitBreakerIntro: "Sperrt das Webhook-Ziel nach zu vielen Fehlversuchen.",
+      secretRotationIntro:
+        "Generiert ein neues Secret (Create-/Rotate-Dialoge zeigen es standardmäßig maskiert mit Eye-Toggle und Copy-Button; GET Detail/Edit bleibt dauerhaft Not exposed ohne Eye/Copy) und hält das vorherige 24h gültig; X-Webhook-Signature enthält kommasepariert beide sha256=-Signaturen.",
+      includeChildrenTitle: "Mandantenhierarchie & Scopes",
+      includeChildrenIntro:
+        "Abonnements verwenden explizite WebhookScope-Werte (TenantOnly, TenantWithChildren, PlatformOnly, AllTenants); subscribeAllEvents schließt Plattform-Schlüssel für Mandanten aus, und unzulässige Scopes werden strikt abgelehnt.",
+      circuitBreakerTitle: "Circuit Breaker & Alerting",
+      circuitBreakerIntro:
+        "Sperrt das Ziel bei Überschreiten von MaxConsecutiveFailures automatisch und überwacht Ausfälle über alertingEnabled, alertFailureRatePercent (1–100) und alertWindowMinutes (5–1440).",
       retryTitle: "Retry-Richtlinie",
-      retryIntro: "Fehlgeschlagene Zustellungen werden mit Exponential Backoff wiederholt.",
-      deliveryLogsTitle: "Zustellungsprotokolle (Delivery Logs)",
-      deliveryLogsIntro: "Zeichnet den Statuscode, die Antwort und die Dauer auf.",
+      retryIntro:
+        "Bei MaxRetries = 3 (bis 10) folgen Wiederholungen für 408/429 (begrenztes Retry-After)/5xx/Timeouts der retryBackoffStrategy (Exponential, Linear, Fixed) mit initialRetryDelaySeconds (1–300) und maxRetryDelaySeconds (10–86400) samt bis zu 20% Jitter. Dauerhafte 4xx-Fehler landen sofort in DeadLettered (bei deadLetterEnabled = true) oder terminal in Failed (vom Replay nach 409 ausgeschlossen).",
+      deliveryLogsTitle: "Zustellungsprotokolle & Observability",
+      deliveryLogsIntro:
+        "Zeichnet Status (inkl. Failed), HTTP-Code, bis zu 2.048 Zeichen Antwortvorschau, Dauer und sichere Header auf. Endpunkte liefern /summary (p95LatencyMs, totalEventSubscriptions, Deltas), /deliveries/recent (nur Host), /{id}/audit (ohne PII), owner-options ohne E-Mail sowie samplePayloadJson unter /events, ergänzt durch Event-Katalog-Explorer & Sample-Tester per POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) und das 9-Sprachen-Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Webhook-Ereignistypen",
       endpointsTitle: "Webhook-API-Endpunkte",
       endpointsManagementTitle: "Abonnement-Verwaltung",

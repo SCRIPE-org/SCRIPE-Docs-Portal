@@ -103,17 +103,17 @@ export const ru = {
     },
     webhookIntegration: {
       description:
-        "Массивно отказоустойчивый, асинхронный, event-driven диспетчер вебхуков, обеспечивающий безопасную мгновенную синхронизацию данных с огромными внешними API.",
-      eventsTitle: "Глобально транслируемые поддерживаемые события",
+        "Отказоустойчивый диспетчер вебхуков на базе событий для защищённой HTTPS-синхронизации с курируемым каталогом, настраиваемой политикой доставки и безопасной наблюдаемостью.",
+      eventsTitle: "Курируемые поддерживаемые события",
       intro:
-        "SCRIPE отправляет подписанные HTTP POST-запросы на адреса подписчиков. Для учётных записей клиентов используйте следующие имена событий. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE отправляет подписанные HTTP POST-запросы на HTTPS-адреса, прошедшие защиту от SSRF. Подписывайтесь по ключам каталога: customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked и customer_account.invited (или используйте subscribeAllEvents для fail-closed разрешения каталога без wildcard, а также до 10 ASCII tags).",
       logsTitle: "Форензик-аудит диспетчеризации",
       managementTitle: "Динамическое управление подписками",
       retryContent:
-        "Если сервер подписчика уходит в офлайн, SCRIPE не удаляет payload. Используя интеллектуальный паттерн persistent outbox (надежной исходящей очереди) с экспоненциальной задержкой (exponential backoff), система математически повторяет запрос (например, через 5 секунд, 1 минуту, 1 час, 1 день) до тех пор, пока получение не будет подтверждено HTTP-статусом 2xx.",
+        "Настраиваются timeoutSeconds (1–60с, по умолчанию 30с), MaxRetries (по умолчанию 3, до 10), retryBackoffStrategy (Exponential, Linear или Fixed) с initialRetryDelaySeconds (1–300с, по умолчанию 10с) и maxRetryDelaySeconds (10–86400с, по умолчанию 1800с / 30 мин) с джиттером до 20% (Exponential по умолчанию даёт 10s -> 20s -> 40s), а также оповещения (alertingEnabled, alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) вместе с /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit и samplePayloadJson в /events. Неповторяемые коды 4xx завершаются сразу (DeadLettered при deadLetterEnabled=true или финальный статус Failed при false без 409-реплея), а 429 учитывает ограниченный Retry-After.",
       retryTitle: "Персистентный Exponential Backoff",
       securityContent:
-        "Каждый исходящий payload надежно подписан подписью HMAC-SHA256, сгенерированной на основе secret key тенанта. Сторонние интеграции могут окончательно проверить, что вебхук произошел с ваших серверов SCRIPE и что payload не был перехвачен или глобально изменен.",
+        "Каждый исходящий запрос подписывается по строке «{X-Webhook-Timestamp}.{rawBody}» с помощью HMAC-SHA256 в заголовке X-Webhook-Signature. Модальные окна создания и ротации скрывают секрет по умолчанию с переключателем Eye и кнопкой Copy, а GET Detail/Edit всегда показывает Not exposed без Eye и Copy (GET возвращает фиксированную маску), поддерживая 24-часовую двойную подпись, набор для 9 языков (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt)) и тест событий через POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType).",
       securityTitle: "Криптографические подписи HMAC",
       title: "Высоконагруженная диспетчеризация Webhook'ов",
     },

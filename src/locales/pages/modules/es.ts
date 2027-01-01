@@ -2496,51 +2496,151 @@ export const es = {
     },
     integrations: {
       overview: {
-        title: "Ecosistema de Integraciones y API Gateway",
-        description:
-          "Emisión de claves API, comprobación en tiempo constante SHA-256, límites de peticiones en Redis y webhooks seguros.",
+        title: "SCRIPE CONNECT · Confianza y responsabilidades",
         intro:
-          "Permite la conexión segura de socios, aplicaciones móviles y servicios externos con la plataforma SCRIPE mediante controles estrictos de seguridad.",
-        infoTitle: "Seguridad en Tiempo Constante",
-        infoContent:
-          "Para anular ataques de temporización, las claves no se guardan en texto claro. La validación compara hashes SHA-256 en tiempo uniforme.",
-        archTitle: "Arquitectura de Integraciones",
-        archIntro:
-          "Latencia mínima (< 1 ms en autenticación) y rigurosa separación de datos por inquilino.",
-        featureApiKeys: "Claves API Delimitadas",
-        featureApiKeysDesc:
-          "Generación de credenciales con prefijos (sk_live_..., sk_test_...) y caducidad configurable.",
-        featureScopes: "Permisos Específicos por Ámbito",
-        featureScopesDesc:
-          "Delegación controlada de privilegios para evitar que servicios externos accedan a datos innecesarios.",
-        featureRateLimits: "Límites de Uso Distribuidos",
-        featureRateLimitsDesc:
-          "Control de frecuencia mediante Redis Token-Bucket para preservar la estabilidad de la plataforma.",
-        featureTelemetry: "Telemetría en Vivo",
-        featureTelemetryDesc:
-          "Registro continuo de procedencia de peticiones, IPs, demoras de red y respuestas del servidor.",
-        featureHashing: "Almacenamiento Criptográfico",
-        featureHashingDesc:
-          "Protección de credenciales mediante hashes SHA-256 comparados en tiempo constante.",
-        featureConnectors: "Conectores para Terceros",
-        featureConnectorsDesc:
-          "Recepción y emisión de webhooks hacia plataformas de analítica, CRM y facturación externa.",
-        modelTitle: "Raíz de Agregado: ApiKey",
-        modelIntro:
-          "Controla el ciclo de vida de la clave, la validación criptográfica, los permisos y las listas de IPs autorizadas.",
-        authFlowTitle: "Flujo de Autenticación y Control de Frecuencia",
-        authFlowIntro:
-          "El circuito de validación de llamadas externas ejecutado en fracciones de milisegundo:",
-        apiTitle: "Puntos de Entrada API Principales",
-        apiIntro:
-          "Endpoints de IntegrationsControllers para gestionar claves, definir permisos y consultar telemetría.",
+          "Antes de conectar un cliente, identifique quién realiza la llamada, a qué inquilino pertenece la solicitud y qué servicio es responsable del resultado. Aunque un módulo esté instalado y habilitado, puede haber acciones que sigan prohibidas.",
+        scopeTitle: "Alcance del desarrollo",
+        scope:
+          "Estas comprobaciones se aplican a la rama de integración de CONNECT (modules/scripe-connect). La compatibilidad de las identidades y la gestión de credenciales están sujetas a revisión. Estos requisitos no certifican ningún despliegue ni autorizan cambios en las reservas, los pagos o los proveedores externos.",
+        accessTitle: "Determinar si se puede procesar una solicitud",
+        access:
+          "Compruebe por separado el registro del módulo, los derechos del inquilino y la configuración de la función. A continuación, verifique el permiso de quien realiza la llamada, los recursos que abarca y el acceso a los campos. Ocultar una opción del menú no basta para controlar el acceso. Considere los campos restringidos como no disponibles y nunca envíe un marcador de posición como valor editado. Las restricciones por campo se aplican de forma coherente en lectura (GET) y actualización (PUT) para los recursos apikeys e integrations.",
+        plainTitle: "No se proporcionó ninguna clave de API",
+        plain:
+          "Aunque el módulo Integrations no esté instalado, una solicitud ordinaria pasa por las comprobaciones habituales de autenticación y autorización. Esto no concede acceso anónimo.",
+        badKeyTitle: "Encabezado X-API-Key vacío o repetido · 401",
+        badKey:
+          "Si el encabezado está vacío o contiene varios valores, el procesamiento se detiene antes de buscar la clave. Si la clave es desconocida o está inactiva, la búsqueda devuelve una respuesta 401. Nunca recurra a una sesión del navegador como alternativa ni pegue una clave en un informe de errores.",
+        unavailableTitle: "Servicio necesario no disponible · 503",
+        unavailable:
+          "Si los servicios necesarios para validar las claves no están registrados, un encabezado X-API-Key con un valor no vacío detiene el procesamiento de la solicitud. Compruebe el almacén de claves, la caché y la caché de permisos antes de volver a intentarlo. Una respuesta 503 no demuestra que la clave no sea válida.",
+        bookingTitle: "Consultar una reserva sin asumir su gestión",
+        booking:
+          "Booking360 consulta los detalles operativos de la reserva en Venue. Utilice el ID codificado de la reserva. Para este flujo de trabajo, se recomienda una sesión del personal. Quien realiza la llamada debe cumplir los requisitos OperationalUserOnly, reservations.view y Venue.Enabled y tener acceso a la reserva dentro del inquilino y del ámbito operativo actuales. Venue también depende de Contacts y OrganizationCore.",
+        fresh:
+          "La hora de observación indica cuándo se consultó la vista de la reserva. No garantiza que el libro mayor de Finance esté actualizado. Omita los datos complementarios que no estén disponibles. Una consulta nunca debe crear una segunda reserva ni modificar la disponibilidad, el pago o la liquidación.",
+        resultTitle: "Gestionar un resultado incierto",
+        deliveredTitle: "Recepción confirmada",
+        delivered:
+          "La entrega confirma que el destinatario acusó recibo del mensaje. Espere a que el servicio responsable confirme el resultado de la operación de negocio.",
+        unknownTitle: "Resultado desconocido o pendiente",
+        unknown:
+          "Mantenga la relación entre el proveedor, la cuenta y el intento originales. Contraste el estado de la operación con el servicio responsable antes de volver a intentarlo. Un cambio de proveedor predeterminado nunca debe redirigir un pago pendiente de resolución ni provocar un segundo cargo.",
+        recordedTitle: "Operación registrada por Finance",
+        recorded:
+          "Un asiento local en Finance y su contabilización en un libro mayor externo son hechos distintos. Muestre únicamente el resultado que pueda confirmar el servicio productor.",
+        identityTitle: "Distinguir las familias de cuentas",
+        workforce:
+          "Las cuentas del personal utilizan User y /users. La sesión firmada indica principal_type=user y operational_user=true. Estas cuentas operativas antes se denominaban Admin.",
+        customer:
+          "Las cuentas de clientes utilizan CustomerAccount y /customer-accounts. La sesión firmada indica principal_type=customer_account y operational_user=false. Los registros de clientes más antiguos utilizaban el nombre User.",
+        membership:
+          "Mantenga asociados la familia de la cuenta, su ID y el inquilino. Ni el indicador operational_user ni una dirección de correo electrónico coincidente conceden acceso. Verifique que la pertenencia al inquilino de destino siga activa. Cambiar de espacio de trabajo con identity_context.switch y acceder a un inquilino desde la plataforma con tenants.drill_down son operaciones distintas.",
+        recoveryTitle: "Recuperar el acceso de forma segura tras un cambio",
+        recovery:
+          "Si un enlace antiguo u otra pestaña generan dudas sobre la familia de la cuenta, exija una nueva verificación antes de reutilizar datos en caché o permisos. Corregir una etiqueta no demuestra por sí solo que se tenga acceso. Mantenga intacta cualquier sesión válida que haya en otra pestaña.",
+        migration:
+          "Traslade los identificadores y permisos de los clientes antes de reutilizar el espacio de nombres users para las cuentas del personal. Si revierte la migración, libere ese espacio en orden inverso. Restaurar las definiciones de las tablas no recupera las filas perdidas. Conserve los cambios en las preferencias y nunca reactive sesiones revocadas.",
+        secretTitle: "Excluir las credenciales de los registros ordinarios",
+        secret:
+          "Muestre solo los metadatos en las páginas de detalle de las claves de API y los webhooks. El secreto de un webhook solo puede mostrarse una vez, en la respuesta a una solicitud autorizada de creación o rotación. Nunca lo revele mediante una consulta de detalle. No incluya secretos en las URL, los registros de actividad, las cachés compartidas, el portapapeles ni el almacenamiento del navegador.",
+        keyIdentity:
+          "Las claves de API son credenciales vinculadas al despliegue con el prefijo sc_live_ (los 8 caracteres tras sc_live_ se guardan como prefijo visible; nunca infiera un entorno ni un permiso a partir del nombre o prefijo). Esta versión no ofrece un tipo de clave de prueba o sandbox independiente. Los tokens de acceso personal (scr_pat_ mediante Authorization: Bearer) son credenciales separadas de operador que comparten el límite activo del inquilino.",
+        keyQuotaConfig:
+          "En PUT /api/v1/integrations/apikeys/{id}, RateLimitPerMinute usa 100 por defecto, BurstAllowancePercent añade margen de ráfaga por minuto, MonthlyQuota fija el tope mensual, QuotaResetDay (1–28, por defecto 1) define el día UTC de reinicio de ciclo y AlertThresholdPercent (0–100, por defecto 80) fija el umbral de aviso. Las comprobaciones por minuto se evalúan antes del consumo mensual.",
+        keySetupTitle: "Crear una clave de API",
+        keyBasicsTitle: "Datos básicos",
+        keyBasics:
+          "En la lista de claves de API, elija la opción de añadir una clave. Asígnele un nombre que el equipo pueda reconocer (hasta 100 caracteres). Puede describir su finalidad en un máximo de 500 caracteres.",
+        keyPermissionsTitle: "Permisos",
+        keyPermissions:
+          "Busque por grupo, nombre del permiso o código. Use la búsqueda de un grupo para limitar los resultados a ese grupo. Seleccione al menos un permiso y revise la lista. Conceda solo lo necesario para la integración. Los códigos y las comas que los separan admiten un máximo de 200 caracteres. Si la lista deja de actualizarse, vuelva a conectarse y compruebe la selección antes de guardar.",
+        keySecurityTitle: "Seguridad",
+        keySecurity:
+          "Elija una clave sin caducidad, un plazo de 30, 90 o 365 días o un número entero de días a partir de 1. El plazo empieza al emitir la clave. Si borra la selección, vuelva a elegir. Si no aparece el campo, deténgase y consulte al administrador. Los límites opcionales por minuto y por mes admiten enteros de 0 a 2.147.483.647. Al crear la clave, déjelos en blanco para usar el límite por minuto del servidor y no fijar una cuota mensual para la clave. Un límite de 0 bloquea las solicitudes. Para restringir el acceso por IP, introduzca una dirección IPv4 o IPv6 o un rango CIDR sin duplicados y pulse Enter o seleccione «Añadir». Puede pegar varias entradas separadas por comas o saltos de línea. La lista guardada admite 200 caracteres, incluidas las comas. Use /128 para identificar un único host IPv6 aunque cambie la notación.",
+        keyReviewTitle: "Revisión",
+        keyReview:
+          "Compruebe la configuración y los ámbitos seleccionados. Para cambiar una sección, seleccione «Editar» junto a su título. Complete los campos personalizados obligatorios. Prepare un lugar seguro antes de generar la clave. El secreto solo se mostrará una vez.",
+        keyUsageTitle: "Enviar una solicitud desde el servidor",
+        keyUsageEndpointTitle: "Solicita la URL autorizada",
+        keyUsageEndpoint:
+          "Tú defines la variable de entorno SCRIPE_API_URL. Pide al responsable de la integración la URL HTTPS completa de la solicitud GET para tu despliegue. Confirma la operación, la versión de la API, el inquilino y el permiso necesario. Si no tienes la URL, detente. No uses la URL base ni enlaces a la consola de administración, a la documentación o a sitios de terceros.",
+        keyUsageSetupTitle: "Configura el proceso del servidor",
+        keyUsageSetup:
+          "Define SCRIPE_API_URL en el entorno del ejecutor o ejecuta el siguiente comando de PowerShell e introduce solo la URL autorizada cuando se te solicite. Inicia el cliente en esa misma sesión. Configura el gestor de secretos para que proporcione la clave completa como SCRIPE_API_KEY en tiempo de ejecución. Nunca escribas la clave en un comando.",
+        keyUsageRequestTitle: "Envía la solicitud",
+        keyUsageRequest:
+          "Envía la clave en una sola cabecera X-API-Key. Desactiva las redirecciones y registra solo el código de estado HTTP. No envíes la clave desde el navegador ni la incluyas en la URL, el código fuente o el historial de comandos.",
+        keyRecoveryTitle: "Después de crear o rotar una clave de API",
+        keyIssued:
+          "Guarde el secreto de inmediato en el almacén autorizado. Si la clave ya se generó y se rechazó un campo personalizado con el código 422, corrija el valor y vuelva a guardar solo los campos personalizados. Se guardan en el mismo registro sin cambiar la configuración ni generar otra clave.",
+        keyRotationReceipt:
+          "Si la rotación se completó pero no se pudieron cargar los detalles, repite solo la solicitud GET. El secreto no se puede volver a mostrar. Usa la copia que guardaste. Si la perdiste, comprueba qué servicios usan la clave antes de volver a rotarla. Confirmar el aviso no envía ninguna solicitud POST.",
+        keyRejected:
+          "Si la creación devuelve 422 (ApiKey.QuotaExceeded o valores no válidos), revise los datos y el límite combinado de credenciales activas del inquilino (claves de API más tokens de acceso personal). Si el servidor devuelve 503 (ApiKey.QuotaUnavailable), no se pudo comprobar la cuota y no se creó ninguna clave. Si la rotación devuelve 422, compruebe si la clave caducó o fue revocada.",
+        keyUnconfirmed:
+          "Si desconoce el resultado, no repita la creación ni la rotación. Busque un registro nuevo en la lista de claves del inquilino original. La rotación conserva el mismo identificador, por lo que la presencia del registro no confirma la rotación. La página de detalles no permite recuperar el secreto. Pida al administrador del inquilino que confirme el resultado.",
+        keyReadback:
+          "Después de editar los ajustes o los permisos, espera a que se vuelvan a cargar los detalles de la clave. Una respuesta 204 a la solicitud PUT confirma que se guardaron los cambios. Si la siguiente solicitud GET devuelve 503, repite solo la solicitud GET. Si desconoces el resultado de PUT, comprueba los valores actuales en el inquilino original antes de volver a guardar.",
+        keyRetirement:
+          "Coordine la rotación con todas las aplicaciones que usan la clave. La rotación invalida el valor anterior y mantiene la fecha de caducidad original. La revocación desactiva la clave. Usar un valor retirado devuelve 401. Nunca lo envíe al equipo de soporte.",
+        keyScopePolicy:
+          "Las ediciones mediante PUT /api/v1/integrations/apikeys/{id} solo pueden reducir ámbitos (registrados en el historial de cambios); intentar añadir permisos no concedidos devuelve 403. Los secretos de un solo uso en respuestas POST de emisión y rotación (IContainsSecretsInResponse) nunca se almacenan ni se repiten ante reintentos de idempotencia.",
+        reviewTitle: "Comprobaciones pendientes",
+        review:
+          "Confirme la aprobación del servicio productor para cada operación, el aislamiento tras un cambio de cuenta y el comportamiento de las credenciales en caché cuando cambian los permisos de acceso. Antes de habilitar un flujo de trabajo con webhooks, compruebe la persistencia de los datos y verifique que el secreto solo se muestre una vez.",
+        limitsTitle: "Acceso denegado o límite de solicitudes alcanzado",
+        limits:
+          "Ante una respuesta 403, revise la política de acceso, las funciones Integrations.ApiKeys.Enabled e Integrations.Enabled y las restricciones de IP. Ante una respuesta 429, respete Retry-After (X-RateLimit-* para ráfagas por minuto; X-Quota-* para ciclos mensuales). Ante 503, los contadores o la verificación de autoridad fallaron de forma segura. No rote la clave para eludir un límite.",
+        management: "Rutas de gestión",
+        managementIntro:
+          "Para gestionar los recursos desde la interfaz, utilice una sesión autorizada del personal. Una clave de API autenticada también puede cumplir la política OperationalUserOnly. Ambos controladores comprueban el permiso indicado para cada operación, y los endpoints de claves de API exigen Integrations.Enabled, Integrations.ApiKeys.Enabled y contexto de inquilino. El encabezado X-API-Key por sí solo no concede acceso.",
+        connections: "Conexiones",
+        keys: "Claves de API",
+        hooks: "Suscripciones a webhooks y entregas",
+        actions:
+          "Revocar una clave impide usarla para acceder. Al eliminarla, sus registros asociados también dejan de mostrarse. Consulta la política de conservación para saber cuándo se borran definitivamente. Los envíos de prueba y los reenvíos pueden llegar al destinatario. Verifica el destino y el resultado de los intentos anteriores antes de reenviar.",
+        discoveryTitle: "Autodescubrimiento, kit de 10 idiomas y modal de secreto único",
+        discoveryIntro:
+          "Los clientes verifican X-API-Key mediante GET /api/v1/integrations/connect/whoami (Cache-Control: no-store; devuelve Scopes intersectados en tiempo real, entorno y cuota; sin clave API devuelve 403 ApiKey.Required). Los administradores consultan rutas habilitadas con GET /api/v1/integrations/apikeys/{id}/endpoints (apikeys.view), excluyendo [OperationalUserOnly], [PlatformUserPolicy], [InternalServiceOnly] y rutas anónimas, y suprimiendo resultados si FLS restringe scopes.",
+        kitAndVaultIntro:
+          "Los diálogos de creación y rotación ocultan el secreto por defecto con botón Eye y Copy, mientras GET Detail/Edit muestra siempre Not exposed sin Eye ni Copy. El kit de integración cubre 10 lenguajes (cURL, Node.js (TS), Python, C# (.NET), Go, Rust, Java, PHP, Ruby, PowerShell) más Other (AI Prompt) con Copy snippet, Copy AI prompt, REPLACE_WITH_YOUR_SCRIPE_API_KEY, canonicalApiBaseUrl, whoamiPath y la referencia 401/403/429/503.",
       },
       api: {
-        listKeys: "Listar claves API activas y caducadas del inquilino",
-        createKey: "Generar una nueva clave con permisos y límites definidos",
-        revokeKey: "Revocar de inmediato una clave invalidando sus conexiones",
-        getKeyStats: "Consultar estadísticas de llamadas y errores de una clave",
-        updateScopes: "Modificar los permisos y las IPs permitidas para una clave",
+        GetIntegrations: "Listar las conexiones",
+        GetIntegration: "Consultar una conexión",
+        CreateIntegration: "Crear una conexión",
+        UpdateIntegration: "Actualizar una conexión",
+        DeleteIntegration: "Eliminar una conexión",
+        GetApiKeys: "Listar las claves del inquilino",
+        CreateApiKey: "Crear una clave",
+        RevokeApiKey: "Revocar una clave",
+        DeleteApiKeyPermanently: "Eliminar una clave y sus registros asociados",
+        GetApiKey: "Consultar los detalles de una clave",
+        UpdateApiKey: "Actualizar la configuración de una clave",
+        RotateApiKey: "Rotar una clave",
+        GetApiKeyStats: "Consultar las estadísticas de uso",
+        GetApiKeyChartData: "Consultar los datos del gráfico de uso",
+        GetApiKeyActivity: "Consultar la actividad de una clave",
+        GetApiKeyEndpoints: "Descubrir endpoints v1 desbloqueados por la clave",
+        GetSubscriptions: "Listar las suscripciones",
+        GetSubscription: "Consultar los detalles de una suscripción",
+        GetDeliveryLogs: "Consultar los registros de entrega",
+        GetAvailableEvents: "Listar los eventos disponibles",
+        CreateSubscription: "Crear una suscripción",
+        UpdateSubscription: "Actualizar una suscripción",
+        DeleteSubscription: "Eliminar una suscripción",
+        ToggleSubscription: "Activar o desactivar una suscripción",
+        RotateSecret: "Rotar el secreto de firma",
+        TestSubscription:
+          "Enviar evento de prueba (webhook.test por defecto o muestra del catálogo con eventType; 422 Webhook.InvalidEventType si no existe)",
+        GetHealthSummary: "Consultar el estado de las entregas",
+        GetAnalytics: "Consultar el análisis de las entregas",
+        GetDeadLetters: "Listar las entregas fallidas pendientes de revisión",
+        ReplayDeadLetter: "Reintentar una entrega fallida",
+        ReplayAllDeadLetters:
+          "Programar reintentos para un máximo de 100 entregas pendientes de revisión por solicitud",
+        BulkToggle: "Cambiar el estado de varias suscripciones",
       },
     },
     workManagement: {

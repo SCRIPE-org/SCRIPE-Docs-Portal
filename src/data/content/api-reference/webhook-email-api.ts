@@ -23,6 +23,12 @@ const sections: DocSection[] = [
         auth: "webhooks.view",
       },
       {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}",
+        descriptionKey: "apiReference.webhookEmailApi.getWebhookDesc",
+        auth: "webhooks.view",
+      },
+      {
         method: "POST",
         path: "/api/v1/webhooks",
         descriptionKey: "apiReference.webhookEmailApi.createWebhookDesc",
@@ -46,6 +52,48 @@ const sections: DocSection[] = [
         descriptionKey: "apiReference.webhookEmailApi.testWebhookDesc",
         auth: "webhooks.update",
       },
+      {
+        method: "POST",
+        path: "/api/v1/webhooks/{id}/rotate-secret",
+        descriptionKey: "apiReference.webhookEmailApi.rotateSecretDesc",
+        auth: "webhooks.update",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/events",
+        descriptionKey: "apiReference.webhookEmailApi.webhookEventsDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/summary",
+        descriptionKey: "apiReference.webhookEmailApi.webhookSummaryDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/deliveries/recent",
+        descriptionKey: "apiReference.webhookEmailApi.recentDeliveriesDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/audit",
+        descriptionKey: "apiReference.webhookEmailApi.webhookAuditDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/{id}/logs",
+        descriptionKey: "apiReference.webhookEmailApi.webhookLogsDesc",
+        auth: "webhooks.view",
+      },
+      {
+        method: "GET",
+        path: "/api/v1/webhooks/owner-options",
+        descriptionKey: "apiReference.webhookEmailApi.ownerOptionsDesc",
+        auth: "webhooks.view + create|update",
+      },
     ],
   },
   {
@@ -54,10 +102,13 @@ const sections: DocSection[] = [
       {
         label: "Create Webhook",
         language: "json",
-        filename: "POST /webhooks — Request",
+        filename: "POST /api/v1/webhooks — Request",
         code: `{
   "url": "https://api.example.com/webhooks/scripe",
-  "secret": "whsec_a1b2c3d4e5f6...",
+  "name": "Production CRM Sync",
+  "environment": "Production",
+  "useCase": "system_integration",
+  "description": "Sync curated user and tenant lifecycle changes",
   "events": [
     "user.created",
     "user.updated",
@@ -71,35 +122,110 @@ const sections: DocSection[] = [
     "customer_account.blocked",
     "customer_account.unblocked",
     "customer_account.invited",
-    "tenant.settings_changed"
+    "tenant.updated"
   ],
-  "isActive": true,
-  "description": "Sync user changes to external system"
+  "subscribeAllEvents": false,
+  "tags": ["crm", "prod-sync"],
+  "scope": "tenant_only",
+  "maxRetries": 3,
+  "maxConsecutiveFailures": 10,
+  "timeoutSeconds": 30,
+  "retryBackoffStrategy": "Exponential",
+  "initialRetryDelaySeconds": 10,
+  "maxRetryDelaySeconds": 1800,
+  "deadLetterEnabled": true,
+  "alertingEnabled": true,
+  "alertFailureRatePercent": 5,
+  "alertWindowMinutes": 15
 }`,
       },
       {
         label: "Webhook Payload",
         language: "json",
         filename: "Webhook Delivery Payload",
-        code: `// POST to subscriber URL
+        code: `// POST to subscribed HTTPS URL (signing secret is generated server-side once on create/rotate;
+// new secrets use prefix "sc_whsec_" + 64 hex chars (73 chars), backward-compatible with legacy 64-char hex;
+// ordinary GET responses return metadata with a fixed masked sentinel "••••••••")
 {
-  "id": "event-uuid",
-  "type": "user.created",
+  "event": "user.created",
   "timestamp": "2026-02-20T15:30:00Z",
   "tenantId": "tenant-uuid",
-  "data": {
-    "userId": "user-uuid",
-    "email": "new-user@acme.com",
-    "firstName": "John",
-    "role": "Manager"
-  },
-  "signature": "sha256=abc123..."
+  "actorId": "actor-uuid",
+  "actorTenantId": "actor-tenant-uuid",
+  "resultId": "opaque-encrypted-id"
 }
 
 // Headers:
-// X-Webhook-Signature: sha256=HMAC(secret, body)
-// X-Webhook-Id: event-uuid
-// X-Webhook-Retry: 0`,
+// X-Webhook-Signature: sha256=<current_hex>[,sha256=<previous_hex>]
+// X-Webhook-Timestamp: 1771591800
+// X-Webhook-Event: user.created
+// X-Webhook-Delivery: event-delivery-uuid
+// X-Webhook-Attempt: 1
+// X-Webhook-Id: subscription-uuid
+// Signature input: "{X-Webhook-Timestamp}.{rawBody}"`,
+      },
+      {
+        label: "Command Center & Audit",
+        language: "json",
+        filename: "GET /summary, /deliveries/recent & /{id}/audit",
+        code: `// GET /api/v1/webhooks/summary?days=30 (alias: /api/v1/webhooks/dashboard-summary)
+{
+  "days": 30,
+  "totalEndpoints": 4,
+  "activeEndpoints": 3,
+  "totalEventSubscriptions": 18,
+  "p95LatencyMs": 142.5,
+  "successRatePct": 99.2,
+  "successRateDeltaPp": 0.4,
+  "failedDeltaPct": -12.5,
+  "activeEndpointsDelta": null
+}
+
+// GET /api/v1/webhooks/deliveries/recent?status=all&limit=20 (scheme://host[:port] only; omits headers/payload/body/query)
+// Status values: Pending | Delivered | Retrying | DeadLettered | Failed (when deadLetterEnabled is false)
+{
+  "items": [
+    {
+      "id": "delivery-uuid",
+      "subscriptionId": "sub-uuid",
+      "endpointName": "Production CRM Sync",
+      "endpointUrlHost": "https://api.example.com",
+      "eventType": "customer_account.created",
+      "status": "Delivered",
+      "httpStatusCode": 200,
+      "attemptNumber": 1,
+      "maxAttempts": 4,
+      "latencyMs": 84.2,
+      "isSuccess": true,
+      "errorMessage": null,
+      "createdAt": "2026-12-31T10:00:00Z"
+    }
+  ],
+  "totalCount": 1
+}
+
+// GET /api/v1/webhooks/{id}/audit?limit=20 (bare array; redacted timeline omitting secrets, emails, user IDs, user agents, raw old/new values)
+[
+  {
+    "id": "audit-uuid",
+    "action": "UpdateWebhook",
+    "actorName": "Ops Lead",
+    "actorInitials": "OL",
+    "summary": "Updated webhook policy",
+    "occurredAt": "2026-12-31T10:00:00Z",
+    "details": null
+  }
+]`,
+      },
+      {
+        label: "Sample Event Test",
+        language: "json",
+        filename: "POST /api/v1/webhooks/{id}/test",
+        code: `// Optional request body (omit body for backward-compatible default "webhook.test" ping;
+// pass registered IWebhookEventRegistry key to dispatch samplePayloadJson, or 422 Webhook.InvalidEventType)
+{
+  "eventType": "customer_account.created"
+}`,
       },
     ],
   },
@@ -119,11 +245,23 @@ const sections: DocSection[] = [
       ["customer_account.blocked", "Customer account blocked", "Event-specific payload"],
       ["customer_account.unblocked", "Customer account unblocked", "Event-specific payload"],
       ["customer_account.invited", "Customer account invitation", "Event-specific payload"],
-      ["tenant.created", "New tenant created", "tenantId, name, parentId"],
-      ["tenant.settings_changed", "Tenant settings updated", "tenantId, changedSettings"],
-      ["role.permissions_changed", "Role permissions modified", "roleId, addedPerms, removedPerms"],
-      ["security.login_failed", "Failed login attempt", "email, ip, attempts"],
-      ["security.account_locked", "Account locked out", "userId, lockoutEnd"],
+      ["tenant.created", "New tenant created", "Event-specific payload (tenant context)"],
+      ["tenant.updated", "Tenant settings changed", "Event-specific payload (tenant context)"],
+      [
+        "role.updated",
+        "Role permissions or name changed",
+        "Event-specific payload (non-sensitive fields)",
+      ],
+      [
+        "security.login_failed",
+        "Failed login attempt",
+        "Event-specific payload (redacted credentials)",
+      ],
+      [
+        "security.account_locked",
+        "Account locked out",
+        "Event-specific payload (redacted credentials)",
+      ],
     ],
   },
 
@@ -354,5 +492,5 @@ registerPage({
     "security/audit-compliance",
     "api-reference/admin-api",
   ],
-  lastUpdated: "2026-12-26",
+  lastUpdated: "2026-12-31",
 });

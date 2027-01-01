@@ -6,24 +6,34 @@ export const en = {
     webhooks: {
       title: "Webhooks",
       description:
-        "Gateway-independent webhook dispatcher featuring secure HMAC signatures and automatic exponential retry queues.",
+        "A webhook delivers an event to a registered recipient. Use the delivery log to investigate an attempt. The service that produced the event remains responsible for the business result.",
       intro:
-        "Asynchronous outbound webhook execution subsystem verifying payload integrity via HMAC-SHA256 headers with configurable backoff policies.",
+        "Delivery confirms that the recipient acknowledged the message. Wait for the owning service to confirm the business result.",
       engineTitle: "Webhook Dispatch Engine",
       engineContent:
-        "The webhook dispatch engine processes domain events asynchronously. It acts as an outbox consumer that listens for events, matches them against tenant webhook subscriptions, and queues them for delivery. The process is fully decoupled from the main HTTP request thread, ensuring that slow third-party servers do not affect platform performance.",
+        "Use X-Webhook-Delivery to recognize repeated deliveries and X-Webhook-Attempt to distinguish attempts. X-Webhook-Id identifies the subscription. Record the outcome without storing secrets or sensitive payloads.",
       payloadTitle: "Payload Structure & Format",
       payloadContent:
-        "All webhook notifications sent by SCRIPE are HTTP POST requests containing a standard JSON payload envelope. The envelope contains metadata about the event, and the payload body inside 'data' contains the serialized state of the modified resource.",
-      retryTitle: "Automatic Retry & Backoff",
+        "Read X-Webhook-Timestamp as Unix seconds. Join its text, a period and the exact JSON body as received. Verify X-Webhook-Signature against sha256= followed by the lowercase hexadecimal HMAC-SHA256 of those UTF-8 bytes using the signing secret (during a 24-hour rotation grace period, X-Webhook-Signature lists comma-separated sha256= values for the current and previous secrets). Avoid parsing or reformatting the body before verification.",
+      retryTitle: "Automatic Retry, Policy & Alerting",
       retryContent:
-        "When an external webhook endpoint returns a non-2xx status code or times out, the dispatch engine queues it for retry. It uses an exponential backoff strategy to wait longer between subsequent attempts, preventing overwhelming the target server.",
+        "The retry limit excludes the initial attempt: with default MaxRetries of 3 (up to 10), retries use configurable timeoutSeconds (1–60, default 30), retryBackoffStrategy (Exponential, Linear, or Fixed), initialRetryDelaySeconds (1–300, default 10), and maxRetryDelaySeconds (10–86400, default 1800) with up to 20% jitter, plus failure alerting (alertFailureRatePercent 1–100 default 5, alertWindowMinutes 5–1440). Non-retryable 4xx responses finish immediately (DeadLettered when deadLetterEnabled is true, or terminal Failed when false and excluded from replay), 429 honors bounded Retry-After, and inactive subscriptions reject dead-letter replay (409) until reactivated.",
       securityTitle: "HMAC-SHA256 Signature Security",
       securityContent:
-        "To prevent spoofing attacks, all webhook requests include an X-Scripe-Signature header. This header contains the HMAC-SHA256 signature of the raw JSON request body, computed using the webhook's secret key. Receivers must compute the signature of the received body and compare it using a constant-time comparison helper.",
+        "Show only metadata with a fixed masked sentinel on webhook detail pages. A webhook signing secret uses prefix sc_whsec_ + 64 hex chars (73 chars, backward-compatible with legacy 64-char hex secrets), is returned only once in an authorized creation or rotation response, and is encrypted at rest with AES-256-GCM. Never expose it on GET detail requests or keep secrets in URLs, logs, shared caches, clipboard and browser storage.",
       signatureWarning:
-        "Security Notice: Always verify webhook signatures before processing payloads to guarantee authenticity and prevent unauthorized access or spoofing.",
-      registeringTitle: "Webhook Management APIs",
+        "GET Detail and Edit views stay permanently Not exposed with a fixed masked sentinel and zero Eye/Copy controls, while owner-options/audit omit PII emails. Create and Rotate modals mask the one-time secret by default with an Eye reveal toggle and Copy button; pair with the 9-language Verification Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt) and never log or cache secrets.",
+      registeringTitle: "Webhook Management & Observability APIs",
+      eventsEndpointDesc:
+        "List the curated subscribable event catalog including samplePayloadJson examples.",
+      summaryEndpointDesc:
+        "Get command-center metrics (?days=30, max 90; adds p95LatencyMs, totalEventSubscriptions, and deltas; alias /dashboard-summary).",
+      recentDeliveriesEndpointDesc:
+        "List recent cross-endpoint deliveries (?status=all|failed|retrying&limit=20, host only, omitting headers/payloads/bodies).",
+      auditEndpointDesc:
+        "Get the redacted subscription lifecycle audit timeline (?limit=20; omits old/new values, secrets, emails, user IDs, and user agents).",
+      ownerOptionsEndpointDesc:
+        "List non-PII steward options (UserId, DisplayName, Initials; requires webhooks.view plus webhooks.create or webhooks.update).",
     },
   },
 };

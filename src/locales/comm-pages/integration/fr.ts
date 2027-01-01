@@ -104,17 +104,17 @@ export const fr = {
     },
     webhookIntegration: {
       description:
-        "Un répartiteur de Webhooks massivement résilient, asynchrone et piloté par les événements, permettant une synchronisation des données sécurisée et instantanée avec d'immenses API externes.",
-      eventsTitle: "Événements Diffusés Pris en Charge Globalement",
+        "Un répartiteur de Webhooks résilient et piloté par les événements, assurant une synchronisation HTTPS vérifiée avec événements sélectionnés, politique de livraison configurable et observabilité expurgée.",
+      eventsTitle: "Événements Sélectionnés Pris en Charge",
       intro:
-        "SCRIPE envoie des requêtes HTTP POST signées aux points de terminaison abonnés. Utilisez ces noms d’événement pour les comptes clients. customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked, customer_account.invited.",
+        "SCRIPE envoie des requêtes HTTP POST signées vers des endpoints HTTPS vérifiés contre les attaques SSRF. Abonnez-vous via les clés du catalogue telles que customer_account.created, customer_account.updated, customer_account.deleted, customer_account.blocked, customer_account.unblocked et customer_account.invited (ou activez subscribeAllEvents avec résolution fail-closed par portée sans joker, et jusqu'à 10 tags ASCII).",
       logsTitle: "Audit d'Expédition Forensique",
       managementTitle: "Gestion Dynamique des Abonnements",
       retryContent:
-        "Si le serveur d'un abonné se déconnecte, SCRIPE ne supprime pas la charge utile (payload). À l'aide d'un modèle de boîte d'envoi (outbox) persistant intelligent et basé sur un retrait exponentiel (exponential backoff), il réessaie mathématiquement la requête (par exemple, 5 secondes, 1 minute, 1 heure, 1 jour) jusqu'à ce que la réception soit confirmée via un statut HTTP 2xx.",
+        "Configurez timeoutSeconds (1–60s, défaut 30s), MaxRetries (défaut 3, jusqu'à 10), retryBackoffStrategy (Exponential, Linear ou Fixed) avec initialRetryDelaySeconds (1–300s, défaut 10s), maxRetryDelaySeconds (10–86400s, défaut 1800s / 30 min) et jusqu'à 20% de gigue (Exponential progresse 10s -> 20s -> 40s), ainsi que les alertes (alertingEnabled, alertFailureRatePercent 1–100, alertWindowMinutes 5–1440) aux côtés de /summary (p95LatencyMs, totalEventSubscriptions), /deliveries/recent, /{id}/audit et samplePayloadJson sur /events. Les réponses 4xx non réessayables se terminent immédiatement (DeadLettered si deadLetterEnabled vaut true, sinon statut terminal Failed), 429 respecte Retry-After borné et un abonnement inactif bloque le rejeu (409).",
       retryTitle: "Retrait Exponentiel Persistant",
       securityContent:
-        "Chaque charge utile sortante est signée de manière sécurisée à l'aide d'une signature HMAC-SHA256 générée à partir de la clé secrète du locataire. Les intégrations tierces peuvent vérifier de manière définitive que le webhook provient de vos serveurs SCRIPE et que la charge utile n'a pas été interceptée ou mutée globalement.",
+        "Chaque requête sortante est signée sur « {X-Webhook-Timestamp}.{rawBody} » via HMAC-SHA256 dans X-Webhook-Signature. Les modales de création/rotation masquent le secret par défaut avec bascule Eye et Copy une seule fois tandis que GET Detail/Edit reste définitivement Not exposed sans Eye ni Copy (GET renvoie une sentinelle masquée), avec grâce de 24h par double signature, kit 9 langages (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt)) et test d'exemple via POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType).",
       securityTitle: "Signatures Cryptographiques HMAC",
       title: "Expédition de Webhooks à Haut Volume",
     },

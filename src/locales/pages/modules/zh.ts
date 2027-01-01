@@ -2163,51 +2163,149 @@ export const zh = {
     },
     integrations: {
       overview: {
-        title: "开发者生态集成与 API 网关",
-        description:
-          "API 密钥自主签发、恒定时间 SHA-256 安全验证、基于 Redis 的分布式令牌桶限流与第三方 Webhook。",
+        title: "SCRIPE CONNECT · 信任边界与操作归属",
         intro:
-          "赋能合作伙伴、第三方场馆应用及企业自建系统安全高效地对接 SCRIPE 平台。提供高吞吐的 API 密钥安全鉴权、细粒度范围控制、分布式限流防护及实时遥测分析。",
-        infoTitle: "严格的恒定时间安全防护",
-        infoContent:
-          "为杜绝微秒级侧信道计时推断攻击，数据库绝不以明文存储原始密钥。每次比对均针对 SHA-256 哈希值执行恒定耗时的定长字节校验。",
-        archTitle: "开放集成技术架构",
-        archIntro:
-          "追求极致的极限处理性能（单次鉴权开销 < 1ms），并在高并发外部流量冲击下确保租户间数据的绝对隔离。",
-        featureApiKeys: "语义化前缀 API 密钥",
-        featureApiKeysDesc:
-          "生成带有明确生产与测试标识（sk_live_..., sk_test_...）的专属密钥，支持过期时间与友好名称。",
-        featureScopes: "细粒度权限作用域隔离",
-        featureScopesDesc:
-          "严密限制凭证操作范围（如仅限 venue:read, billing:write），确保第三方系统遵循最小特权原则。",
-        featureRateLimits: "分布式多租户限流防护",
-        featureRateLimitsDesc:
-          "基于 Redis 分布式令牌桶算法，对每分钟请求频次设置上限，强力捍卫核心数据库的稳定。",
-        featureTelemetry: "实时调用指标全景遥测",
-        featureTelemetryDesc:
-          "全方位记录调用源 IP、接口路径、端到端响应耗时以及各 HTTP 状态码分布分布情况。",
-        featureHashing: "防篡改不可逆加密存储",
-        featureHashingDesc:
-          "采用 SHA-256 算法计算密钥摘要，结合恒定时间比较避免遭受利用耗时差推导密钥的攻击。",
-        featureConnectors: "即插即用的第三方连接器",
-        featureConnectorsDesc:
-          "提供标准化出入站 Webhook 连接机制，轻松打通外部财务 ERP、企业微信或专属 BI 报表。",
-        modelTitle: "领域聚合根：ApiKey",
-        modelIntro:
-          "负责密钥全生命周期演进、加密哈希比对校验、权限作用域范围下发以及允许访问的 IP 白名单配置。",
-        authFlowTitle: "API 密钥安全验证与分布式限流管道",
-        authFlowIntro:
-          "展示外部应用发起 API 调用时，网关在零点几毫秒内完成鉴权校验与限流判定的全流程：",
-        apiTitle: "核心业务 API 端点",
-        apiIntro:
-          "由 IntegrationsControllers 暴露的接口，负责密钥分发吊销、权限范围调整与流量分析。",
+          "接入客户端前，请先明确调用方、所属租户以及负责确认结果的服务。即使模块已安装并启用，调用方仍可能无权执行某项操作。",
+        scopeTitle: "开发范围",
+        scope:
+          "以下请求检查适用于 CONNECT 集成分支（modules/scripe-connect）。身份兼容性和凭据处理仍需评审。这些检查不能证明部署已通过验收，也不授权更改预订、付款或外部服务提供方的配置。",
+        accessTitle: "判断能否继续处理请求",
+        access:
+          "分别检查模块注册情况、租户权益和功能设置，再核实调用方的操作权限、资源范围和字段访问权限。隐藏菜单项无法实施访问控制。受限字段应视为不可用，切勿将界面中的占位值作为修改内容提交。字段级限制在读取（GET）和更新（PUT）操作中均对 apikeys 与 integrations 限制资源保持一致执行。",
+        plainTitle: "未提供 API 密钥",
+        plain:
+          "即使未安装 Integrations 模块，普通请求仍会进入原有的身份验证和授权流程。这并不意味着允许匿名访问。",
+        badKeyTitle: "X-API-Key 为空或重复 · 401",
+        badKey:
+          "如果请求头为空或包含多个值，请求会在查询密钥前终止。查询后，若密钥不存在或处于非活动状态，服务器会返回 401。切勿改用浏览器会话，也不要将密钥粘贴到错误报告中。",
+        unavailableTitle: "所需服务不可用 · 503",
+        unavailable:
+          "如果未注册验证密钥所需的服务，携带非空 X-API-Key 的请求将被终止。重试前，请检查密钥存储、缓存和权限缓存。返回 503 并不意味着凭据无效。",
+        bookingTitle: "读取预订信息，保留原有管理权限",
+        booking:
+          "Booking360 从 Venue 读取预订的运营详情。在此流程中，请使用员工账户会话和编码后的预订 ID。请求必须满足 OperationalUserOnly 要求，调用方须持有 reservations.view 权限，并有权访问当前租户和运营范围内的该预订。还需启用 Venue.Enabled。Venue 同时依赖 Contacts 和 OrganizationCore。",
+        fresh:
+          "观测时间表示生成预订视图的时间，无法据此判断 Finance 总账数据是否为最新。无法获取的补充信息应留空。读取操作不得创建重复的预订记录，也不得改变资源可用性、付款或结算状态。",
+        resultTitle: "处理尚未确定的结果",
+        deliveredTitle: "已确认接收",
+        delivered: "送达回执只表明接收方已确认收到消息。请等待负责该操作的服务确认业务结果。",
+        unknownTitle: "结果未知或待确认",
+        unknown:
+          "保留原始服务提供方、账户与本次尝试之间的关联。重试前，请先与负责该操作的服务核对结果。更改默认服务提供方不得导致尚未确认的付款被转交其他提供方处理，也不得引发重复扣款。",
+        recordedTitle: "Finance 已记录",
+        recorded:
+          "Finance 中的本地记录与外部总账中的过账记录相互独立。仅显示数据源服务能够确认的结果。",
+        identityTitle: "区分账户类型",
+        workforce:
+          "员工账户使用 User 和 /users。已签名会话中的声明为 principal_type=user 和 operational_user=true。此类运营账户原名为 Admin。",
+        customer:
+          "客户账户使用 CustomerAccount 和 /customer-accounts。已签名会话中的声明为 principal_type=customer_account 和 operational_user=false。旧版客户记录使用的名称是 User。",
+        membership:
+          "请将账户类型、账户 ID 和租户作为一个整体处理。operational_user 标记或相同的电子邮件地址都不能授予访问权限。请核实用户在目标租户中的成员资格是否仍然有效。通过 identity_context.switch 切换工作区与通过 tenants.drill_down 从平台层级访问租户是两种不同的操作。",
+        recoveryTitle: "发生变更后安全恢复访问",
+        recovery:
+          "如果旧链接或其他标签页中的变更导致账户类型无法确定，请先重新验证身份，再使用缓存的数据或权限。仅更正标签无法证明用户有权访问。请保留其他标签页中仍然有效的会话。",
+        migration:
+          "先迁移客户标识符和授权记录，再将 users 命名空间用于员工账户。回滚时须按相反的顺序释放该命名空间。恢复表定义无法找回已丢失的数据行。请保留对偏好设置的修改，切勿重新激活已撤销的会话。",
+        secretTitle: "避免在普通记录中包含凭据",
+        secret:
+          "API 密钥和 Webhook 详情页只能显示元数据。Webhook 密钥仅可在获授权的创建或轮换操作的响应中显示一次。切勿通过查询详情来显示密钥。不得将密钥写入 URL、日志、共享缓存、剪贴板或浏览器存储。",
+        keyIdentity:
+          "API 密钥绑定至当前部署环境并使用 sc_live_ 前缀（仅将 sc_live_ 后的 8 位字符作为显示前缀存储；切勿依据名称或前缀推断环境或权限）。当前版本不提供独立的测试或沙箱密钥层级。个人访问令牌（通过 Authorization: Bearer 传递的 scr_pat_）是独立的操作员凭据，并与 API 密钥共享租户的活跃凭据上限。",
+        keyQuotaConfig:
+          "在 PUT /api/v1/integrations/apikeys/{id} 中，RateLimitPerMinute 默认为 100，BurstAllowancePercent 控制每分钟短时突发余量，MonthlyQuota 设置月度上限，QuotaResetDay（1–28，默认 1）定义 UTC 月度周期重置日，AlertThresholdPercent（0–100，默认 80）设置告警阈值。每分钟突发限流保护会在月度配额计数之前执行。",
+        keySetupTitle: "创建 API 密钥",
+        keyBasicsTitle: "基本信息",
+        keyBasics:
+          "在 API 密钥列表中选择添加密钥。输入团队容易识别的名称，最多 100 个字符。也可以填写用途说明，最多 500 个字符。",
+        keyPermissionsTitle: "权限",
+        keyPermissions:
+          "按组名、权限名称或代码搜索。点击组内的搜索图标可将结果限定在该组。至少选择一项权限，仅授予集成所需的权限，并核对已选列表。权限代码连同分隔逗号最多可占 200 个字符。如果权限列表暂停刷新，请重新连接，并在保存前再次核对。",
+        keySecurityTitle: "安全设置",
+        keySecurity:
+          "选择永不过期、30 天、90 天、365 天，或输入不少于 1 天的自定义整数天数。有效期从密钥签发时开始计算。清除选择后必须重新选择。如果看不到有效期字段，请停止创建并联系管理员。每分钟和每月的请求上限均为选填项，可输入 0 至 2,147,483,647 的整数。创建时留空将使用服务器默认的每分钟上限，且不为该密钥设置每月配额。上限为 0 时会阻止请求。如需限制来源 IP，请输入不重复的 IPv4 或 IPv6 地址或 CIDR 网段，然后按 Enter 或选择“添加”。粘贴多条记录时，请用逗号或换行符分隔。保存的列表最多可占 200 个字符，包含逗号。使用 /128 可匹配同一 IPv6 主机的不同地址写法。",
+        keyReviewTitle: "核对并创建",
+        keyReview:
+          "核对密钥设置和所选访问范围。如需更改，请选择相应部分标题旁的“编辑”。填写必填的自定义字段。生成密钥前，请准备好安全的存储位置。密钥原文只会显示一次。",
+        keyUsageTitle: "从服务器发送请求",
+        keyUsageEndpointTitle: "获取获准使用的地址",
+        keyUsageEndpoint:
+          "环境变量 SCRIPE_API_URL 由你设置。请向集成负责人索取目标部署环境中 GET 请求的完整 HTTPS 地址，并确认操作、API 版本、租户和所需权限范围。未获得该地址时，请停止操作。请勿用服务基础地址、管理控制台、文档页面或第三方网站的地址代替。",
+        keyUsageSetupTitle: "配置服务器进程",
+        keyUsageSetup:
+          "在任务运行器的环境中设置 SCRIPE_API_URL，或执行下方的 PowerShell 命令，在提示时仅输入获准使用的地址。在同一会话中启动客户端。配置密钥管理器，使其在运行时通过 SCRIPE_API_KEY 提供完整密钥。切勿在命令中输入密钥。",
+        keyUsageRequestTitle: "发送请求",
+        keyUsageRequest:
+          "只在一个 X-API-Key 请求头中发送密钥。禁用重定向，仅记录 HTTP 状态码。不要从浏览器发送密钥，也不要将密钥写入 URL、源代码或命令历史记录。",
+        keyRecoveryTitle: "创建或轮换 API 密钥后的处理方法",
+        keyIssued:
+          "请立即将密钥原文保存到经批准的密钥保管库中。如果密钥已生成，但保存自定义字段时返回了 422，请更正字段值，仅重试保存自定义字段。此操作会更新同一条记录，不会更改密钥设置或生成第二个密钥。",
+        keyRotationReceipt:
+          "如果密钥已成功轮换，但详情加载失败，请仅重试 GET 请求。密钥值无法再次显示，请使用已保存的副本。如果副本已丢失，请先确认哪些服务正在使用该密钥，再决定是否重新轮换。确认提示不会发送 POST 请求。",
+        keyRejected:
+          "如果创建请求返回 422（ApiKey.QuotaExceeded 或输入校验失败），请检查提交值及租户的合并活跃凭据上限（API 密钥加上个人访问令牌）。若返回 503（ApiKey.QuotaUnavailable），说明无法校验配额上限，系统已故障关闭且未创建密钥。如果轮换返回 422，请检查密钥是否已过期或被撤销。",
+        keyUnconfirmed:
+          "在确认结果之前，请勿重复创建或轮换。请在原租户的密钥列表中查找新记录。轮换后密钥 ID 保持不变，因此仅凭记录仍在列表中无法确认轮换成功。无法从详情页找回密钥原文。请联系租户管理员确认结果。",
+        keyReadback:
+          "修改设置或权限范围后，请等待密钥详情重新加载。PUT 请求返回 204 表示已保存。如果随后的 GET 请求返回 503，请仅重试 GET 请求。如果无法确认 PUT 请求的结果，请先在原租户中核对当前值，再决定是否重新保存。",
+        keyRetirement:
+          "请与使用此密钥的所有应用负责人协调轮换。轮换会使旧值失效，原到期时间保持不变。撤销会停用密钥。使用已失效的密钥会返回 401。切勿在支持请求中发送密钥。",
+        keyScopePolicy:
+          "通过 PUT /api/v1/integrations/apikeys/{id} 更新作用域时仅允许缩减权限（并记录至作用域变更历史）；尝试新增未授权的作用域会返回 403。POST 签发与轮换响应中的一次性明文密钥（IContainsSecretsInResponse）在幂等键重试时不会被缓存或重放。",
+        reviewTitle: "仍需验证的事项",
+        review:
+          "确认各项操作均已获得相应服务负责方的批准，核实切换账户后是否仍能保持隔离，并检查访问权限变更后缓存凭据的处理方式。启用 Webhook 工作流之前，请验证数据是否已持久化，并确认密钥仅在获授权的响应中显示一次。",
+        limitsTitle: "访问被拒绝或请求受到限流",
+        limits:
+          "收到 403 时，请检查访问策略、Integrations.ApiKeys.Enabled 与 Integrations.Enabled 功能开关以及 IP 限制。收到 429 时，请遵循 Retry-After（每分钟限流对应 X-RateLimit-*；月度周期对应 X-Quota-*）。收到 503 时，说明计数或权限校验已故障关闭。不得通过轮换凭据绕过限制。",
+        management: "管理接口",
+        managementIntro:
+          "通过界面进行管理时，请使用已获授权的员工账户会话。通过身份验证的 API 密钥也可能满足 OperationalUserOnly 策略。两个控制器仍会检查每项操作所需的权限，且 API 密钥端点要求启用 Integrations.Enabled、Integrations.ApiKeys.Enabled 以及有效租户上下文。仅发送 X-API-Key 请求头无法获得访问权限。",
+        connections: "连接",
+        keys: "API 密钥",
+        hooks: "Webhook 订阅与投递",
+        actions:
+          "撤销密钥会停止该密钥的访问权限。删除密钥后，关联记录也将从视图中移除。请查阅数据保留策略，了解彻底清除数据的时间。测试投递和重放可能会送达接收方。重新发送前，请核对目标地址和此前的投递结果。",
+        discoveryTitle: "自发现端点、10 语言集成工具包与一次性密钥弹窗",
+        discoveryIntro:
+          "调用方使用 X-API-Key 访问 GET /api/v1/integrations/connect/whoami（返回 Cache-Control: no-store 与实时权限交集 Scopes、环境及配额；非 API 密钥调用返回 403 ApiKey.Required）。管理员通过 GET /api/v1/integrations/apikeys/{id}/endpoints（apikeys.view）动态获取可访问端点，自动排除 [OperationalUserOnly]、[PlatformUserPolicy]、[InternalServiceOnly] 及匿名路由，并在 FLS 限制 scopes 时隐藏列表。",
+        kitAndVaultIntro:
+          "创建和轮换弹窗默认以掩码隐藏密钥并提供 Eye 明文切换与 Copy 按钮，而 GET Detail/Edit 始终显示 Not exposed 且不提供 Eye 或 Copy。集成工具包涵盖 10 种运行时（cURL、Node.js (TS)、Python、C# (.NET)、Go、Rust、Java、PHP、Ruby、PowerShell）与 Other (AI Prompt)，支持 Copy snippet、Copy AI prompt、REPLACE_WITH_YOUR_SCRIPE_API_KEY、canonicalApiBaseUrl、whoamiPath 及 401/403/429/503 错误对照。",
       },
       api: {
-        listKeys: "调取当前租户名下所有处于有效及已过期状态的 API 密钥",
-        createKey: "签发包含特定权限作用域及限流保护阈值的全新 API 密钥",
-        revokeKey: "立刻作废吊销指定的 API 密钥，瞬间终止其所有调用权限",
-        getKeyStats: "提取指定密钥在近期的实时调用频次、峰值与报错率统计",
-        updateScopes: "动态调整既有密钥的权限作用域范围以及绑定的 IP 白名单",
+        GetIntegrations: "列出连接",
+        GetIntegration: "查看连接详情",
+        CreateIntegration: "创建连接",
+        UpdateIntegration: "更新连接",
+        DeleteIntegration: "删除连接",
+        GetApiKeys: "列出租户密钥",
+        CreateApiKey: "创建密钥",
+        RevokeApiKey: "撤销密钥",
+        DeleteApiKeyPermanently: "删除密钥及其关联记录",
+        GetApiKey: "查看密钥详情",
+        UpdateApiKey: "更新密钥设置",
+        RotateApiKey: "轮换密钥",
+        GetApiKeyStats: "查看使用统计",
+        GetApiKeyChartData: "查看用量图表数据",
+        GetApiKeyActivity: "查看密钥活动记录",
+        GetApiKeyEndpoints: "发现该密钥解锁的 v1 端点列表",
+        GetSubscriptions: "列出订阅",
+        GetSubscription: "查看订阅详情",
+        GetDeliveryLogs: "查看投递日志",
+        GetAvailableEvents: "列出可用事件",
+        CreateSubscription: "创建订阅",
+        UpdateSubscription: "更新订阅",
+        DeleteSubscription: "删除订阅",
+        ToggleSubscription: "启用或停用订阅",
+        RotateSecret: "轮换签名密钥",
+        TestSubscription:
+          "发送测试事件（默认 webhook.test，或通过 eventType 发送目录示例事件；未知事件返回 422 Webhook.InvalidEventType）",
+        GetHealthSummary: "查看投递健康状况摘要",
+        GetAnalytics: "查看投递分析",
+        GetDeadLetters: "列出待审核的失败投递",
+        ReplayDeadLetter: "重试一次失败的投递",
+        ReplayAllDeadLetters: "每次请求最多可为 100 条待审核的投递安排重试",
+        BulkToggle: "批量更改订阅状态",
       },
     },
     workManagement: {

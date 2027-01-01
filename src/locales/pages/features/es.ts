@@ -268,28 +268,29 @@ export const es = {
     webhookSystem: {
       title: "Sistema de Webhooks",
       description:
-        "Webhooks impulsados por eventos con rotación HMAC (24h de gracia), suscripciones jerárquicas y prevención de fallos (Circuit Breaker).",
+        "Webhooks con environment inmutable, expansión subscribeAllEvents, etiquetas, backoff configurable, alertas, rotación HMAC (24h) y observabilidad redactada.",
       architectureTitle: "Arquitectura de Webhooks",
       architectureIntro:
-        "Permite integraciones externas entregando cargas (payloads) de eventos. Cada carga está firmada con HMAC-SHA256.",
+        'Permite integraciones HTTPS validadas contra SSRF fuera de la transacción de negocio. Admite environment inmutable (Production, Staging, Development), subscribeAllEvents fail-closed (sin "*"), hasta 10 etiquetas ASCII, timeoutSeconds (1–60), firma HMAC-SHA256 y reintentos atómicos.',
       entityTitle: "Entidad WebhookSubscription",
       hmacTitle: "Firma HMAC",
       hmacIntro:
-        "El receptor puede verificar la autenticidad validando el encabezado X-Webhook-Signature.",
+        'Cada carga útil se firma con HMAC-SHA256 sobre "{X-Webhook-Timestamp}.{rawBody}" usando un secreto cifrado en reposo; las consultas GET devuelven metadatos con centinela fijo enmascarado.',
       secretRotationTitle: "Rotación de Secretos (Período de Gracia de 24h)",
       secretRotationIntro:
-        "Mantiene el secreto antiguo válido por 24 horas mientras usa el nuevo, para evitar interrupciones durante la migración de claves.",
-      includeChildrenTitle: "Suscripciones de Jerarquía de Inquilinos",
+        "Genera un nuevo secreto (los modales de creación y rotación lo muestran oculto por defecto con botón Eye y Copy una vez; GET Detail/Edit permanece siempre Not exposed sin Eye ni Copy) manteniendo válido el anterior por 24 horas con firmas sha256= separadas por coma en X-Webhook-Signature.",
+      includeChildrenTitle: "Jerarquía de Inquilinos y Alcances",
       includeChildrenIntro:
-        "Si se habilita IncludeChildren, un inquilino padre recibe webhooks de su propia actividad y de todas sus sucursales.",
-      circuitBreakerTitle: "Interruptor de Circuito (Desactivación Automática)",
+        "Las suscripciones aplican valores explícitos de WebhookScope (TenantOnly, TenantWithChildren, PlatformOnly o AllTenants); subscribeAllEvents excluye eventos de plataforma para inquilinos y rechaza alcances no autorizados.",
+      circuitBreakerTitle: "Interruptor de Circuito y Alertas",
       circuitBreakerIntro:
-        "Si la URL de destino falla demasiadas veces seguidas, la suscripción se desactiva automáticamente para proteger el sistema.",
+        "Desactiva la suscripción al superar MaxConsecutiveFailures y añade alertingEnabled, alertFailureRatePercent (1–100) y alertWindowMinutes (5–1440).",
       retryTitle: "Política de Reintentos",
-      retryIntro: "Retroceso exponencial en los reintentos tras un fallo de entrega (400s y 500s).",
-      deliveryLogsTitle: "Registros de Entrega",
+      retryIntro:
+        "Con MaxRetries = 3 por defecto (hasta 10), los fallos reintentables (408, 429 con Retry-After acotado, 5xx y tiempos agotados) siguen retryBackoffStrategy (Exponential, Linear o Fixed) con initialRetryDelaySeconds (1–300) y maxRetryDelaySeconds (10–86400) más hasta 20% de jitter. Los errores 4xx no reintentables terminan de inmediato en DeadLettered (si deadLetterEnabled = true) o Failed terminal (excluido de replay tras 409).",
+      deliveryLogsTitle: "Registros de Entrega y Observabilidad",
       deliveryLogsIntro:
-        "Cada intento de entrega de Webhook se registra en detalle (estado, duración, respuesta) para propósitos de depuración.",
+        "Registra estado (incluido Failed), código HTTP, hasta 2.048 caracteres de vista previa, duración y cabeceras seguras, junto a /summary (p95LatencyMs, totalEventSubscriptions, deltas), /deliveries/recent, /{id}/audit redactado, owner-options sin PII, samplePayloadJson en /events, el explorador y probador de eventos mediante POST /{id}/test ({ eventType }, 422 Webhook.InvalidEventType) y el kit de 9 lenguajes (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       eventsTitle: "Tipos de Eventos de Webhook",
       endpointsTitle: "Endpoints de Webhooks",
       endpointsManagementTitle: "Gestión de Suscripciones",

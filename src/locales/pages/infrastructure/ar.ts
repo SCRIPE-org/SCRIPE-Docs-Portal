@@ -521,20 +521,10 @@ export const ar = {
       title: "وحدة التكاملات",
       description:
         "طبقة التكامل بين الآلات — ويبهوك خارجية مع HMAC-SHA256 وإدارة مفاتيح API وتوجيه الأحداث.",
-      intro:
-        "تمتلك وحدة التكاملات جميع اهتمامات التكامل بين الآلات. تقوم الويبهوك الخارجية بإخطار الأنظمة الخارجية عند حدوث أحداث SCRIPE. تتيح مفاتيح API للأنظمة الخارجية الاتصال بـ SCRIPE بدون OAuth.",
       webhooksTitle: "نظام الويبهوك",
-      webhooksIntro:
-        "يخزّن WebhookSubscription عنوان URL وأنواع الأحداث وسر التوقيع HMAC-SHA256. عند كل حدث نطاقي يبحث WebhookDispatcher عن الاشتراكات النشطة ويرسل HTTP POST بخطأة X-SCRIPE-Signature-256.",
       apiKeysTitle: "إدارة مفاتيح API",
-      apiKeysIntro:
-        "مفاتيح API ذات نطاق خاص بالمستأجر مع صلاحيات مفصولة بفواصل. قيم المفاتيح لا تُخزّن أبدًا — يُخزّن فقط التجزئة المشفرة (KeyHash) بعد التوليد.",
       securityTitle: "الأمان",
-      securityContent:
-        "جميع حمولات الويبهوك موقّعة بـ HMAC-SHA256. يجب على المستقبلين التحقق من التوقيع قبل المعالجة. مفاتيح API تستخدم bcrypt. دائرة التوقف تعطّل الاشتراكات بعد 10 إخفاقات متتالية.",
       permissionsTitle: "الصلاحيات",
-      permissionsContent:
-        "integrations.connections.view/create/update/delete | integrations.apikeys.view/create/revoke | integrations.webhooks.view/create/update/delete | integrations.events.view | integrations.export",
     },
     media: {
       title: "وحدة الوسائط",
