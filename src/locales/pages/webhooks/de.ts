@@ -22,7 +22,7 @@ export const de = {
       securityContent:
         "Zeigen Sie auf Webhook-Detailseiten nur Metadaten mit festem Masken-Sentinel an. Ein Signaturgeheimnis wird mit AES-256-GCM ruhend verschlüsselt und ausschließlich einmalig bei Erstellung oder Rotation ausgegeben. Geben Sie es niemals über GET-Anfragen preis und halten Sie Geheimnisse aus URLs, Protokollen, Caches, Zwischenablage und Browserspeicher heraus.",
       signatureWarning:
-        "GET-Antworten für Listen und Details liefern ausschließlich Metadaten mit festem Masken-Sentinel (weder Klartext noch Endzeichen), und owner-options/Audit enthalten keine PII-E-Mails. Beziehen Sie das Signaturgeheimnis nur einmalig bei Erstellung oder Rotation und kopieren oder protokollieren Sie es niemals.",
+        "GET Detail/Edit zeigt dauerhaft Not exposed mit festem Masken-Sentinel ohne Eye- oder Copy-Buttons, und owner-options/Audit enthalten keine PII-E-Mails. Create-/Rotate-Dialoge zeigen das Einmal-Secret maskiert mit Eye-Toggle und Copy-Button; nutzen Sie das 9-Sprachen-Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       registeringTitle: "Webhook-Verwaltungs- & Observability-APIs",
       eventsEndpointDesc:
         "Kuratierter Ereigniskatalog inklusive samplePayloadJson-Beispielnutzlasten.",

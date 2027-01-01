@@ -283,7 +283,8 @@ export const ar = {
       updateWebhookDesc:
         "تحديث مسار HTTPS أو الأحداث المعتمدة أو subscribeAllEvents أو retryBackoffStrategy أو timeoutSeconds أو deadLetterEnabled أو الوسوم أو التنبيهات (environment غير قابلة للتعديل).",
       deleteWebhookDesc: "حذف Webhook.",
-      testWebhookDesc: "تجربة فحص اتصال الخدمة.",
+      testWebhookDesc:
+        "إرسال إشارة اختبار افتراضية webhook.test أو حدث كتالوج اختياري عبر { eventType } من IWebhookEventRegistry (مع رمز 422 Webhook.InvalidEventType إذا كان غير مسجل).",
       rotateSecretDesc:
         "تدوير سرّ توقيع HMAC-SHA256 مع فترة سماح 24 ساعة للتوقيع المزدوج (يُعاد السر الجديد مرة واحدة).",
       webhookEventsDesc:

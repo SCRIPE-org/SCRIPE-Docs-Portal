@@ -348,7 +348,8 @@ export const en = {
       updateWebhookDesc:
         "Update HTTPS URL, curated or subscribeAllEvents catalog, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags, or alerting thresholds (environment is immutable; invalid values are rejected).",
       deleteWebhookDesc: "Delete a webhook subscription.",
-      testWebhookDesc: "Send a test event to the webhook URL to verify connectivity.",
+      testWebhookDesc:
+        "Send a test webhook ping (default webhook.test) or optional { eventType } IWebhookEventRegistry sample payload (422 Webhook.InvalidEventType if unknown).",
       rotateSecretDesc:
         "Rotate the HMAC-SHA256 signing secret with a 24-hour dual-signature grace period (returns new secret once).",
       webhookEventsDesc:

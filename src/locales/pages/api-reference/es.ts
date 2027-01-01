@@ -369,7 +369,7 @@ export const es = {
         "Actualiza la URL HTTPS, eventos curados o subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags o alertas (environment es inmutable; se rechazan valores inválidos).",
       deleteWebhookDesc: "Matar suscripción (desvincula a tus sistemas externos de eventos).",
       testWebhookDesc:
-        "Validar ping entre tu servidor y SCRIPE para descartar bloqueos de firewall antes de usarlo.",
+        "Envía un ping predeterminado webhook.test o un payload de muestra { eventType } registrado en IWebhookEventRegistry (422 Webhook.InvalidEventType si no existe).",
       rotateSecretDesc:
         "Rota el secreto HMAC-SHA256 con 24h de gracia con firma dual (el nuevo secreto se muestra una vez).",
       webhookEventsDesc:

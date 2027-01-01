@@ -216,6 +216,16 @@ const sections: DocSection[] = [
   }
 ]`,
       },
+      {
+        label: "Sample Event Test",
+        language: "json",
+        filename: "POST /api/v1/webhooks/{id}/test",
+        code: `// Optional request body (omit body for backward-compatible default "webhook.test" ping;
+// pass registered IWebhookEventRegistry key to dispatch samplePayloadJson, or 422 Webhook.InvalidEventType)
+{
+  "eventType": "customer_account.created"
+}`,
+      },
     ],
   },
   {

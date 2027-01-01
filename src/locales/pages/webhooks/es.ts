@@ -22,7 +22,7 @@ export const es = {
       securityContent:
         "Muestre solo metadatos con un centinela fijo enmascarado en las páginas de detalle. El secreto de firma se cifra en reposo con AES-256-GCM y solo se devuelve una vez al crear o rotar la suscripción. Nunca lo exponga mediante GET ni lo guarde en URLs, registros, cachés, portapapeles o almacenamiento del navegador.",
       signatureWarning:
-        "Las consultas GET de listado y detalle devuelven solo metadatos con un centinela fijo enmascarado (sin texto plano ni sufijos), y owner-options/audit omiten correos PII. Obtenga el secreto únicamente en la respuesta única de creación o rotación y evite registrarlo, almacenarlo o copiarlo al portapapeles.",
+        "Las vistas GET Detail/Edit muestran permanentemente Not exposed con centinela fijo enmascarado sin botones Eye ni Copy, y owner-options/audit omiten correos PII. Los modales de creación y rotación ocultan el secreto único por defecto con botón Eye y Copy; combínalos con el kit de 9 lenguajes (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt).",
       registeringTitle: "APIs de Gestión y Observabilidad de Webhooks",
       eventsEndpointDesc: "Lista el catálogo curado de eventos con ejemplos samplePayloadJson.",
       summaryEndpointDesc:

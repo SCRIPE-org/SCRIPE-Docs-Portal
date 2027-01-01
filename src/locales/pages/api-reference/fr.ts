@@ -387,7 +387,7 @@ export const fr = {
       deleteWebhookDesc:
         "Destruction de la passerelle de communication événementielle (Event Dispatcher).",
       testWebhookDesc:
-        "Un 'Ping' formel qui simule une attaque de webhook factice pour vous garantir l'ouverture réseau des pares-feux de vos serveurs de réception clients.",
+        "Envoie un ping webhook.test par défaut ou une charge d'exemple { eventType } enregistrée dans IWebhookEventRegistry (422 Webhook.InvalidEventType si inconnu).",
       rotateSecretDesc:
         "Fait tourner le secret HMAC-SHA256 avec période de grâce de 24h en double signature (nouveau secret renvoyé une seule fois).",
       webhookEventsDesc:

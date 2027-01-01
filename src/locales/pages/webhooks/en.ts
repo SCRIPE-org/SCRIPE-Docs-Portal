@@ -22,7 +22,7 @@ export const en = {
       securityContent:
         "Show only metadata with a fixed masked sentinel on webhook detail pages. A webhook signing secret is returned only once in an authorized creation or rotation response and encrypted at rest with AES-256-GCM. Never expose it on GET detail requests or keep secrets in URLs, logs, shared caches, clipboard and browser storage.",
       signatureWarning:
-        "GET detail and list responses return metadata only with a fixed masked sentinel (never plaintext or tail characters), and command-center owner-options/audit endpoints omit PII emails. Obtain a signing secret solely from the one-time creation or rotation response, and never log, cache or copy it to the clipboard.",
+        "GET Detail and Edit views stay permanently Not exposed with a fixed masked sentinel and zero Eye/Copy controls, while owner-options/audit omit PII emails. Create and Rotate modals mask the one-time secret by default with an Eye reveal toggle and Copy button; pair with the 9-language Verification Kit (Node.js (TS), C# (.NET), Python, Go, Rust, Java, PHP, Ruby, cURL + Other (AI Prompt), Copy snippet + Copy AI prompt) and never log or cache secrets.",
       registeringTitle: "Webhook Management & Observability APIs",
       eventsEndpointDesc:
         "List the curated subscribable event catalog including samplePayloadJson examples.",

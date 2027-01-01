@@ -319,7 +319,8 @@ export const ru = {
       updateWebhookDesc:
         "Обновляет HTTPS URL, выбранные события или subscribeAllEvents, retryBackoffStrategy, timeoutSeconds, deadLetterEnabled, tags и оповещения (environment неизменяемо; недопустимые значения отклоняются).",
       deleteWebhookDesc: "Удаление подписки.",
-      testWebhookDesc: "Отправка тестового события (Ping) для проверки связи с удаленным сервером.",
+      testWebhookDesc:
+        "Отправка ping-события webhook.test по умолчанию или примера { eventType } из IWebhookEventRegistry (422 Webhook.InvalidEventType при неизвестном типе).",
       rotateSecretDesc:
         "Ротация секрета HMAC-SHA256 с 24-часовым периодом двойной подписи (новый секрет возвращается однократно).",
       webhookEventsDesc: "Возвращает курируемый каталог событий с шаблонами samplePayloadJson.",
