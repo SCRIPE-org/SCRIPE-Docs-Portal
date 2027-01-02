@@ -3015,6 +3015,33 @@ export const ARCHIFY_CATALOG: ArchifyArtifactItem[] = [
       "src/core/services/tenant-context-reset.ts",
     ],
   },
+  {
+    id: "enterprise-tenant-security-and-branch-rls",
+    pillar: "fullstack",
+    mode: "explainer",
+    badge: "TRACK 1 · P0 SECURITY & ADR-052",
+    title: "Tenant Drill-Down Isolation, Impersonation & Hybrid Branch DB RLS",
+    subtitle: "SCRIPE-1189 root-cause fixes, 4-plane context model, Lockbox & Phase-1 Branch RLS roadmap",
+    description:
+      "End-to-end architectural explainer covering logout/reload/Switch-Here drill-down recovery, IsPlatformHomeActor 3-DB RLS contract, impersonation/grant/PAT hardening, 18 HRMS read IDOR fixes, and ADR-052 decisions for Customer Lockbox and Phase-1 (TenantId, BranchId) native RLS.",
+    htmlUrl: "/archify-hub/enterprise-tenant-security-and-branch-rls.html",
+    specUrl: "/archify-hub/specs/enterprise-tenant-security-and-branch-rls.archify.md",
+    repoName: "SCRIPE-org/SCRIPE",
+    repoCommit: "development",
+    featured: true,
+    highlights: [
+      "Fixes logout->login drill-down persistence, /hrms reload fallback, Switch-Here 404 loop, and impersonation reload eviction",
+      "Adds IsPlatformHomeActor across PostgreSQL, SQL Server, and Oracle without weakening StrictTenant or PlatformInfraTenantScoped",
+      "Documents ADR-052 4 context planes, Customer Lockbox + Smart Four-Eyes Break-Glass, and M:N BranchDepartment roadmap",
+    ],
+    keySources: [
+      "docs/adr/ADR-052-branch-db-rls-and-enterprise-support-lockbox.md",
+      "SCRIPE-Backend/src/Host/API/Middleware/TenantContextMiddleware.cs",
+      "SCRIPE-Backend/src/Core/Core.Infrastructure/RowLevelSecurity/RlsSessionContextAccessor.cs",
+      "SCRIPE-Frontend/src/core/providers/tenant-context-provider.tsx",
+      "SCRIPE-Frontend/src/core/store/useAppStore.ts",
+    ],
+  },
 ];
 
 export interface ArchifyArtifact extends ArchifyArtifactItem {
