@@ -109,7 +109,7 @@ export const ARCHIFY_PILLAR_META: Record<
     repoName: "SCRIPE-org/SCRIPE",
     commit: "4fcda4873 / 02f123a06",
     accentColor: "#B7FF00",
-    count: 44,
+    count: 45,
   },
   backend: {
     label: "SCRIPE-Backend Deep Dive (.NET 10 & AstraFlow)",

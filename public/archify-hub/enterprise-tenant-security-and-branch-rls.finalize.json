@@ -13,8 +13,8 @@
   },
   "artifact": {
     "path": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
-    "sha256": "9fbfd0ba3b7afe70cbdc431df64b6ba5309d3fd5b616010f24f5fbb8bcb01f3b",
-    "bytes": 625896
+    "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+    "bytes": 623846
   },
   "stages": {
     "browser-check": {
@@ -95,8 +95,8 @@
           "bytes": 6833
         },
         "artifact": {
-          "sha256": "9fbfd0ba3b7afe70cbdc431df64b6ba5309d3fd5b616010f24f5fbb8bcb01f3b",
-          "bytes": 625896
+          "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+          "bytes": 623846
         },
         "validation": {
           "checksPassed": 4,
@@ -158,8 +158,8 @@
         "file": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
         "family": "explainer",
         "artifact": {
-          "sha256": "9fbfd0ba3b7afe70cbdc431df64b6ba5309d3fd5b616010f24f5fbb8bcb01f3b",
-          "bytes": 625896
+          "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+          "bytes": 623846
         },
         "checks": [
           {
