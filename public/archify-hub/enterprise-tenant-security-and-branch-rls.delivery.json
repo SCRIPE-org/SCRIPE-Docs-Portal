@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "dd73c9c4-ac13-4372-99df-f715422d3794",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+  "output": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+  "specification": {
+    "sha256": "093262f42652c4c3138dc0e04ff53b55dd0bc448887096938db906d93493e01b",
+    "bytes": 6833
+  },
+  "artifact": {
+    "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+    "bytes": 623846
+  },
+  "explainer": {
+    "preparedSha256": "a26e4f28dd8f9fb5273b1ccc243e11c65b7e133e7c78777c22ba05c674cb2ac4",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "drilldown-recovery-flow",
+        "inline": true,
+        "sha256": "d89d59c9d8aa9ecd4dd86b2967050ab7e32ac9aa43d6a436d7716fec3713329c",
+        "bytes": 1387
+      }
+    ]
+  }
+}

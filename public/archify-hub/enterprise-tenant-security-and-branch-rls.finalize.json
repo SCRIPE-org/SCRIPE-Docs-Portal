@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2027-01-02T10:10:11.590Z",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+    "sha256": "093262f42652c4c3138dc0e04ff53b55dd0bc448887096938db906d93493e01b",
+    "bytes": 6833
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+    "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+    "bytes": 623846
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "093262f42652c4c3138dc0e04ff53b55dd0bc448887096938db906d93493e01b",
+          "bytes": 6833
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 3365,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+        "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "dd73c9c4-ac13-4372-99df-f715422d3794",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+        "output": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+        "explainer": {
+          "preparedSha256": "a26e4f28dd8f9fb5273b1ccc243e11c65b7e133e7c78777c22ba05c674cb2ac4",
+          "dependencies": [
+            {
+              "kind": "diagram-spec",
+              "id": "drilldown-recovery-flow",
+              "inline": true,
+              "sha256": "d89d59c9d8aa9ecd4dd86b2967050ab7e32ac9aa43d6a436d7716fec3713329c",
+              "bytes": 1387
+            }
+          ]
+        },
+        "specification": {
+          "sha256": "093262f42652c4c3138dc0e04ff53b55dd0bc448887096938db906d93493e01b",
+          "bytes": 6833
+        },
+        "artifact": {
+          "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+          "bytes": 623846
+        },
+        "validation": {
+          "checksPassed": 4,
+          "checkCount": 4,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "explainer/writing-sentence-length",
+            "severity": "warning",
+            "message": "Sentence has 33 reading units, above the configured en limit of 28.",
+            "subject": {
+              "line": 3,
+              "component": "answer",
+              "input": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md"
+            },
+            "evidence": {
+              "rule": "sentence-length",
+              "reason": "Sentence has 33 reading units, above the configured en limit of 28.",
+              "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+              "units": 33,
+              "limit": 28
+            },
+            "supportedFixes": [
+              "Split at a logical action or condition boundary while preserving qualifications and causal links."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: Sentence has 33 reading units, above the configured en limit of 28."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1423,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\01_PROJECTS\\SCRIPE\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+          "bytes": 623846
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "48 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "1 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": [
+              "drilldown-recovery-flow: pass"
+            ]
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": [
+            {
+              "id": "drilldown-recovery-flow",
+              "receipt": {
+                "ok": true,
+                "file": "C:\\Users\\SEIFMO~1\\AppData\\Local\\Temp\\archify-explainer-check-zlebiv\\child.html",
+                "artifact": {
+                  "sha256": "3f4b9989ca7a879fdc71a9b8cad014e9d07417fab7c5a11f4b1713e7abbdab71",
+                  "bytes": 937852
+                },
+                "checks": [
+                  {
+                    "name": "single_svg",
+                    "ok": true,
+                    "details": [
+                      "found 1 <svg> block(s)"
+                    ]
+                  },
+                  {
+                    "name": "finite_svg",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "orthogonal_arrows",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "label_route_clearance",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_crossings",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "relationship_corridors",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "container_border_runs",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "route_rhythm",
+                    "ok": true,
+                    "details": []
+                  },
+                  {
+                    "name": "legend_clearance",
+                    "ok": true,
+                    "details": []
+                  }
+                ],
+                "composition": {
+                  "schemaVersion": 1,
+                  "profile": "showcase",
+                  "status": "pass",
+                  "summary": {
+                    "errors": 0,
+                    "warnings": 0
+                  },
+                  "metrics": {
+                    "properCrossings": 0,
+                    "resolvedCrossovers": 0,
+                    "ambiguousCorridors": 0,
+                    "arrowheadCollisions": 0,
+                    "containerBorderRuns": 0,
+                    "labelRouteClearanceIssues": 0,
+                    "labelCanvasOverflowIssues": 0,
+                    "minLabelRouteClearance": 28,
+                    "desktopReadabilityIssues": 0,
+                    "viewportHeightIssues": 0,
+                    "minProjectedNodeTextPx": 11,
+                    "maxBends": 0,
+                    "routesOverSuggestedBends": 0,
+                    "maxStretch": 1,
+                    "routesOverSuggestedStretch": 0,
+                    "minSegmentPx": 200.3,
+                    "minInteriorSegmentPx": null,
+                    "shortSegmentCount": 0,
+                    "shortEndpointSegmentCount": 0,
+                    "shortInteriorSegmentCount": 0,
+                    "microSegmentCount": 0
+                  },
+                  "suggestedLimits": {
+                    "bendsPerRelationship": 2,
+                    "stretch": 1.35,
+                    "segmentPx": 16,
+                    "microSegmentPx": 8
+                  },
+                  "routeReview": {
+                    "crossings": [],
+                    "detours": []
+                  },
+                  "leadingSpace": {
+                    "measured": false,
+                    "reviewSuggested": false
+                  },
+                  "sequenceColumnSpace": {
+                    "measured": true,
+                    "columnFit": "spread",
+                    "participantCount": 4,
+                    "occupiedRight": 880,
+                    "viewBoxLeft": 0,
+                    "canvasWidth": 920,
+                    "emptyRightPx": 40,
+                    "emptyRightRatio": 0.043,
+                    "typicalParticipantWidth": 175,
+                    "reviewSuggested": false
+                  },
+                  "desktopReadability": {
+                    "budgetBasis": "legacy-930",
+                    "readerContract": "declared-wide-v1",
+                    "availableDiagramWidth": 930,
+                    "actualBudgetPx": 930,
+                    "limit": "legacy",
+                    "requestedTargetPx": null,
+                    "requestedTargetMet": null,
+                    "hardFloorPx": 6,
+                    "hardFloorMet": true,
+                    "minimumOwner": {
+                      "kind": "edge",
+                      "id": "browser-to-guard-1",
+                      "from": "browser",
+                      "to": "guard"
+                    },
+                    "minimumSourceTextPx": 11,
+                    "minimumProjectedTextPx": 11,
+                    "semanticTextCount": 12
+                  },
+                  "issues": []
+                }
+              }
+            }
+          ]
+        },
+        "diagnostics": [],
+        "provenance": "current",
+        "deliveryReceiptId": "dd73c9c4-ac13-4372-99df-f715422d3794"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 33 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+        "line": 3,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 33 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 33,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2027-01-02T10:10:17.387Z",
+  "durationMs": 5797,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "check-failed"
+  }
+}

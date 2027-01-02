@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+    "sha256": "093262f42652c4c3138dc0e04ff53b55dd0bc448887096938db906d93493e01b",
+    "bytes": 6833
+  },
+  "artifact": {
+    "path": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.html",
+    "sha256": "eb32ee2aef76a3854c1ecd5d801f9c22b8881981cb3da26ae7ddb2453170e5a3",
+    "bytes": 623846
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 33 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\specs\\enterprise-tenant-security-and-branch-rls.archify.md",
+        "line": 3,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 33 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 33,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.finalize.json",
+    "summaryReceipt": "D:\\01_PROJECTS\\SCRIPE-wt-tenant-security\\SCRIPE-Docs-Portal\\public\\archify-hub\\enterprise-tenant-security-and-branch-rls.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5797,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}
